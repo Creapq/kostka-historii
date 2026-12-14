@@ -35,8 +35,6 @@ jobs:
           if not re.fullmatch(r"[A-Za-z0-9_-]+", proj) or not re.fullmatch(r"\d+", run_id):
               sys.exit(f"::error::Złe wejście: project={proj!r} run_id={run_id!r}")
           d = Path("studio/projects") / proj
-          if (d / "uploaded.json").exists():
-              sys.exit(f"::error::Odmowa: film {proj} jest już wrzucony ({(d / 'uploaded.json').read_text().strip()})")
           k = d / "preview" / "kontrola.json"
           if not k.exists():
               sys.exit(f"::error::Odmowa: brak {k} (render nie przeszedł kontroli albo jej nie było)")
@@ -45,6 +43,8 @@ jobs:
               sys.exit(f"::error::Odmowa: kontrola filmu ma ok={rep.get('ok')}, błędy: {rep.get('errors')}")
           if str(rep.get("run_id")) != run_id:
               sys.exit(f"::error::Odmowa: kontrola dotyczy uruchomienia {rep.get('run_id')}, a podano {run_id}")
+          if (d / "uploaded.json").exists():
+              sys.exit(f"::error::Odmowa: film {proj} jest już wrzucony ({(d / 'uploaded.json').read_text().strip()})")
           print(f"Kontrola OK dla {proj}, run {run_id}")
           PY
       - uses: actions/download-artifact@v4
