@@ -1,20 +1,38 @@
 name: Test tokenu YouTube
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Opcjonalnie: ID filmu do sprawdzenia (status, prywatność, długość)"
+        required: false
+        default: ""
 permissions: {}
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: channels.list z sekretów repo
+      - name: channels.list (i ewentualnie videos.list) z sekretów repo
         env:
           CID: ${{ secrets.YT_CLIENT_ID }}
           CS: ${{ secrets.YT_CLIENT_SECRET }}
           RT: ${{ secrets.YT_REFRESH_TOKEN }}
+          VID: ${{ inputs.video_id }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.parse
+          import json, os, re, urllib.request, urllib.parse
           d = urllib.parse.urlencode({"client_id": os.environ["CID"], "client_secret": os.environ["CS"], "refresh_token": os.environ["RT"], "grant_type": "refresh_token"}).encode()
           tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", d))["access_token"]
-          r = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", headers={"Authorization": "Bearer " + tok})
-          print("TOKEN OK:", json.load(urllib.request.urlopen(r))["items"][0]["snippet"]["title"])
+          def get(url):
+              return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})))
+          print("TOKEN OK:", get("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true")["items"][0]["snippet"]["title"])
+          vid = os.environ.get("VID", "").strip()
+          if vid:
+              if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+                  raise SystemExit("Złe ID filmu")
+              items = get("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails,processingDetails&id=" + vid)["items"]
+              if not items:
+                  raise SystemExit("Nie ma takiego filmu na kanale")
+              v = items[0]
+              print("FILM:", v["snippet"]["title"], "|", v["status"]["privacyStatus"], "|", v["status"]["uploadStatus"], "|",
+                    v.get("processingDetails", {}).get("processingStatus"), "|", v["contentDetails"]["duration"])
           PY
