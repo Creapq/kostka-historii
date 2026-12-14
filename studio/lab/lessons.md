@@ -7,6 +7,13 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From the Shorts research (2026-12-14):
+- **Read `lab/zasady-shorts.md` before writing any script, title or description**, and run
+  `python scripts/shorts_check.py projects/<name>` on script.txt and youtube.json; fix every „DO POPRAWY” line before
+  the voice is recorded. Key points: the world's rule in the first sentence and visible in the first frame, 2–3 planted
+  details that return in the finale, no moral and no call to action at the end, a new rule/names/twist type every video.
+
+
 From "guzik" (2026-12-14, issue #3):
 - **Remotion cannot download its own browser here.** Render storyboards with `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --gl=swangle --concurrency=4`; 49 frames take about 4 minutes, so run them in the background.
 - **A props item with a `pivot` turns about the pivot, not its own centre.** Use `mrotX/Y/Z` for the item's own turn (clock face, hand). A missing default for `to` once displaced a whole wobbling tower out of frame (fixed in `vfx/index.ts`).

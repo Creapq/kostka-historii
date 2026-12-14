@@ -45,3 +45,6 @@ Lokalnie: `python -m kostka.render stories/bialy-kolor/story.json`
 
 Każdy film jest oznaczany jako treść zmieniona/wygenerowana syntetycznie (`containsSyntheticMedia`).
 Bez postaci, nazw i grafik z cudzych gier.
+
+## Zasady Shortsów
+Przed każdym filmem: `studio/lab/zasady-shorts.md` (haczyk, kształt historii, tempo, finał, tytuł/opis, anty-AI-slop) i kontrola `python studio/scripts/shorts_check.py studio/projects/<nazwa>`.
