@@ -21,20 +21,43 @@ _eleven_voice_cache = {}
 
 
 def _eleven_req(path, body=None):
-    import urllib.request
-    key = os.environ["ELEVENLABS_API_KEY"]
+    import urllib.request, urllib.error
+    key = os.environ["ELEVENLABS_API_KEY"].strip()
     req = urllib.request.Request(ELEVEN_URL + path, data=json.dumps(body).encode() if body is not None else None,
                                  headers={"xi-api-key": key, "Content-Type": "application/json"},
                                  method="POST" if body is not None else "GET")
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read()[:400].decode("utf-8", "replace")
+        raise RuntimeError(f"ElevenLabs {e.code} na {path.split('?')[0]}: {detail}") from None
+
+
+# Gotowe głosy ElevenLabs (premade) - zapas, gdy klucz nie ma uprawnienia do listy głosów.
+ELEVEN_PREMADE = {
+    "Liam": "TX3LPaxmHKxFdv7VOQHJ", "Adam": "pNInz6obpgDQGcFmaJgB", "Brian": "nPczCjzI2devNBz1zQrb",
+    "George": "JBFqnCBsd6RWkjm6tJpb", "Daniel": "onwK4e9ZLuTAKqWW03F9", "Charlie": "IKne3meq5aSn9XLyUdCD",
+    "Callum": "N2lVS1w4EtoT3dr4eOWO", "Will": "bIHbv24MWmeRgasZH58o", "Eric": "cjVigY5qzO86Huf0OWal",
+    "Chris": "iP95p4xoKVk53GoZ742B", "River": "SAz9YHcvj6GT2YYXdXww", "Sarah": "EXAVITQu4vr4xnSDxMaL",
+    "Laura": "FGY2WhTYpPnrIDTdsKQ5", "Jessica": "cgSgspJ2msm6clMCkdW9", "Matilda": "XrExE9yKIg1WjnnlVkGX",
+    "Alice": "Xb7hH8MSUJpSbSDYk0k2", "Lily": "pFZP5JQG7iQjIQuC4Bku", "Bill": "pqHfZKP75CvOlQylNhV4",
+}
+
+
+def eleven_voices():
+    try:
+        return json.loads(_eleven_req("/voices"))["voices"]
+    except Exception as e:
+        print(f"[uwaga] nie mogę pobrać listy głosów ({e}), używam wbudowanej", file=sys.stderr)
+        return [{"voice_id": v, "name": n, "category": "premade"} for n, v in ELEVEN_PREMADE.items()]
 
 
 def eleven_voice_id(name_or_id):
     """Przyjmuje nazwę głosu (np. 'Liam') albo jego ID."""
     if name_or_id in _eleven_voice_cache:
         return _eleven_voice_cache[name_or_id]
-    voices = json.loads(_eleven_req("/voices"))["voices"]
+    voices = eleven_voices()
     vid = None
     for v in voices:
         if name_or_id in (v["voice_id"], v["name"]) or v["name"].lower().startswith(name_or_id.lower()):

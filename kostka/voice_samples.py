@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .plan import _eleven_req, tts_eleven
+from .plan import eleven_voices, tts_eleven
 
 TEXT = ("W moim mieście, gdy kończysz dwanaście lat, zapominasz wszystko. "
         "Ja obudziłem się w dniu urodzin… i pamiętałem każdy szczegół.")
@@ -13,7 +13,7 @@ TEXT = ("W moim mieście, gdy kończysz dwanaście lat, zapominasz wszystko. "
 
 def main(names):
     out = Path("probki-glosow"); out.mkdir(exist_ok=True)
-    voices = json.loads(_eleven_req("/voices"))["voices"]
+    voices = eleven_voices()
     if not names:
         names = [v["name"] for v in voices if v.get("category") == "premade"][:12]
     listing = []
@@ -28,6 +28,8 @@ def main(names):
         wav.unlink()
         meta = next((v for v in voices if v["name"] == n or v["voice_id"] == n), {})
         listing.append(f"- [{n}]({mp3.name}) {json.dumps(meta.get('labels', {}), ensure_ascii=False)}")
+    if not listing:
+        sys.exit("Żadna próbka się nie nagrała (zobacz błędy wyżej).")
     (out / "README.md").write_text("# Próbki głosów\n\n" + "\n".join(listing) + "\n", encoding="utf-8")
 
 
