@@ -7,6 +7,13 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "guzik" (2026-12-14, issue #3):
+- **Remotion cannot download its own browser here.** Render storyboards with `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --gl=swangle --concurrency=4`; 49 frames take about 4 minutes, so run them in the background.
+- **A props item with a `pivot` turns about the pivot, not its own centre.** Use `mrotX/Y/Z` for the item's own turn (clock face, hand). A missing default for `to` once displaced a whole wobbling tower out of frame (fixed in `vfx/index.ts`).
+- **Static props sit between the camera and the subject.** The first plate stood in front of the button and hid it in most shots; keep the tablet to the side (x 3.3) and aim close-ups at it. Check that the key object is visible in every shot of the storyboard.
+- **A tower or building on the camera side of the set blocks wobble shots.** Put the camera on the clear side (x +13) and keep set pieces out of the 3-4 studs around the medium-shot lane.
+- **Cat, scarf and bread are cheap props, not characters.** `vfx: cat` (walk, yawn) and boxes held near the hand read fine at medium range; the scarf reads as a "T" on the chest, so keep it narrow.
+
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
   whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,
