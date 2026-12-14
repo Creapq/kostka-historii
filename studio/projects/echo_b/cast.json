@@ -1,0 +1,105 @@
+{
+ "tomek": {
+  "skin": "#b98562",
+  "hair": {
+   "style": "sidePart",
+   "color": "#3a2618"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plaid",
+    "color": "#3f8a3a",
+    "color2": "#1f4a1c"
+   },
+   "legs": {
+    "color": "#4a3a2a"
+   }
+  }
+ },
+ "piekarz": {
+  "skin": "#f0d0b0",
+  "hair": {
+   "style": "beanie",
+   "color": "#f4f2ee"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#f4f2ee"
+   },
+   "sleeves": {
+    "color": "#f4f2ee",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#6a5a4a"
+   }
+  }
+ },
+ "nauczycielka": {
+  "skin": "#d9a27a",
+  "hair": {
+   "style": "bob",
+   "color": "#8a3a1c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#e8743a",
+    "color2": "#fff1d8",
+    "bands": 5
+   },
+   "sleeves": {
+    "color": "#e8743a"
+   },
+   "legs": {
+    "color": "#3a3a52",
+    "shoes": "#111111"
+   }
+  }
+ },
+ "budowlaniec": {
+  "skin": "#a8744e",
+  "hair": {
+   "style": "beanie",
+   "color": "#ff8a1a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#f2c230"
+   },
+   "sleeves": {
+    "color": "#f2c230",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#3d5a80",
+    "shoes": "#3a2a1a"
+   }
+  }
+ },
+ "kolega": {
+  "skin": "#f0c8a8",
+  "hair": {
+   "style": "ponytail",
+   "color": "#2a1a12"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#9b59d0",
+    "color2": "#f4f1ea",
+    "bands": 6
+   },
+   "sleeves": {
+    "color": "#9b59d0"
+   },
+   "legs": {
+    "color": "#23262e",
+    "length": 0.7,
+    "shoes": "#f4f1ea"
+   }
+  }
+ }
+}

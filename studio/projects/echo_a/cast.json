@@ -1,0 +1,99 @@
+{
+ "ja": {
+  "skin": "#e0ac7e",
+  "hair": {
+   "style": "curly",
+   "color": "#5a3a22"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#22b5a6"
+   },
+   "sleeves": {
+    "color": "#22b5a6",
+    "cuff": "#f4f1ea"
+   },
+   "legs": {
+    "color": "#2b3a67",
+    "shoes": "#f4f1ea"
+   }
+  }
+ },
+ "dziadek": {
+  "skin": "#d9a27a",
+  "hair": {
+   "style": "tufts",
+   "color": "#ece8e0"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#7a5230",
+    "trim": "#e2b84a"
+   },
+   "legs": {
+    "color": "#3a3330",
+    "shoes": "#1a1614"
+   }
+  }
+ },
+ "bartek": {
+  "skin": "#c68a5e",
+  "hair": {
+   "style": "spikyTop",
+   "color": "#1c1a1a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "varsity",
+    "color": "#2f5fd0",
+    "strip": "#f4f1ea",
+    "trim": "#ffd23f"
+   },
+   "legs": {
+    "color": "#23262e",
+    "shoes": "#e83a3a"
+   }
+  }
+ },
+ "hela": {
+  "skin": "#f0c8a8",
+  "hair": {
+   "style": "long",
+   "color": "#e9c25a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#f08fb4"
+   },
+   "sleeves": {
+    "color": "#f08fb4",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#f08fb4",
+    "shoes": "#7a2a4a"
+   }
+  }
+ },
+ "burmistrz": {
+  "skin": "#e8b896",
+  "hair": {
+   "style": "bald",
+   "color": "#e8b896"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#4b2a7a",
+    "trim": "#e2b84a"
+   },
+   "legs": {
+    "color": "#1f1a2a",
+    "shoes": "#111111"
+   }
+  }
+ }
+}

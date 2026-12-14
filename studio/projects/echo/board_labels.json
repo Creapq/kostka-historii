@@ -1,0 +1,742 @@
+[
+ {
+  "n": 1,
+  "id": "01_world",
+  "t": 0,
+  "dur": 2.67,
+  "line": "W tym świecie na środku każdego miasta stoi",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, whip-in, push-in 38 %"
+ },
+ {
+  "n": 2,
+  "id": "02_rockintro",
+  "t": 2.67,
+  "dur": 2.93,
+  "line": "Skała, która odpowiada na pytania.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 3,
+  "id": "03_truth",
+  "t": 5.6,
+  "dur": 1.63,
+  "line": "Zawsze mówi prawdę.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 4,
+  "id": "04_tomek",
+  "t": 7.23,
+  "dur": 3.4,
+  "line": "Widzicie, pan Tomek zapytał, gdzie jest jego kot.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 5,
+  "id": "05_bed",
+  "t": 10.63,
+  "dur": 1,
+  "line": "Pod łóżkiem.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 6,
+  "id": "06_baker",
+  "t": 11.63,
+  "dur": 2.67,
+  "line": "Piekarz zapytał, jak upiec najlepszy chleb.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 7,
+  "id": "07_salt",
+  "t": 14.3,
+  "dur": 1.27,
+  "line": "Więcej soli.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 8,
+  "id": "08_hela",
+  "t": 15.57,
+  "dur": 3.13,
+  "line": "Pani Hela zapytała, czy w dniu ślubu będzie padać.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 9,
+  "id": "09_sunny",
+  "t": 18.7,
+  "dur": 1.07,
+  "line": "Nie padało.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up"
+ },
+ {
+  "n": 10,
+  "id": "10_rule",
+  "t": 19.77,
+  "dur": 1.77,
+  "line": "I jest tylko jedna zasada.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 33 %"
+ },
+ {
+  "n": 11,
+  "id": "11_one",
+  "t": 21.53,
+  "dur": 1.9,
+  "line": "Jedno pytanie na całe życie.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 12,
+  "id": "12_second",
+  "t": 23.43,
+  "dur": 2,
+  "line": "Drugiego Skała nie usłyszy.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 13,
+  "id": "13_weird",
+  "t": 25.43,
+  "dur": 1.83,
+  "line": "Ale jest jedna dziwna rzecz.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up"
+ },
+ {
+  "n": 14,
+  "id": "14_hum",
+  "t": 27.27,
+  "dur": 2.47,
+  "line": "Od pięciu lat nocą Skała cicho nuci.",
+  "look": "NIGHT_EMBER",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 15,
+  "id": "15_nobody",
+  "t": 29.73,
+  "dur": 1.27,
+  "line": "Nikt nie wie dlaczego.",
+  "look": "NIGHT_EMBER",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 16,
+  "id": "16_me",
+  "t": 31,
+  "dur": 0.97,
+  "line": "A ja?",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, whip-in, push-in 26 %"
+ },
+ {
+  "n": 17,
+  "id": "17_wasted",
+  "t": 31.97,
+  "dur": 2.97,
+  "line": "Ja swoje pytanie zmarnowałem, kiedy miałem pięć lat.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 18,
+  "id": "18_hello",
+  "t": 34.93,
+  "dur": 2.17,
+  "line": "Stanąłem przed Skałą, pomachałem i",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 19,
+  "id": "19_asked",
+  "t": 37.1,
+  "dur": 2.3,
+  "line": "zapytałem: „Jak się masz?”",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up"
+ },
+ {
+  "n": 20,
+  "id": "20_silence",
+  "t": 39.4,
+  "dur": 1.87,
+  "line": "Skała milczała bardzo długo.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 39 %"
+ },
+ {
+  "n": 21,
+  "id": "21_thanks",
+  "t": 41.27,
+  "dur": 1.7,
+  "line": "Potem powiedziała: „Dziękuję.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 22,
+  "id": "22_fine",
+  "t": 42.97,
+  "dur": 0.93,
+  "line": "Dobrze.”",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 11 %"
+ },
+ {
+  "n": 23,
+  "id": "23_laugh",
+  "t": 43.9,
+  "dur": 2.13,
+  "line": "Całe miasto płakało ze śmiechu.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 24,
+  "id": "24_bartek",
+  "t": 46.03,
+  "dur": 5.13,
+  "line": "Bartek, który zapytał, gdzie leży skarb, i go znalazł, nazwał mnie Panem Jak-Się-Masz.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 25,
+  "id": "25_everyone",
+  "t": 51.17,
+  "dur": 2.57,
+  "line": "Teraz wszyscy mówią na mnie Pan Jak-Się-Masz.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 26,
+  "id": "26_teacher",
+  "t": 53.73,
+  "dur": 1.33,
+  "line": "Nawet nauczycielka.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 27,
+  "id": "27_grandpa",
+  "t": 55.07,
+  "dur": 1.83,
+  "line": "Dziadek zawsze powtarza jedno.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 28,
+  "id": "28_quote",
+  "t": 56.9,
+  "dur": 3.53,
+  "line": "„Pytanie o kogoś jest więcej warte niż pytanie o coś.”",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 29,
+  "id": "29_dunno",
+  "t": 60.43,
+  "dur": 1.87,
+  "line": "Wtedy nie wiedziałem, o co mu chodzi.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 30,
+  "id": "30_autumn",
+  "t": 62.3,
+  "dur": 1.8,
+  "line": "Aż przyszła sucha jesień.",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "wide, whip-in, push-in 26 %"
+ },
+ {
+  "n": 31,
+  "id": "31_stopped",
+  "t": 64.1,
+  "dur": 1.93,
+  "line": "W nocy Skała przestała nucić.",
+  "look": "NIGHT_EMBER",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 32 %"
+ },
+ {
+  "n": 32,
+  "id": "32_crack",
+  "t": 66.03,
+  "dur": 2.3,
+  "line": "Rano przez cały plac biegła wielka rysa.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 33,
+  "id": "33_trzask",
+  "t": 68.33,
+  "dur": 0.77,
+  "line": "Trzask!",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 13 %, shake"
+ },
+ {
+  "n": 34,
+  "id": "34_stones",
+  "t": 69.1,
+  "dur": 1.53,
+  "line": "Z góry leciały kamienie.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %, shake"
+ },
+ {
+  "n": 35,
+  "id": "35_halftown",
+  "t": 70.63,
+  "dur": 1.8,
+  "line": "Pod Skałą stoi pół miasta.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 36,
+  "id": "36_mayor",
+  "t": 72.43,
+  "dur": 2.23,
+  "line": "Burmistrz zapytał, jak ją naprawić.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 37,
+  "id": "37_nieda",
+  "t": 74.67,
+  "dur": 2.63,
+  "line": "Skała odpowiedziała tylko: „Nie da się.”",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 19 %"
+ },
+ {
+  "n": 38,
+  "id": "38_beams",
+  "t": 77.3,
+  "dur": 3.03,
+  "line": "Budowlańcy podparli ją dziesięcioma belkami.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 39,
+  "id": "39_trzask2",
+  "t": 80.33,
+  "dur": 1.3,
+  "line": "Trzask!",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 12 %, shake"
+ },
+ {
+  "n": 40,
+  "id": "40_matches",
+  "t": 81.63,
+  "dur": 1.87,
+  "line": "Belki pękły jak zapałki.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 41,
+  "id": "41_class",
+  "t": 83.5,
+  "dur": 3.73,
+  "line": "Bartek zebrał całą klasę i wszyscy krzyczeli pytania naraz.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 42,
+  "id": "42_deaf",
+  "t": 87.23,
+  "dur": 1.5,
+  "line": "Skała nic nie słyszała.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 43,
+  "id": "43_spent",
+  "t": 88.73,
+  "dur": 2.33,
+  "line": "Każdy już miał swoje pytanie za sobą.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 44,
+  "id": "44_understood",
+  "t": 91.07,
+  "dur": 1.5,
+  "line": "Wtedy zrozumiałem.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 45,
+  "id": "45_quote2",
+  "t": 92.57,
+  "dur": 3.37,
+  "line": "Pytanie o kogoś jest więcej warte niż pytanie o coś.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 46,
+  "id": "46_300",
+  "t": 95.93,
+  "dur": 3.27,
+  "line": "Przez trzysta lat wszyscy pytali Skałę o coś.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 32 %"
+ },
+ {
+  "n": 47,
+  "id": "47_cats",
+  "t": 99.2,
+  "dur": 0.57,
+  "line": "O koty,",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, whip-in, push-in 13 %"
+ },
+ {
+  "n": 48,
+  "id": "48_bread",
+  "t": 99.77,
+  "dur": 0.47,
+  "line": "o chleb,",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, whip-in, push-in 31 %"
+ },
+ {
+  "n": 49,
+  "id": "49_gold",
+  "t": 100.23,
+  "dur": 0.93,
+  "line": "o skarby.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, whip-in, push-in 13 %"
+ },
+ {
+  "n": 50,
+  "id": "50_onekid",
+  "t": 101.17,
+  "dur": 2.93,
+  "line": "Tylko jeden dzieciak zapytał ją o nią samą.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 51,
+  "id": "51_notold",
+  "t": 104.1,
+  "dur": 1.9,
+  "line": "Skała nie pękała ze starości.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 52,
+  "id": "52_lonely",
+  "t": 106,
+  "dur": 1.8,
+  "line": "Pękała z samotności.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 53,
+  "id": "53_hum5",
+  "t": 107.8,
+  "dur": 2.13,
+  "line": "A nucić zaczęła pięć lat temu.",
+  "look": "NIGHT_EMBER",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 54,
+  "id": "54_noq",
+  "t": 109.93,
+  "dur": 1.47,
+  "line": "Pytania już nie miałem.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 55,
+  "id": "55_idea",
+  "t": 111.4,
+  "dur": 3.07,
+  "line": "Ale nikt nie mówił, że nie wolno jej nic opowiedzieć.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up"
+ },
+ {
+  "n": 56,
+  "id": "56_sat",
+  "t": 114.47,
+  "dur": 1.33,
+  "line": "Usiadłem pod rysą.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 57,
+  "id": "57_pancakes",
+  "t": 115.8,
+  "dur": 2.8,
+  "line": "Opowiedziałem, że dziadek znowu przypalił naleśniki.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 58,
+  "id": "58_nic",
+  "t": 118.6,
+  "dur": 0.73,
+  "line": "Nic.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 59,
+  "id": "59_geese",
+  "t": 119.33,
+  "dur": 2.67,
+  "line": "Opowiedziałem, że Bartek boi się gęsi.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up"
+ },
+ {
+  "n": 60,
+  "id": "60_trembled",
+  "t": 122,
+  "dur": 1.3,
+  "line": "Skała zadrżała.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 13 %, shake"
+ },
+ {
+  "n": 61,
+  "id": "61_bartsat",
+  "t": 123.3,
+  "dur": 2.8,
+  "line": "Bartek usiadł obok mnie i dodał, że to prawda.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 62,
+  "id": "62_helajoins",
+  "t": 126.1,
+  "dur": 1.43,
+  "line": "Potem pani Hela.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, whip-in, push-in 29 %"
+ },
+ {
+  "n": 63,
+  "id": "63_bakerjoins",
+  "t": 127.53,
+  "dur": 1.3,
+  "line": "Potem piekarz.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, whip-in, push-in 41 %"
+ },
+ {
+  "n": 64,
+  "id": "64_town",
+  "t": 128.83,
+  "dur": 1.4,
+  "line": "Potem całe miasto.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 65,
+  "id": "65_dusk",
+  "t": 130.23,
+  "dur": 1.67,
+  "line": "Opowiadaliśmy do zmroku.",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 66,
+  "id": "66_szur1",
+  "t": 131.9,
+  "dur": 0.53,
+  "line": "Szur.",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 67,
+  "id": "67_szur2",
+  "t": 132.43,
+  "dur": 0.47,
+  "line": "Szur.",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 68,
+  "id": "68_szur3",
+  "t": 132.9,
+  "dur": 0.93,
+  "line": "Szur.",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 69,
+  "id": "69_closing",
+  "t": 133.83,
+  "dur": 2.4,
+  "line": "Rysa zamykała się kawałek po kawałku.",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 70,
+  "id": "70_humagain",
+  "t": 136.23,
+  "dur": 2.43,
+  "line": "A w nocy znowu usłyszałem nucenie.",
+  "look": "NIGHT_EMBER",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 71,
+  "id": "71_now",
+  "t": 138.67,
+  "dur": 2.7,
+  "line": "Teraz nikt nie przychodzi do Skały z pytaniami.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, whip-in, push-in 25 %"
+ },
+ {
+  "n": 72,
+  "id": "72_tell",
+  "t": 141.37,
+  "dur": 1.67,
+  "line": "Przychodzimy opowiadać.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 73,
+  "id": "73_still",
+  "t": 143.03,
+  "dur": 2.47,
+  "line": "Na mnie dalej wołają Pan Jak-Się-Masz.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium"
+ },
+ {
+  "n": 74,
+  "id": "74_asksfirst",
+  "t": 145.5,
+  "dur": 3.83,
+  "line": "Tylko że teraz Skała co rano pyta pierwsza.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 20 %"
+ }
+]

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { Registry } from "../core/registry";
 import { hash01, rng } from "../core/rng";
 import { softDiscTexture } from "../tex/textures";
+import { registerSkala } from "./skala";
 
 export type Vfx = { object: THREE.Object3D; update: (f: number, camera: THREE.PerspectiveCamera) => void };
 export type VfxBuilder = (params: Record<string, any>, seed: number) => Vfx;
@@ -438,3 +439,5 @@ vfx.add("props", (p) => {
   }
   return { object: g, update: () => {} };
 });
+
+registerSkala(vfx);
