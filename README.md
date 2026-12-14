@@ -11,6 +11,8 @@ klockowa animacja 9:16 z napisami → upload na YouTube jako Short.
    - `publish`: napisy słowo po słowie i montaż (`kostka/compose.py`), upload na YouTube (domyślnie publiczny).
 3. ID filmu zapisuje się w `stories/<nazwa>/uploaded.json`.
 
+Muzyka: pole `music` (tajemnicza, wesola, smutna, napiecie, brak), `music_volume` (domyślnie 0.22); generowana kodem, ściszana pod lektorem.
+
 Postacie: klockowe ludziki (nogi, tułów, ręce, kanciasta głowa) z własnymi minami.
 Pola postaci: `shirt`, `pants`, `skin`, `shoes`, `hair`, `hair_style` (krotkie, grzywka, kolce, dlugie, kucyk, lyse),
 `sleeves` (long/short), `jacket`, `hat`, `pattern` (paski) + `pattern_color`.

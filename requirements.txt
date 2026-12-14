@@ -3,3 +3,4 @@ pillow>=10
 google-api-python-client>=2.100
 google-auth>=2.20
 bpy==5.3.1
+numpy>=1.26

@@ -87,11 +87,30 @@ def compose(plan_path, out_path=None):
     out_dir = Path(plan_path).resolve().parent
     frames = out_dir / plan["frames_dir"]
     video = Path(out_path) if out_path else out_dir / "video.mp4"
+    audio = out_dir / "voice.wav"
+    mood = plan["story"].get("music", "tajemnicza")
+    if mood and mood != "brak":
+        from . import music
+        mpath = out_dir / "music.wav"
+        music.generate(plan["total_frames"] / fps + 0.5, mood, hash(plan["story"].get("title", "")) % 1000, mpath)
+        mixed = out_dir / "mix.wav"
+        vol = plan["story"].get("music_volume", 0.22)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(audio), "-i", str(mpath), "-filter_complex",
+                        f"[0:a]aresample=44100,asplit=2[v][sc];[1:a]volume={vol}[m];"
+                        "[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=400[md];"
+                        "[v][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]",
+                        "-map", "[out]", str(mixed)], check=True)
+        audio = mixed
+    else:
+        norm = out_dir / "voice_norm.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(audio), "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", str(norm)], check=True)
+        audio = norm
     f_big, f_pop = font(104), font(118)
     vig = vignette()
     black = Image.new("RGB", (W, H))
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                           "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", str(out_dir / "voice.wav"),
+                           "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", str(audio),
                            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(video)],
                           stdin=subprocess.PIPE)
