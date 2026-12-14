@@ -3,11 +3,22 @@
 Prompt → scenariusz (`stories/<nazwa>/story.json`) → lektor (Piper, polskie głosy CC0) →
 klockowa animacja 9:16 z napisami → upload na YouTube jako Short.
 
-## Jak to działa
-1. Claude pisze `stories/<nazwa>/story.json` i wrzuca go na `main`.
-2. Akcja **Zrób Shorta** renderuje film (artefakt `shorts` do pobrania).
-3. Jeśli w historii jest `"upload": true`, film trafia na kanał (prywatnie, dopóki aplikacja API nie przejdzie audytu YouTube),
-   a jego ID zapisuje się w `stories/<nazwa>/uploaded.json`, żeby nie wrzucić go drugi raz.
+## Jak to działa (Blender 3D)
+1. Claude pisze `stories/<nazwa>/story.json` i wrzuca na `main`.
+2. Akcja **Zrób Shorta**:
+   - `plan`: lektor Piper dla każdego zdania, plan ujęć (`kostka/plan.py`), tekstury min (`kostka/faces.py`),
+   - `render`: 16 równoległych maszyn renderuje klatki w Blenderze/Cycles (`kostka/blender_render.py`),
+   - `publish`: napisy słowo po słowie i montaż (`kostka/compose.py`), upload na YouTube (domyślnie publiczny).
+3. ID filmu zapisuje się w `stories/<nazwa>/uploaded.json`.
+
+Postacie: klockowe ludziki (nogi, tułów, ręce, kanciasta głowa) z własnymi minami.
+Pola postaci: `shirt`, `pants`, `skin`, `shoes`, `hair`, `hair_style` (krotkie, grzywka, kolce, dlugie, kucyk, lyse),
+`sleeves` (long/short), `jacket`, `hat`, `pattern` (paski) + `pattern_color`.
+Wnętrza: pokoj, klasa, kuchnia, korytarz, sypialnia_noc. Plener: laka, wioska, ulica, plaza, pustynia, zima, zamek, noc, jaskinia.
+Rekwizyty: lozko, szafa, stol, biurko, krzeslo, lawka, lodowka, lampa, telewizor, skrzynia, zegar, drzewo, choinka,
+dom, latarnia, samochod, kamien, ognisko, krysztal, balwan, kaktus, wieza.
+
+Lokalnie: `python -m kostka.render stories/<nazwa>/story.json --preview`
 
 ## Sekrety repozytorium (Settings → Secrets and variables → Actions)
 - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`

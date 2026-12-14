@@ -7,90 +7,138 @@ on:
   workflow_dispatch:
     inputs:
       story:
-        description: "Ścieżka do story.json (np. stories/test-pierwszy/story.json)"
+        description: "Ścieżka do story.json (np. stories/bialy-kolor/story.json)"
         required: true
       upload:
         description: "Wrzucić na YouTube?"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: short
+  group: short-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  CHUNKS: 16
+
 jobs:
-  short:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    outputs:
+      story: ${{ steps.pick.outputs.story }}
+      name: ${{ steps.pick.outputs.name }}
+      chunks: ${{ steps.pick.outputs.chunks }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-
-      - name: Które historie?
+      - name: Która historia?
         id: pick
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "stories=${{ inputs.story }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "stories=$(git diff --name-only HEAD~1 HEAD -- 'stories/**/story.json' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
-          fi
-
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then s="${{ inputs.story }}"; else
+            s=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'stories/**/story.json' | head -1); fi
+          echo "story=$s" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$(dirname "$s")")" >> "$GITHUB_OUTPUT"
+          echo "chunks=$(python3 -c "import json;print(json.dumps(list(range(${CHUNKS}))))")" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.pick.outputs.story != ''
         with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Instalacja
+          python-version: "3.13"
+      - name: Lektor i plan ujęć
+        if: steps.pick.outputs.story != ''
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -r requirements.txt
-
-      - name: Głosy Piper (cache)
-        uses: actions/cache@v4
-        with:
-          path: voices
-          key: piper-voices-v1
-
-      - name: Pobierz głosy
-        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "piper-tts>=1.5" pillow
           mkdir -p voices
           for v in gosia darkman; do
             f="voices/pl_PL-$v-medium.onnx"
-            [ -f "$f" ] || curl -sSfL -o "$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pl/pl_PL/$v/medium/pl_PL-$v-medium.onnx"
-            [ -f "$f.json" ] || curl -sSfL -o "$f.json" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pl/pl_PL/$v/medium/pl_PL-$v-medium.onnx.json"
+            curl -sSfL -o "$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pl/pl_PL/$v/medium/pl_PL-$v-medium.onnx"
+            curl -sSfL -o "$f.json" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pl/pl_PL/$v/medium/pl_PL-$v-medium.onnx.json"
           done
+          python -m kostka.plan "${{ steps.pick.outputs.story }}" --out out
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.story != ''
+        with:
+          name: plan
+          path: out/
+          retention-days: 3
 
-      - name: Render i upload
+  render:
+    needs: plan
+    if: needs.plan.outputs.story != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Blender (bpy)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          pip install -q -r requirements-render.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: out/
+      - name: Render klatek (część ${{ matrix.chunk }})
+        run: python -m kostka.blender_render out/plan.json --chunk ${{ matrix.chunk }}/${{ env.CHUNKS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: out/frames/
+          retention-days: 2
+
+  publish:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalacja
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q pillow google-api-python-client google-auth
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: out/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: out/frames/
+          merge-multiple: true
+      - name: Napisy i montaż
+        run: python -m kostka.compose out/plan.json --out out/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ needs.plan.outputs.name }}
+          path: out/video.mp4
+          retention-days: 14
+      - name: Upload na YouTube
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          FORCE_UPLOAD: ${{ inputs.upload }}
         run: |
-          for s in ${{ steps.pick.outputs.stories }}; do
-            [ -f "$s" ] || continue
-            name=$(basename "$(dirname "$s")")
-            python -m kostka.render "$s" --out "out/$name"
-            want=$(python -c "import json,sys;print(json.load(open('$s')).get('upload',False))")
-            if [ "$want" = "True" ] || [ "$FORCE_UPLOAD" = "true" ]; then
-              python -m kostka.upload "$s" "out/$name/video.mp4"
-            fi
-          done
-
-      - name: Film do pobrania
-        uses: actions/upload-artifact@v4
-        with:
-          name: shorts
-          path: out/*/video.mp4
-          retention-days: 14
-
-      - name: Zapisz ID filmów
+          s="${{ needs.plan.outputs.story }}"
+          want=$(python -c "import json;print(json.load(open('$s')).get('upload', True))")
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then want="${{ inputs.upload && 'True' || 'False' }}"; fi
+          if [ "$want" = "True" ]; then python -m kostka.upload "$s" out/video.mp4; fi
+      - name: Zapisz ID filmu
         run: |
           git config user.name "kostka-bot"
           git config user.email "kostka-bot@users.noreply.github.com"
           git add stories/*/uploaded.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Wrzucono Shorta na YouTube [skip ci]" && git push)
+          git diff --cached --quiet || (git commit -m "Wrzucono Shorta na YouTube [skip ci]" && git pull --rebase -q && git push)

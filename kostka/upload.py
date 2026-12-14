@@ -44,8 +44,8 @@ def upload(story_path, video_path):
             "defaultAudioLanguage": "pl",
         },
         "status": {
-            # Niezweryfikowane aplikacje API mogą wrzucać tylko prywatnie (do audytu YouTube)
-            "privacyStatus": story.get("privacy", "private"),
+            # Domyślnie publicznie (zgoda Michała). Niezweryfikowana aplikacja API może to wymusić na prywatny.
+            "privacyStatus": story.get("privacy", "public"),
             "selfDeclaredMadeForKids": bool(story.get("made_for_kids", False)),
             "containsSyntheticMedia": True,  # oznaczenie treści wygenerowanej/zmienionej przez AI
             "embeddable": True,
