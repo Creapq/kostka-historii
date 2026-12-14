@@ -1,0 +1,34 @@
+name: Lektor (studio)
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "projekt w studio/projects, np. echo"
+        required: true
+      voice:
+        description: "głos ElevenLabs (Liam / Brian / ID)"
+        default: "Brian"
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Nagraj lektora
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        working-directory: studio
+        run: python scripts/eleven_narration.py "projects/${{ inputs.project }}" "${{ inputs.voice }}"
+      - name: Zapisz w repo
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -f studio/projects/${{ inputs.project }}/audio/narration.wav studio/projects/${{ inputs.project }}/words.json
+          git commit -m "Lektor ${{ inputs.voice }}: ${{ inputs.project }} [skip ci]"
+          git pull --rebase
+          git push
