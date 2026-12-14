@@ -446,7 +446,7 @@ const plateTexture = (text: string, dust: number, bg: string, ink: string) => {
 const smooth = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
 
 // props: boxes and cylinders. Optional per item: pivot [x,y,z] (rotation centre), to [x,y,z] + f0/f1 (slide there between those frames),
-// rotX1/rotY1/rotZ1 (turn to that angle between f0 and f1), wobble {axis, amp, period} (sway around the pivot, degrees),
+// mrotX/Y/Z (the item's own turn, about its centre; rotX/Y/Z turn it about the pivot), rotX1/rotY1/rotZ1 (turn to that angle between f0 and f1), wobble {axis, amp, period} (sway around the pivot, degrees),
 // shape "plate" with text ("|" splits lines) and dust 0..1.
 vfx.add("props", (p) => {
   const g = new THREE.Group();
@@ -465,6 +465,7 @@ vfx.add("props", (p) => {
     const grp = new THREE.Group();
     grp.position.set(...pv);
     grp.rotation.set(THREE.MathUtils.degToRad(it.rotX ?? 0), THREE.MathUtils.degToRad(it.rotY ?? 0), THREE.MathUtils.degToRad(it.rotZ ?? 0));
+    m.rotation.set(THREE.MathUtils.degToRad(it.mrotX ?? 0), THREE.MathUtils.degToRad(it.mrotY ?? 0), THREE.MathUtils.degToRad(it.mrotZ ?? 0));
     m.castShadow = m.receiveShadow = true;
     grp.add(m); g.add(grp);
     if (it.to || it.rotX1 !== undefined || it.rotY1 !== undefined || it.rotZ1 !== undefined || it.wobble) anim.push({ grp, base: new THREE.Vector3(...pv), it });
@@ -475,7 +476,7 @@ vfx.add("props", (p) => {
     update: (f) => {
       for (const { grp, base, it } of anim) {
         const u = smooth(((f - (it.f0 ?? 0)) / Math.max(1, (it.f1 ?? 30) - (it.f0 ?? 0))));
-        const to = it.to ?? [base.x, base.y, base.z], pos = it.pos ?? [0, 0, 0], pv = it.pivot ?? pos;
+        const pos = it.pos ?? [0, 0, 0], to = it.to ?? pos, pv = it.pivot ?? pos;
         grp.position.set(base.x + (to[0] - pos[0]) * u, base.y + (to[1] - pos[1]) * u, base.z + (to[2] - pos[2]) * u);
         const rx = (it.rotX ?? 0) + ((it.rotX1 ?? it.rotX ?? 0) - (it.rotX ?? 0)) * u, ry = (it.rotY ?? 0) + ((it.rotY1 ?? it.rotY ?? 0) - (it.rotY ?? 0)) * u;
         let rz = (it.rotZ ?? 0) + ((it.rotZ1 ?? it.rotZ ?? 0) - (it.rotZ ?? 0)) * u, wx = 0;
