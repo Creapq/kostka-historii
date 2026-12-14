@@ -281,6 +281,30 @@ vfx.add("rain", (p, seed) => {
   };
 });
 
+// ---------------------------------------------------------------- snow: small blocky flakes drifting down (continuous in time)
+vfx.add("snow", (p, seed) => {
+  const n = p.count ?? 900, box: [number, number, number] = p.box ?? [50, 30, 40], centre: [number, number, number] = p.centre ?? [0, 13, -4];
+  const speed = p.speed ?? 0.06, size = p.size ?? 0.14, drift = p.drift ?? 0.6, wind = p.wind ?? 0;
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: p.color ?? "#f4f8ff", transparent: true, opacity: p.opacity ?? 0.9 }), n);
+  mesh.frustumCulled = false;
+  const r = rng(seed), fl = Array.from({ length: n }, () => ({ x: r(), y: r(), z: r(), k: 0.6 + r() * 0.8, ph: r() * 6.28, s: 0.6 + r() * 0.8 }));
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(), P = new THREE.Vector3();
+  return {
+    object: mesh,
+    update: (f) => {
+      fl.forEach((q, i) => {
+        const yy = ((q.y - (f * speed * q.k) / box[1]) % 1 + 1) % 1;
+        const fall = (1 - yy) * box[1];
+        const xx = ((q.x + (wind * fall) / box[0]) % 1 + 1) % 1;
+        P.set(centre[0] + (xx - 0.5) * box[0] + Math.sin(f * 0.05 * q.k + q.ph) * drift, centre[1] + (yy - 0.5) * box[1], centre[2] + (q.z - 0.5) * box[2] + Math.cos(f * 0.04 * q.k + q.ph) * drift * 0.5);
+        E.set(f * 0.03 * q.k + q.ph, f * 0.02 + q.ph, 0); Q.setFromEuler(E); S.setScalar(size * q.s);
+        mesh.setMatrixAt(i, M.compose(P, Q, S));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+    },
+  };
+});
+
 // ---------------------------------------------------------------- steam / smoke puffs
 vfx.add("steam", (p, seed) => {
   const n = p.count ?? 12, at: [number, number, number] = p.pos ?? [0, 0, 0], spread = p.spread ?? 4, rise = p.rise ?? 6, size = p.size ?? 6, period = p.period ?? 120;

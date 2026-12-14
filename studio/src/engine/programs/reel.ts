@@ -38,8 +38,10 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
     const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
-    av.root.position.set(a.pos[0], 0, a.pos[1]);
-    av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
+    av.root.rotation.order = "YXZ";
+    av.root.scale.setScalar(a.scale ?? 1);
+    av.root.position.set(a.pos[0], a.lift ?? 0, a.pos[1]);
+    av.root.rotation.set(-THREE.MathUtils.degToRad(a.pitch ?? 0), THREE.MathUtils.degToRad(a.yaw ?? 0), 0);
     scene.add(av.root);
     if (a.prop === "spear") {
       // a pole standing on the ground beside the hand, with a small square flag (the arm stays down in the reference)
@@ -56,7 +58,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
+    const blob = contactShadow(3.4 * (a.scale ?? 1), a.lift ? 0 : a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
     // where the actor is at local frame f, and how far they have travelled by then
@@ -90,7 +92,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const update = (local: number) => {
     actors.forEach(({ av, a, at, blob, path }, ai) => {
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      av.root.position.set(x, a.lift ?? 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time

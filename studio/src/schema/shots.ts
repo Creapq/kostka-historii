@@ -31,6 +31,12 @@ export const actorSpec = z.object({
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear"]).optional(),
+  /** size of the whole figure (1 = normal; a baby is about 0.35) */
+  scale: z.number().positive().optional(),
+  /** height of the feet above the ground (studs), e.g. a baby held in arms or lying in a cradle */
+  lift: z.number().optional(),
+  /** tilt of the whole figure (degrees about its own sideways axis): 90 = lying on its back, face up */
+  pitch: z.number().optional(),
   propColor: z.string().optional(),
 }).strict();
 
