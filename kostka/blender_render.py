@@ -1032,7 +1032,7 @@ def render_plan(plan_path, chunk=(0, 1), preview=False, only_frames=None):
                     ang = side * 0.35
                     dirv = Quaternion((0, 0, 1), ang) @ fwd
                     if shot == "close":
-                        dist = 2.25 - 0.3 * smooth(u)
+                        dist = 2.25 - 0.17 * smooth(u)
                         eye = hw + dirv * dist + Vector((0, 0, 0.08))
                         tgt = hw + Vector((0, 0, -0.22))
                         camd.lens = 45

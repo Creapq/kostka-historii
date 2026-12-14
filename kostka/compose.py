@@ -89,6 +89,14 @@ def compose(plan_path, out_path=None):
     video = Path(out_path) if out_path else out_dir / "video.mp4"
     audio = out_dir / "voice.wav"
     mood = plan["story"].get("music", "tajemnicza")
+    from . import sfx
+    sfx_wav = sfx.build(plan, caption_chunks, out_dir / "sfx.wav", plan["total_frames"] / fps + 0.5)
+    if sfx_wav:
+        vs = out_dir / "voice_sfx.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(audio), "-i", str(sfx_wav), "-filter_complex",
+                        "[0:a]aresample=44100[v];[1:a]aresample=44100[s];[v][s]amix=inputs=2:normalize=0:duration=first[out]",
+                        "-map", "[out]", "-ac", "1", str(vs)], check=True)
+        audio = vs
     if mood and mood != "brak":
         from . import music
         mpath = out_dir / "music.wav"
