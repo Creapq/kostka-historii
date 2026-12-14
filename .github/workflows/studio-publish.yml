@@ -76,4 +76,4 @@ jobs:
           git add studio/projects/${{ inputs.project }}/uploaded.json
           git diff --cached --quiet && exit 0
           git commit -m "Wrzucono film ${{ inputs.project }} [skip ci]"
-          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1

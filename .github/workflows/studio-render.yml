@@ -14,6 +14,12 @@ on:
 permissions:
   contents: write
 
+# Ten sam projekt nigdy nie renderuje się dwa razy naraz (automat OpenBota i ręczna produkcja).
+# Różne projekty mogą iść równolegle; zapisy do repo mają ponawianie z pull --rebase.
+concurrency:
+  group: studio-render-${{ inputs.project }}
+  cancel-in-progress: false
+
 env:
   CHUNKS: 20
 
@@ -113,7 +119,7 @@ jobs:
           git add -f studio/projects/${{ inputs.project }}/preview/kontrola.jpg 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Kontrola filmu ${{ inputs.project }} (run ${{ github.run_id }}) [skip ci]"
-          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('video.mp4') != ''
         with:
@@ -135,7 +141,7 @@ jobs:
           git add studio/projects/*/uploaded.json
           git diff --cached --quiet && exit 0
           git commit -m "Wrzucono film ${{ inputs.project }} [skip ci]"
-          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
       - name: Wynik kontroli
         if: always()
         run: |

@@ -10,6 +10,9 @@ on:
         default: "Brian"
 permissions:
   contents: write
+concurrency:
+  group: lektor-${{ inputs.project }}
+  cancel-in-progress: false
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -29,6 +32,6 @@ jobs:
           git config user.name "kostka-bot"
           git config user.email "kostka-bot@users.noreply.github.com"
           git add -f studio/projects/${{ inputs.project }}/audio/narration.wav studio/projects/${{ inputs.project }}/words.json
+          git diff --cached --quiet && exit 0
           git commit -m "Lektor ${{ inputs.voice }}: ${{ inputs.project }} [skip ci]"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
