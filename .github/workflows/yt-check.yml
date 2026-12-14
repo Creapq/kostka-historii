@@ -1,0 +1,19 @@
+name: Test tokenu YouTube
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: channels.list z sekretów repo
+        env:
+          CID: ${{ secrets.YT_CLIENT_ID }}
+          CS: ${{ secrets.YT_CLIENT_SECRET }}
+          RT: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          d = urllib.parse.urlencode({"client_id": os.environ["CID"], "client_secret": os.environ["CS"], "refresh_token": os.environ["RT"], "grant_type": "refresh_token"}).encode()
+          tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", d))["access_token"]
+          r = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", headers={"Authorization": "Bearer " + tok})
+          print("TOKEN OK:", json.load(urllib.request.urlopen(r))["items"][0]["snippet"]["title"])
+          PY
