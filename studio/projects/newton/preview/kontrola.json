@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "49367400013",
+  "project": "newton",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 2229,
+    "speech_end": 72.794,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 74.299989,
+    "frames": 2229,
+    "min_frame_std": 23.32,
+    "longest_still_s": 0.03,
+    "audio_s": 74.28,
+    "last_sound_s": 72.8,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.57,
+    "clip_frac": 7.011505600229753e-06,
+    "clip_runs": 3,
+    "sheet_tiles": 70
+  },
+  "video_sha256": "e38c9fd1a95b410572abe6252f61bd958cd8ce17799c957f106125653b31db9d"
+}
