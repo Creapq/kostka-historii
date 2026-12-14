@@ -59,6 +59,8 @@ jobs:
             curl -sSfL -o "$f.json" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pl/pl_PL/$v/medium/pl_PL-$v-medium.onnx.json"
           done
           python -m kostka.plan "${{ steps.pick.outputs.story }}" --out out
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       - uses: actions/upload-artifact@v4
         if: steps.pick.outputs.story != ''
         with:

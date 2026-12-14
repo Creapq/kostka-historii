@@ -11,6 +11,8 @@ klockowa animacja 9:16 z napisami → upload na YouTube jako Short.
    - `publish`: napisy słowo po słowie i montaż (`kostka/compose.py`), upload na YouTube (domyślnie publiczny).
 3. ID filmu zapisuje się w `stories/<nazwa>/uploaded.json`.
 
+Lektor: ElevenLabs (sekret `ELEVENLABS_API_KEY`, pole `eleven`: `voice` nazwa lub ID, `model` domyślnie eleven_v3, `stability`, `style`, `speed`); bez klucza albo przy błędzie zapasowo Piper. `"tts": "piper"` wymusza Pipera. Próbki głosów: akcja „Próbki głosów”.
+
 Muzyka: pole `music` (tajemnicza, wesola, smutna, napiecie, brak), `music_volume` (domyślnie 0.22); generowana kodem, ściszana pod lektorem.
 
 Postacie: klockowe ludziki (nogi, tułów, ręce, kanciasta głowa) z własnymi minami.

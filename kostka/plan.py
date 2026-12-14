@@ -16,6 +16,64 @@ VOICES_DIR = Path(os.environ.get("PIPER_VOICES", "voices"))
 _voices = {}
 
 
+ELEVEN_URL = "https://api.elevenlabs.io/v1"
+_eleven_voice_cache = {}
+
+
+def _eleven_req(path, body=None):
+    import urllib.request
+    key = os.environ["ELEVENLABS_API_KEY"]
+    req = urllib.request.Request(ELEVEN_URL + path, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"xi-api-key": key, "Content-Type": "application/json"},
+                                 method="POST" if body is not None else "GET")
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def eleven_voice_id(name_or_id):
+    """Przyjmuje nazwę głosu (np. 'Liam') albo jego ID."""
+    if name_or_id in _eleven_voice_cache:
+        return _eleven_voice_cache[name_or_id]
+    voices = json.loads(_eleven_req("/voices"))["voices"]
+    vid = None
+    for v in voices:
+        if name_or_id in (v["voice_id"], v["name"]) or v["name"].lower().startswith(name_or_id.lower()):
+            vid = v["voice_id"]; break
+    if not vid:
+        if len(name_or_id) >= 18:
+            vid = name_or_id  # wygląda na ID głosu z biblioteki
+        else:
+            vid = voices[0]["voice_id"]
+            print(f"[uwaga] nie znalazłem głosu {name_or_id}, biorę {voices[0]['name']}", file=sys.stderr)
+    _eleven_voice_cache[name_or_id] = vid
+    return vid
+
+
+def tts_eleven(text, out_wav, cfg, prev_text=None, next_text=None):
+    vid = eleven_voice_id(cfg.get("voice", "Liam"))
+    model = cfg.get("model", "eleven_v3")
+    body = {"text": text, "model_id": model, "language_code": "pl",
+            "voice_settings": {"stability": cfg.get("stability", 0.4), "similarity_boost": 0.8,
+                               "style": cfg.get("style", 0.35), "speed": cfg.get("speed", 1.05)}}
+    if model != "eleven_v3":
+        if prev_text:
+            body["previous_text"] = prev_text
+        if next_text:
+            body["next_text"] = next_text
+    try:
+        pcm = _eleven_req(f"/text-to-speech/{vid}?output_format=pcm_24000", body)
+    except Exception as e:  # np. model niedostępny -> v2
+        if model == "eleven_multilingual_v2":
+            raise
+        print(f"[uwaga] {model} nie zadziałał ({e}), próbuję eleven_multilingual_v2", file=sys.stderr)
+        body["model_id"] = "eleven_multilingual_v2"
+        body["voice_settings"]["stability"] = max(0.3, body["voice_settings"]["stability"])
+        pcm = _eleven_req(f"/text-to-speech/{vid}?output_format=pcm_24000", body)
+    with wave.open(str(out_wav), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+        w.writeframes(pcm)
+
+
 def tts(text, voice_name, out_wav, speed=1.0):
     model = VOICES_DIR / f"{voice_name}.onnx"
     if model.exists():
@@ -66,6 +124,10 @@ def make_plan(story_path, out_dir):
     (out / "audio").mkdir(exist_ok=True)
     faces.build(out / "faces")
     voice = story.get("voice", "pl_PL-darkman-medium")
+    eleven = dict(story.get("eleven", {}))
+    use_eleven = bool(os.environ.get("ELEVENLABS_API_KEY")) and story.get("tts", "eleven") == "eleven"
+    all_lines = [ln["text"].replace("*", "") for sc in story["scenes"] for ln in build_lines(sc)]
+    li_global = 0
     gap = 0.15
     lines, wavs = [], []
     frame = 0
@@ -73,7 +135,20 @@ def make_plan(story_path, out_dir):
         mood_state = dict(sc.get("moods", {}))
         for li, ln in enumerate(build_lines(sc)):
             wp = out / "audio" / f"l_{si:02d}_{li:02d}.wav"
-            tts(ln["text"].replace("*", ""), ln.get("voice", sc.get("voice", voice)), wp, story.get("speed", 1.05))
+            clean = ln["text"].replace("*", "")
+            done = False
+            if use_eleven:
+                try:
+                    cfg = dict(eleven, **ln.get("eleven", {}))
+                    tts_eleven(clean, wp, cfg, all_lines[li_global - 1] if li_global else None,
+                               all_lines[li_global + 1] if li_global + 1 < len(all_lines) else None)
+                    done = True
+                except Exception as e:
+                    print(f"[uwaga] ElevenLabs nie zadziałał ({e}), używam Pipera", file=sys.stderr)
+                    use_eleven = False
+            if not done:
+                tts(clean, ln.get("voice", sc.get("voice", voice)), wp, story.get("speed", 1.05))
+            li_global += 1
             env, dur = envelope(wp)
             n = int(round((dur + gap) * FPS))
             on = ln.get("on") or sc.get("speaker")
