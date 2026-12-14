@@ -1,0 +1,10 @@
+{
+  "franek": {"skin": "#e0ac7e", "hair": {"style": "beanie", "color": "#d83a34"},
+    "outfit": {"torso": {"kind": "coat", "color": "#3f9a4a", "trim": "#2a6a32"}, "sleeves": {"color": "#3f9a4a", "cuff": "#2a6a32"}, "legs": {"color": "#3a3f5a", "length": 0.8, "shoes": "#2a2420"}}},
+  "burmistrz": {"skin": "#e8b896", "hair": {"style": "bald", "color": "#e8b896"},
+    "outfit": {"torso": {"kind": "coat", "color": "#1f2f66", "trim": "#f2c230"}, "sleeves": {"color": "#1f2f66"}, "legs": {"color": "#23262e", "shoes": "#111111"}}},
+  "piekarka": {"skin": "#f0c8a8", "hair": {"style": "beanie", "color": "#f08fb4"},
+    "outfit": {"torso": {"kind": "plain", "color": "#f6f3ec"}, "sleeves": {"color": "#f6f3ec", "length": 0.5}, "legs": {"color": "#6a5a4a", "shoes": "#3a2a1a"}}},
+  "staruszek": {"skin": "#d9a27a", "hair": {"style": "tufts", "color": "#e6e2da"},
+    "outfit": {"torso": {"kind": "plain", "color": "#cdb592"}, "sleeves": {"color": "#cdb592"}, "legs": {"color": "#4a4440", "length": 0.8, "shoes": "#b0402e"}}}
+}

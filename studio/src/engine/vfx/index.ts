@@ -425,19 +425,107 @@ vfx.add("cloud", (p, seed) => {
 
 // ---------------------------------------------------------------- props (simple matte primitives)
 // items: [{ shape: "box" | "cyl", pos: [x, y, z] (centre), size: [w, h, d] or [radius, height], color, rotY, rotZ, glow }]
+/** a plate with writing on its front face (dust 0..1 hides the letters under grime) */
+const plateTexture = (text: string, dust: number, bg: string, ink: string) => {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 256;
+  const g = c.getContext("2d")!;
+  g.fillStyle = bg; g.fillRect(0, 0, 512, 256);
+  g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(10, 10, 492, 236);
+  g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "middle";
+  const lines = text.split("|"); const fs = lines.length > 1 ? 70 : 84;
+  g.font = `bold ${fs}px sans-serif`;
+  lines.forEach((l, i) => g.fillText(l, 256, 128 + (i - (lines.length - 1) / 2) * (fs + 10), 470));
+  if (dust > 0) {
+    let seed = 7; const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    g.globalAlpha = 0.9 * dust;
+    for (let i = 0; i < 700 * dust; i++) { g.fillStyle = r() > 0.5 ? "#8a7a62" : "#a69a84"; const w = 14 + r() * 40; g.fillRect(r() * 512, r() * 256, w, 6 + r() * 26); }
+    g.globalAlpha = 1;
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+const smooth = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
+
+// props: boxes and cylinders. Optional per item: pivot [x,y,z] (rotation centre), to [x,y,z] + f0/f1 (slide there between those frames),
+// rotX1/rotY1/rotZ1 (turn to that angle between f0 and f1), wobble {axis, amp, period} (sway around the pivot, degrees),
+// shape "plate" with text ("|" splits lines) and dust 0..1.
 vfx.add("props", (p) => {
   const g = new THREE.Group();
+  const anim: { grp: THREE.Group; base: THREE.Vector3; it: any }[] = [];
   for (const it of (p.items ?? []) as any[]) {
     const s = it.size ?? [1, 1, 1];
     const geo = it.shape === "cyl" ? new THREE.CylinderGeometry(s[0], s[2] ?? s[0], s[1], 20) : new THREE.BoxGeometry(s[0], s[1], s[2]);
-    const mat = new THREE.MeshStandardMaterial({ color: it.color ?? "#8a7a6a", roughness: 0.9, emissive: it.glow ? new THREE.Color(it.color ?? "#ffffff") : new THREE.Color(0), emissiveIntensity: it.glow ?? 0 });
+    const mk = (color: string, map?: THREE.Texture) => new THREE.MeshStandardMaterial({ color: map ? "#ffffff" : color, map, roughness: 0.9, emissive: it.glow ? new THREE.Color(color) : new THREE.Color(0), emissiveIntensity: it.glow ?? 0 });
+    const col = it.color ?? "#8a7a6a";
+    const mat: THREE.Material | THREE.Material[] = it.shape === "plate"
+      ? [mk(col), mk(col), mk(col), mk(col), mk(col, plateTexture(it.text ?? "", it.dust ?? 0, it.bg ?? "#d8c8a0", it.ink ?? "#3a2a1a")), mk(col)]
+      : mk(col);
     const m = new THREE.Mesh(geo, mat);
-    m.position.set(...((it.pos ?? [0, 0, 0]) as [number, number, number]));
-    m.rotation.set(THREE.MathUtils.degToRad(it.rotX ?? 0), THREE.MathUtils.degToRad(it.rotY ?? 0), THREE.MathUtils.degToRad(it.rotZ ?? 0));
+    const pos = (it.pos ?? [0, 0, 0]) as [number, number, number], pv = (it.pivot ?? pos) as [number, number, number];
+    m.position.set(pos[0] - pv[0], pos[1] - pv[1], pos[2] - pv[2]);
+    const grp = new THREE.Group();
+    grp.position.set(...pv);
+    grp.rotation.set(THREE.MathUtils.degToRad(it.rotX ?? 0), THREE.MathUtils.degToRad(it.rotY ?? 0), THREE.MathUtils.degToRad(it.rotZ ?? 0));
     m.castShadow = m.receiveShadow = true;
-    g.add(m);
+    grp.add(m); g.add(grp);
+    if (it.to || it.rotX1 !== undefined || it.rotY1 !== undefined || it.rotZ1 !== undefined || it.wobble) anim.push({ grp, base: new THREE.Vector3(...pv), it });
   }
-  return { object: g, update: () => {} };
+  const D = THREE.MathUtils.degToRad;
+  return {
+    object: g,
+    update: (f) => {
+      for (const { grp, base, it } of anim) {
+        const u = smooth(((f - (it.f0 ?? 0)) / Math.max(1, (it.f1 ?? 30) - (it.f0 ?? 0))));
+        const to = it.to ?? [base.x, base.y, base.z], pos = it.pos ?? [0, 0, 0], pv = it.pivot ?? pos;
+        grp.position.set(base.x + (to[0] - pos[0]) * u, base.y + (to[1] - pos[1]) * u, base.z + (to[2] - pos[2]) * u);
+        const rx = (it.rotX ?? 0) + ((it.rotX1 ?? it.rotX ?? 0) - (it.rotX ?? 0)) * u, ry = (it.rotY ?? 0) + ((it.rotY1 ?? it.rotY ?? 0) - (it.rotY ?? 0)) * u;
+        let rz = (it.rotZ ?? 0) + ((it.rotZ1 ?? it.rotZ ?? 0) - (it.rotZ ?? 0)) * u, wx = 0;
+        if (it.wobble) { const w = it.wobble, v = (w.amp ?? 2) * Math.sin((f / (w.period ?? 20)) * Math.PI * 2 + (w.phase ?? 0)); if (w.axis === "x") wx = v; else rz += v; }
+        grp.rotation.set(D(rx + wx), D(ry), D(rz));
+        void pv;
+      }
+    },
+  };
 });
+
+/** a fluffy cat made of boxes. pos [x,z], yaw (0 faces +Z), pose "sit" | "walk" | "yawn", size 1 = 2.2 studs long; optional to [x,z] with f0/f1 */
+export const buildCat = (p: Record<string, any>) => {
+  const body = p.color ?? "#e07a2a", belly = p.belly ?? "#f2b878", ink = "#1a1210";
+  const root = new THREE.Group(), cat = new THREE.Group(); root.add(cat);
+  const box = (c: string, sz: [number, number, number], pos: [number, number, number], par: THREE.Object3D = cat) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(...sz), new THREE.MeshStandardMaterial({ color: c, roughness: 1 }));
+    m.position.set(...pos); m.castShadow = m.receiveShadow = true; par.add(m); return m;
+  };
+  box(body, [1.5, 1.35, 2.3], [0, 1.15, 0]); box(belly, [1.2, 0.5, 1.8], [0, 0.62, 0.1]);
+  box("#c85a1a", [1.52, 0.2, 0.5], [0, 1.6, 0.3]); box("#c85a1a", [1.52, 0.2, 0.5], [0, 1.6, -0.5]);
+  const head = new THREE.Group(); head.position.set(0, 1.9, 1.15); cat.add(head);
+  box(body, [1.3, 1.1, 1.1], [0, 0, 0.2], head); box(belly, [0.6, 0.35, 0.3], [0, -0.25, 0.8], head);
+  box(body, [0.4, 0.45, 0.25], [-0.45, 0.72, 0.1], head); box(body, [0.4, 0.45, 0.25], [0.45, 0.72, 0.1], head);
+  box("#f2a0a0", [0.2, 0.25, 0.1], [-0.45, 0.7, 0.24], head); box("#f2a0a0", [0.2, 0.25, 0.1], [0.45, 0.7, 0.24], head);
+  box("#e8e0a0", [0.28, 0.2, 0.06], [-0.3, 0.12, 0.76], head); box("#e8e0a0", [0.28, 0.2, 0.06], [0.3, 0.12, 0.76], head);
+  box(ink, [0.07, 0.2, 0.08], [-0.3, 0.12, 0.8], head); box(ink, [0.07, 0.2, 0.08], [0.3, 0.12, 0.8], head);
+  box("#d86a78", [0.2, 0.14, 0.08], [0, -0.05, 0.78], head);
+  const yawn = box("#7a2a2a", [0.5, 0.05, 0.1], [0, -0.28, 0.76], head);
+  const legs: THREE.Mesh[] = [];
+  for (const [x, z] of [[-0.5, 0.8], [0.5, 0.8], [-0.5, -0.8], [0.5, -0.8]]) legs.push(box(body, [0.42, 0.9, 0.42], [x, 0.45, z]));
+  const tail = new THREE.Group(); tail.position.set(0, 1.4, -1.15); cat.add(tail);
+  box(body, [0.45, 0.45, 1.6], [0, 0.2, -0.7], tail); box("#c85a1a", [0.47, 0.47, 0.35], [0, 0.2, -1.45], tail); tail.rotation.x = -0.9;
+  const sc = (p.size ?? 1) * 0.85; root.scale.setScalar(sc);
+  const pos = p.pos ?? [0, 0], to = p.to ?? pos, f0 = p.f0 ?? 0, f1 = p.f1 ?? 30, pose = p.pose ?? "sit";
+  const yaw = THREE.MathUtils.degToRad(p.yaw ?? 0);
+  return {
+    object: root,
+    update: (f: number) => {
+      const u = Math.min(1, Math.max(0, (f - f0) / Math.max(1, f1 - f0)));
+      root.position.set(pos[0] + (to[0] - pos[0]) * u, p.y ?? 0, pos[1] + (to[1] - pos[1]) * u); root.rotation.y = yaw;
+      const walking = pose === "walk" && u > 0 && u < 1;
+      tail.rotation.x = -0.9 + 0.25 * Math.sin(f * 0.18); tail.rotation.y = 0.35 * Math.sin(f * 0.13);
+      legs.forEach((l, i) => { l.rotation.x = walking ? 0.5 * Math.sin(f * 0.5 + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) : 0; });
+      cat.position.y = walking ? 0.06 * Math.abs(Math.sin(f * 0.5)) : 0;
+      const y = pose === "yawn" ? Math.min(1, Math.max(0, (f - (p.yawnAt ?? 0)) / 8)) : 0;
+      head.rotation.x = -0.35 * y; yawn.scale.set(1, 1 + 8 * y, 1); yawn.visible = y > 0.02;
+    },
+  };
+};
+vfx.add("cat", (p) => buildCat(p));
 
 registerSkala(vfx);

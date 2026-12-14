@@ -8,6 +8,7 @@ import { castFile } from "../../schema/cast";
 import { clips, evalClip } from "../anim/clips";
 import { Avatar } from "../avatar/build";
 import { EXPRESSIONS } from "../avatar/faces";
+import { buildCat } from "../vfx";
 import { dayRig, programs, type Engine } from "../Engine";
 
 const castOf = (props: Record<string, unknown>) => castFile.parse(props.cast ?? defaultCast);
@@ -21,17 +22,33 @@ const grid = (e: Engine, n: number, perRow: number, dx: number, dz: number, plac
   e.camera.lookAt(0, 2.2, -depth * 0.4);
 };
 
+const labelSprite = (text: string) => {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 128;
+  const g = c.getContext("2d")!; g.fillStyle = "rgba(20,20,28,0.85)"; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = "#fff"; g.font = "bold 72px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 256, 68, 490);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true, fog: false })); sp.scale.set(4.2, 1.05, 1); sp.renderOrder = 10; return sp;
+};
+
+// props: { cast, names?: {id: label}  (adds a name tag under each character), still?: true (no turning), cat?: true (adds the cat) }
 programs.add("sheet.cast", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), ids = Object.keys(cast);
+  const names = (props.names ?? null) as Record<string, string> | null, still = !!props.still, withCat = !!props.cat;
   const avatars: Avatar[] = [];
-  grid(e, ids.length, 5, 4.4, 6.5, (i, x, z) => {
-    const a = new Avatar(cast[ids[i]], "neutralTalk");
-    a.root.position.set(x, 0, z);
-    e.scene.add(a.root);
-    avatars.push(a);
+  grid(e, ids.length + (withCat ? 1 : 0), 5, 4.4, 6.5, (i, x, z) => {
+    if (i < ids.length) {
+      const a = new Avatar(cast[ids[i]], "neutralTalk");
+      a.root.position.set(x, 0, z);
+      e.scene.add(a.root);
+      avatars.push(a);
+      if (names) { const l = labelSprite(names[ids[i]] ?? ids[i]); l.position.set(x, -0.9, z + 2); e.scene.add(l); }
+    } else {
+      const cat = buildCat({ pos: [x, z], yaw: 0, size: 1 }); cat.update(0); e.scene.add(cat.object);
+      if (names) { const l = labelSprite(names.kot ?? "Kot"); l.position.set(x, -0.9, z + 2); e.scene.add(l); }
+    }
   });
-  return (frame) => avatars.forEach((a) => (a.root.rotation.y = THREE.MathUtils.degToRad(frame * 12)));
+  return (frame) => { if (!still) avatars.forEach((a) => (a.root.rotation.y = THREE.MathUtils.degToRad(frame * 12))); };
 });
 
 programs.add("sheet.faces", (e, props) => {
