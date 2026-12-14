@@ -24,6 +24,20 @@ def youtube():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+def set_privacy(video_id, privacy="public"):
+    """Zmienia widoczność wrzuconego filmu (po akceptacji Michała)."""
+    yt = youtube()
+    items = yt.videos().list(part="status", id=video_id).execute().get("items", [])
+    if not items:
+        sys.exit(f"Nie ma filmu {video_id} na kanale")
+    st = items[0]["status"]
+    st["privacyStatus"] = privacy
+    keep = {k: st[k] for k in ("privacyStatus", "selfDeclaredMadeForKids", "embeddable", "license", "publicStatsViewable", "containsSyntheticMedia") if k in st}
+    resp = yt.videos().update(part="status", body={"id": video_id, "status": keep}).execute()
+    print(f"{video_id}: {resp['status']['privacyStatus']}")
+    return resp["status"]["privacyStatus"]
+
+
 def upload(story_path, video_path):
     story_path = Path(story_path)
     story = json.loads(story_path.read_text(encoding="utf-8"))
@@ -44,8 +58,9 @@ def upload(story_path, video_path):
             "defaultAudioLanguage": "pl",
         },
         "status": {
-            # Domyślnie publicznie (zgoda Michała). Niezweryfikowana aplikacja API może to wymusić na prywatny.
-            "privacyStatus": story.get("privacy", "public"),
+            # Zasada Michała (14.12.2026): nowy film zawsze najpierw NIEPUBLICZNY do podglądu.
+            # Publicznym robi go dopiero workflow yt-publikuj.yml po jego OK. Pole "privacy" w youtube.json jest ignorowane.
+            "privacyStatus": "unlisted",
             "selfDeclaredMadeForKids": bool(story.get("made_for_kids", False)),
             "containsSyntheticMedia": True,  # oznaczenie treści wygenerowanej/zmienionej przez AI
             "embeddable": True,
@@ -68,10 +83,16 @@ def upload(story_path, video_path):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("story")
-    ap.add_argument("video")
+    ap.add_argument("story", nargs="?")
+    ap.add_argument("video", nargs="?")
+    ap.add_argument("--set-privacy", nargs=2, metavar=("VIDEO_ID", "PRIVACY"), help="zmień widoczność filmu: public / unlisted / private")
     a = ap.parse_args()
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
         if not os.environ.get(k):
             sys.exit(f"Brak sekretu {k}")
-    upload(a.story, a.video)
+    if a.set_privacy:
+        set_privacy(*a.set_privacy)
+    elif a.story and a.video:
+        upload(a.story, a.video)
+    else:
+        ap.error("podaj story i video albo --set-privacy")

@@ -132,7 +132,7 @@ jobs:
           name: video-${{ inputs.project }}
           path: video.mp4
           retention-days: 14
-      - name: Upload na YouTube
+      - name: Upload na YouTube (niepubliczny, do podglądu)
         if: inputs.upload && steps.gate.outputs.ok == 'true'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
