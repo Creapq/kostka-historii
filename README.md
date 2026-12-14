@@ -15,11 +15,18 @@ klockowa animacja 9:16 z napisami → upload na YouTube jako Short.
 ## Format story.json
 - `title`, `description`, `tags`, `voice` (`pl_PL-gosia-medium` lub `pl_PL-darkman-medium`), `made_for_kids`, `upload`
 - `characters`: `id`, `name`, `color`, `skin`, `legs`, opcjonalnie `hat`
-- `scenes`: `text` (lektor + napisy), `setting` (laka, wioska, zamek, noc, pustynia, zima, jaskinia, plaza),
-  `props` (drzewo, choinka, dom, wieza, skrzynia, kamien, kaktus, balwan, ognisko, krysztal),
-  `cast` (`id` + `at` albo `from`/`to` w kratkach 0–8), `speaker`, `effect` (iskry, snieg)
+- `characters`: dodatkowo `hair` (kolor włosów)
+- `scenes`: `setting` (dwór: laka, wioska, zamek, noc, pustynia, zima, jaskinia, plaza, ulica;
+  wnętrza: pokoj, klasa, kuchnia, korytarz), `props`, `cast` (`id` + `at` albo `from`/`to`, kratki 0–8),
+  `moods` (miny postaci w scenie), `effect` (iskry, snieg, wstrzas)
+- `lines`: każda linia = jedno ujęcie i jedno zdanie lektora:
+  `text` (`*słowo*` = żółte wyróżnienie w napisach), `shot` (wide, medium, close), `on` (na kogo kamera),
+  `mood` (normal, radosc, smutek, szok, strach, zlosc), `talk` (czy postać mówi, rusza ustami)
 
-Lokalnie: `python -m kostka.render stories/test-pierwszy/story.json`
+Styl: narracja w 1. osobie z haczykiem na początku, cięcie co zdanie, zbliżenia na miny,
+napisy po 1–2 słowa na środku ekranu.
+
+Lokalnie: `python -m kostka.render stories/bialy-kolor/story.json`
 
 Każdy film jest oznaczany jako treść zmieniona/wygenerowana syntetycznie (`containsSyntheticMedia`).
 Bez postaci, nazw i grafik z cudzych gier.

@@ -1,0 +1,43 @@
+{
+  "title": "W moim mieście dostajesz kolor włosów w 12. urodziny. Mój był biały…",
+  "description": "W moim mieście w dwunaste urodziny każdy budzi się z kolorem na włosach. Ja dostałem biały. Nikt nie wiedział, co to znaczy…\n\nAnimacja i lektor wygenerowane z pomocą AI.\n\n#shorts #historyjka #animacja",
+  "tags": ["historyjka", "animacja", "klocki", "opowieść", "shorts", "kostka historii"],
+  "voice": "pl_PL-darkman-medium",
+  "made_for_kids": false,
+  "upload": true,
+  "characters": [
+    {"id": "ja", "color": "#2563eb", "skin": "#f1c27d", "legs": "#1e293b", "hair": "#f4f4f4"},
+    {"id": "ola", "color": "#f59e0b", "skin": "#e0ac69", "legs": "#374151", "hair": "#dc2626"},
+    {"id": "dyrektorka", "color": "#7c3aed", "skin": "#f1c27d", "legs": "#312e81", "hair": "#6b7280"},
+    {"id": "chlopak", "color": "#16a34a", "skin": "#c68642", "legs": "#1f2937", "hair": "#1d4ed8"}
+  ],
+  "scenes": [
+    {"setting": "pokoj", "props": ["lozko", "szafa", "lampa"],
+     "cast": [{"id": "ja", "at": [4, 4]}],
+     "lines": [
+       {"text": "W moim mieście w dwunaste urodziny każdy budzi się z *kolorem* na włosach.", "shot": "wide", "on": "ja"},
+       {"text": "Czerwony to *odwaga*. Niebieski to *mądrość*.", "shot": "medium", "on": "ja"},
+       {"text": "A ja obudziłem się… i moje włosy były *białe*.", "shot": "close", "on": "ja", "mood": "szok"}
+     ]},
+    {"setting": "ulica", "props": ["dom", "latarnia", "drzewo", "samochod"],
+     "cast": [{"id": "ja", "from": [2, 6], "to": [4, 6]}, {"id": "ola", "at": [6, 3]}, {"id": "chlopak", "at": [6, 7]}],
+     "moods": {"ola": "szok", "chlopak": "szok"},
+     "lines": [
+       {"text": "Na ulicy wszyscy się na mnie *gapili*.", "shot": "wide", "on": "ja"},
+       {"text": "Ola szepnęła: białych włosów nie było od *stu lat*.", "shot": "close", "on": "ola", "mood": "strach", "talk": true}
+     ]},
+    {"setting": "klasa", "props": ["lawka", "lawka", "krzeslo", "lawka"],
+     "cast": [{"id": "ja", "at": [3, 4]}, {"id": "dyrektorka", "from": [7, 7], "to": [5, 5]}],
+     "lines": [
+       {"text": "W szkole nikt nie chciał ze mną *siedzieć*.", "shot": "medium", "on": "ja", "mood": "smutek"},
+       {"text": "Aż weszła pani dyrektor. Spojrzała na mnie i *zbladła*.", "shot": "close", "on": "dyrektorka", "mood": "szok"},
+       {"text": "Biały to nie brak koloru, powiedziała. To *wszystkie* kolory naraz.", "shot": "close", "on": "dyrektorka", "talk": true}
+     ]},
+    {"setting": "noc", "props": ["drzewo", "dom", "latarnia"], "effect": "iskry",
+     "cast": [{"id": "ja", "at": [4, 4]}],
+     "lines": [
+       {"text": "Tej nocy moje włosy zaczęły *świecić*.", "shot": "wide", "on": "ja", "mood": "szok"},
+       {"text": "I wtedy zrozumiałem, dlaczego wszyscy się *bali*. Chcesz część drugą?", "shot": "close", "on": "ja", "mood": "strach"}
+     ]}
+  ]
+}
