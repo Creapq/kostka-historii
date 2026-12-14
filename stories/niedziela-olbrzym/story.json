@@ -1,0 +1,2400 @@
+{
+ "title": "W moim mieście w niedzielę nie wolno się ruszać…",
+ "description": "W tym mieście w każdą niedzielę o dziewiątej budzi się Olbrzym. Kto się ruszy, tego złapie… Aż wprowadził się nowy.\n\nAnimacja i lektor wygenerowane z pomocą AI.\n\n#shorts #historyjka #animacja #wtymmiescie",
+ "tags": [
+  "historyjka",
+  "animacja",
+  "klocki",
+  "w tym mieście",
+  "olbrzym",
+  "shorts",
+  "kostka historii"
+ ],
+ "eleven": {
+  "voice": "Liam"
+ },
+ "music": "tajemnicza",
+ "made_for_kids": false,
+ "upload": true,
+ "characters": [
+  {
+   "id": "darek",
+   "shirt": "#0ea5e9",
+   "jacket": "#0369a1",
+   "pants": "#334155",
+   "skin": "#f1c27d",
+   "hair": "#5b3a1e",
+   "hair_style": "krotkie",
+   "sleeves": "long",
+   "kubek": true,
+   "shoes": "#f5f5f4"
+  },
+  {
+   "id": "babcia",
+   "shirt": "#f9a8d4",
+   "jacket": "#ec4899",
+   "pants": "#7c3aed",
+   "skin": "#f3c9a0",
+   "hair": "#e5e7eb",
+   "hair_style": "kucyk",
+   "sleeves": "long",
+   "okulary": true,
+   "shoes": "#6b21a8"
+  },
+  {
+   "id": "listonosz",
+   "shirt": "#1e3a8a",
+   "pants": "#1e293b",
+   "skin": "#e0ac69",
+   "hair": "#3f2a14",
+   "hair_style": "krotkie",
+   "hat": "#f97316",
+   "sleeves": "short",
+   "torba": "#8b5a2b",
+   "list": true
+  },
+  {
+   "id": "kuba",
+   "shirt": "#22c55e",
+   "pants": "#1f2937",
+   "skin": "#c68642",
+   "hair": "#111827",
+   "hair_style": "kolce",
+   "sleeves": "short",
+   "sluchawki": "#ef4444",
+   "plecak": "#f59e0b",
+   "shoes": "#ffffff"
+  },
+  {
+   "id": "sasiadka",
+   "shirt": "#facc15",
+   "pants": "#0f766e",
+   "skin": "#f1c27d",
+   "hair": "#b45309",
+   "hair_style": "dlugie",
+   "sleeves": "short"
+  },
+  {
+   "id": "pan",
+   "shirt": "#a3a3a3",
+   "jacket": "#57534e",
+   "pants": "#292524",
+   "skin": "#d9a066",
+   "hair": "#e7e5e4",
+   "hair_style": "lyse",
+   "hat": "#166534",
+   "sleeves": "long"
+  }
+ ],
+ "scenes": [
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "dom",
+     "at": [
+      -1.48,
+      -7.61
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      9.48,
+      -7.61
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -7.94,
+      -7.94
+     ],
+     "color": "#c96f53",
+     "roof": "#7c2d12"
+    },
+    {
+     "name": "dom",
+     "at": [
+      15.94,
+      -7.94
+     ],
+     "color": "#d9f0ff",
+     "roof": "#1d4ed8"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "plot",
+     "at": [
+      9.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -4.71,
+      -5.52
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      12.87,
+      -5.52
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      0.13,
+      -4.39
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      8.19,
+      -4.39
+     ]
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "syrena",
+     "at": [
+      7.23,
+      2.06
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      1.02,
+      2.55
+     ],
+     "rot": -90
+    },
+    {
+     "name": "pies",
+     "at": [
+      8.35,
+      4.65
+     ],
+     "rot": 15
+    },
+    {
+     "name": "lawka_park",
+     "at": [
+      -1.81,
+      2.39
+     ]
+    },
+    {
+     "name": "rower",
+     "at": [
+      10.77,
+      1.9
+     ],
+     "rot": 20,
+     "color": "#e11d48"
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.42,
+      4.48
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      11.74,
+      4.32
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      -5.68,
+      -1.81
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.0,
+     -13.74
+    ],
+    "stan": "taniec",
+    "scale": 1.5
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "cast": [
+    {
+     "id": "darek",
+     "at": [
+      5.45,
+      4.32
+     ],
+     "pose": "kichniecie"
+    },
+    {
+     "id": "babcia",
+     "at": [
+      2.55,
+      3.68
+     ],
+     "pose": "bocian"
+    },
+    {
+     "id": "listonosz",
+     "at": [
+      -0.19,
+      2.55
+     ],
+     "face": 90,
+     "pose": "krok"
+    },
+    {
+     "id": "sasiadka",
+     "at": [
+      -1.48,
+      1.26
+     ],
+     "pose": "zastygly",
+     "bg": true
+    },
+    {
+     "id": "pan",
+     "at": [
+      9.32,
+      0.77
+     ],
+     "pose": "zastygly",
+     "bg": true,
+     "face": -20
+    }
+   ],
+   "moods": {
+    "darek": "strach",
+    "babcia": "strach",
+    "listonosz": "strach",
+    "sasiadka": "szok",
+    "pan": "strach"
+   },
+   "lines": [
+    {
+     "text": "W tym mieście w każdą *niedzielę*…",
+     "shot": "close",
+     "on": "darek"
+    },
+    {
+     "text": "…o dziewiątej budzi się *Olbrzym*.",
+     "shot": "custom",
+     "on": "listonosz",
+     "cam": {
+      "eye": [
+       0.1,
+       -2.2,
+       0.4
+      ],
+      "look": [
+       0.0,
+       11.0,
+       5.6
+      ],
+      "lens": 26,
+      "push": 0.04
+     },
+     "hide": [
+      "darek",
+      "babcia"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "dom",
+     "at": [
+      -1.48,
+      -7.61
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      9.48,
+      -7.61
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -7.94,
+      -7.94
+     ],
+     "color": "#c96f53",
+     "roof": "#7c2d12"
+    },
+    {
+     "name": "dom",
+     "at": [
+      15.94,
+      -7.94
+     ],
+     "color": "#d9f0ff",
+     "roof": "#1d4ed8"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "plot",
+     "at": [
+      9.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -4.71,
+      -5.52
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      12.87,
+      -5.52
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      0.13,
+      -4.39
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      8.19,
+      -4.39
+     ]
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "syrena",
+     "at": [
+      7.23,
+      2.06
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      1.02,
+      2.55
+     ],
+     "rot": -90
+    },
+    {
+     "name": "pies",
+     "at": [
+      8.35,
+      4.65
+     ],
+     "rot": 15
+    },
+    {
+     "name": "lawka_park",
+     "at": [
+      -1.81,
+      2.39
+     ]
+    },
+    {
+     "name": "rower",
+     "at": [
+      10.77,
+      1.9
+     ],
+     "rot": 20,
+     "color": "#e11d48"
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.42,
+      4.48
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      11.74,
+      4.32
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      -5.68,
+      -1.81
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.0,
+     -13.74
+    ],
+    "stan": "taniec",
+    "scale": 1.5
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "alarm": true,
+   "sky_tint": "#ff2a2a",
+   "tint_energy": 2.0,
+   "cast": [
+    {
+     "id": "darek",
+     "at": [
+      5.45,
+      4.32
+     ],
+     "pose": "zastygly"
+    },
+    {
+     "id": "babcia",
+     "at": [
+      2.55,
+      3.68
+     ],
+     "pose": "bocian"
+    },
+    {
+     "id": "listonosz",
+     "at": [
+      -0.19,
+      2.55
+     ],
+     "face": 90,
+     "pose": "krok"
+    },
+    {
+     "id": "sasiadka",
+     "at": [
+      -1.48,
+      1.26
+     ],
+     "pose": "zastygly",
+     "bg": true
+    },
+    {
+     "id": "pan",
+     "at": [
+      9.32,
+      0.77
+     ],
+     "pose": "zastygly",
+     "bg": true,
+     "face": -20
+    }
+   ],
+   "moods": {
+    "darek": "strach",
+    "babcia": "strach",
+    "listonosz": "strach",
+    "sasiadka": "szok",
+    "pan": "strach"
+   },
+   "lines": [
+    {
+     "text": "Kto się *ruszy*, tego złapie.",
+     "shot": "custom",
+     "on": "darek",
+     "cam": {
+      "eye": [
+       0.4,
+       -2.2,
+       2.3
+      ],
+      "look": [
+       2.0,
+       1.2,
+       2.95
+      ],
+      "lens": 32,
+      "push": 0.1,
+      "shake": 0.6,
+      "occlude": false
+     }
+    }
+   ],
+   "sun_mult": 0.35
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "dom",
+     "at": [
+      -1.48,
+      -7.61
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      9.48,
+      -7.61
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -7.94,
+      -7.94
+     ],
+     "color": "#c96f53",
+     "roof": "#7c2d12"
+    },
+    {
+     "name": "dom",
+     "at": [
+      15.94,
+      -7.94
+     ],
+     "color": "#d9f0ff",
+     "roof": "#1d4ed8"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "plot",
+     "at": [
+      9.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -4.71,
+      -5.52
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      12.87,
+      -5.52
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      0.13,
+      -4.39
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      8.19,
+      -4.39
+     ]
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "syrena",
+     "at": [
+      7.23,
+      2.06
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      1.02,
+      2.55
+     ],
+     "rot": -90
+    },
+    {
+     "name": "pies",
+     "at": [
+      8.35,
+      4.65
+     ],
+     "rot": 15
+    },
+    {
+     "name": "lawka_park",
+     "at": [
+      -1.81,
+      2.39
+     ]
+    },
+    {
+     "name": "rower",
+     "at": [
+      10.77,
+      1.9
+     ],
+     "rot": 20,
+     "color": "#e11d48"
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.42,
+      4.48
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      11.74,
+      4.32
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      -5.68,
+      -1.81
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.0,
+     -13.74
+    ],
+    "stan": "taniec",
+    "scale": 1.5
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "cast": [
+    {
+     "id": "darek",
+     "at": [
+      5.45,
+      4.32
+     ],
+     "pose": "kawa"
+    },
+    {
+     "id": "babcia",
+     "at": [
+      2.55,
+      3.68
+     ],
+     "pose": "bocian"
+    },
+    {
+     "id": "listonosz",
+     "at": [
+      -0.19,
+      2.55
+     ],
+     "face": 90,
+     "pose": "krok"
+    },
+    {
+     "id": "sasiadka",
+     "at": [
+      -1.48,
+      1.26
+     ],
+     "pose": "zastygly",
+     "bg": true
+    },
+    {
+     "id": "pan",
+     "at": [
+      9.32,
+      0.77
+     ],
+     "pose": "zastygly",
+     "bg": true,
+     "face": -20
+    }
+   ],
+   "moods": {
+    "darek": "strach",
+    "babcia": "strach",
+    "listonosz": "strach",
+    "sasiadka": "szok",
+    "pan": "strach"
+   },
+   "lines": [
+    {
+     "text": "Więc nikt się nie *rusza*.",
+     "shot": "custom",
+     "on": "darek",
+     "cam": {
+      "eye": [
+       0.0,
+       -6.2,
+       2.2
+      ],
+      "look": [
+       0.0,
+       1.0,
+       1.4
+      ],
+      "lens": 26,
+      "push": 0.1
+     }
+    },
+    {
+     "text": "Babcia od rana stoi jak *bocian*.",
+     "shot": "medium",
+     "on": "babcia"
+    },
+    {
+     "text": "Listonosz od roku nie dokończył *kroku*.",
+     "shot": "custom",
+     "on": "listonosz",
+     "cam": {
+      "eye": [
+       -1.5,
+       -2.3,
+       1.45
+      ],
+      "look": [
+       -2.45,
+       0.9,
+       1.05
+      ],
+      "lens": 28,
+      "fstop": 5,
+      "focus": [
+       -2.6,
+       0.9,
+       1.2
+      ]
+     },
+     "hide": [
+      "babcia"
+     ]
+    },
+    {
+     "text": "Sąsiad Darek co niedzielę parzy sobie *buta*.",
+     "shot": "custom",
+     "on": "darek",
+     "cam": {
+      "eye": [
+       2.0,
+       -3.6,
+       1.45
+      ],
+      "look": [
+       0.9,
+       -0.3,
+       1.0
+      ],
+      "lens": 26,
+      "fstop": 5,
+      "focus": [
+       0.9,
+       -0.2,
+       1.0
+      ]
+     }
+    },
+    {
+     "text": "Mój pies umie tak stać *godzinę*.",
+     "shot": "custom",
+     "on": "darek",
+     "cam": {
+      "eye": [
+       2.15,
+       -2.5,
+       0.95
+      ],
+      "look": [
+       2.7,
+       -0.4,
+       0.75
+      ],
+      "lens": 32,
+      "fstop": 3.5,
+      "focus": [
+       2.7,
+       -0.4,
+       0.8
+      ],
+      "occlude": false
+     }
+    }
+   ]
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "dom",
+     "at": [
+      -1.48,
+      -7.61
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      9.48,
+      -7.61
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -7.94,
+      -7.94
+     ],
+     "color": "#c96f53",
+     "roof": "#7c2d12"
+    },
+    {
+     "name": "dom",
+     "at": [
+      15.94,
+      -7.94
+     ],
+     "color": "#d9f0ff",
+     "roof": "#1d4ed8"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "plot",
+     "at": [
+      9.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -4.71,
+      -5.52
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      12.87,
+      -5.52
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      0.13,
+      -4.39
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      8.19,
+      -4.39
+     ]
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "syrena",
+     "at": [
+      7.23,
+      2.06
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      1.02,
+      2.55
+     ],
+     "rot": -90
+    },
+    {
+     "name": "pies",
+     "at": [
+      8.35,
+      4.65
+     ],
+     "rot": 15
+    },
+    {
+     "name": "lawka_park",
+     "at": [
+      -1.81,
+      2.39
+     ]
+    },
+    {
+     "name": "rower",
+     "at": [
+      10.77,
+      1.9
+     ],
+     "rot": 20,
+     "color": "#e11d48"
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.42,
+      4.48
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      11.74,
+      4.32
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      -5.68,
+      -1.81
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.0,
+     -13.74
+    ],
+    "stan": "taniec",
+    "scale": 1.5
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "cast": [
+    {
+     "id": "kuba",
+     "from": [
+      -2.77,
+      6.26
+     ],
+     "to": [
+      3.52,
+      5.77
+     ]
+    },
+    {
+     "id": "darek",
+     "at": [
+      5.45,
+      4.32
+     ],
+     "pose": "kawa"
+    },
+    {
+     "id": "babcia",
+     "at": [
+      2.55,
+      3.68
+     ],
+     "pose": "bocian"
+    },
+    {
+     "id": "listonosz",
+     "at": [
+      -0.19,
+      2.55
+     ],
+     "face": 90,
+     "pose": "krok"
+    },
+    {
+     "id": "sasiadka",
+     "at": [
+      -1.48,
+      1.26
+     ],
+     "pose": "zastygly",
+     "bg": true
+    },
+    {
+     "id": "pan",
+     "at": [
+      9.32,
+      0.77
+     ],
+     "pose": "zastygly",
+     "bg": true,
+     "face": -20
+    }
+   ],
+   "moods": {
+    "darek": "strach",
+    "babcia": "strach",
+    "listonosz": "strach",
+    "sasiadka": "szok",
+    "pan": "strach",
+    "kuba": "radosc"
+   },
+   "lines": [
+    {
+     "text": "W niedzielę wprowadził się *nowy*.",
+     "shot": "custom",
+     "on": "kuba",
+     "cam": {
+      "eye": [
+       -1.0,
+       -6.0,
+       1.9
+      ],
+      "look": [
+       -1.2,
+       0.0,
+       1.2
+      ],
+      "lens": 28,
+      "push": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "dom",
+     "at": [
+      -1.48,
+      -7.61
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      9.48,
+      -7.61
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -7.94,
+      -7.94
+     ],
+     "color": "#c96f53",
+     "roof": "#7c2d12"
+    },
+    {
+     "name": "dom",
+     "at": [
+      15.94,
+      -7.94
+     ],
+     "color": "#d9f0ff",
+     "roof": "#1d4ed8"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "plot",
+     "at": [
+      9.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -4.71,
+      -5.52
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      12.87,
+      -5.52
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      0.13,
+      -4.39
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      8.19,
+      -4.39
+     ]
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "syrena",
+     "at": [
+      7.23,
+      2.06
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      1.02,
+      2.55
+     ],
+     "rot": -90
+    },
+    {
+     "name": "pies",
+     "at": [
+      8.35,
+      4.65
+     ],
+     "rot": 15
+    },
+    {
+     "name": "lawka_park",
+     "at": [
+      -1.81,
+      2.39
+     ]
+    },
+    {
+     "name": "rower",
+     "at": [
+      10.77,
+      1.9
+     ],
+     "rot": 20,
+     "color": "#e11d48"
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.42,
+      4.48
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      11.74,
+      4.32
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      -5.68,
+      -1.81
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.0,
+     -13.74
+    ],
+    "stan": "taniec",
+    "scale": 1.5
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "alarm": true,
+   "sky_tint": "#ff2a2a",
+   "tint_energy": 2.0,
+   "cast": [
+    {
+     "id": "kuba",
+     "at": [
+      3.52,
+      5.77
+     ]
+    },
+    {
+     "id": "darek",
+     "at": [
+      5.45,
+      4.32
+     ],
+     "pose": "zastygly"
+    },
+    {
+     "id": "babcia",
+     "at": [
+      2.55,
+      3.68
+     ],
+     "pose": "bocian"
+    },
+    {
+     "id": "listonosz",
+     "at": [
+      -0.19,
+      2.55
+     ],
+     "face": 90,
+     "pose": "krok"
+    },
+    {
+     "id": "sasiadka",
+     "at": [
+      -1.48,
+      1.26
+     ],
+     "pose": "zastygly",
+     "bg": true
+    },
+    {
+     "id": "pan",
+     "at": [
+      9.32,
+      0.77
+     ],
+     "pose": "zastygly",
+     "bg": true,
+     "face": -20
+    }
+   ],
+   "moods": {
+    "darek": "strach",
+    "babcia": "strach",
+    "listonosz": "strach",
+    "sasiadka": "szok",
+    "pan": "strach"
+   },
+   "lines": [
+    {
+     "text": "Nikt mu nie *powiedział*.",
+     "shot": "custom",
+     "on": "kuba",
+     "cam": {
+      "eye": [
+       0.7,
+       -1.4,
+       2.6
+      ],
+      "look": [
+       2.0,
+       1.2,
+       3.1
+      ],
+      "lens": 36,
+      "push": 0.12,
+      "shake": 0.8,
+      "occlude": false
+     }
+    }
+   ],
+   "sun_mult": 0.35
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "dom",
+     "at": [
+      -1.48,
+      -7.61
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      9.48,
+      -7.61
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -7.94,
+      -7.94
+     ],
+     "color": "#c96f53",
+     "roof": "#7c2d12"
+    },
+    {
+     "name": "dom",
+     "at": [
+      15.94,
+      -7.94
+     ],
+     "color": "#d9f0ff",
+     "roof": "#1d4ed8"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "plot",
+     "at": [
+      9.48,
+      -4.95
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -4.71,
+      -5.52
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      12.87,
+      -5.52
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      0.13,
+      -4.39
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      8.19,
+      -4.39
+     ]
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "syrena",
+     "at": [
+      7.23,
+      2.06
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      1.02,
+      2.55
+     ],
+     "rot": -90
+    },
+    {
+     "name": "pies",
+     "at": [
+      8.35,
+      4.65
+     ],
+     "rot": 15
+    },
+    {
+     "name": "lawka_park",
+     "at": [
+      -1.81,
+      2.39
+     ]
+    },
+    {
+     "name": "rower",
+     "at": [
+      10.77,
+      1.9
+     ],
+     "rot": 20,
+     "color": "#e11d48"
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.42,
+      4.48
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      11.74,
+      4.32
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      -5.68,
+      -1.81
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.0,
+     -13.74
+    ],
+    "stan": "taniec",
+    "scale": 1.5
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "cast": [
+    {
+     "id": "kuba",
+     "at": [
+      3.52,
+      5.77
+     ],
+     "pose": "taniec"
+    },
+    {
+     "id": "darek",
+     "at": [
+      5.45,
+      4.32
+     ],
+     "pose": "zastygly"
+    },
+    {
+     "id": "babcia",
+     "at": [
+      2.55,
+      3.68
+     ],
+     "pose": "bocian"
+    },
+    {
+     "id": "listonosz",
+     "at": [
+      -0.19,
+      2.55
+     ],
+     "face": 90,
+     "pose": "krok"
+    },
+    {
+     "id": "sasiadka",
+     "at": [
+      -1.48,
+      1.26
+     ],
+     "pose": "zastygly",
+     "bg": true
+    },
+    {
+     "id": "pan",
+     "at": [
+      9.32,
+      0.77
+     ],
+     "pose": "zastygly",
+     "bg": true,
+     "face": -20
+    }
+   ],
+   "moods": {
+    "darek": "szok",
+    "babcia": "szok",
+    "listonosz": "szok",
+    "sasiadka": "szok",
+    "pan": "strach",
+    "kuba": "radosc"
+   },
+   "lines": [
+    {
+     "text": "A on zaczął *tańczyć*.",
+     "shot": "custom",
+     "on": "kuba",
+     "cam": {
+      "eye": [
+       -0.9,
+       -4.6,
+       0.7
+      ],
+      "look": [
+       -0.25,
+       -1.1,
+       1.9
+      ],
+      "lens": 24,
+      "push": 0.08
+     }
+    },
+    {
+     "text": "Olbrzym nachylił się *nad nim*.",
+     "shot": "custom",
+     "on": "kuba",
+     "olbrzym": "pochyl",
+     "cam": {
+      "eye": [
+       0.5,
+       -3.4,
+       0.3
+      ],
+      "look": [
+       0.0,
+       11.0,
+       6.5
+      ],
+      "lens": 22,
+      "push": 0.04,
+      "shake": 0.3
+     },
+     "hide": [
+      "darek",
+      "babcia",
+      "listonosz"
+     ]
+    },
+    {
+     "text": "Babcia nie *wytrzymała*.",
+     "shot": "custom",
+     "on": "babcia",
+     "olbrzym": "pochyl",
+     "poses": {
+      "babcia": "upadek"
+     },
+     "cam": {
+      "eye": [
+       -2.3,
+       -3.1,
+       1.1
+      ],
+      "look": [
+       -0.25,
+       0.2,
+       0.45
+      ],
+      "lens": 28,
+      "push": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "myjnia",
+     "at": [
+      9.81,
+      -8.1
+     ]
+    },
+    {
+     "name": "dom",
+     "at": [
+      -1.81,
+      -8.26
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -8.26,
+      -8.26
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.81,
+      -5.52
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      15.61,
+      -6.32
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -5.35,
+      -5.35
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      1.1,
+      -5.03
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      14.32,
+      -1.48
+     ],
+     "rot": 10
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.1,
+      4.32
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      -2.77,
+      2.06
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.32,
+     -6.32
+    ],
+    "stan": "taniec",
+    "kabel_do": [
+     11.98,
+     -5.6
+    ]
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "cast": [
+    {
+     "id": "kuba",
+     "from": [
+      5.45,
+      -4.06
+     ],
+     "to": [
+      11.42,
+      -5.03
+     ],
+     "face": 180
+    }
+   ],
+   "moods": {
+    "kuba": "normal"
+   },
+   "lines": [
+    {
+     "text": "Nowy poszedł za *kablem*…",
+     "shot": "custom",
+     "on": "kuba",
+     "cam": {
+      "eye": [
+       1.2,
+       -0.6,
+       1.5
+      ],
+      "look": [
+       3.2,
+       5.6,
+       1.2
+      ],
+      "lens": 26,
+      "push": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "myjnia",
+     "at": [
+      9.81,
+      -8.1
+     ]
+    },
+    {
+     "name": "dom",
+     "at": [
+      -1.81,
+      -8.26
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -8.26,
+      -8.26
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.81,
+      -5.52
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      15.61,
+      -6.32
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -5.35,
+      -5.35
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      1.1,
+      -5.03
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      14.32,
+      -1.48
+     ],
+     "rot": 10
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.1,
+      4.32
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      -2.77,
+      2.06
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.32,
+     -6.32
+    ],
+    "stan": "taniec",
+    "kabel_do": [
+     11.98,
+     -5.6
+    ]
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "cast": [
+    {
+     "id": "kuba",
+     "at": [
+      11.42,
+      -4.95
+     ],
+     "face": 160,
+     "pose": "wtyczka"
+    }
+   ],
+   "moods": {
+    "kuba": "radosc"
+   },
+   "lines": [
+    {
+     "text": "…wyciągnął *wtyczkę*…",
+     "shot": "custom",
+     "on": "kuba",
+     "olbrzym": "flak",
+     "cam": {
+      "eye": [
+       1.6,
+       -3.4,
+       1.2
+      ],
+      "look": [
+       1.8,
+       6.4,
+       2.6
+      ],
+      "lens": 20,
+      "push": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "myjnia",
+     "at": [
+      9.81,
+      -8.1
+     ]
+    },
+    {
+     "name": "dom",
+     "at": [
+      -1.81,
+      -8.26
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -8.26,
+      -8.26
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.81,
+      -5.52
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      15.61,
+      -6.32
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -5.35,
+      -5.35
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      1.1,
+      -5.03
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      14.32,
+      -1.48
+     ],
+     "rot": 10
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.1,
+      4.32
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      -2.77,
+      2.06
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.32,
+     -6.32
+    ],
+    "stan": "lezy",
+    "kabel_do": [
+     11.98,
+     -5.6
+    ]
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "cast": [
+    {
+     "id": "kuba",
+     "at": [
+      8.19,
+      -3.42
+     ],
+     "face": -15
+    }
+   ],
+   "moods": {
+    "kuba": "radosc"
+   },
+   "lines": [
+    {
+     "text": "…i mówi: ludzie, to *dmuchaniec* z myjni!",
+     "shot": "close",
+     "on": "kuba",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "setting": "ulica",
+   "props": [
+    {
+     "name": "myjnia",
+     "at": [
+      9.81,
+      -8.1
+     ]
+    },
+    {
+     "name": "dom",
+     "at": [
+      -1.81,
+      -8.26
+     ],
+     "color": "#f9c6d3",
+     "roof": "#c0392b"
+    },
+    {
+     "name": "dom",
+     "at": [
+      -8.26,
+      -8.26
+     ],
+     "color": "#fbe7c6",
+     "roof": "#b45309"
+    },
+    {
+     "name": "plot",
+     "at": [
+      -1.81,
+      -5.52
+     ],
+     "n": 8
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      15.61,
+      -6.32
+     ]
+    },
+    {
+     "name": "drzewo",
+     "at": [
+      -5.35,
+      -5.35
+     ]
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      1.1,
+      -5.03
+     ]
+    },
+    {
+     "name": "choragiewki",
+     "at": [
+      4.0,
+      0.29
+     ],
+     "w": 9.0,
+     "h": 3.6
+    },
+    {
+     "name": "latarnia",
+     "at": [
+      -0.68,
+      0.94
+     ]
+    },
+    {
+     "name": "samochod",
+     "at": [
+      14.32,
+      -1.48
+     ],
+     "rot": 10
+    },
+    {
+     "name": "kwiaty",
+     "at": [
+      -3.1,
+      4.32
+     ]
+    },
+    {
+     "name": "skrzynka",
+     "at": [
+      -2.77,
+      2.06
+     ]
+    }
+   ],
+   "olbrzym": {
+    "at": [
+     4.32,
+     -6.32
+    ],
+    "stan": "lezy",
+    "kabel_do": [
+     11.98,
+     -5.6
+    ]
+   },
+   "rim": {
+    "x": 2.5,
+    "y": 9.0,
+    "energy": 900,
+    "color": "#ffc98a",
+    "yaw": 15
+   },
+   "cast": [
+    {
+     "id": "kuba",
+     "at": [
+      9.81,
+      -2.94
+     ]
+    },
+    {
+     "id": "darek",
+     "at": [
+      6.1,
+      -1.16
+     ],
+     "pose": "przeciaganie"
+    },
+    {
+     "id": "babcia",
+     "at": [
+      3.35,
+      -1.65
+     ],
+     "pose": "radosc_rece"
+    },
+    {
+     "id": "listonosz",
+     "at": [
+      0.94,
+      -0.84
+     ],
+     "pose": "przeciaganie"
+    },
+    {
+     "id": "sasiadka",
+     "at": [
+      -1.16,
+      0.45
+     ],
+     "pose": "radosc_rece",
+     "bg": true
+    }
+   ],
+   "moods": {
+    "kuba": "radosc",
+    "darek": "radosc",
+    "babcia": "radosc",
+    "listonosz": "szok",
+    "sasiadka": "radosc"
+   },
+   "lines": [
+    {
+     "text": "Dziewięć lat staliście jak *słupy*.",
+     "shot": "custom",
+     "on": "kuba",
+     "cam": {
+      "eye": [
+       0.6,
+       -3.6,
+       2.6
+      ],
+      "eye2": [
+       0.6,
+       -5.2,
+       4.2
+      ],
+      "look": [
+       0.6,
+       4.6,
+       1.4
+      ],
+      "lens": 24,
+      "push": 0.0
+     }
+    }
+   ]
+  }
+ ]
+}

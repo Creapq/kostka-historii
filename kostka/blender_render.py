@@ -173,6 +173,31 @@ class Character:
             self.mouths[m] = plane(f"{cid}_m_{m}", (0.42, 0.42), (0, -0.2225, 0.245), img_mat(f"{fd}/mouth_{m}.png"), self.neck)
         self._hair(spec)
         self.blink_off = random.Random(cid).uniform(0, 3)
+        self.eye_base = {k: ob.location.x for k, ob in self.eyes.items()}
+        # dodatki
+        self.cup = self.stream = self.letter = None
+        if spec.get("sluchawki"):
+            c = spec["sluchawki"]
+            box(f"{cid}_hp_band", (0.54, 0.08, 0.08), (0, 0, 0.53), c, 0.02, self.neck)
+            for sd in (-1, 1):
+                box(f"{cid}_hp{sd}", (0.1, 0.22, 0.24), (sd * 0.27, 0, 0.27), c, 0.04, self.neck)
+                box(f"{cid}_hps{sd}", (0.05, 0.06, 0.28), (sd * 0.27, 0, 0.44), c, 0.01, self.neck)
+        if spec.get("plecak"):
+            box(f"{cid}_bag", (0.5, 0.22, 0.55), (0, 0.27, 0.36), spec["plecak"], 0.05, self.torso)
+            box(f"{cid}_bagp", (0.36, 0.08, 0.22), (0, 0.4, 0.25), spec["plecak"], 0.04, self.torso)
+        if spec.get("okulary"):
+            box(f"{cid}_glass", (0.44, 0.03, 0.03), (0, -0.235, 0.3), "#111111", 0.0, self.neck)
+        if spec.get("torba"):
+            box(f"{cid}_satchel", (0.18, 0.4, 0.35), (-0.42, 0, 0.2), spec["torba"], 0.04, self.torso)
+            box(f"{cid}_strap", (0.7, 0.05, 0.06), (0, -0.175, 0.45), spec["torba"], 0.0, self.torso).rotation_euler = (0, 0.7, 0)
+        hand_z = -0.62 if sleeves != "short" else -0.66
+        if spec.get("kubek"):
+            self.cup = box(f"{cid}_cup", (0.18, 0.18, 0.22), (0, -0.05, hand_z - 0.05), "#ffffff", 0.03, self.arms[1])
+            box(f"{cid}_coffee", (0.14, 0.14, 0.02), (0, 0, 0.1), "#4a2c17", 0.0, self.cup)
+            self.stream = box(f"{cid}_stream", (0.025, 0.025, 1.0), (0, 0, 0), "#6b3a1a", 0.0, rough=0.05, emit=0.15)
+            self.puddle = box(f"{cid}_puddle", (0.45, 0.4, 0.015), (0, 0, 0.008), "#5b3416", 0.0, rough=0.05)
+        if spec.get("list"):
+            self.letter = box(f"{cid}_letter", (0.04, 0.32, 0.22), (0, -0.12, hand_z - 0.12), "#ffffff", 0.0, self.arms[1])
 
     def _hair(self, spec):
         hc = spec.get("hair")
@@ -202,7 +227,7 @@ class Character:
         if style == "kucyk":
             box(f"{cid}_tail", (0.14, 0.14, 0.32), (0, 0.3, 0.25), hc, 0.04, n)
 
-    def pose(self, t, loc, yaw, mood="normal", talking=False, amp=0.0, walking=False, visible=True):
+    def pose(self, t, loc, yaw, mood="normal", talking=False, amp=0.0, walking=False, visible=True, special=None, u=0.0):
         for ob in [self.root] + list(self.root.children_recursive):
             ob.hide_render = not visible
         if not visible:
@@ -236,7 +261,77 @@ class Character:
         tilt = -0.18 if mood == "smutek" else 0.0
         nod = math.sin(t * 7.0) * 0.05 * amp if talking else 0
         self.neck.rotation_euler = (tilt + nod, 0, math.sin(t * 0.7) * 0.06 + shake)
+        r.rotation_euler = (0, 0, yaw)
+        frozen = special in ("bocian", "krok", "kawa", "kichniecie", "zastygly", "upadek", "stojka")
+        if frozen:
+            self.torso.scale = (1, 1, 1)
+            self.neck.rotation_euler = (0, 0, 0)
+        if special in ("bocian", "upadek"):
+            wob = math.sin(t * 2.3) * 0.05
+            self.legs[0].rotation_euler = (0, 0, 0)
+            self.legs[1].rotation_euler = (-1.25, 0, 0)
+            self.arms[0].rotation_euler = (0, 1.45 + wob, 0)
+            self.arms[1].rotation_euler = (0, -1.45 + wob, 0)
+            r.rotation_euler = (0, wob * 0.6, yaw)
+            if special == "upadek":
+                q = smooth(min(1.0, u * 1.5))
+                fall = q * 1.45
+                r.rotation_euler = (0, fall, yaw)
+                r.location.z = math.sin(q * math.pi) * 0.1
+                self.arms[0].rotation_euler = (-0.6 * q, 1.45 + 0.6 * q, 0)
+                self.arms[1].rotation_euler = (-0.6 * q, -1.45 - 0.3 * q, 0)
+        elif special == "krok":
+            self.legs[0].rotation_euler = (-0.55, 0, 0)
+            self.legs[1].rotation_euler = (0.45, 0, 0)
+            self.arms[0].rotation_euler = (0.45, 0, 0)
+            self.arms[1].rotation_euler = (-1.35, 0, 0)
+        elif special == "kawa":
+            self.legs[1].rotation_euler = (-0.35, 0, 0)
+            self.arms[1].rotation_euler = (-1.15, 0, 0)
+            self.arms[0].rotation_euler = (0, 0, 0)
+            if self.cup:
+                self.cup.rotation_euler = (1.55, 0, 0)
+        elif special == "kichniecie":
+            self.neck.rotation_euler = (-0.32 + math.sin(t * 30) * 0.008, 0, 0)
+            self.arms[0].rotation_euler = (-0.5, 0, 0)
+            self.arms[1].rotation_euler = (-0.5, 0, 0)
+        elif special == "taniec":
+            b = math.sin(t * 8.0)
+            r.location.z = abs(b) * 0.09
+            r.rotation_euler = (0, b * 0.08, yaw + math.sin(t * 4.0) * 0.35)
+            self.arms[0].rotation_euler = (0, 1.2 + 0.9 * math.sin(t * 8.0), 0)
+            self.arms[1].rotation_euler = (0, -1.2 - 0.9 * math.sin(t * 8.0 + math.pi), 0)
+            self.legs[0].rotation_euler = (math.sin(t * 8.0) * 0.35, 0, 0)
+            self.legs[1].rotation_euler = (0, -0.15 - 0.2 * abs(b), 0)
+            self.neck.rotation_euler = (math.sin(t * 16) * 0.12, 0, math.sin(t * 4) * 0.15)
+        elif special == "wtyczka":
+            self.arms[1].rotation_euler = (-1.1 - 0.3 * smooth(min(1, u * 2)), 0, 0)
+        elif special == "radosc_rece":
+            self.arms[0].rotation_euler = (0, 2.4 + math.sin(t * 6) * 0.25, 0)
+            self.arms[1].rotation_euler = (0, -2.4 - math.sin(t * 6) * 0.25, 0)
+            r.location.z = abs(math.sin(t * 6)) * 0.06
+        elif special == "przeciaganie":
+            q = smooth(min(1.0, u * 1.5))
+            self.arms[0].rotation_euler = (0, 2.6 * q, 0)
+            self.arms[1].rotation_euler = (0, -2.6 * q, 0)
+            self.neck.rotation_euler = (-0.25 * q, 0, 0)
+        if self.stream is not None:
+            show = special == "kawa" and visible
+            self.stream.hide_render = self.puddle.hide_render = not show
+            if show:
+                bpy.context.view_layer.update()
+                cw = self.cup.matrix_world @ Vector((0, 0, 0.12))
+                top = cw.z
+                self.stream.location = (cw.x, cw.y, top / 2)
+                self.stream.scale = (1 + 0.15 * math.sin(t * 25), 1, top)
+                self.puddle.location = (cw.x, cw.y, 0.01)
+        # oczy „zamrożonych” chodzą na boki (tylko oczy się ruszają)
+        dx = math.sin(t * 1.6 + self.blink_off) * 0.035 if frozen and special != "upadek" else 0.0
+        for k, ob in self.eyes.items():
+            ob.location.x = self.eye_base[k] + dx
         blink = ((t + self.blink_off) % 3.3) < 0.12
+        if frozen and special != "kichniecie":
+            blink = ((t + self.blink_off) % 5.1) < 0.1
         em = "mrug" if blink else (mood if mood in self.eyes else "normal")
         for k, ob in self.eyes.items():
             ob.hide_render = k != em
@@ -244,6 +339,10 @@ class Character:
             mm = "otwarte2" if amp > 0.55 else "otwarte1"
         else:
             mm = mood if mood in self.mouths else "normal"
+        if special == "kichniecie":
+            em, mm = "mrug", "otwarte2"
+            for k, ob in self.eyes.items():
+                ob.hide_render = k != em
         for k, ob in self.mouths.items():
             ob.hide_render = k != mm
 
@@ -277,7 +376,11 @@ IN_SPOTS = [(1, 0.6), (4.5, 0.6), (7.2, 0.6), (0.6, 3.5), (7.6, 3.5), (2.5, 2.2)
 OUT_SPOTS = [(0.5, -1.5), (6.5, -1.8), (3.5, -3), (-1.5, 2), (9, 1.5), (1.5, -4), (8, -4)]
 
 
-def prop(name, x, y, rot=0.0, night=False):
+ANIM = []   # funkcje fn(t, ctx) wywoływane co klatkę (ruchome elementy scenerii)
+
+
+def prop(name, x, y, rot=0.0, night=False, opt=None):
+    opt = opt or {}
     X, Y = grid_xy(x, y)
     p = empty(f"prop_{name}_{x}_{y}", (X, Y, 0))
     p.rotation_euler = (0, 0, rot)
@@ -335,9 +438,18 @@ def prop(name, x, y, rot=0.0, night=False):
             B(f"t{i}", (s, s, 0.6), (0, 0, 0.75 + i * 0.55), "#2e7d32", bevel=0.05)
         B("star", (0.25, 0.25, 0.25), (0, 0, 2.25), "#ffd400", emit=3)
     elif name == "dom":
-        B("walls", (3.0, 2.6, 2.4), (0, 0, 1.2), "#e8d3a9")
-        B("roof", (3.3, 2.9, 0.5), (0, 0, 2.65), "#c0392b")
-        B("roof2", (2.4, 2.0, 0.45), (0, 0, 3.1), "#c0392b")
+        wc, rc = opt.get("color", "#e8d3a9"), opt.get("roof", "#c0392b")
+        B("walls", (3.0, 2.6, 2.4), (0, 0, 1.2), wc)
+        B("roof", (3.3, 2.9, 0.5), (0, 0, 2.65), rc)
+        B("roof2", (2.4, 2.0, 0.45), (0, 0, 3.1), rc)
+        B("roof3", (1.4, 1.1, 0.4), (0, 0, 3.5), rc)
+        B("chimney", (0.35, 0.35, 0.8), (0.9, 0.5, 3.4), "#8d4a3a")
+        B("step", (1.0, 0.35, 0.12), (0, -1.45, 0.06), "#d9d9d9")
+        for i, dx in enumerate((-0.95, 0.95)):
+            B(f"sill{i}", (0.75, 0.12, 0.08), (dx, -1.36, 1.17), "#ffffff")
+            B(f"box{i}", (0.7, 0.18, 0.16), (dx, -1.4, 1.05), "#8b5a2b")
+            for k, fc in enumerate(("#ff5c8a", "#ffd23f", "#ff7a1a")):
+                B(f"fl{i}{k}", (0.12, 0.12, 0.12), (dx - 0.2 + k * 0.2, -1.42, 1.2), fc, emit=0.2)
         B("door", (0.7, 0.06, 1.3), (0, -1.31, 0.65), "#7a4a21", bevel=0.01)
         B("win1", (0.6, 0.06, 0.6), (-0.95, -1.31, 1.5), "#bfe6ff", emit=0.4 if night else 0.0, bevel=0.01)
         B("win2", (0.6, 0.06, 0.6), (0.95, -1.31, 1.5), "#bfe6ff", emit=0.4 if night else 0.0, bevel=0.01)
@@ -370,11 +482,140 @@ def prop(name, x, y, rot=0.0, night=False):
     elif name == "wieza":
         B("t", (2, 2, 4.5), (0, 0, 2.25), "#9ca3af")
         B("top", (2.3, 2.3, 0.4), (0, 0, 4.7), "#6b7280")
+    elif name == "plot":
+        n = int(opt.get("n", 6))
+        for i in range(n):
+            B(f"pk{i}", (0.12, 0.08, 0.7), (i * 0.3 - n * 0.15, 0, 0.35), "#ffffff", bevel=0.02)
+        B("rail1", (n * 0.3, 0.06, 0.08), (-0.15, 0.03, 0.5), "#f2f2f2")
+        B("rail2", (n * 0.3, 0.06, 0.08), (-0.15, 0.03, 0.22), "#f2f2f2")
+    elif name == "kwiaty":
+        rr = random.Random(x * 31 + y)
+        for i in range(9):
+            dx, dy = rr.uniform(-0.6, 0.6), rr.uniform(-0.3, 0.3)
+            B(f"st{i}", (0.05, 0.05, 0.3), (dx, dy, 0.15), "#2f9e44", bevel=0)
+            B(f"bl{i}", (0.16, 0.16, 0.12), (dx, dy, 0.33), rr.choice(("#ff5c8a", "#ffd23f", "#ffffff", "#a855f7", "#ff7a1a")), emit=0.15)
+    elif name == "skrzynka":
+        B("post", (0.1, 0.1, 1.0), (0, 0, 0.5), "#444444")
+        B("box", (0.4, 0.55, 0.35), (0, 0, 1.15), "#2563eb", bevel=0.06)
+        B("slot", (0.25, 0.04, 0.04), (0, -0.28, 1.2), "#111111", bevel=0)
+    elif name == "lawka_park":
+        B("seat", (1.4, 0.45, 0.08), (0, 0, 0.45), "#a0522d")
+        B("back", (1.4, 0.08, 0.4), (0, 0.22, 0.7), "#a0522d")
+        B("l1", (0.08, 0.45, 0.45), (-0.6, 0, 0.22), "#333333")
+        B("l2", (0.08, 0.45, 0.45), (0.6, 0, 0.22), "#333333")
+    elif name == "rower":
+        for i, dx in enumerate((-0.45, 0.45)):
+            B(f"w{i}", (0.06, 0.6, 0.6), (dx, 0, 0.3), "#222222", bevel=0.25)
+        B("frame", (0.9, 0.06, 0.06), (0, 0, 0.55), opt.get("color", "#e11d48"))
+        B("seat", (0.2, 0.1, 0.05), (-0.25, 0, 0.8), "#111111")
+        B("bar", (0.06, 0.4, 0.06), (0.4, 0, 0.85), "#888888")
+    elif name == "choragiewki":
+        w = float(opt.get("w", 8.0)); h = float(opt.get("h", 3.4))
+        B("p1", (0.1, 0.1, h), (-w / 2, 0, h / 2), "#ffffff", bevel=0.01)
+        B("p2", (0.1, 0.1, h), (w / 2, 0, h / 2), "#ffffff", bevel=0.01)
+        flags = []
+        cols = ("#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899")
+        n = int(w / 0.45)
+        for i in range(n):
+            fx = -w / 2 + (i + 0.5) * w / n
+            sag = 0.5 * (1 - (2 * fx / w) ** 2)
+            fl = B(f"f{i}", (0.26, 0.02, 0.26), (fx, 0, h - 0.1 - sag), cols[i % len(cols)], bevel=0, emit=0.15)
+            fl.rotation_euler = (0, math.radians(45), 0)
+            flags.append((fl, i))
+        def _sway(t, ctx, flags=flags):
+            for fl, i in flags:
+                fl.rotation_euler = (math.sin(t * 3 + i * 0.7) * 0.35, math.radians(45), 0)
+        ANIM.append(_sway)
+    elif name == "syrena":
+        B("pole", (0.16, 0.16, 3.2), (0, 0, 1.6), "#6b7280", bevel=0.02)
+        B("board", (0.9, 0.06, 0.6), (0, -0.12, 2.3), "#facc15", bevel=0.03)
+        B("board_r", (0.95, 0.05, 0.65), (0, -0.09, 2.3), "#111111", bevel=0.02)
+        B("base", (0.5, 0.5, 0.2), (0, 0, 3.25), "#374151")
+        dome = B("dome", (0.42, 0.42, 0.42), (0, 0, 3.55), "#ff2d2d", bevel=0.12, emit=2.0)
+        horn1 = B("horn1", (0.3, 0.5, 0.3), (0.35, 0, 3.55), "#d1d5db", bevel=0.05)
+        horn2 = B("horn2", (0.3, 0.5, 0.3), (-0.35, 0, 3.55), "#d1d5db", bevel=0.05)
+        ld = light(f"siren_{x}_{y}", "SPOT", (X, Y, 3.55), 0, "#ff2020", 0.1)
+        ld.data.spot_size = math.radians(70)
+        glow = light(f"sirenglow_{x}_{y}", "POINT", (X, Y - 0.4, 3.4), 0, "#ff1a1a", 0.3)
+        dmat = dome.data.materials[0]
+        def _siren(t, ctx, ld=ld, dome=dome, p=p, glow=glow, dmat=dmat):
+            on = ctx.get("alarm", False)
+            a = t * 7.0
+            ld.rotation_euler = (math.radians(80), 0, a)
+            ld.data.energy = 6000 if on else 0
+            pulse = 0.5 + 0.5 * math.sin(t * 14.0)
+            glow.data.energy = (300 + 900 * pulse) if on else 0
+            bsdf = dmat.node_tree.nodes.get("Principled BSDF")
+            if bsdf:
+                bsdf.inputs["Emission Strength"].default_value = (2 + 10 * pulse) if on else 1.0
+            dome.rotation_euler = (0, 0, a)
+            # tabliczka drży przy alarmie
+            for ch in p.children:
+                if ch.name.startswith("syrena_board"):
+                    ch.rotation_euler = (0, math.sin(t * 45) * (0.06 if on else 0.0), 0)
+        ANIM.append(_siren)
+    elif name == "myjnia":
+        B("walls", (4.0, 2.8, 2.8), (0, 0, 1.4), "#e5e7eb")
+        B("roof", (4.3, 3.1, 0.3), (0, 0, 2.95), "#1d4ed8")
+        B("gate", (2.2, 0.06, 2.0), (-0.6, -1.41, 1.0), "#374151", bevel=0.01)
+        for i in range(6):
+            B(f"gl{i}", (2.2, 0.07, 0.04), (-0.6, -1.42, 0.2 + i * 0.32), "#6b7280", bevel=0)
+        B("sign", (3.2, 0.15, 0.8), (0, -1.5, 3.6), "#1d4ed8", bevel=0.04)
+        B("signb", (3.3, 0.12, 0.9), (0, -1.45, 3.6), "#ffffff", bevel=0.04)
+        B("socket", (0.3, 0.06, 0.3), (1.4, -1.43, 0.5), "#f3f4f6", bevel=0.02)
+        for i, (dx, c) in enumerate(((-1.2, "#60a5fa"), (-0.6, "#93c5fd"), (0.0, "#bfdbfe"), (0.6, "#60a5fa"))):
+            B(f"bub{i}", (0.25, 0.25, 0.25), (dx - 0.4, -1.5, 3.1 + (i % 2) * 0.15), c, bevel=0.1, emit=0.3)
+        _text("MYJNIA", (X, Y - 1.6, 3.42), 0.62, "#ffffff", rot)
+        B("bucket", (0.4, 0.4, 0.45), (1.6, -1.8, 0.22), "#facc15", bevel=0.05)
+    elif name == "pies":
+        # pies stoi na przednich łapach (stójka), ogon drży, gołąb na ogonie
+        body = empty(f"dog_{x}_{y}", (0, 0, 0.0), p)
+        body.rotation_euler = (math.radians(-72), 0, 0)
+        D = lambda n, s, l, c, **k: box(f"pies_{n}_{x}_{y}", s, l, c, parent=body, **k)
+        D("body", (0.42, 0.75, 0.38), (0, 0.05, 0.52), "#f59e0b", bevel=0.06)
+        hp = empty(f"doghead_{x}_{y}", (0, -0.4, 0.62), body)
+        hp.rotation_euler = (math.radians(72), 0, 0)
+        Hh = lambda n, s_, l, c, **k: box(f"pies_{n}_{x}_{y}", s_, l, c, parent=hp, **k)
+        Hh("head", (0.42, 0.4, 0.4), (0, -0.08, 0.12), "#f59e0b", bevel=0.07)
+        Hh("snout", (0.22, 0.18, 0.16), (0, -0.32, 0.05), "#fde68a", bevel=0.04)
+        Hh("nose", (0.08, 0.05, 0.06), (0, -0.41, 0.1), "#111111", bevel=0.01)
+        Hh("tongue", (0.08, 0.04, 0.1), (0.03, -0.4, -0.04), "#f472b6", bevel=0.01)
+        for i, sx in enumerate((-0.11, 0.11)):
+            Hh(f"eye{i}", (0.11, 0.03, 0.12), (sx, -0.285, 0.2), "#ffffff", bevel=0.01)
+            Hh(f"pup{i}", (0.06, 0.03, 0.07), (sx, -0.3, 0.19), "#111111", bevel=0.0)
+            Hh(f"ear{i}", (0.1, 0.12, 0.22), (sx * 1.8, -0.02, 0.36), "#b45309", bevel=0.03)
+        for i, (dx, dy) in enumerate(((-0.13, -0.25), (0.13, -0.25), (-0.13, 0.32), (0.13, 0.32))):
+            D(f"leg{i}", (0.12, 0.12, 0.34), (dx, dy, 0.2), "#f59e0b", bevel=0.03)
+        tail = empty(f"dogtail_{x}_{y}", (0, 0.42, 0.6), body)
+        box(f"pies_tail_{x}_{y}", (0.08, 0.08, 0.4), (0, 0.0, 0.2), "#b45309", parent=tail, bevel=0.02)
+        bird = box(f"pies_bird_{x}_{y}", (0.12, 0.2, 0.12), (0, 0.02, 0.45), "#9ca3af", parent=tail, bevel=0.03)
+        box(f"pies_bhead_{x}_{y}", (0.09, 0.09, 0.09), (0, -0.1, 0.1), "#6b7280", parent=bird, bevel=0.02)
+        box(f"pies_beak_{x}_{y}", (0.04, 0.06, 0.03), (0, -0.16, 0.09), "#f59e0b", parent=bird, bevel=0)
+        body.location = (0, 0, 0.12)
+        def _dog(t, ctx, tail=tail, body=body):
+            tail.rotation_euler = (0.3, math.sin(t * 38) * 0.12, 0)
+            body.rotation_euler = (math.radians(-72) + math.sin(t * 2.1) * 0.03, math.sin(t * 1.7) * 0.03, 0)
+        ANIM.append(_dog)
     elif name == "zegar":
         B("c", (0.6, 0.08, 0.6), (0, 0, 2.0), "#ffffff", bevel=0.05)
         B("h1", (0.04, 0.09, 0.22), (0, -0.01, 2.08), "#111111", bevel=0)
         B("h2", (0.18, 0.09, 0.04), (0.08, -0.01, 2.0), "#111111", bevel=0)
     return p
+
+
+def _text(body, loc, size, color, rot=0.0):
+    cu = bpy.data.curves.new(f"txt_{body}", "FONT")
+    cu.body = body
+    cu.size = size
+    cu.extrude = 0.03
+    cu.align_x = "CENTER"
+    cu.align_y = "CENTER"
+    ob = bpy.data.objects.new(f"txt_{body}", cu)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = loc
+    ob.rotation_euler = (math.pi / 2, 0, rot)
+    ob.data.materials.append(mat(color, 0.4, emit=0.4))
+    return ob
 
 
 def light(name, kind, loc, energy, color="#ffffff", size=0.5, rot=None):
@@ -482,9 +723,116 @@ def build_set(setting, props, story_seed=0):
         for i in range(8):
             prop("drzewo", rnd.uniform(-8, 16), rnd.uniform(-12, -7), night=night)
         spots = OUT_SPOTS
-    for i, name in enumerate(props[:len(spots)]):
-        x, y = spots[i]
-        prop(name, x, y, night=bool(st.get("night")))
+    i_spot = 0
+    for pr in props:
+        if isinstance(pr, dict):
+            x, y = pr["at"]
+            prop(pr["name"], x, y, math.radians(pr.get("rot", 0)), bool(st.get("night")), pr)
+        elif i_spot < len(spots):
+            x, y = spots[i_spot]; i_spot += 1
+            prop(pr, x, y, night=bool(st.get("night")))
+
+
+# ---------------------------------------------------------------- dmuchany Olbrzym
+
+class Giant:
+    """Dmuchany ludzik z myjni: dmuchawa + segmenty rury, machające ręce, twarz."""
+
+    def __init__(self, spec, faces_dir):
+        gx, gy = grid_xy(*spec.get("at", [4, -12]))
+        self.root = empty("giant_root", (gx, gy, 0))
+        self.root.rotation_euler = (0, 0, math.radians(spec.get("rot", 0)))
+        self.k = float(spec.get("scale", 1.0))
+        col, col2 = spec.get("color", "#ff6a13"), spec.get("color2", "#ffd23f")
+        box("g_blower", (1.3, 1.3, 0.7), (0, 0, 0.35), "#9ca3af", 0.08, self.root, rough=0.35)
+        for i in range(4):
+            box(f"g_grill{i}", (1.32, 0.05, 0.06), (0, -0.66, 0.15 + i * 0.13), "#374151", 0.0, self.root)
+        box("g_ring", (1.05, 1.05, 0.15), (0, 0, 0.75), "#4b5563", 0.04, self.root)
+        self.segs = []
+        par, z = self.root, 0.8
+        n, hseg = 7, 0.82
+        for i in range(n):
+            e = empty(f"g_seg{i}", (0, 0, z if i == 0 else hseg), par)
+            w = 0.95 - i * 0.03
+            box(f"g_tube{i}", (w, w, hseg + 0.04), (0, 0, hseg / 2), col if i % 3 else col2, 0.12, e, rough=0.55)
+            self.segs.append(e)
+            par = e
+        top = self.segs[-1]
+        # ręce z segmentu 5
+        self.arms = []
+        for side in (-1, 1):
+            sh = empty(f"g_sh{side}", (side * 0.5, 0, 0.5), self.segs[4])
+            a1 = empty(f"g_a1{side}", (0, 0, 0), sh)
+            box(f"g_arm1{side}", (0.36, 0.36, 1.0), (0, 0, 0.5), col2, 0.1, a1)
+            a2 = empty(f"g_a2{side}", (0, 0, 1.0), a1)
+            box(f"g_arm2{side}", (0.3, 0.3, 0.9), (0, 0, 0.45), col, 0.1, a2)
+            box(f"g_hand{side}", (0.4, 0.2, 0.3), (0, 0, 0.95), col2, 0.08, a2)
+            self.arms.append((sh, a2))
+        # głowa: twarz z naszych tekstur, włosy-kolce
+        head = empty("g_head", (0, 0, hseg), top)
+        box("g_headbox", (1.0, 0.95, 0.9), (0, 0, 0.45), col, 0.14, head)
+        self.eyes, self.mouths = {}, {}
+        for m in ("radosc", "szok", "mrug"):
+            self.eyes[m] = plane(f"g_e_{m}", (0.95, 0.95), (0, -0.48, 0.48), img_mat(f"{faces_dir}/eyes_{m}.png"), head)
+        for m in ("radosc", "otwarte2", "smutek"):
+            self.mouths[m] = plane(f"g_m_{m}", (0.95, 0.95), (0, -0.481, 0.48), img_mat(f"{faces_dir}/mouth_{m}.png"), head)
+        for k in range(5):
+            sp = box(f"g_spike{k}", (0.18, 0.18, 0.55), ((k - 2) * 0.2, 0, 1.05), col2, 0.04, head)
+            sp.rotation_euler = (0, (k - 2) * 0.25, 0)
+        self.head = head
+        # kabel
+        self.cable = None
+        if spec.get("kabel_do"):
+            cx, cy = grid_xy(*spec["kabel_do"])
+            a, b = Vector((gx, gy, 0.04)), Vector((cx, cy, 0.04))
+            d = b - a
+            c = box("g_cable", (0.07, d.length, 0.07), tuple((a + b) / 2), "#111111", 0.02)
+            c.rotation_euler = (0, 0, math.atan2(-d.x, d.y))
+            self.plug = box("g_plug", (0.16, 0.22, 0.14), tuple(b + Vector((0, 0, 0.05))), "#f3f4f6", 0.03)
+            self.plug_target = b
+
+    def mid_world(self, z=3.6):
+        return Vector(self.root.location) + Vector((0, 0, z))
+
+    def update(self, t, state="taniec", u=0.0):
+        bend = 0.0
+        amp = 0.16
+        if state == "pochyl":
+            bend = 0.13 * smooth(min(1.0, u * 1.6))
+        squash = 1.0
+        if state == "flak":
+            q = smooth(min(1.0, u * 1.3))
+            squash = 1.0 - 0.9 * q
+            amp = 0.16 + 0.5 * q
+        elif state == "lezy":
+            squash, amp = 0.1, 0.03
+        for i, e in enumerate(self.segs):
+            ph = t * 4.2 - i * 0.75
+            e.rotation_euler = (bend + math.sin(ph) * amp * (0.4 + i * 0.12),
+                                math.sin(ph * 0.8 + 1.3) * amp * (0.3 + i * 0.1), math.sin(t * 1.1 + i) * 0.05)
+        if state == "lezy":
+            for i, e in enumerate(self.segs):
+                e.rotation_euler = (0.35 if i == 0 else 0.25, 0.1 * math.sin(i), 0.2 * math.sin(i * 1.7))
+        k = self.k
+        self.root.scale = (k * (1 + (1 - squash) * 0.35), k * (1 + (1 - squash) * 0.35), k * squash)
+        for k, (sh, a2) in enumerate(self.arms):
+            side = -1 if k == 0 else 1
+            fl = math.sin(t * 6.0 + k * 1.7)
+            if state == "lezy":
+                sh.rotation_euler = (0, -side * 1.4, 0); a2.rotation_euler = (0, -side * 0.4, 0)
+            else:
+                lift = 1.2 if state != "pochyl" else 1.8
+                sh.rotation_euler = (fl * 0.3, -side * (lift + fl * 0.7), 0)
+                a2.rotation_euler = (math.sin(t * 7 + k) * 0.5, -side * math.sin(t * 5.5 + k) * 0.9, 0)
+        blink = (t % 2.7) < 0.1
+        em = "mrug" if blink else ("szok" if state in ("flak", "pochyl") else "radosc")
+        mm = "otwarte2" if state in ("pochyl", "flak") else ("smutek" if state == "lezy" else "radosc")
+        if state == "lezy":
+            em = "mrug"
+        for k, ob in self.eyes.items():
+            ob.hide_render = k != em
+        for k, ob in self.mouths.items():
+            ob.hide_render = k != mm
 
 
 # ---------------------------------------------------------------- kamera
@@ -555,7 +903,20 @@ def render_plan(plan_path, chunk=(0, 1), preview=False, only_frames=None):
         _mats.clear()
         setup_render(preview)
         bpy.context.scene.cycles.seed = si
+        ANIM.clear()
         build_set(sc_def.get("setting", "laka"), sc_def.get("props", []), si)
+        giant = Giant(sc_def["olbrzym"], faces_dir) if sc_def.get("olbrzym") else None
+        if sc_def.get("rim"):
+            # ciepłe światło konturowe z tyłu + kolorowe odbicie od ziemi
+            rc = sc_def["rim"]
+            light("rim", "AREA", (rc.get("x", 2.0), rc.get("y", 5.0), 3.5), rc.get("energy", 400), rc.get("color", "#ffd8a8"), 4.0,
+                  rot=(math.radians(-115), 0, math.radians(rc.get("yaw", 20))))
+        if sc_def.get("sun_mult") and bpy.data.objects.get("sun"):
+            bpy.data.objects["sun"].data.energy *= sc_def["sun_mult"]
+            bg = bpy.context.scene.world.node_tree.nodes.get("Background")
+            bg.inputs["Strength"].default_value *= sc_def["sun_mult"]
+        if sc_def.get("sky_tint"):
+            light("tint", "SUN", (0, 0, 10), sc_def.get("tint_energy", 1.5), sc_def["sky_tint"], 10, rot=(math.radians(30), 0, 0))
         cast = []
         for pc in sc_def.get("cast", []):
             spec = dict(chars_spec.get(pc["id"], {}))
@@ -599,9 +960,11 @@ def render_plan(plan_path, chunk=(0, 1), preview=False, only_frames=None):
                     x1, y1 = pc.get("to", [x0, y0])
                     x, y = x0 + (x1 - x0) * us, y0 + (y1 - y0) * us
                     positions[pc["id"]] = (grid_xy(x, y), (x0, y0) != (x1, y1) and us < 0.999)
-                ids = list(positions)
-                cx = sum(p[0][0] for p in positions.values()) / max(1, len(ids))
-                cy = sum(p[0][1] for p in positions.values()) / max(1, len(ids))
+                main_ids = [pc["id"] for pc, ch in cast if not pc.get("bg")] or list(positions)
+                ids = main_ids
+                cx = sum(positions[i][0][0] for i in ids) / max(1, len(ids))
+                cy = sum(positions[i][0][1] for i in ids) / max(1, len(ids))
+                raw = (sc_def.get("lines") or [{}] * (ln["index"] + 1))[ln["index"]]
                 for pc, ch in cast:
                     (X, Y), walking = positions[pc["id"]]
                     if walking:
@@ -619,14 +982,50 @@ def render_plan(plan_path, chunk=(0, 1), preview=False, only_frames=None):
                     k = f - ln["start"]
                     amp = ln["mouth"][k] if talking and k < len(ln["mouth"]) else 0.0
                     mood = ln["moods"].get(pc["id"], "normal")
-                    ch.pose(t, (X, Y), yaw, mood, talking, amp, walking)
+                    special = raw.get("poses", {}).get(pc["id"], pc.get("pose"))
+                    ch.pose(t, (X, Y), yaw, mood, talking, amp, walking, special=special, u=u)
+                if giant:
+                    giant.update(t, raw.get("olbrzym", sc_def["olbrzym"].get("stan", "taniec")), u)
+                ctx = {"alarm": bool(raw.get("alarm", sc_def.get("alarm")))}
+                for fn in ANIM:
+                    fn(t, ctx)
                 # kamera
                 shot = ln["shot"]
                 target_ch = next((ch for pc, ch in cast if pc["id"] == ln.get("on")), cast[0][1] if cast else None)
                 shake = Vector((math.sin(t * 1.3) * 0.02, math.sin(t * 1.7) * 0.015, math.sin(t * 1.1) * 0.015))
                 if fx == "wstrzas":
                     shake += Vector((math.sin(t * 40) * 0.04, 0, math.cos(t * 37) * 0.03))
-                if shot in ("close", "medium") and target_ch:
+                if shot == "custom" and raw.get("cam"):
+                    cm = raw["cam"]
+                    e0, e1 = Vector(cm["eye"]), Vector(cm.get("eye2", cm["eye"]))
+                    eye = e0.lerp(e1, smooth(u))
+                    tgt = Vector(cm["look"])
+                    if cm.get("look2"):
+                        tgt = tgt.lerp(Vector(cm["look2"]), smooth(u))
+                    if cm.get("push", 0.08):
+                        eye = eye.lerp(tgt, cm.get("push", 0.08) * smooth(u))
+                    camd.lens = cm.get("lens", 30)
+                    camd.dof.use_dof = bool(cm.get("fstop"))
+                    if cm.get("fstop"):
+                        camd.dof.focus_distance = (Vector(cm.get("focus", cm["look"])) - eye).length
+                        camd.dof.aperture_fstop = cm["fstop"]
+                    if cm.get("shake"):
+                        shake += Vector((math.sin(t * 41) * 0.03, 0, math.cos(t * 37) * 0.025)) * cm["shake"]
+                    look_at(camo, eye + shake, tgt + shake * 0.5, roll=cm.get("roll", 0.0))
+                    focus_pt = target_ch.head_world() if target_ch and cm.get("occlude", True) else None
+                    for pc, ch in cast:
+                        hide = pc["id"] in raw.get("hide", [])
+                        if focus_pt is not None and ch is not target_ch:
+                            seg = focus_pt - eye
+                            for zz in (0.0, -0.7):
+                                h = ch.head_world() + Vector((0, 0, zz))
+                                k_ = max(0.0, min(1.0, (h - eye).dot(seg) / seg.length_squared))
+                                if (eye + seg * k_ - h).length < 0.6 and k_ < 0.95:
+                                    hide = True
+                        if hide:
+                            for ob in [ch.root] + list(ch.root.children_recursive):
+                                ob.hide_render = True
+                elif shot in ("close", "medium") and target_ch:
                     hw = target_ch.head_world()
                     yaw = target_ch.root.rotation_euler.z
                     fwd = Vector((math.sin(yaw), -math.cos(yaw), 0))
