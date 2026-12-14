@@ -1,0 +1,96 @@
+name: Zrób Shorta
+
+on:
+  push:
+    branches: [main]
+    paths: ["stories/**/story.json"]
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Ścieżka do story.json (np. stories/test-pierwszy/story.json)"
+        required: true
+      upload:
+        description: "Wrzucić na YouTube?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: short
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Które historie?
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "stories=${{ inputs.story }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "stories=$(git diff --name-only HEAD~1 HEAD -- 'stories/**/story.json' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalacja
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Głosy Piper (cache)
+        uses: actions/cache@v4
+        with:
+          path: voices
+          key: piper-voices-v1
+
+      - name: Pobierz głosy
+        run: |
+          mkdir -p voices
+          for v in gosia darkman; do
+            f="voices/pl_PL-$v-medium.onnx"
+            [ -f "$f" ] || curl -sSfL -o "$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pl/pl_PL/$v/medium/pl_PL-$v-medium.onnx"
+            [ -f "$f.json" ] || curl -sSfL -o "$f.json" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pl/pl_PL/$v/medium/pl_PL-$v-medium.onnx.json"
+          done
+
+      - name: Render i upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FORCE_UPLOAD: ${{ inputs.upload }}
+        run: |
+          for s in ${{ steps.pick.outputs.stories }}; do
+            [ -f "$s" ] || continue
+            name=$(basename "$(dirname "$s")")
+            python -m kostka.render "$s" --out "out/$name"
+            want=$(python -c "import json,sys;print(json.load(open('$s')).get('upload',False))")
+            if [ "$want" = "True" ] || [ "$FORCE_UPLOAD" = "true" ]; then
+              python -m kostka.upload "$s" "out/$name/video.mp4"
+            fi
+          done
+
+      - name: Film do pobrania
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts
+          path: out/*/video.mp4
+          retention-days: 14
+
+      - name: Zapisz ID filmów
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add stories/*/uploaded.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Wrzucono Shorta na YouTube [skip ci]" && git push)

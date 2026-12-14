@@ -1,0 +1,146 @@
+{
+  "title": "Kuba i zaginiona skrzynia",
+  "description": "Krótka klockowa historyjka o Kubie, który szuka skarbu na łące.\n\nAnimacja i lektor wygenerowane z pomocą AI.",
+  "tags": [
+    "animacja",
+    "historyjka",
+    "klocki",
+    "bajka",
+    "shorts"
+  ],
+  "voice": "pl_PL-gosia-medium",
+  "made_for_kids": false,
+  "upload": false,
+  "characters": [
+    {
+      "id": "kuba",
+      "name": "Kuba",
+      "color": "#3b82f6",
+      "skin": "#f1c27d",
+      "legs": "#1e3a8a"
+    },
+    {
+      "id": "ola",
+      "name": "Ola",
+      "color": "#ef4444",
+      "skin": "#e0ac69",
+      "legs": "#374151",
+      "hat": "#facc15"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Kuba obudził się z jednym planem. Dziś znajdzie zaginioną skrzynię z łąki!",
+      "setting": "laka",
+      "props": [
+        "drzewo",
+        "dom",
+        "kamien"
+      ],
+      "cast": [
+        {
+          "id": "kuba",
+          "from": [
+            2,
+            6
+          ],
+          "to": [
+            4,
+            5
+          ]
+        }
+      ],
+      "speaker": "kuba"
+    },
+    {
+      "text": "Ola od razu powiedziała: skrzynia na pewno jest przy starej wieży!",
+      "setting": "wioska",
+      "props": [
+        "wieza",
+        "drzewo",
+        "dom"
+      ],
+      "cast": [
+        {
+          "id": "kuba",
+          "at": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "ola",
+          "from": [
+            7,
+            7
+          ],
+          "to": [
+            5,
+            4
+          ]
+        }
+      ],
+      "speaker": "ola"
+    },
+    {
+      "text": "Szukali do nocy. Kamień, krzak, kamień... i nagle coś błysnęło!",
+      "setting": "noc",
+      "props": [
+        "drzewo",
+        "kamien",
+        "ognisko"
+      ],
+      "cast": [
+        {
+          "id": "kuba",
+          "from": [
+            1,
+            3
+          ],
+          "to": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "ola",
+          "from": [
+            6,
+            7
+          ],
+          "to": [
+            5,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Skrzynia! A w środku... kartka: prawdziwy skarb to przyjaciel, który szuka z tobą. Co byś zrobił na miejscu Kuby?",
+      "setting": "laka",
+      "props": [
+        "skrzynia",
+        "drzewo",
+        "krysztal"
+      ],
+      "effect": "iskry",
+      "cast": [
+        {
+          "id": "kuba",
+          "at": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "ola",
+          "at": [
+            5,
+            6
+          ]
+        }
+      ],
+      "speaker": "kuba"
+    }
+  ]
+}
