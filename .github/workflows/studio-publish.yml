@@ -1,0 +1,79 @@
+name: Studio - publikacja
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder projektu w studio/projects (np. echo)"
+        required: true
+      run_id:
+        description: "ID uruchomienia „Studio - render i wrzutka”, z którego brać film"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: studio-publish-${{ inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Czy wolno publikować?
+        env:
+          PROJECT: ${{ inputs.project }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+          proj, run_id = os.environ["PROJECT"], os.environ["RUN_ID"].strip()
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", proj) or not re.fullmatch(r"\d+", run_id):
+              sys.exit(f"::error::Złe wejście: project={proj!r} run_id={run_id!r}")
+          d = Path("studio/projects") / proj
+          if (d / "uploaded.json").exists():
+              sys.exit(f"::error::Odmowa: film {proj} jest już wrzucony ({(d / 'uploaded.json').read_text().strip()})")
+          k = d / "preview" / "kontrola.json"
+          if not k.exists():
+              sys.exit(f"::error::Odmowa: brak {k} (render nie przeszedł kontroli albo jej nie było)")
+          rep = json.loads(k.read_text(encoding="utf-8"))
+          if rep.get("ok") is not True:
+              sys.exit(f"::error::Odmowa: kontrola filmu ma ok={rep.get('ok')}, błędy: {rep.get('errors')}")
+          if str(rep.get("run_id")) != run_id:
+              sys.exit(f"::error::Odmowa: kontrola dotyczy uruchomienia {rep.get('run_id')}, a podano {run_id}")
+          print(f"Kontrola OK dla {proj}, run {run_id}")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-${{ inputs.project }}
+          path: dl/
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Zgodność pliku z kontrolą
+        run: |
+          want=$(python3 -c "import json;print(json.load(open('studio/projects/${{ inputs.project }}/preview/kontrola.json')).get('video_sha256') or '')")
+          got=$(sha256sum dl/video.mp4 | cut -d' ' -f1)
+          echo "kontrola: $want"; echo "plik:     $got"
+          if [ -n "$want" ] && [ "$want" != "$got" ]; then echo "::error::Odmowa: plik różni się od sprawdzonego"; exit 1; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q google-api-python-client google-auth
+      - name: Upload na YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m kostka.upload studio/projects/${{ inputs.project }}/youtube.json dl/video.mp4
+      - name: Zapisz ID filmu
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add studio/projects/${{ inputs.project }}/uploaded.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Wrzucono film ${{ inputs.project }} [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1

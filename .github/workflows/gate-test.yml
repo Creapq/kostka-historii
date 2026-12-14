@@ -1,0 +1,23 @@
+name: Test kontroli (tymczasowy)
+on:
+  push:
+    branches: [kontrola]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-echo
+          path: dl/
+          run-id: 49317814330
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy pillow
+          python studio/scripts/gate.py studio/projects/echo dl/video.mp4 --run-id 49317814330 --out out
+          ls -la out
