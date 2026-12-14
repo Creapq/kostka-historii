@@ -63,7 +63,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -q google-api-python-client google-auth
-      - name: Upload na YouTube
+      - name: Upload na YouTube (niepubliczny, do podglądu)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
