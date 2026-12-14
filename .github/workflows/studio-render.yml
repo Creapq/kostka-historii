@@ -42,7 +42,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         r: ${{ fromJson(needs.plan.outputs.ranges) }}
     defaults:
@@ -61,9 +61,14 @@ jobs:
           npx remotion browser ensure
       - name: Render klatek ${{ matrix.r.a }}-${{ matrix.r.b }}
         run: |
-          npx remotion render src/index.ts Final out/part_$(printf %02d ${{ matrix.r.i }}).mp4 \
-            --props=projects/${{ inputs.project }}/final.json \
-            --frames=${{ matrix.r.a }}-${{ matrix.r.b }} --gl=angle --concurrency=1 --muted --crf=16
+          out=out/part_$(printf %02d ${{ matrix.r.i }}).mp4
+          for gl in swangle angle swiftshader; do
+            echo "== próba --gl=$gl"
+            if npx remotion render src/index.ts Final $out \
+                --props=projects/${{ inputs.project }}/final.json \
+                --frames=${{ matrix.r.a }}-${{ matrix.r.b }} --gl=$gl --concurrency=1 --muted --crf=16; then exit 0; fi
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.r.i }}
