@@ -45,12 +45,19 @@ ELEVEN_PREMADE = {
 }
 
 
+_eleven_voices_list = []
+
+
 def eleven_voices():
+    if _eleven_voices_list:
+        return _eleven_voices_list
     try:
-        return json.loads(_eleven_req("/voices"))["voices"]
+        vs = json.loads(_eleven_req("/voices"))["voices"]
     except Exception as e:
         print(f"[uwaga] nie mogę pobrać listy głosów ({e}), używam wbudowanej", file=sys.stderr)
-        return [{"voice_id": v, "name": n, "category": "premade"} for n, v in ELEVEN_PREMADE.items()]
+        vs = [{"voice_id": v, "name": n, "category": "premade"} for n, v in ELEVEN_PREMADE.items()]
+    _eleven_voices_list.extend(vs)
+    return vs
 
 
 def eleven_voice_id(name_or_id):
