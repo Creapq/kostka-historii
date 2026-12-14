@@ -174,18 +174,31 @@ def HOUSE(x=-3, z=-16, lit=True, snow=True):
     return it
 APPLE_Y = 9.0
 def TREE(x=TX, z=TZ, summer=False, apple=True, wob=None, fall=None):
-    leaf = "#3f8a3a" if summer else "#5a4030"
-    it = [dict(shape="cyl", pos=[x, 3.5, z], size=[0.7, 7, 0.9], color="#5a3e28"),
-          dict(shape="box", pos=[x - 1.6, 7.6, z], size=[3.6, 0.6, 0.6], color="#5a3e28", rotZ=28), dict(shape="box", pos=[x + 1.7, 7.9, z], size=[3.8, 0.6, 0.6], color="#5a3e28", rotZ=-32),
-          dict(shape="box", pos=[x, 8.6, z - 0.4], size=[0.6, 3.4, 0.6], color="#5a3e28")]
-    if summer: it += [dict(shape="box", pos=[x, 10.6, z], size=[8, 4.4, 6], color=leaf), dict(shape="box", pos=[x + 1, 12.6, z - 0.5], size=[5, 2.4, 4], color="#4a9a40"), dict(shape="box", pos=[x - 2.5, 9.6, z + 1.5], size=[3.5, 2.4, 3], color="#367a30")]
-    else: it += [dict(shape="box", pos=[x - 2.6, 8.55, z], size=[1.6, 0.25, 0.8], color="#f2f6ff"), dict(shape="box", pos=[x + 2.9, 9.05, z], size=[1.6, 0.25, 0.8], color="#f2f6ff")]
+    """jabłoń: pień zwężający się ku górze, korzenie, konary z gałązkami; zimą gołe gałęzie z czapami śniegu"""
+    BARK, BARK2, SNOWC = "#5a3e28", "#4a321f", "#f2f6ff"
+    it = [dict(shape="box", pos=[x, 1.4, z], size=[1.5, 2.8, 1.5], color=BARK2), dict(shape="box", pos=[x + 0.05, 4.0, z], size=[1.2, 2.6, 1.2], color=BARK),
+          dict(shape="box", pos=[x + 0.15, 6.2, z], size=[0.95, 2.0, 0.95], color=BARK2)]
+    it += [dict(shape="box", pos=[x + dx, 0.35, z + dz], size=[w, 0.7, d], color=BARK2, rotY=ry) for dx, dz, w, d, ry in ((1.1, 0.2, 1.4, 0.6, 15), (-1.0, -0.3, 1.3, 0.6, -20), (0.1, 1.0, 0.6, 1.3, 10), (-0.2, -1.0, 0.6, 1.2, 0))]
+    def limb(x0, y0, z0, L, ang, th=0.5, rotY=0, c=BARK):   # konar wychodzący z punktu pod kątem ang (stopnie od pionu, + = w prawo)
+        r = math.radians(ang); cx, cy = x0 + math.sin(r) * L / 2, y0 + math.cos(r) * L / 2
+        out = [dict(shape="box", pos=[cx, cy, z0], size=[th, L, th], color=c, rotZ=-ang, rotY=rotY)]
+        if not summer: out.append(dict(shape="box", pos=[cx, cy + th * 0.55 / max(0.3, math.sin(abs(r)) + 0.3), z0], size=[th * 1.15, L * 0.8, th * 0.6], color=SNOWC, rotZ=-ang, rotY=rotY) if abs(ang) > 35 else dict(shape="box", pos=[x0 + math.sin(r) * L, y0 + math.cos(r) * L + th * 0.4, z0], size=[th * 1.4, 0.25, th * 1.4], color=SNOWC))
+        return out, (x0 + math.sin(r) * L, y0 + math.cos(r) * L)
+    tips = []
+    for x0, y0, L, ang, th in ((x + 0.3, 6.6, 4.4, 52, 0.55), (x - 0.2, 6.2, 4.0, -55, 0.55), (x + 0.15, 7.0, 3.6, 8, 0.6), (x + 0.4, 5.2, 3.0, 70, 0.45), (x - 0.4, 5.6, 2.8, -72, 0.45)):
+        o, tip = limb(x0, y0, z, L, ang, th); it += o; tips.append((tip, ang, th))
+    for (tx, ty), ang, th in tips:              # gałązki na końcach konarów (w rozwidlenie)
+        for d in (-30, 28):
+            o, _ = limb(tx, ty, z + (0.3 if d > 0 else -0.3), 1.8, ang + d, th * 0.55, c=BARK2); it += o
+    if summer: it += [dict(shape="box", pos=[x, 10.6, z], size=[8, 4.4, 6], color="#3f8a3a"), dict(shape="box", pos=[x + 1, 12.6, z - 0.5], size=[5, 2.4, 4], color="#4a9a40"), dict(shape="box", pos=[x - 2.5, 9.6, z + 1.5], size=[3.5, 2.4, 3], color="#367a30"),
+                      dict(shape="box", pos=[x + 3.2, 9.4, z], size=[3, 2.2, 3.4], color="#3f8a3a")]
+    else: it += [dict(shape="box", pos=[x, 0.25, z], size=[4.5, 0.5, 4], color="#e8eef8")]
     if summer: it += [dict(shape="box", pos=[x + dx, y, z + 3.05], size=[0.5, 0.5, 0.5], color="#d82a2a") for dx, y in ((-2, 10), (1.5, 11.5), (2.8, 9.4), (-0.5, 12.4))]
     if apple:
         ax = x + 2.6; stem = dict(shape="box", pos=[ax, APPLE_Y + 0.55, z], size=[0.12, 1.2, 0.12], color="#4a3020", pivot=[ax, APPLE_Y + 1.15, z])
         ap = dict(shape="box", pos=[ax, APPLE_Y - 0.3, z], size=[0.75, 0.75, 0.75], color="#d82a2a", pivot=[ax, APPLE_Y + 1.15, z])
         if wob: stem["wobble"] = ap["wobble"] = {"axis": "z", "amp": wob, "period": 34}
-        if fall is not None: ap.update(pivot=None, to=[ax, 6.3, z + 0.3], f0=fall, f1=fall + 9); ap.pop("pivot")
+        if fall is not None: ap.update(to=[ax, 6.3, z + 0.3], f0=fall, f1=fall + 9); ap.pop("pivot")
         it += [stem, ap]
     return it
 def FENCE(z=1.5, x0=-14, x1=16):
@@ -194,8 +207,8 @@ def FENCE(z=1.5, x0=-14, x1=16):
     it += [dict(shape="box", pos=[(x0 + x1) / 2, 3.05, z], size=[x1 - x0, 0.18, 0.4], color="#f2f6ff")]
     return it
 def DRIFTS(): return [dict(shape="box", pos=[x, 0.3, z], size=[w, 0.6, d], color="#e8eef8") for x, z, w, d in ((-12, -4, 6, 4), (14, -10, 7, 5), (4, 4, 5, 3), (-6, 6, 4, 3), (18, 2, 6, 4))]
-CANDLE = lambda x, y, z, out=None: [dict(shape="cyl", pos=[x, y + 0.4, z], size=[0.16, 0.8], color="#f4ecd8"),
-                                    dict(shape="box", pos=[x, y + 0.95, z], size=[0.14, 0.3, 0.14], color="#ffc860", glow=2.0, **({"to": [x, y + 0.5, z], "f0": out, "f1": out + 4} if out is not None else {}))]
+CANDLE = lambda x, y, z, out=None: [dict(shape="cyl", pos=[x, y + 0.06, z], size=[0.38, 0.12], color="#b08a3a"), dict(shape="cyl", pos=[x, y + 0.18, z], size=[0.14, 0.2], color="#b08a3a"), dict(shape="cyl", pos=[x, y + 0.68, z], size=[0.16, 0.8], color="#f4ecd8"),
+                                    dict(shape="box", pos=[x, y + 1.23, z], size=[0.14, 0.3, 0.14], color="#ffc860", glow=2.0, **({"to": [x, y + 0.78, z], "f0": out, "f1": out + 4} if out is not None else {}))]
 def FIREPLACE(x=4, z=-8.4):
     return [dict(shape="box", pos=[x, 2.4, z], size=[6, 4.8, 1.6], color="#6a6460"), dict(shape="box", pos=[x, 1.6, z + 0.5], size=[3.6, 2.6, 0.9], color="#1a1210"),
             dict(shape="box", pos=[x, 0.8, z + 0.6], size=[2.6, 0.9, 0.7], color="#ff8a30", glow=1.6), dict(shape="box", pos=[x, 4.9, z + 0.3], size=[6.6, 0.4, 2.0], color="#4a3220"),
@@ -206,7 +219,16 @@ def CHAIR(x=-2, z=-7, hat=True):
          [dict(shape="box", pos=[x + dx, 0.8, z + dz], size=[0.3, 1.6, 0.3], color="#5a3e28") for dx in (-0.9, 0.9) for dz in (-0.9, 0.9)]
     if hat: it += [dict(shape="cyl", pos=[x, 1.85, z + 0.2], size=[1.0, 0.15], color="#2a2420"), dict(shape="cyl", pos=[x, 2.3, z + 0.2], size=[0.6, 0.8, 0.65], color="#2a2420")]
     return it
-def TABLE(x=5, z=-2): return [dict(shape="box", pos=[x, 2.6, z], size=[5, 0.3, 3], color="#8a6038")] + [dict(shape="box", pos=[x + dx, 1.25, z + dz], size=[0.35, 2.5, 0.35], color="#6a4a30") for dx in (-2.2, 2.2) for dz in (-1.2, 1.2)]
+def TABLE(x=5, z=-2, cloth=True):
+    W_, D_, H_ = 5.4, 3.2, 2.6
+    it = [dict(shape="box", pos=[x, H_ - 0.2, z], size=[W_, 0.4, D_], color="#7a5432"), dict(shape="box", pos=[x, H_ - 0.55, z], size=[W_ - 0.6, 0.35, D_ - 0.6], color="#5e3f24")]
+    it += [dict(shape="box", pos=[x + dx, (H_ - 0.4) / 2, z + dz], size=[0.45, H_ - 0.4, 0.45], color="#5e3f24") for dx in (-W_ / 2 + 0.45, W_ / 2 - 0.45) for dz in (-D_ / 2 + 0.45, D_ / 2 - 0.45)]
+    it += [dict(shape="box", pos=[x, 0.55, z], size=[W_ - 1.0, 0.25, 0.3], color="#5e3f24")]
+    if cloth: it += [dict(shape="box", pos=[x, H_ + 0.03, z], size=[W_ * 0.55, 0.06, D_ + 0.3], color="#efe6d2"), dict(shape="box", pos=[x, H_ - 0.35, z + D_ / 2 + 0.16], size=[W_ * 0.55, 0.75, 0.05], color="#efe6d2"),
+                     dict(shape="box", pos=[x, H_ - 0.35, z - D_ / 2 - 0.16], size=[W_ * 0.55, 0.75, 0.05], color="#efe6d2")]
+    it += [dict(shape="cyl", pos=[x - 1.6, H_ + 0.1, z + 0.6], size=[0.7, 0.12], color="#c8c0b0"), dict(shape="box", pos=[x - 1.6, H_ + 0.35, z + 0.6], size=[0.9, 0.4, 0.6], color="#b8803a"),
+           dict(shape="cyl", pos=[x + 1.9, H_ + 0.35, z + 0.7], size=[0.3, 0.6, 0.26], color="#8a6a50")]
+    return it
 def JUG(x, y, z): return [dict(shape="cyl", pos=[x, y + 1.1, z], size=[0.75, 2.2, 0.9], color="#c8a070"), dict(shape="cyl", pos=[x, y + 2.3, z], size=[0.55, 0.3, 0.7], color="#b08a5a"), dict(shape="box", pos=[x + 0.95, y + 1.3, z], size=[0.25, 1.3, 0.3], color="#b08a5a")]
 def BUCKET(x, y, z, to=None, f1=None):
     mv = (lambda dy: {"to": [to[0], to[1] + dy, to[2]], "f0": 0, "f1": f1}) if to else (lambda dy: {})
@@ -218,8 +240,8 @@ SIGN = lambda: [dict(shape="cyl", pos=[TX - 4.2, 1.6, TZ + 2.2], size=[0.18, 3.2
 
 DRESS = {"zima": HOUSE() + DRIFTS() + FENCE(), "burza": HOUSE() + DRIFTS() + FENCE(), "swit": HOUSE() + DRIFTS() + FENCE(),
          "lato": HOUSE(lit=False, snow=False) + FENCE(z=1.5) [:3],
-         "izba": FIREPLACE() + BED() + TABLE() + CANDLE(4, 2.75, -1.6) + CANDLE(5.6, 2.75, -2.4) + CANDLE(2.2, 5.1, -8),
-         "izbaS": FIREPLACE() + BED() + TABLE() + CANDLE(4, 2.75, -1.6) + CRADLE(-1.5, 2)}
+         "izba": FIREPLACE() + BED() + TABLE() + CANDLE(4, 2.66, -1.6) + CANDLE(5.6, 2.66, -2.4) + CANDLE(2.2, 5.1, -8),
+         "izbaS": FIREPLACE() + BED() + TABLE() + CANDLE(4, 2.66, -1.6) + CRADLE(-1.5, 2)}
 DRESS["lato"] = HOUSE(lit=False, snow=False)
 SNOW = lambda n=900, c=(0, 12, -4), **kw: {"type": "snow", "count": n, "centre": list(c), "box": [60, 26, 46], **kw}
 FIRE = lambda x, z: {"type": "flame", "pos": [x, 0.4, z + 0.6], "size": 1.4, "light": 6}
@@ -251,7 +273,7 @@ S("sad", at(37), "zima", [A(M, -4, -9, 20, "worried", talk=False)], cam([2, 5, -
 S("jablon", at(W_(4, 7)), "zima", [], cam([TX, 8, TZ], [TX - 5, 6, TZ + 14], push=0.25), vfx=[SNOW(700), props(*TREE(wob=3))])
 
 # ================================================================ 5-8 noc porodu
-S("swiece", at(48), "izba", [], cam([4.8, 3.2, -2], [6.5, 4.2, 3.5], push=0.08), vfx=[HFIRE, props(*CANDLE(4.2, 2.75, -2.6, out=fn(48, W_(5, 5))), *CANDLE(5.4, 2.75, -1.6, out=fn(48, W_(5, 7)) + 3))], dress=False, lookOverrides={"lights": {**HEARTH["lights"], "key": {**HEARTH["lights"]["key"], "intensity": 1.6}}})
+S("swiece", at(48), "izba", [], cam([4.8, 3.2, -2], [6.5, 4.2, 3.5], push=0.08), vfx=[HFIRE, props(*TABLE(5, -2), *CANDLE(4.2, 2.66, -2.6, out=fn(48, W_(5, 5))), *CANDLE(5.4, 2.66, -1.6, out=fn(48, W_(5, 7)) + 3))], dress=False, lookOverrides={"lights": {**HEARTH["lights"], "key": {**HEARTH["lights"]["key"], "intensity": 1.6}}})
 S("wiatr", at(W_(5, 4)), "burza", [], cam([-3, 4, -11.5], [3, 5, 2], push=0.25, shake=RUMBLE(0, 40)), vfx=[SNOW(2400, speed=0.35, wind=1.2, size=0.16), props(*TREE(wob=4))])
 S("wczesnie", at(57), "izba", [A(M, 0, -4, 0, "hollowShock", talk=False, clips=[("armsUp", W_(6, 3))])], close(0, -4, push=0.1), vfx=[HFIRE])
 S("duzo", at(W_(6, 8)), "izba", [A(M, 0, -4, 0, "scream", talk=False, clips=[HELD("armsUp")]), A(AK, -3.2, -3.0, 30, "hollowShock", talk=False)], med(-1, -4, dist=13, push=0.25, whip=-5, shake=IMPACT(0)), vfx=[HFIRE])
@@ -264,7 +286,7 @@ hx, hz = held(-1, -3, 10)
 S("urodzil", at(76), "izba", [A(AK, -1, -3, 10, "worried", talk=False, clips=HOLD()), BABY(hx, hz, 100)], close(-0.6, -2.6, push=0.08, ty=4.2), vfx=[HFIRE])
 S("cisza", at(W_(8, 4)), "izba", [A(AK, -1, -3, 10, "blank", talk=False, clips=HOLD()), BABY(hx, hz, 100), A(M, -7.5, -2.6, 0, "worried", talk=False, lift=3.0, pitch=90), A(S1, 3.5, -2, -40, "blank", talk=False), A(S2, 5.5, -4.5, -50, "blank", talk=False)],
   cam([-1, 4, -4], [3, 6.5, 13], push=0.2), vfx=[HFIRE])
-S("dzbanek", at(85), "izba", [BABY(5.0, -1.6, 90, "blank", lift=3.05)], cam([4.6, 3.4, -1.8], [7.5, 5.6, 4.5], push=0.06), vfx=[HFIRE, props(*JUG(6.0, 2.75, -2.4))], dress=False, setParams={**ROOM}, lookOverrides=HEARTH)
+S("dzbanek", at(85), "izba", [BABY(5.0, -1.6, 90, "blank", lift=3.05)], cam([4.6, 3.4, -1.8], [7.5, 5.6, 4.5], push=0.06), vfx=[HFIRE, props(*TABLE(5, -2, cloth=False), *JUG(6.0, 2.66, -2.4))], dress=False, setParams={**ROOM}, lookOverrides=HEARTH)
 S("glowka", at(94), "izba", [BABY(-0.55, -1.5, 90, "blank", lift=2.15)], cam([-1.5, 2.3, -1.5], [0.8, 4.6, 3.0], push=0.05), vfx=[HFIRE, props(*CRADLE(-1.5, -1.5))])
 S("szyje", at(W_(10, 5)), "izba", [A(AK, 0.8, -1.5, -60, "dotSmile", talk=False, clips=[("reachForward", W_(10, 6))]), BABY(-0.55, -1.5, 90, "dotSmile", lift=2.15)],
   cam([-0.4, 3.0, -1.5], [1.5, 5.0, 6.5], push=0.15), vfx=[HFIRE, props(*CRADLE(-1.5, -1.5), dict(shape="box", pos=[-2.15, 2.05, -1.5], size=[0.7, 0.35, 1.0], color="#e8dcc0"))])
