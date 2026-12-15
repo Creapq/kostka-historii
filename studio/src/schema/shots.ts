@@ -30,7 +30,7 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "umbrella", "notebook", "blocks"]).optional(),
+  prop: z.enum(["spear", "umbrella", "notebook", "blocks", "cookie"]).optional(),
   /** size of the whole figure (1 = normal; a baby is about 0.35) */
   scale: z.number().positive().optional(),
   /** height of the feet above the ground (studs), e.g. a baby held in arms or lying in a cradle */
