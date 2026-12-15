@@ -30,12 +30,33 @@ jobs:
         working-directory: studio
         run: |
           [[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ && "$VOICE" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu lub głosu"; exit 1; }
-          python scripts/eleven_narration.py "projects/$PROJECT" "$VOICE"
+          P="projects/$PROJECT"; ASKED="$VOICE"
+          # Głos na stałe dla projektu (ustawiony przez jednorazowy głos przy pierwszym nagraniu): ponowne nagrania tym samym głosem.
+          if [[ -f "$P/glos.txt" ]]; then
+            VOICE=$(tr -dc 'A-Za-z0-9_-' < "$P/glos.txt")
+          # Jednorazowy głos (studio/nastepny_glos.txt) dla NASTĘPNEGO NOWEGO filmu: tylko gdy projekt nie ma jeszcze lektora.
+          elif [[ -f nastepny_glos.txt && ! -f "$P/audio/narration.wav" ]]; then
+            VOICE=$(head -n1 nastepny_glos.txt | tr -dc 'A-Za-z0-9_-')
+            echo "$VOICE" > "$P/glos.txt"
+            git rm -q nastepny_glos.txt
+            echo "::notice::Jednorazowy głos $VOICE zamiast $ASKED (plik nastepny_glos.txt zużyty)"
+          fi
+          [[ -n "$VOICE" ]] || { echo "::error::Pusty głos"; exit 1; }
+          python scripts/eleven_narration.py "$P" "$VOICE"
+          { echo "VOICE_USED=$VOICE"; echo "VOICE_ASKED=$ASKED"; } >> "$GITHUB_ENV"
       - name: Zapisz w repo
         run: |
           git config user.name "kostka-bot"
           git config user.email "kostka-bot@users.noreply.github.com"
-          git add -f studio/projects/${{ inputs.project }}/audio/narration.wav studio/projects/${{ inputs.project }}/words.json
+          P=studio/projects/${{ inputs.project }}
+          git add -f $P/audio/narration.wav $P/words.json
+          [[ -f $P/glos.txt ]] && git add $P/glos.txt
           git diff --cached --quiet && exit 0
-          git commit -m "Lektor ${{ inputs.voice }}: ${{ inputs.project }} [skip ci]"
+          if [[ "$VOICE_USED" != "$VOICE_ASKED" ]]; then
+            # Kolejka Liam/Brian idzie dalej tak, jakby nagrał zamówiony głos.
+            MSG="Lektor $VOICE_ASKED (jednorazowo głos $VOICE_USED): ${{ inputs.project }} [skip ci]"
+          else
+            MSG="Lektor $VOICE_USED: ${{ inputs.project }} [skip ci]"
+          fi
+          git commit -m "$MSG"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
