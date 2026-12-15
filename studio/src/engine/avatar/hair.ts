@@ -1,7 +1,7 @@
 // Hair and hats: separate faceted low-poly meshes sitting on the head (head: radius 0.6, height 1.2, origin at the chin).
 import * as THREE from "three";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "braid" | "capVisor" | "beanieHigh";
 
 const cap = (r: number, h: number, seg = 9) => {
   // faceted dome covering the top of the head
@@ -71,6 +71,23 @@ export const buildHair = (style: HairStyle, color: string) => {
       mat.flatShading = false;
       add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
       add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
+      break;
+    case "braid": // a cap of hair and a thick plait that hangs over the shoulder (front) and down the back
+      add(grp, cap(R + 0.03, 0.46), mat, [0, 0.95, 0]);
+      add(grp, box, mat, [0, 0.62, -0.38], [0.05, 0, 0], [1.3, 0.8, 0.5]);
+      for (let k = 0; k < 6; k++) add(grp, new THREE.IcosahedronGeometry(0.27, 0), mat, [0.72 + (k % 2 ? 0.05 : -0.05), 0.15 - k * 0.3, 0.66], [0, 0, 0], [1, 1.2, 1]);
+      add(grp, new THREE.BoxGeometry(0.4, 0.14, 0.4), new THREE.MeshStandardMaterial({ color: "#d94a4a", roughness: 0.8 }), [0.72, 0.15 - 6 * 0.3 + 0.1, 0.66]);
+      break;
+    case "capVisor": // a ball cap worn forward: dome starts above the eyes, the visor sticks out above the brows
+      mat.flatShading = false;
+      add(grp, cap(R + 0.04, 0.5, 20), mat, [0, 0.98, 0]);
+      add(grp, new THREE.BoxGeometry(1.0, 0.07, 0.62), mat, [0, 1.0, 0.78], [0.08, 0, 0]);
+      break;
+    case "beanieHigh": // a knit hat that stays above the eyes
+      mat.flatShading = false;
+      add(grp, cap(R + 0.03, 0.55, 20), mat, [0, 0.98, 0]);
+      add(grp, new THREE.CylinderGeometry(R + 0.05, R + 0.05, 0.14, 20), mat, [0, 1.02, 0]);
+      add(grp, new THREE.IcosahedronGeometry(0.17, 0), mat, [0, 1.58, 0]);
       break;
     case "beanie": // H11
       mat.flatShading = false;

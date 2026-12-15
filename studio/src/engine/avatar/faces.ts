@@ -6,10 +6,10 @@ export type Brows = "none" | "angry" | "worried" | "oneArch";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy";
 export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
-export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number] };
+export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number]; gear?: string };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
 const BLINKABLE: Eyes[] = ["open", "halfLid", "hollow", "dots"];
-export const faceKey = (name: string, o?: FaceOpts) => name + (o?.mouth ?? "") + (o?.blink ? "b" : "") + (o?.look ? o.look.join(",") : "");
+export const faceKey = (name: string, o?: FaceOpts) => name + (o?.mouth ?? "") + (o?.blink ? "b" : "") + (o?.look ? o.look.join(",") : "") + (o?.gear ?? "");
 
 export const EXPRESSIONS: Record<string, FaceSpec> = {
   neutralTalk: { eyes: "open", mouth: "smallD" }, // E01
@@ -145,5 +145,21 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   if (spec.cheeks) {
     g.beginPath(); g.arc(P(0.3), P(0.8), P(0.035), Math.PI * 0.6, Math.PI * 1.4); g.stroke();
     g.beginPath(); g.arc(P(0.7), P(0.8), P(0.035), -Math.PI * 0.4, Math.PI * 0.4); g.stroke();
+  }
+  // face gear: "m#rrggbb" moustache, "g#rrggbb" glasses (separated by "|")
+  for (const part of (opts.gear ?? "").split("|").filter(Boolean)) {
+    const col = part.slice(1);
+    if (part[0] === "m") {
+      g.fillStyle = col; g.beginPath(); g.moveTo(P(0.5), P(0.7));
+      g.quadraticCurveTo(P(0.4), P(0.66), P(0.27), P(0.72)); g.quadraticCurveTo(P(0.2), P(0.78), P(0.25), P(0.79));
+      g.quadraticCurveTo(P(0.36), P(0.77), P(0.5), P(0.76)); g.quadraticCurveTo(P(0.64), P(0.77), P(0.75), P(0.79));
+      g.quadraticCurveTo(P(0.8), P(0.78), P(0.73), P(0.72)); g.quadraticCurveTo(P(0.6), P(0.66), P(0.5), P(0.7)); g.closePath(); g.fill();
+    }
+    if (part[0] === "g") {
+      g.strokeStyle = col; g.lineWidth = 0.028 * S;
+      for (const cx of [0.33, 0.67]) { g.beginPath(); g.arc(P(cx), P(0.44), P(0.17), 0, Math.PI * 2); g.stroke(); }
+      line([[0.5 - 0.0, 0.43], [0.5, 0.43]]); g.beginPath(); g.moveTo(P(0.455), P(0.42)); g.lineTo(P(0.545), P(0.42)); g.stroke();
+      g.fillStyle = "rgba(190,220,255,0.18)"; for (const cx of [0.33, 0.67]) { g.beginPath(); g.arc(P(cx), P(0.44), P(0.16), 0, Math.PI * 2); g.fill(); }
+    }
   }
 };

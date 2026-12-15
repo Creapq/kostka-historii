@@ -30,7 +30,7 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear"]).optional(),
+  prop: z.enum(["spear", "umbrella", "notebook", "blocks"]).optional(),
   /** size of the whole figure (1 = normal; a baby is about 0.35) */
   scale: z.number().positive().optional(),
   /** height of the feet above the ground (studs), e.g. a baby held in arms or lying in a cradle */
@@ -54,7 +54,7 @@ export const shotSpec = z.object({
   vfx: z.array(z.object({ type: z.string() }).passthrough()).optional(),
   crowds: z.array(z.object({
     palette: z.enum(["fire", "water"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
-    facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),
+    facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), thoughts: z.number().min(0).max(1).optional(), seed: z.number().optional(),
     mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */

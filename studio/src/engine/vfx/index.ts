@@ -7,6 +7,7 @@ import { Registry } from "../core/registry";
 import { hash01, rng } from "../core/rng";
 import { softDiscTexture } from "../tex/textures";
 import { registerSkala } from "./skala";
+import { registerThought } from "./thought";
 
 export type Vfx = { object: THREE.Object3D; update: (f: number, camera: THREE.PerspectiveCamera) => void };
 export type VfxBuilder = (params: Record<string, any>, seed: number) => Vfx;
@@ -554,3 +555,4 @@ export const buildCat = (p: Record<string, any>) => {
 vfx.add("cat", (p) => buildCat(p));
 
 registerSkala(vfx);
+registerThought(vfx);

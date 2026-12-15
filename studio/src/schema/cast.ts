@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat", "braid", "capVisor", "beanieHigh"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -10,10 +10,18 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("stripes"), color: hex, color2: hex, bands: z.number().int().min(2).max(12).optional() }).strict(),
   z.object({ kind: z.literal("plaid"), color: hex, color2: hex }).strict(),
   z.object({ kind: z.literal("coat"), color: hex, trim: hex }).strict(),
+  z.object({ kind: z.literal("sash"), color: hex, sash: hex, trim: hex.optional() }).strict(), // a coat with a diagonal sash from shoulder to hip
+  z.object({ kind: z.literal("apron"), color: hex, apron: hex }).strict(), // a shirt under a full-front apron with straps
 ]);
 
 export const characterDef = z.object({
   skin: hex,
+  /** drawn on the face: moustache and/or glasses (colour) */
+  gear: z.object({ moustache: hex.optional(), glasses: hex.optional() }).strict().optional(),
+  /** body width multiplier (1 = normal, 1.3 = round) */
+  width: z.number().min(0.8).max(1.6).optional(),
+  /** height of the whole figure (1 = adult; a child is about 0.55) */
+  scale: z.number().min(0.3).max(1.3).optional(),
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
   outfit: z.object({
     torso,

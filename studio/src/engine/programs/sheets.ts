@@ -7,6 +7,7 @@ import defaultCast from "../../../data/cast.json";
 import { castFile } from "../../schema/cast";
 import { clips, evalClip } from "../anim/clips";
 import { Avatar } from "../avatar/build";
+import { attachHeld } from "../avatar/held";
 import { EXPRESSIONS } from "../avatar/faces";
 import { buildCat } from "../vfx";
 import { dayRig, programs, type Engine } from "../Engine";
@@ -39,7 +40,8 @@ programs.add("sheet.cast", (e, props) => {
   grid(e, ids.length + (withCat ? 1 : 0), 5, 4.4, 6.5, (i, x, z) => {
     if (i < ids.length) {
       const a = new Avatar(cast[ids[i]], "neutralTalk");
-      a.root.position.set(x, 0, z);
+      a.root.position.set(x, 0, z); a.root.scale.setScalar(cast[ids[i]].scale ?? 1);
+      const hold = (props.hold ?? {}) as Record<string, string>; if (hold[ids[i]]) attachHeld(a, hold[ids[i]] as "umbrella" | "notebook" | "blocks");
       e.scene.add(a.root);
       avatars.push(a);
       if (names) { const l = labelSprite(names[ids[i]] ?? ids[i]); l.position.set(x, -0.9, z + 2); e.scene.add(l); }

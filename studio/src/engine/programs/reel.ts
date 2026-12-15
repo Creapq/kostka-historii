@@ -6,6 +6,7 @@ import { castFile } from "../../schema/cast";
 import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { Avatar } from "../avatar/build";
+import { attachHeld } from "../avatar/held";
 import { EXPRESSIONS } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
@@ -39,7 +40,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
     const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
     av.root.rotation.order = "YXZ";
-    av.root.scale.setScalar(a.scale ?? 1);
+    av.root.scale.setScalar(a.scale ?? def.scale ?? 1);
     av.root.position.set(a.pos[0], a.lift ?? 0, a.pos[1]);
     av.root.rotation.set(-THREE.MathUtils.degToRad(a.pitch ?? 0), THREE.MathUtils.degToRad(a.yaw ?? 0), 0);
     scene.add(av.root);
@@ -58,7 +59,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    const blob = contactShadow(3.4 * (a.scale ?? 1), a.lift ? 0 : a.contactShadow ?? 0.7);
+    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks") attachHeld(av, a.prop, a.propColor);
+    const blob = contactShadow(3.4 * (a.scale ?? def.scale ?? 1), a.lift ? 0 : a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
     // where the actor is at local frame f, and how far they have travelled by then

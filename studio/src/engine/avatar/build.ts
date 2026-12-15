@@ -35,16 +35,19 @@ export class Avatar {
   private hip: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private headMat: THREE.MeshStandardMaterial;
   private expression = "";
+  private gear = "";
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
+    const W = def.width ?? 1;
+    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : ""].filter(Boolean).join("|");
     this.root.add(this.lean);
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
 
     // torso material order: +x, -x, +y, -y, +z (front), -z
     const side = mat({ map: torsoSide(outfit.torso) }), top = mat({ color: outfit.torso.color });
     const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }), side]));
-    torso.position.y = 3;
+    torso.position.y = 3; torso.scale.x = W;
     this.lean.add(torso);
 
     const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = mat({ color: skin });
@@ -52,7 +55,7 @@ export class Avatar {
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
-      this.shoulder[s].position.set(sx * 1, 4, 0);
+      this.shoulder[s].position.set(sx * W, 4, 0);
       this.shoulder[s].rotation.order = "ZXY";
       const arm = shadow(new THREE.Mesh(LIMB, [armM, armM, armTop, hand, armM, armM]));
       arm.position.set(sx * 0.5, -1, 0);
@@ -79,7 +82,8 @@ export class Avatar {
   }
 
   /** swap the whole face decal (instant, as in the reference) */
-  setExpression(name: string, opts?: FaceOpts) {
+  setExpression(name: string, opts0?: FaceOpts) {
+    const opts = this.gear ? { ...opts0, gear: this.gear } : opts0;
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;

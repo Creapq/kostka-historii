@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
+import { ICON_NAMES, iconTexture } from "./icons";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
@@ -32,6 +34,8 @@ export type CrowdSpec = {
   /** fraction that cheer (arms-up loop), and fraction carrying spears */
   cheer?: number;
   spears?: number;
+  /** fraction of the members with a small thought cloud (with a picture) over their head */
+  thoughts?: number;
   seed?: number;
   /** which faces the members wear (default calm; cheer > 0.4 defaults to cheer) */
   mood?: string;
@@ -67,7 +71,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     return {
       x: x0 + r() * W, z: z0 + r() * D, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
       cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, i,
-      skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0,
+      skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, px: 0, pz: 0, pb: 0,
     };
   });
   const c = new THREE.Color();
@@ -102,6 +106,18 @@ export const buildCrowd = (spec: CrowdSpec) => {
     for (const im of [poles, flags, tips]) { im.castShadow = true; im.frustumCulled = false; g.add(im); }
   }
 
+  // thought clouds: one merged puff geometry (instanced) plus a picture plane per icon, following each thinker's head
+  const thinkers = who.filter((w) => hash01(w.i * 3 + 1, seed + 9) < (spec.thoughts ?? 0));
+  let puffs: THREE.InstancedMesh | null = null; const pics = new Map<string, { im: THREE.InstancedMesh; members: typeof who }>();
+  if (thinkers.length) {
+    const part = (rad: number, x: number, y: number, sx = 1, sy = 1) => { const q = new THREE.IcosahedronGeometry(rad, 1); q.scale(sx, sy, 0.8); q.translate(x, y, 0); return q; };
+    const geo = mergeGeometries([part(0.95, 0, 0, 1.25, 0.9), part(0.7, -1.05, -0.1), part(0.72, 1.05, -0.05), part(0.62, 0.45, 0.5), part(0.6, -0.45, 0.45), part(0.2, -0.5, -1.15), part(0.11, -0.9, -1.6)])!;
+    puffs = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, emissive: "#ffffff", emissiveIntensity: 0.3 }), thinkers.length);
+    puffs.frustumCulled = false; puffs.castShadow = false; g.add(puffs);
+    thinkers.forEach((w, k) => { const name = ICON_NAMES[Math.floor(hash01(w.i * 7 + 2, seed + 4) * ICON_NAMES.length)]; if (!pics.has(name)) { const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.7, 1.7), new THREE.MeshBasicMaterial({ map: iconTexture(name), transparent: true, depthWrite: false, toneMapped: false }), thinkers.length); im.frustumCulled = false; im.count = 0; im.renderOrder = 3; g.add(im); pics.set(name, { im, members: [] }); } pics.get(name)!.members.push(w); void k; });
+    for (const e of pics.values()) e.im.count = e.members.length;
+  }
+  const thoughtY = 8.6;
   const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
   const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
     local.makeTranslation(x, y, z);
@@ -134,6 +150,13 @@ export const buildCrowd = (spec: CrowdSpec) => {
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
       put(grp.im, w.slot, 0, 3.96, 0);
+      w.px = x; w.pz = z; w.pb = bob;
+    }
+    if (puffs) {
+      const M = new THREE.Matrix4(), S = new THREE.Matrix4();
+      thinkers.forEach((w, k) => { const b = Math.sin(f * 0.06 + w.phase) * 0.12; S.makeScale(0.85, 0.85, 0.85); M.makeTranslation(w.px ?? w.x, thoughtY + b + (w.pb ?? 0), (w.pz ?? w.z)).multiply(S); puffs!.setMatrixAt(k, M); });
+      puffs.instanceMatrix.needsUpdate = true;
+      for (const e of pics.values()) { e.members.forEach((w, k) => { const b = Math.sin(f * 0.06 + w.phase) * 0.12; M.makeTranslation(w.px ?? w.x, thoughtY + 0.35 + b + (w.pb ?? 0), (w.pz ?? w.z) + 0.85); e.im.setMatrixAt(k, M); }); e.im.instanceMatrix.needsUpdate = true; }
     }
     for (const im of [legL, legR, torso, armL, armR, hair]) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);

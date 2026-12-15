@@ -7,7 +7,9 @@ export type TorsoPrint =
   | { kind: "varsity"; color: string; strip: string; trim?: string } // open jacket over a tee: strip = tee colour
   | { kind: "stripes"; color: string; color2: string; bands?: number }
   | { kind: "plaid"; color: string; color2: string }
-  | { kind: "coat"; color: string; trim: string }; // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "coat"; color: string; trim: string }
+  | { kind: "sash"; color: string; sash: string; trim?: string }
+  | { kind: "apron"; color: string; apron: string }; // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
 
 export type Outfit = {
   torso: TorsoPrint;
@@ -63,6 +65,18 @@ export const torsoFront = (p: TorsoPrint) =>
         g.save(); g.translate(u * S, 0.72 * S); g.rotate((lean * 6 * Math.PI) / 180); g.fillRect(-0.01 * S, -0.15 * S, 0.02 * S, 0.3 * S); g.restore();
       }
       hem(g, S, trim, 0, 0.33); hem(g, S, trim, 0.64, 1);
+    }
+    if (p.kind === "sash") {
+      g.fillStyle = "rgba(0,0,0,0.2)"; g.fillRect(0, 0.6 * S, S, 0.07 * S);
+      g.fillStyle = "rgba(255,255,255,0.14)"; g.beginPath(); g.moveTo(0.5 * S, 0.24 * S); g.lineTo(0.22 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill(); g.beginPath(); g.moveTo(0.5 * S, 0.24 * S); g.lineTo(0.78 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill();
+      g.fillStyle = p.trim ?? "#e2b84a"; for (const v of [0.35, 0.5, 0.65, 0.8]) { g.beginPath(); g.arc(0.5 * S, v * S, 0.022 * S, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = p.sash; g.beginPath(); g.moveTo(0.04 * S, 0); g.lineTo(0.3 * S, 0); g.lineTo(0.98 * S, 0.74 * S); g.lineTo(0.98 * S, 1.0 * S); g.lineTo(0.7 * S, S); g.lineTo(0.04 * S, 0.3 * S); g.closePath(); g.fill();
+      g.fillStyle = "rgba(255,255,255,0.18)"; g.beginPath(); g.moveTo(0.04 * S, 0.02 * S); g.lineTo(0.1 * S, 0.0); g.lineTo(0.98 * S, 0.9 * S); g.lineTo(0.98 * S, 0.94 * S); g.closePath(); g.fill();
+    }
+    if (p.kind === "apron") {
+      g.fillStyle = p.apron; g.fillRect(0.12 * S, 0.3 * S, 0.76 * S, 0.7 * S); g.fillRect(0.2 * S, 0, 0.1 * S, 0.32 * S); g.fillRect(0.7 * S, 0, 0.1 * S, 0.32 * S);
+      g.strokeStyle = "rgba(0,0,0,0.22)"; g.lineWidth = 0.012 * S; g.strokeRect(0.12 * S, 0.3 * S, 0.76 * S, 0.7 * S); g.strokeRect(0.28 * S, 0.62 * S, 0.44 * S, 0.22 * S);
+      g.fillStyle = "rgba(255,255,255,0.16)"; g.fillRect(0.12 * S, 0.3 * S, 0.76 * S, 0.035 * S);
     }
     if (p.kind === "coat") {
       const dark = "rgba(0,0,0,0.28)", light = "rgba(255,255,255,0.16)";
