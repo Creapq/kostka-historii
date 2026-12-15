@@ -3,6 +3,7 @@
 // the crowd's rectangle. Every member has a face (grouped by skin and expression) and blinks.
 // Everything is a function of (frame, seed).
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
@@ -58,10 +59,12 @@ export const buildCrowd = (spec: CrowdSpec) => {
     g.add(im);
     return im;
   };
-  const leg = () => new THREE.BoxGeometry(0.975, 2, 1).translate(0, -1, 0); // pivot at the hip
-  const legL = mk(leg()), legR = mk(leg()), torso = mk(new THREE.BoxGeometry(2, 2, 1));
-  const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
-  const hair = mk(new THREE.SphereGeometry(0.68, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 1));
+  // rounded edges and a smooth hair cap, matching the hero avatars (Michał 15.12: "mniej kanciate")
+  const rb = (w: number, h: number, d: number, rad: number) => new RoundedBoxGeometry(w, h, d, 3, rad);
+  const leg = () => rb(0.975, 2, 1, 0.14).translate(0, -1, 0); // pivot at the hip
+  const legL = mk(leg()), legR = mk(leg()), torso = mk(rb(2, 2, 1, 0.16));
+  const armL = mk(rb(1, 2, 1, 0.14).translate(0.5, -1, 0)), armR = mk(rb(1, 2, 1, 0.14).translate(-0.5, -1, 0));
+  const hair = mk(new THREE.SphereGeometry(0.67, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2 * 0.95).scale(1, 0.78, 1).rotateX(-0.18));
   const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;

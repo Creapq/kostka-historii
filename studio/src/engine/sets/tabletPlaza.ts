@@ -2,6 +2,8 @@
 // the rule sign and a brazier on the wall. Ported from the calibration test (reconstruction/poc, target f00490).
 // Parameters are data (params/*.json) so the comparison loop can tune them without code changes.
 import * as THREE from "three";
+import { buildSkyline } from "./skyline";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { makeRng, range } from "../tex/pocRng";
 import { makeCanvas, noiseCanvas, scatterStrokes, softDiscTexture, toTexture } from "../tex/textures";
 import { groundRelief, rubbleMaterial } from "../tex/relief";
@@ -39,6 +41,8 @@ export interface TabletPlazaParams {
   debris: [number, number, number, number, number, number, string][];
   /** false = the old flat textures (kept for comparison) */
   relief?: boolean;
+  /** dense rounded town rows behind the wall (default on) */
+  skyline?: boolean;
   reliefStrength?: { wall?: number; ground?: number };
 }
 type CharacterSceneParams = TabletPlazaParams;
@@ -109,7 +113,7 @@ function buildTown(p: CharacterSceneParams["town"]): THREE.Group {
     };
     const mx = mk(b.d);
     const mz = mk(b.w);
-    const body = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), [mx, mx, roofMat, roofMat, mz, mz]);
+    const body = new THREE.Mesh(new RoundedBoxGeometry(b.w, b.h, b.d, 3, 0.8), [mx, mx, roofMat, roofMat, mz, mz]);
     body.position.y = b.h / 2;
     // hip roof: 4-sided pyramid stretched to the footprint (slight overhang)
     const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1), roofMat);
@@ -206,7 +210,27 @@ export function buildTabletPlaza(scene: THREE.Scene, p: TabletPlazaParams): void
   wall.receiveShadow = true;
   scene.add(wall);
 
+  // soft rounded coping along the wall top
+  const coping = new THREE.Mesh(new THREE.CylinderGeometry(p.wall.depth * 0.32, p.wall.depth * 0.32, 600, 20), capMat);
+  coping.rotation.z = Math.PI / 2;
+  coping.position.set(0, p.wall.height, p.wall.z - p.wall.depth / 2);
+  coping.scale.set(1, 1, 1.55);
+  scene.add(coping);
+
   scene.add(buildTown(p.town));
+  if (p.skyline !== false) scene.add(buildSkyline({
+    seed: 11,
+    rows: [
+      { x: [-150, 150], z: [-42, -58], count: 24, h: [7, 14], towers: 0.05 },
+      { x: [-170, 170], z: [-66, -96], count: 22, h: [13, 24], towers: 0.14 },
+      { x: [-220, 220], z: [-102, -160], count: 24, h: [20, 36], w: [12, 22], d: [10, 16], towers: 0.12 },
+    ],
+    avoid: p.town.buildings.map((b) => [b.x - b.w / 2 - 3, b.x + b.w / 2 + 3, b.z - b.d / 2 - 3, b.z + b.d / 2 + 3] as [number, number, number, number])
+      .concat(p.town.domes.map((d) => [d.x - d.r - 3, d.x + d.r + 3, d.z - d.r - 3, d.z + d.r + 3] as [number, number, number, number])),
+    walls: [p.town.wall, "#e8dcc8", "#f0e0cc", "#cfd8ec", "#e6d0c8", "#dde6d4", p.town.wallDark],
+    roofs: [p.town.roof, "#b8563a", "#8a4a3a", "#4a6a7a", "#c07040", "#5a4a7a"],
+    window: p.town.window, dome: p.town.dome,
+  }));
   scene.add(buildSign(p.sign));
   scene.add(buildBrazier(p.brazier, p.wall.height));
 

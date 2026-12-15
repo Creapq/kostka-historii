@@ -2,6 +2,8 @@
 // gable roofs, chimneys), a kerb, and optional fire bowls along it. One builder serves both kingdoms through its
 // palette. The street runs along -Z; x < 0 is the left side. Units are studs; ground is y = 0.
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { buildSkyline } from "./skyline";
 import { rng } from "../core/rng";
 import { makeCanvas, noiseCanvas, toTexture } from "../tex/textures";
 import { coursedStones, fieldFromCanvas, reliefMaterial, rubbleMaterial, noiseField, type Courses, type Field } from "../tex/relief";
@@ -23,6 +25,8 @@ export type TownStreetParams = {
     wall: string; wallDark: string; roofColor: string; roofDark: string; window: string; windowLit: string; lit: number; trim: string;
   };
   kerb: { x: number; height: number; color: string } | null;
+  /** extra rounded town rows behind and beyond the street (default on) */
+  skyline?: boolean;
   bowls: { x: number; z0: number; z1: number; step: number; pedestal: string; bowl: string; scale?: number } | null;
 };
 
@@ -30,7 +34,7 @@ export const FIRE_STREET: TownStreetParams = {
   seed: 11,
   ground: { stone: "#d9b890", stoneDark: "#b08e6c", gap: "#7a5e48", repeat: 20, sett: 16 },
   // values from the comparison rounds on reference frame f00088
-  houses: { sides: ["left"], x: 17, z0: 6, z1: -330, gap: 5, width: [18, 24], depth: 18, height: [11, 16], roof: [6, 8.5],
+  houses: { sides: ["left"], x: 17, z0: 6, z1: -330, gap: 1.5, width: [18, 24], depth: 18, height: [11, 16], roof: [6, 8.5],
             wall: "#8a90a0", wallDark: "#565b6a", roofColor: "#9a4a40", roofDark: "#70322c", window: "#2a2a34", windowLit: "#d8b488", lit: 0.45, trim: "#d8d2c8" },
   kerb: { x: 9.5, height: 0.5, color: "#8a8078" },
   bowls: { x: 7.6, z0: -4, z1: -130, step: 16, pedestal: "#5a524c", bowl: "#1a1614", scale: 1.2 },
@@ -132,12 +136,12 @@ export const buildTownStreet = (scene: THREE.Scene, p: TownStreetParams) => {
       const front = facade(h, stone, cols, rows, p.seed + i, [1, 1]);
       const g = new THREE.Group();
       // the facade faces the street: +x for the left row, -x for the right row
-      const body = new THREE.Mesh(new THREE.BoxGeometry(h.depth, hh, w), sx < 0 ? [front, side, side, side, side, side] : [side, front, side, side, side, side]);
+      const body = new THREE.Mesh(new RoundedBoxGeometry(h.depth, hh, w, 3, 0.7), sx < 0 ? [front, side, side, side, side, side] : [side, front, side, side, side, side]);
       body.position.y = hh / 2;
       const roof = new THREE.Mesh(gable(), roofMat);
       roof.scale.set(h.depth * 1.08, rf, w * 1.04);
       roof.position.y = hh;
-      const ch = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3.2, 1.6), chimney);
+      const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.9, 3.2, 16), chimney);
       ch.position.set((r() - 0.5) * h.depth * 0.4, hh + rf * 0.75, (r() - 0.5) * w * 0.5);
       g.add(body, roof, ch);
       g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
@@ -145,6 +149,17 @@ export const buildTownStreet = (scene: THREE.Scene, p: TownStreetParams) => {
       scene.add(g);
       z -= w + h.gap; i++;
     }
+  }
+
+  // more town behind and beyond the street: rounded houses, towers and domes (Michał 15.12: "więcej zabudowy w tle")
+  if (p.skyline !== false) {
+    const walls = [h.wall, h.trim, "#e2d4c0", "#c8ccd8", "#d8c4b4"], roofs = [h.roofColor, h.roofDark, "#5a6a8a", "#b06a3a"];
+    const rows = [
+      { x: [-150, -44] as [number, number], z: [-330, 10] as [number, number], count: 34, h: [16, 30] as [number, number], towers: 0.1 },
+      { x: [-90, 90] as [number, number], z: [-430, -350] as [number, number], count: 16, h: [14, 34] as [number, number], towers: 0.15 },
+    ];
+    if (!h.sides.includes("right")) rows.push({ x: [32, 170], z: [-330, -10], count: 30, h: [10, 26], towers: 0.1 });
+    scene.add(buildSkyline({ seed: p.seed + 7, rows, walls, roofs, window: h.window, dome: "#8fb8c8", faceX: true }));
   }
 
   if (p.kerb) {

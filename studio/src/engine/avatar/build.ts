@@ -1,8 +1,9 @@
 // The blocky avatar: six rigid parts, measured on the reference (reconstruction report B, section 1).
 // Units are studs. Feet at y = 0, facing +Z. "L" = the left of the character = +X.
 //   legs 1x2x1 (y 0..2), torso 2x2x1 (y 2..4), arms 1x2x1 hanging from the torso top corners,
-//   head = rounded cylinder r 0.6, 1.2 tall, sitting on the torso with no neck. Box edges are hard (no bevel).
+//   head = rounded cylinder r 0.6, 1.2 tall, sitting on the torso with no neck. Box edges are softly rounded.
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
@@ -20,9 +21,11 @@ export const headGeometry = () => {
   HEAD.computeVertexNormals();
   return HEAD;
 };
-const LIMB = new THREE.BoxGeometry(1, 2, 1);
-const LEG = new THREE.BoxGeometry(0.975, 2, 1); // the two legs touch; a hairline gap reads as the seam
-const TORSO = new THREE.BoxGeometry(2, 2, 1);
+// Rounded edges (Michał 15.12: "mniej kanciate"): same proportions, softly bevelled. RoundedBoxGeometry keeps the
+// per-face material groups and box-style UVs, so the outfit textures still map onto each face.
+const LIMB = new RoundedBoxGeometry(1, 2, 1, 4, 0.14);
+const LEG = new RoundedBoxGeometry(0.975, 2, 1, 4, 0.14); // the two legs touch; a hairline gap reads as the seam
+const TORSO = new RoundedBoxGeometry(2, 2, 1, 4, 0.16);
 const ROUGH = 0.85; // avatars are matte: no visible specular in the reference
 const mat = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: ROUGH, metalness: 0, ...o });
 const d2r = Math.PI / 180;

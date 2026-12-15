@@ -1,7 +1,7 @@
 // SET S — night battlefield: bare straw-littered soil, a row of dark houses with a few lit windows on the horizon,
 // an optional canal strip. Dimensions and colours are parameters so the comparison loop can tune them.
 import * as THREE from "three";
-import { rng } from "../core/rng";
+import { buildSkyline } from "./skyline";
 import { makeRng } from "../tex/pocRng";
 import { noiseCanvas, scatterStrokes, toTexture } from "../tex/textures";
 import { groundRelief } from "../tex/relief";
@@ -24,28 +24,17 @@ export const buildNightField = (scene: THREE.Scene, p: NightFieldParams) => {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  const h = p.houses, r = rng(h.seed);
-  const wall = new THREE.MeshStandardMaterial({ color: h.wall, roughness: 0.95 }), roof = new THREE.MeshStandardMaterial({ color: h.roof, roughness: 0.85 });
-  const lit = new THREE.MeshBasicMaterial({ color: new THREE.Color(h.window).multiplyScalar(h.windowGain) }), dark = new THREE.MeshStandardMaterial({ color: "#120a08" });
-  const pyramid = new THREE.ConeGeometry(Math.SQRT1_2, 1, 4);
-  for (let i = 0; i < h.count; i++) {
-    const w = 10 + r() * 8, d = 9 + r() * 5, hh = h.height[0] + r() * (h.height[1] - h.height[0]);
-    const x = ((i + 0.5) / h.count - 0.5) * h.spanX + (r() - 0.5) * 6, z = h.z + (r() - 0.5) * 30;
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, hh, d), wall);
-    body.position.set(x, hh / 2, z);
-    const rf = new THREE.Mesh(pyramid, roof);
-    rf.rotation.y = Math.PI / 4;
-    const holder = new THREE.Group();
-    holder.add(rf);
-    holder.scale.set(w * 1.08, hh * 0.45, d * 1.08);
-    holder.position.set(x, hh + hh * 0.225, z);
-    scene.add(body, holder);
-    const cols = Math.max(2, Math.round(w / 4)), rows = Math.max(1, Math.round(hh / 5));
-    for (let a = 0; a < cols; a++)
-      for (let b = 0; b < rows; b++) {
-        const win = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.9), r() < h.lit ? lit : dark);
-        win.position.set(x + ((a + 0.5) / cols - 0.5) * w * 0.8, ((b + 0.6) / rows) * hh * 0.85, z + d / 2 + 0.05);
-        scene.add(win);
-      }
-  }
+  // a dense rounded town on the horizon, a few windows lit (Michał 15.12: "więcej zabudowy w tle, mniej kanciate")
+  const h = p.houses, wall = new THREE.Color(h.wall);
+  scene.add(buildSkyline({
+    seed: h.seed,
+    rows: [
+      { x: [-h.spanX / 2, h.spanX / 2], z: [h.z - 12, h.z + 12], count: h.count + 10, h: h.height, towers: 0.08 },
+      { x: [-h.spanX * 0.6, h.spanX * 0.6], z: [h.z - 50, h.z - 20], count: h.count + 6, h: [h.height[0] * 1.4, h.height[1] * 1.9], towers: 0.15 },
+    ],
+    walls: [h.wall, `#${wall.clone().multiplyScalar(1.25).getHexString()}`, `#${wall.clone().multiplyScalar(0.8).getHexString()}`],
+    roofs: [h.roof, `#${new THREE.Color(h.roof).multiplyScalar(1.3).getHexString()}`],
+    window: "#120a08", dome: h.roof,
+    night: { lit: h.lit, gain: h.windowGain, color: h.window },
+  }));
 };
