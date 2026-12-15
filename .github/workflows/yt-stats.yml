@@ -1,0 +1,71 @@
+name: Statystyki kanału
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-enxuom]
+    paths: [.github/workflows/yt-stats.yml]
+permissions:
+  contents: write
+concurrency: yt-stats
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Pobierz statystyki (Data API + Analytics API)
+        env:
+          CID: ${{ secrets.YT_CLIENT_ID }}
+          CS: ${{ secrets.YT_CLIENT_SECRET }}
+          RT: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse, urllib.error, datetime
+          d = urllib.parse.urlencode({"client_id": os.environ["CID"], "client_secret": os.environ["CS"], "refresh_token": os.environ["RT"], "grant_type": "refresh_token"}).encode()
+          t = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", d))
+          tok = t["access_token"]
+          out = {"scope": t.get("scope"), "fetched": datetime.datetime.utcnow().isoformat()}
+          def get(url):
+              try:
+                  return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})))
+              except urllib.error.HTTPError as e:
+                  return {"error": e.code, "body": e.read().decode()[:500]}
+          ch = get("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&mine=true")
+          c = ch["items"][0]
+          out["channel"] = {"id": c["id"], "stats": c["statistics"], "created": c["snippet"]["publishedAt"]}
+          up = c["contentDetails"]["relatedPlaylists"]["uploads"]
+          ids, page = [], ""
+          while True:
+              r = get(f"https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId={up}&pageToken={page}")
+              ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+              page = r.get("nextPageToken")
+              if not page: break
+          vids = []
+          for i in range(0, len(ids), 50):
+              r = get("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails,status&id=" + ",".join(ids[i:i+50]))
+              for v in r.get("items", []):
+                  vids.append({"id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"],
+                    "desc": v["snippet"].get("description", "")[:300], "tags": v["snippet"].get("tags", []),
+                    "lang": v["snippet"].get("defaultAudioLanguage"), "duration": v["contentDetails"]["duration"],
+                    "privacy": v["status"]["privacyStatus"], "madeForKids": v["status"].get("madeForKids"),
+                    "containsSynthetic": v["status"].get("containsSyntheticMedia"), "stats": v["statistics"]})
+          today = datetime.date.today().isoformat()
+          A = "https://youtubeanalytics.googleapis.com/v2/reports?ids=channel==MINE&startDate=2020-01-01&endDate=" + today
+          for v in vids:
+              f = "&filters=video==" + v["id"]
+              v["an"] = get(A + "&metrics=views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,subscribersGained,shares,comments" + f)
+              v["traffic"] = get(A + "&dimensions=insightTrafficSourceType&metrics=views" + f)
+              v["daily"] = get(A + "&dimensions=day&metrics=views" + f)
+              v["geo"] = get(A + "&dimensions=country&metrics=views&sort=-views&maxResults=5" + f)
+              v["retention"] = get(A + "&dimensions=elapsedVideoTimeRatio&metrics=audienceWatchRatio" + f)
+          out["videos"] = vids
+          out["channel_daily"] = get(A + "&dimensions=day&metrics=views,subscribersGained")
+          os.makedirs("stats", exist_ok=True)
+          json.dump(out, open("stats/yt-stats.json", "w"), ensure_ascii=False, indent=1)
+          print(len(vids), "filmów; scope:", t.get("scope"))
+          PY
+      - name: Zapisz do gałęzi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add stats/yt-stats.json
+          git commit -m "Statystyki kanału (automat)" && git push origin HEAD:${GITHUB_REF_NAME}
