@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "49505065683",
+  "project": "chmurka",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 3743,
+    "speech_end": 123.424,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 124.766678,
+    "frames": 3743,
+    "min_frame_std": 14.6,
+    "longest_still_s": 0.03,
+    "audio_s": 124.76,
+    "last_sound_s": 123.5,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.47,
+    "clip_frac": 3.172826179890561e-06,
+    "clip_runs": 1,
+    "sheet_tiles": 65
+  },
+  "video_sha256": "099a0d8c5f992b31fde9be789556f68eaae5979e92abc5f615a6f5d15d50e266"
+}
