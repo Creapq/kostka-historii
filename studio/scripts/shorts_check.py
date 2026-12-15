@@ -1,5 +1,5 @@
 """Sprawdza polski Short wg studio/lab/zasady-shorts.md: script.txt (haczyk, tempo, finał, morał, CTA, klisze,
-zasiane szczegóły) i youtube.json (tytuł, opis, hashtagi, informacja o AI) oraz powtarzalność wobec innych projektów.
+zasiane szczegóły) i youtube.json (tytuł, opis, hashtagi, informacja o AI, zgodność tytułu z początkiem, samodzielność) oraz powtarzalność wobec innych projektów.
 użycie: python scripts/shorts_check.py projects/<nazwa> [--strict]
 --strict: kod wyjścia 1, gdy coś jest „DO POPRAWY”. Wyniki „info” to podpowiedzi, nie błędy."""
 import sys, os, re, json, glob
@@ -19,6 +19,7 @@ def row(ok, label, value, hint=""):
     if not ok: issues.append(label)
 def info(label, value): print(f"  info        {label:38s} {value}")
 
+REF_RE = r"(w poprzedni\w* (filmi\w*|odcink\w*|części)|w ostatni\w* (filmi\w*|odcink\w*)|w następn\w* (filmi\w*|odcink\w*|części)|poprzedni\w* (film|odcinek|część)|część (druga|trzecia|\d+)|\bcz\. ?\d+|\bodc\w*\.? ?\d+|\bodcin\w*\b|\bpart ?\d+|jak (już )?(mówiłem|mówiłam|wspominałem|wspominałam)|pamiętacie (mnie|go|ją|skałę|\w+ z)|ciąg dalszy|#\d+\b)"
 STEM = lambda w: w.lower()[:6]
 STOP = set("który która które przez potem tylko zawsze wszyscy wszystko jeszcze nawet kiedy właśnie trzeba bardzo nigdy".split())
 
@@ -30,15 +31,20 @@ if os.path.exists(script_path):
     print(f"  {len(W)} słów, {len(S)} zdań, ok. {len(W) / 2.4:.0f} s przy 144 słowach/min")
     row(120 <= len(W) <= 340, "długość (120–340 słów)", len(W), "cel 60–150 s; tnij zdania, bez których nic się nie zmienia")
     row(L[0] <= 16, "pierwsze zdanie krótkie (≤ 16 słów)", f"{L[0]}: {S[0][:70]}")
-    row(not re.match(r"(cześć|hej|siema|witaj|dzień dobry|dawno temu|pewnego razu|kiedyś dawno)", low),
+    row(not re.match(r"(cześć|hej|siema|witaj|dzień dobry|dawno temu|pewnego razu|kiedyś dawno|w dzisiejszym (filmie|odcinku)|dzisiaj (opowiem|pokażę)|zanim zaczniemy)", low),
         "bez powitania / „dawno temu” na starcie", S[0][:40])
-    info("haczyk = zasada świata?", "tak" if re.match(r"(w (tym|moim|naszym) (mieście|świecie|miasteczku|kraju|domu|wiosce|szkole)|każd|nikt|wszyscy|tu)", low)
+    open3 = " ".join(S[:3]).lower()
+    ask = re.findall(r"(subskryb\w*|łapk\w*|polub\w*|obserwuj\w*|zostaw komentarz)", open3)
+    row(not ask, "początek bez próśb o suby / o kanale", ask or "brak", "pierwsze sekundy dowożą obietnicę tytułu")
+    info("haczyk = zasada świata?", "tak" if re.match(r"(w (tym|moim|naszym) (mieście|świecie|miasteczku|kraju|domu|wiosce|szkole)|u nas|każd|nikt|wszyscy|tu)", low)
          else "sprawdź ręcznie, czy pierwsze zdanie mówi dziwną zasadę jak coś normalnego")
     long_ = [(i + 1, n) for i, n in enumerate(L) if n > 14]
     row(not long_, "zdania ≤ 14 słów", long_[:6] or "wszystkie", "podziel długie zdania (jedno zdanie = jedno ujęcie)")
     row(L[-1] <= 10, "ostatnie zdanie ≤ 10 słów", f"{L[-1]}: {S[-1][:70]}", "finał krótki, potem cięcie")
     cta = re.findall(r"(subskryb\w*|łapk\w*|polub\w*|dzięki za oglądanie|dziękuję za oglądanie|dzięki za obejrzenie|zostaw komentarz|napisz w komentarz\w*|część druga wkrótce|obserwuj\w*)", low)
     row(not cta, "bez wezwań (subskrybuj, łapka…)", cta or "brak", "short po prostu się kończy")
+    refs = re.findall(REF_RE, low)
+    row(not refs, "samodzielny (bez „w poprzednim filmie”)", [r[0] for r in refs][:4] or "brak", "każdy film ma działać sam, bez znajomości innych")
     tail = " ".join(S[-4:]).lower()
     moral = re.findall(r"(morał|najważniejsze (jest|w życiu)|prawdziw\w+ (skarb|szczęści|bogactw)|liczy się\b|zrozumiałem, że|nauczyłem się, że|nauczyłam się, że|lekcj\w+|tak naprawdę chodzi o|najlepsz\w+ (życzenie|prezent) to)", tail)
     row(not moral, "finał bez morału", moral or "brak", "pokaż, nie tłumacz; wytnij zdanie z morałem")
@@ -74,6 +80,17 @@ if os.path.exists(yt_path):
     row(emo <= 1, "max 1 emoji w tytule", emo)
     row(not (t.isupper() and len(t) > 8), "tytuł nie cały CAPSLOCK", t[:30])
     row("#" not in t, "bez hashtagów w tytule", t[:30])
+    trefs = re.findall(REF_RE, (t + "\n" + d).lower())
+    row(not trefs, "tytuł/opis bez numerów i nawiązań", [r[0] for r in trefs][:3] or "brak", "bez „część 2”, „odc. 3”, „w poprzednim filmie”")
+    vague = re.match(r"\s*(nie uwierzysz|musisz to zobaczyć|zobacz,? co|to się (stało|wydarzyło)|nikt nie wie|nikt nie dawał|nikt się nie spodziewał|tego nikt)", t.lower())
+    row(not vague, "tytuł konkretny (zasada, nie mgła)", t[:40], "hity mówiły zasadę świata wprost, np. „W moim mieście w niedzielę nie wolno się ruszać”")
+    if os.path.exists(script_path):
+        GENERIC = STOP | set("mieście miasto świecie każdy każda wszyscy nikt".split())
+        tw = {STEM(w) for w in words(t) if len(w) >= 4 and w.lower() not in GENERIC}
+        fw = {STEM(w) for w in words(" ".join(S[:2])) if len(w) >= 4}
+        common = sorted(tw & fw)
+        row(bool(common), "tytuł = to, co słychać w 1.–2. zdaniu", common or "nic wspólnego",
+            "pierwsze sekundy mają dowieźć obietnicę tytułu (to samo słowo/zasada)")
     tags_h = re.findall(r"#\w+", d)
     row(1 <= len(tags_h) <= 3, "2–3 hashtagi w opisie", tags_h)
     row(bool(re.search(r"\bAI\b|sztuczn\w+ inteligencj", d)), "opis mówi o użyciu AI", "tak" if re.search(r"\bAI\b", d) else "nie")

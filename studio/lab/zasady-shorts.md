@@ -68,6 +68,9 @@ się psuje → 2 nieudane próby, stawka rośnie → zwrot → krótki finał.
 ## 9. Publikacja (strategia od 15.12.2026, decyzja Michała)
 Dane z 1. dnia kanału: 5 Shortów publicznych w 7 h. Echo 1433 i Biały kolor 1094 wyświetleń, a filmy wrzucone
 niedługo po nich 20, 9 i 4. YouTube testuje każdy film osobno na małej grupie; „więzienia kanału” nie ma.
+Aktualizacja 15.12 wieczór: Niedziela z 20 urosła do 1371, więc bliski termin wrzutki NIE był główną przyczyną
+słabych wyników (szczegóły w §11 i `analiza-filmow.md`). Zasada 1 Short dziennie zostaje, ale z innego powodu:
+każdy film dostaje własny, czysty test i łatwo go potem ocenić.
 - Najwyżej 1 Short publicznie na dzień, około 17:00–19:00 czasu polskiego. Nigdy dwa w odstępie krótszym niż 24 h.
   Gotowe filmy czekają jako niepubliczne. Po OK Michała uruchamia się yt-publikuj.yml z privacy=zaplanuj
   (domyślne): film dostaje termin na najbliższą wolną 17:00 i YouTube sam go upublicznia.
@@ -79,3 +82,42 @@ niedługo po nich 20, 9 i 4. YouTube testuje każdy film osobno na małej grupie
 - Po publikacji sprawdź w Studio pole „Odbiorcy”: YouTube potrafi sam oznaczyć klockowy film jako „dla dzieci”
   (stało się z Białym kolorem i Niedzielą), co wyłącza komentarze i zawęża zasięg. Wtedy zmienić albo poprosić
   o weryfikację.
+
+## 10. Kanał poniżej 1000 subów (Zostać Youtuberem, „Jeśli masz mniej niż 1000 subów, NIGDY tego nie rób”, 15.12.2026)
+- **Cierpliwość.** Wyniki przychodzą po miesiącach, nie po dniu. Nie zmieniamy kierunku po jednym słabym filmie;
+  oceniamy film po 72 h, serię po ~10 filmach (§8).
+- **Po słabym filmie analiza, nie „wrzuć więcej”.** Dopisz wpis w `analiza-filmow.md` (szablon tam): temat, format,
+  tytuł, pierwszy kadr/miniatura, pierwsze zdanie, długość. Wskaż JEDNĄ najbardziej prawdopodobną przyczynę i zmień
+  ją w następnym filmie. Nie zmieniaj wszystkiego naraz, bo nie będzie wiadomo, co pomogło.
+- **AI to narzędzie, nie autor.** Zasada świata i zwrot muszą być wyraźnie nasze: nie bierz pierwszego pomysłu
+  z automatu. Zanim powstanie scenariusz, zapisz w `beats.md` linię `Autorskie:` (co w tym pomyśle jest nowe,
+  czego nie ma w 10 typowych „In This Town”). Z kilku propozycji AI wybierz i przerób, nie kopiuj 1:1.
+- **Początek dowozi obietnicę tytułu.** To, co obiecuje tytuł i pierwszy kadr, widz słyszy i widzi w pierwszych
+  2 zdaniach. Bez powitań, przedstawiania kanału i próśb o suby (kontrola: „tytuł = to, co słychać w 1.–2. zdaniu”,
+  „początek bez próśb o suby”).
+- **Nie kopiuj hitów w ciemno.** Najpierw ustal w `analiza-filmow.md`, CZEMU hit zadziałał (np. zasada w tytule,
+  prosty obraz), i powtórz ten mechanizm z nową zasadą. Kopia tematu = szablon (§1, „inauthentic content”).
+- **Każdy film samodzielny.** Bez „w poprzednim filmie”, „część 2”, „odc. 3”, numerów w tytule, „pamiętacie
+  Skałę?”. Widz z feedu nie zna innych filmów (kontrola: „samodzielny”, „tytuł/opis bez numerów i nawiązań”).
+
+## 11. Co odróżniało hity (dane publiczne z YouTube, 15.12.2026 ok. 22:00)
+| Film | Wyśw. | Polub. | Dł. | Tytuł |
+|---|---|---|---|---|
+| Echo | 1508 | 51 | 149 s | Echo Odpowiada Na Pytania 🗣️ |
+| Niedziela | 1371 | 22 | 36 s | W moim mieście w niedzielę nie wolno się ruszać… |
+| Biały kolor | 1191 | 9 | 39 s | W moim mieście dostajesz kolor włosów w 12. urodziny… |
+| Chmurka | 1142 (w kilka godzin) | 24 | 125 s | W tym mieście każdy ma myśli nad głową ☁️ |
+| Guzik | 13 | 2 | 124 s | Nikt nie wie, po co naciskamy ten guzik 🔴 |
+| Newton | 8 | 1 | 74 s | Nikt nie dawał mu szans do rana 👶 |
+Wnioski (mała próba, bez danych z Analytics, więc to hipotezy do sprawdzenia na kolejnych filmach):
+- **Tytuł mówi zasadę świata wprost** i jest konkretnym obrazem (skała odpowiada, kolor włosów, myśli nad głową).
+  Oba słabe tytuły zaczynają się mglistym „Nikt nie…” i nie mówią, jaki jest świat. Kontrola: „tytuł konkretny”.
+- **Pierwsze zdanie = zasada, krótko.** Hity: „U nas każdy nosi swoje myśli nad głową.” (8 słów). Guzik: 15 słów
+  mieszające zasadę z przygodą bohatera; Newton: 18 słów scenerii („W wigilijną noc…”) bez dziwnej zasady.
+- **Długość nie decyduje**: hity mają 36–149 s, Guzik (124 s) przepadł przy tej samej długości co Chmurka (125 s).
+- **Termin wrzutki nie decyduje**: Echo wyszło godzinę po Niedzieli i oba są hitami; Niedziela ruszyła z opóźnieniem.
+- **Format**: Newton (prawdziwa historia, „Zagadka narodzin”) to inna nisza i inna widownia; zostaje wstrzymany (§8).
+- Echo ma najwięcej polubień na wyświetlenie (3,4 %): powracający gag (przezwisko „Pan Jak-Się-Masz”) i ciepły finał.
+Mechanizm do powtarzania (nie treść): dziwna, łatwa do wyobrażenia zasada w tytule i w 1. zdaniu, zasada widoczna
+w 1. kadrze, ciepły zwrot. Guzik i Newton zostają (nie usuwamy, §9); po 72 h od dziś sprawdzić, czy nie ruszyły
+z opóźnieniem jak Niedziela, i dopisać wynik w `analiza-filmow.md`.

@@ -18,6 +18,13 @@ Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy L
 
 ## Open
 
+From the hits analysis (2026-12-15, zasady-shorts.md §10–11):
+- **Title states the world's rule as a concrete picture** ("W tym mieście każdy ma myśli nad głową"), never a vague
+  "Nikt nie…" (guzik 13 views, newton 8, hits 1100–1500). The same rule must be heard in the first 2 sentences;
+  `shorts_check.py` now checks both, plus no references to other videos ("w poprzednim filmie", "część 2").
+- **Write `Autorskie:` in beats.md** before the script: what is new in this idea. After 72 h add an entry to
+  `lab/analiza-filmow.md` and change ONE thing in the next video.
+
 From "chmurka" (2026-12-15, issue #9):
 - **Thought clouds are an engine feature now**: `vfx: thought` (icon or `icons` list, `dark`/`glow` keys, `appear`) over a head, `crowds[].thoughts` (0..1) for the crowd; pictograms live in `src/engine/avatar/icons.ts`. Put clouds at y 7.6 (size 3.4) over adults and y 4.9 (size 2.3) over the child.
 - **A big cloud must hang FAR away** (z -95, y 36, size 50) and be filmed from 100+ studs; closer than that the camera sits inside it and the frame turns flat grey or white (three storyboard rounds). Keep `glow` at 0.2 for a lit cloud, bloom does the rest.
