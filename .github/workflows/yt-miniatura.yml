@@ -1,0 +1,47 @@
+name: YouTube - ustaw miniaturkę (po wrzutce)
+
+# Ustawia miniaturkę z studio/projects/<projekt>/miniatura.jpg na filmie z uploaded.json.
+# Miniaturka od Dizajnera, zatwierdzona przez Michała 15.12.2026.
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder projektu w studio/projects z uploaded.json i miniatura.jpg"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yt-miniatura-${{ inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: pip install -q google-api-python-client google-auth
+      - name: Ustaw miniaturkę
+        env:
+          PROJECT: ${{ inputs.project }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          [[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu"; exit 1; }
+          d=studio/projects/$PROJECT
+          [ -f "$d/uploaded.json" ] || { echo "::error::Brak uploaded.json"; exit 1; }
+          [ -f "$d/miniatura.jpg" ] || { echo "::error::Brak miniatura.jpg"; exit 1; }
+          python3 - "$d" <<'PY'
+          import json, sys
+          from googleapiclient.http import MediaFileUpload
+          from kostka.upload import youtube
+          d = sys.argv[1]
+          vid = json.load(open(f"{d}/uploaded.json"))["video_id"]
+          resp = youtube().thumbnails().set(videoId=vid, media_body=MediaFileUpload(f"{d}/miniatura.jpg", mimetype="image/jpeg")).execute()
+          print("miniaturka ustawiona dla", vid, resp.get("items", [{}])[0].get("default", {}).get("url", ""))
+          PY
