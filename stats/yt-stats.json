@@ -1,0 +1,304 @@
+{
+ "scope": "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload",
+ "fetched": "2026-12-15T06:09:42.179055",
+ "channel": {
+  "id": "UChIa9yFyzEDjFr4b4xvZxmQ",
+  "stats": {
+   "viewCount": "0",
+   "subscriberCount": "6",
+   "hiddenSubscriberCount": false,
+   "videoCount": "5"
+  },
+  "created": "2026-12-14T10:26:52.453621Z"
+ },
+ "videos": [
+  {
+   "id": "IUDfBOJaXo0",
+   "title": "Nikt nie dawał mu szans do rana 👶 #Shorts",
+   "published": "2026-12-14T19:22:41Z",
+   "desc": "Wigilijna noc, mroźna zima i maluch tak mały, że zmieściłby się w dzbanku. Nikt nie wierzył, że dożyje świtu. Zgadniesz, kim był, zanim lektor zdradzi to na końcu?\n\nBloxowe Historie: krótkie animowane historyjki z klocków. Seria „Zagadka narodzin”: prawdziwe historie narodzin sławnych ludzi.\n\nAnimac",
+   "tags": [
+    "animacja",
+    "animacja 3d",
+    "bloxowe historie",
+    "ciekawostki",
+    "historia",
+    "isaac newton",
+    "newton",
+    "shorts",
+    "zagadka narodzin"
+   ],
+   "lang": "pl",
+   "duration": "PT1M15S",
+   "privacy": "public",
+   "madeForKids": false,
+   "containsSynthetic": null,
+   "stats": {
+    "viewCount": "4",
+    "likeCount": "1",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "an": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "traffic": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "daily": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "geo": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "retention": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   }
+  },
+  {
+   "id": "GhHUGYGiA1E",
+   "title": "Nikt nie wie, po co naciskamy ten guzik 🔴 #Shorts",
+   "published": "2026-12-14T17:51:48Z",
+   "desc": "Franek miał jedno zadanie: nie zasnąć przy guziku w bruku. Całe miasto naciska go od stu lat, ale nikt nie pamięta po co.\n\nKostka Historii: krótkie animowane historyjki z klocków.\n\nAnimacja, głos lektora i muzyka zostały wygenerowane z pomocą narzędzi AI.\n\n#animacja #historia #shorts",
+   "tags": [
+    "animacja",
+    "animacja 3d",
+    "guzik",
+    "historyjka",
+    "kostka historii",
+    "opowieść",
+    "shorts",
+    "tajemnica"
+   ],
+   "lang": "pl",
+   "duration": "PT2M4S",
+   "privacy": "public",
+   "madeForKids": false,
+   "containsSynthetic": null,
+   "stats": {
+    "viewCount": "9",
+    "likeCount": "2",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "an": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "traffic": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "daily": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "geo": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "retention": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   }
+  },
+  {
+   "id": "8U0cgwNbXDI",
+   "title": "Echo Odpowiada Na Pytania 🗣️ #Shorts",
+   "published": "2026-12-14T15:45:47Z",
+   "desc": "W moim mieście na środku rynku stoi Skała, która odpowiada na każde pytanie. Zawsze mówi prawdę… dopóki ktoś nie zada jej pytania, którego nikt wcześniej nie zadał.\n\nKostka Historii: krótkie animowane historyjki z klocków.\n\nAnimacja, głos lektora i muzyka zostały wygenerowane z pomocą narzędzi AI.\n\n",
+   "tags": [
+    "animacja",
+    "animacja 3d",
+    "echo",
+    "historyjka",
+    "kostka historii",
+    "opowieść",
+    "shorts",
+    "skała"
+   ],
+   "lang": "pl",
+   "duration": "PT2M30S",
+   "privacy": "public",
+   "madeForKids": false,
+   "containsSynthetic": null,
+   "stats": {
+    "viewCount": "1433",
+    "likeCount": "50",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "an": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "traffic": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "daily": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "geo": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "retention": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   }
+  },
+  {
+   "id": "2MpjaYNKU7c",
+   "title": "W moim mieście w niedzielę nie wolno się ruszać… #Shorts",
+   "published": "2026-12-14T14:48:08Z",
+   "desc": "W tym mieście w każdą niedzielę o dziewiątej budzi się Olbrzym. Kto się ruszy, tego złapie… Aż wprowadził się nowy.\n\nAnimacja i lektor wygenerowane z pomocą AI.\n\n#shorts #historyjka #animacja #wtymmiescie",
+   "tags": [
+    "animacja",
+    "historyjka",
+    "klocki",
+    "kostka historii",
+    "olbrzym",
+    "shorts",
+    "w tym mieście"
+   ],
+   "lang": "pl",
+   "duration": "PT37S",
+   "privacy": "public",
+   "madeForKids": true,
+   "containsSynthetic": null,
+   "stats": {
+    "viewCount": "20",
+    "likeCount": "1",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "an": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "traffic": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "daily": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "geo": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "retention": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   }
+  },
+  {
+   "id": "Fev4ia7qnNI",
+   "title": "W moim mieście dostajesz kolor włosów w 12. urodziny. Mój był biały… #Shorts",
+   "published": "2026-12-14T12:20:14Z",
+   "desc": "W moim mieście w dwunaste urodziny każdy budzi się z kolorem na włosach. Ja dostałem biały. Nikt nie wiedział, co to znaczy…\n\nAnimacja i lektor wygenerowane z pomocą AI.\n\n#shorts #historyjka #animacja",
+   "tags": [
+    "animacja",
+    "historyjka",
+    "klocki",
+    "kostka historii",
+    "opowieść",
+    "shorts"
+   ],
+   "lang": "pl",
+   "duration": "PT39S",
+   "privacy": "public",
+   "madeForKids": true,
+   "containsSynthetic": null,
+   "stats": {
+    "viewCount": "1094",
+    "likeCount": "8",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "an": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "traffic": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "daily": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "geo": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "retention": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   }
+  },
+  {
+   "id": "EPK5Zc0w1dY",
+   "title": "W moim mieście dostajesz kolor włosów w 12. urodziny. Mój był biały… #Shorts",
+   "published": "2026-12-14T11:10:11Z",
+   "desc": "W moim mieście w dwunaste urodziny każdy budzi się z kolorem na włosach. Ja dostałem biały. Nikt nie wiedział, co to znaczy…\n\nAnimacja i lektor wygenerowane z pomocą AI.\n\n#shorts #historyjka #animacja",
+   "tags": [
+    "animacja",
+    "historyjka",
+    "klocki",
+    "kostka historii",
+    "opowieść",
+    "shorts"
+   ],
+   "lang": "pl",
+   "duration": "PT39S",
+   "privacy": "private",
+   "madeForKids": false,
+   "containsSynthetic": null,
+   "stats": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "an": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "traffic": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "daily": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "geo": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   },
+   "retention": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+   }
+  }
+ ],
+ "channel_daily": {
+  "error": 403,
+  "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1038758001204 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1038758001204 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"errors\": [\n      {\n        \"message\": \"YouTube Analytics API has not been used in project 1038758001204"
+ }
+}
