@@ -80,7 +80,10 @@ def next_slot(taken, now=None, day=None):
     d = day or now.astimezone(WARSAW).date()
     for _ in range(60):
         slot = datetime.combine(d, time(SLOT_HOUR), tzinfo=WARSAW)
-        if slot >= now + timedelta(minutes=15) and all(abs(slot - t) >= MIN_GAP for t in taken):
+        # konkretny dzień (--day): wystarczy, że tego dnia nie ma innej publikacji (decyzja właściciela kanału);
+        # bez --day obowiązuje odstęp >= MIN_GAP od innych publikacji
+        free = all(t.astimezone(WARSAW).date() != d for t in taken) if day else all(abs(slot - t) >= MIN_GAP for t in taken)
+        if slot >= now + timedelta(minutes=15) and free:
             return slot
         if day:
             sys.exit(f"Termin {d} 17:00 jest zajęty albo już minął")
