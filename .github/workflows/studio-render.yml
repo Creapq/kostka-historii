@@ -112,6 +112,9 @@ jobs:
           ffmpeg -hide_banner -loglevel error -i video_only.mp4 -i "$AUD" -map 0:v -map 1:a -c:v copy \
             -af apad -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart video.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
+      - name: Kontrola stylu (informacyjna, wzór studio/lab/styl-wzor.png)
+        continue-on-error: true
+        run: python studio/scripts/style_check.py studio/projects/${{ inputs.project }} | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Kontrola filmu
         id: gate
         if: always()

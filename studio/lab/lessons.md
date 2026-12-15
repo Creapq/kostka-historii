@@ -13,6 +13,8 @@ Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy L
 - **Postacie**: połysk i zaokrąglenia są domyślne w silniku. Każda twarz ma brwi (domyślnie miękkie). Kobietom i dziewczynkom dawaj `gear: {"lashes": true}`. Fryzury gładkie z `hair.ts` (warkocz, kok, bob, long, ponytail, sidePart, curly...).
 - **Czego NIE kopiować**: kształtów figurek LEGO (dłonie w kształcie litery C, głowa i nogi figurki, wypustka na głowie), logo i nazw LEGO ani Roblox.
 - Pierwszy kadr (okładka Shorta) ma wyglądać jak miniaturka: bohater blisko, wyraźna mina, kolorowe tło, słońce.
+- **Standard: każdy kadr co najmniej tak dobry jak wzór** (Michał: „bogate tło, ładne kolorowe postacie, dużo się dzieje”). Tło nigdy puste ani szare: ludzie, tłum, rekwizyty, drzewa, chmurki, ptaki. Każda postać w innym, nasyconym kolorze.
+- **Przed renderem uruchom `python studio/scripts/style_check.py studio/projects/<nazwa> --strict`** i popraw każde „DO POPRAWY” (wyjątek tylko, gdy historia wprost tego wymaga, np. noc; wtedy napisz dlaczego w komentarzu). Render też ją pokazuje w podsumowaniu. Porównaj storyboard z studio/lab/styl-wzor.png.
 
 ## Open
 
