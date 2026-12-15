@@ -2,6 +2,8 @@ name: YouTube - zmień widoczność (po OK Michała)
 
 # Nowe filmy wrzucają się jako NIEPUBLICZNE (podgląd dla Michała).
 # Ten workflow uruchamiać dopiero, gdy Michał napisze, że film jest OK.
+# privacy=zaplanuj (domyślnie): film staje się prywatny z terminem publikacji, YouTube sam
+# upubliczni go o najbliższej wolnej 17:00 czasu polskiego (max 1 Short dziennie, strategia 15.12.2026).
 on:
   workflow_dispatch:
     inputs:
@@ -9,10 +11,14 @@ on:
         description: "Folder projektu w studio/projects (lub stories/) z uploaded.json"
         required: true
       privacy:
-        description: "Nowa widoczność"
+        description: "zaplanuj = publikacja o 17:00 (najbliższy wolny dzień); public = od razu"
         type: choice
-        options: [public, unlisted, private]
-        default: public
+        options: [zaplanuj, public, unlisted, private]
+        default: zaplanuj
+      dzien:
+        description: "Opcjonalnie przy zaplanuj: konkretny dzień RRRR-MM-DD (17:00 czasu polskiego)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -36,6 +42,7 @@ jobs:
         env:
           PROJECT: ${{ inputs.project }}
           PRIVACY: ${{ inputs.privacy }}
+          DZIEN: ${{ inputs.dzien }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -45,8 +52,21 @@ jobs:
           [ -f "$f" ] || { echo "::error::Brak uploaded.json dla $PROJECT"; exit 1; }
           vid=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['video_id'])" "$f")
           [[ "$vid" =~ ^[A-Za-z0-9_-]{11}$ ]] || { echo "::error::Złe ID filmu"; exit 1; }
-          python -m kostka.upload --set-privacy "$vid" "$PRIVACY"
-          python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d['privacy']=sys.argv[2];open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=2)+'\n')" "$f" "$PRIVACY"
+          if [ "$PRIVACY" = zaplanuj ]; then
+            args=(--schedule "$vid")
+            if [ -n "$DZIEN" ]; then
+              [[ "$DZIEN" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Zła data (RRRR-MM-DD)"; exit 1; }
+              args+=(--day "$DZIEN")
+            fi
+            out=$(python -m kostka.upload "${args[@]}"); echo "$out"
+            when=$(echo "$out" | sed -n 's/^SCHEDULED=//p')
+            echo "::notice::Film $vid opublikuje się $when czasu polskiego"
+            echo "Film **$vid** opublikuje się **$when** czasu polskiego." >> "$GITHUB_STEP_SUMMARY"
+            python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d['privacy']='private';d['publish_at']=sys.argv[2];open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=2)+'\n')" "$f" "$when"
+          else
+            python -m kostka.upload --set-privacy "$vid" "$PRIVACY"
+            python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d['privacy']=sys.argv[2];d.pop('publish_at',None);open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=2)+'\n')" "$f" "$PRIVACY"
+          fi
           echo "FILE=$f" >> "$GITHUB_ENV"
       - name: Zapisz w repo
         run: |

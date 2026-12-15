@@ -69,9 +69,10 @@ się psuje → 2 nieudane próby, stawka rośnie → zwrot → krótki finał.
 Dane z 1. dnia kanału: 5 Shortów publicznych w 7 h. Echo 1433 i Biały kolor 1094 wyświetleń, a filmy wrzucone
 niedługo po nich 20, 9 i 4. YouTube testuje każdy film osobno na małej grupie; „więzienia kanału” nie ma.
 - Najwyżej 1 Short publicznie na dzień, około 17:00–19:00 czasu polskiego. Nigdy dwa w odstępie krótszym niż 24 h.
-  Gotowe filmy czekają jako niepubliczne w kolejce, a Michał publikuje je po kolei (yt-publikuj.yml).
-- W komentarzu po niepublicznej wrzutce podaj proponowany termin publikacji: najbliższy dzień 17:00–19:00
-  bez innej publikacji.
+  Gotowe filmy czekają jako niepubliczne. Po OK Michała uruchamia się yt-publikuj.yml z privacy=zaplanuj
+  (domyślne): film dostaje termin na najbliższą wolną 17:00 i YouTube sam go upublicznia.
+- W komentarzu po niepublicznej wrzutce napisz: „Po obejrzeniu uruchom yt-publikuj.yml (project=<nazwa>,
+  privacy=zaplanuj) — film sam wyjdzie o najbliższej wolnej 17:00.” Nie proponuj privacy=public.
 - Tytuł zawiera zasadę świata albo jej zapowiedź (jak „W moim mieście…”, „Skała, która odpowiada…”).
 - Filmów nie usuwaj i nie wrzucaj ponownie (YouTube może uznać to za spam). Słaby film zostaje, wnioski idą do
   następnego.
