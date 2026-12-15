@@ -1,0 +1,87 @@
+name: Studio - zatwierdzenie (OK Michała)
+
+# Jedyna przerwa w automacie: gotowy film czeka na OK Michała przed jakąkolwiek wrzutką na YouTube.
+# OK = komentarz w zgłoszeniu filmu, którego cała treść to „OK” (albo „publikuj”), napisany przez właściciela repo,
+# albo ręczne uruchomienie tego workflowu z nazwą projektu. Wtedy studio-publish.yml wrzuca sprawdzony plik
+# i od razu planuje publikację na najbliższą wolną 17:00 czasu polskiego.
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder projektu w studio/projects, którego podgląd Michał zatwierdził"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-zatwierdz-${{ github.event.issue.number || inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  ok:
+    # Tylko właściciel repo, tylko zwykłe zgłoszenie (nie PR), treść dokładnie „OK” / „publikuj”.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.comment.author_association == 'OWNER' &&
+       github.event.comment.user.login == 'Creapq' &&
+       !github.event.issue.pull_request &&
+       contains(fromJSON('["ok","ok.","ok!","publikuj","ok publikuj"]'), github.event.comment.body))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Który film?
+        id: f
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          INPUT_PROJECT: ${{ inputs.project }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+          ev, issue = os.environ["EVENT"], os.environ.get("ISSUE", "")
+          cands = []
+          for d in sorted(Path("studio/projects").iterdir()):
+              pod, yt = d / "preview" / "podglad.json", d / "youtube.json"
+              if not pod.exists() or (d / "uploaded.json").exists():
+                  continue
+              if ev == "workflow_dispatch":
+                  if d.name == os.environ["INPUT_PROJECT"]:
+                      cands.append(d)
+              elif yt.exists() and str(json.loads(yt.read_text(encoding="utf-8")).get("issue", "")) == issue:
+                  cands.append(d)
+          if len(cands) != 1:
+              print(f"Brak jednoznacznego filmu z podglądem do zatwierdzenia (znaleziono {len(cands)}).")
+              sys.exit(0)
+          d = cands[0]
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", d.name):
+              sys.exit("::error::Zła nazwa projektu")
+          pod = json.loads((d / "preview" / "podglad.json").read_text(encoding="utf-8"))
+          kon = json.loads((d / "preview" / "kontrola.json").read_text(encoding="utf-8"))
+          if kon.get("ok") is not True or str(kon.get("run_id")) != str(pod.get("run_id")):
+              sys.exit("::error::Podgląd nie zgadza się z kontrolą (inny render albo kontrola nie przeszła)")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"project={d.name}\nrun_id={pod['run_id']}\n")
+          print(f"Zatwierdzam {d.name}, render {pod['run_id']}")
+          PY
+      - name: Wrzutka i plan publikacji
+        if: steps.f.outputs.project != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ steps.f.outputs.project }}
+          RUN_ID: ${{ steps.f.outputs.run_id }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh workflow run studio-publish.yml --repo "$REPO" --ref main -f project="$PROJECT" -f run_id="$RUN_ID" -f privacy=zaplanuj
+          if [[ "$ISSUE" =~ ^[0-9]+$ ]]; then
+            gh api "repos/$REPO/issues/$ISSUE/comments" -f body="Przyjąłem OK. Wrzucam film $PROJECT (render $RUN_ID) i planuję publikację na najbliższą wolną 17:00." > /dev/null
+          fi

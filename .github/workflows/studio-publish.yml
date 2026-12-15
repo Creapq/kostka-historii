@@ -9,10 +9,16 @@ on:
       run_id:
         description: "ID uruchomienia „Studio - render i wrzutka”, z którego brać film"
         required: true
+      privacy:
+        description: "unlisted = niepubliczny; zaplanuj = po OK Michała: publikacja o najbliższej wolnej 17:00"
+        type: choice
+        options: [unlisted, zaplanuj]
+        default: unlisted
 
 permissions:
   contents: write
   actions: read
+  issues: write
 
 concurrency:
   group: studio-publish-${{ inputs.project }}
@@ -77,3 +83,42 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Wrzucono film ${{ inputs.project }} [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - name: Zaplanuj publikację (17:00)
+        id: plan
+        if: inputs.privacy == 'zaplanuj'
+        env:
+          PROJECT: ${{ inputs.project }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          f=studio/projects/$PROJECT/uploaded.json
+          vid=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['video_id'])" "$f")
+          [[ "$vid" =~ ^[A-Za-z0-9_-]{11}$ ]] || { echo "::error::Złe ID filmu"; exit 1; }
+          out=$(python -m kostka.upload --schedule "$vid"); echo "$out"
+          when=$(echo "$out" | sed -n 's/^SCHEDULED=//p')
+          [ -n "$when" ] || when=$(echo "$out" | sed -n 's/.*zaplanowany na \(.*\) czasu polskiego.*/\1/p')
+          echo "when=$when" >> "$GITHUB_OUTPUT"
+          python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d['privacy']='private';d['publish_at']=sys.argv[2];open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=2)+'\n')" "$f" "$when"
+          git add "$f"
+          git diff --cached --quiet && exit 0
+          git commit -m "Zaplanowano publikację ${PROJECT}: $when [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - name: Sprzątanie podglądu i komentarz w zgłoszeniu
+        if: always() && steps.plan.outcome != 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ inputs.project }}
+          WHEN: ${{ steps.plan.outputs.when }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          d=studio/projects/$PROJECT
+          [ -f "$d/uploaded.json" ] || exit 0
+          url=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['url'])" "$d/uploaded.json")
+          tag=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('tag',''))" "$d/preview/podglad.json" 2>/dev/null || true)
+          [ -n "$tag" ] && gh release delete "$tag" --yes 2>/dev/null || true
+          issue=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('issue',''))" "$d/youtube.json" 2>/dev/null || true)
+          [[ "$issue" =~ ^[0-9]+$ ]] || exit 0
+          if [ -n "$WHEN" ]; then msg="Film wrzucony: $url. Opublikuje się sam $WHEN czasu polskiego (do tej pory prywatny)."; else msg="Film wrzucony jako niepubliczny: $url"; fi
+          gh api "repos/$REPO/issues/$issue/comments" -f body="$msg ([uruchomienie]($RUN_URL))" > /dev/null

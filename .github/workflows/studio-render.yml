@@ -132,6 +132,33 @@ jobs:
           name: video-${{ inputs.project }}
           path: video.mp4
           retention-days: 14
+      - name: Podgląd dla Michała (szkic wydania na GitHubie, widoczny tylko dla właściciela)
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ inputs.project }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          tag="podglad-$PROJECT-$RUN_ID"
+          url=$(gh release create "$tag" "video.mp4#$PROJECT.mp4" \
+                  "studio/projects/$PROJECT/preview/kontrola.jpg#kontrola.jpg" \
+                  --draft --title "Podgląd: $PROJECT (render $RUN_ID)" \
+                  --notes "Film do obejrzenia przed wrzutką na YouTube. Kontrola techniczna przeszła. OK = komentarz „OK” w zgłoszeniu filmu albo słowo w czacie projektu.")
+          echo "Podgląd: $url"
+          echo "Podgląd filmu: $url" >> "$GITHUB_STEP_SUMMARY"
+          python3 - "$PROJECT" "$RUN_ID" "$url" "$tag" <<'PY2'
+          import json, sys, datetime
+          proj, run_id, url, tag = sys.argv[1:5]
+          p = f"studio/projects/{proj}/preview/podglad.json"
+          json.dump({"run_id": run_id, "url": url, "tag": tag, "plik": f"{proj}.mp4",
+                     "utworzony": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")},
+                    open(p, "w"), ensure_ascii=False, indent=2)
+          PY2
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -f "studio/projects/$PROJECT/preview/podglad.json"
+          git commit -m "Podgląd filmu $PROJECT (run $RUN_ID) [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
       - name: Upload na YouTube (niepubliczny, do podglądu)
         if: inputs.upload && steps.gate.outputs.ok == 'true'
         env:
