@@ -56,10 +56,25 @@ się psuje → 2 nieudane próby, stawka rośnie → zwrot → krótki finał.
 - Oznaczenie „treści syntetyczne” nie jest wymagane dla kreskówek, ale u nas i tak jest ustawiane (upload.py).
 
 ## 8. Kanał i analiza
-- Jedna nisza: klockowe historie z jedną zasadą świata (+ seria „Zagadka narodzin”). Nie rozjeżdżać tematyki.
-- Regularnie, 3–4 Shorty tygodniowo; oceniać dopiero po ~10 filmach.
+- Jedna nisza: klockowe historie z jedną zasadą świata. Seria „Zagadka narodzin” wstrzymana do czasu, aż
+  zbierze się 10 filmów „W moim mieście…” (decyzja Michała 15.12.2026); potem testujemy ją osobno.
+- Ocena serii dopiero po ~10 filmach, ocena pojedynczego filmu dopiero 72 h po publikacji.
 - Po 2–3 dniach sprawdź w Studio: „Obejrzane vs przesunięte” (słaby = słaby haczyk/pierwszy kadr), wykres
   utrzymania (spadek w środku = nudny środek, spadek na końcu = za długi finał).
 - Utknięcie na ~1 tys.: zmień coś istotnego (temat albo formę), nie wrzucaj więcej tego samego.
   Na ~10 tys.: temat musi obchodzić kogoś spoza niszy. Na ~30 tys.: wytnij sekundy, gdzie ludzie odpadają.
 - Co zadziałało (temat, typ zwrotu, ksywka), powtórz mechanizm w następnym filmie, nie treść.
+
+## 9. Publikacja (strategia od 15.12.2026, decyzja Michała)
+Dane z 1. dnia kanału: 5 Shortów publicznych w 7 h. Echo 1433 i Biały kolor 1094 wyświetleń, a filmy wrzucone
+niedługo po nich 20, 9 i 4. YouTube testuje każdy film osobno na małej grupie; „więzienia kanału” nie ma.
+- Najwyżej 1 Short publicznie na dzień, około 17:00–19:00 czasu polskiego. Nigdy dwa w odstępie krótszym niż 24 h.
+  Gotowe filmy czekają jako niepubliczne w kolejce, a Michał publikuje je po kolei (yt-publikuj.yml).
+- W komentarzu po niepublicznej wrzutce podaj proponowany termin publikacji: najbliższy dzień 17:00–19:00
+  bez innej publikacji.
+- Tytuł zawiera zasadę świata albo jej zapowiedź (jak „W moim mieście…”, „Skała, która odpowiada…”).
+- Filmów nie usuwaj i nie wrzucaj ponownie (YouTube może uznać to za spam). Słaby film zostaje, wnioski idą do
+  następnego.
+- Po publikacji sprawdź w Studio pole „Odbiorcy”: YouTube potrafi sam oznaczyć klockowy film jako „dla dzieci”
+  (stało się z Białym kolorem i Niedzielą), co wyłącza komentarze i zawęża zasięg. Wtedy zmienić albo poprosić
+  o weryfikację.
