@@ -7,6 +7,13 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "chmurka" (2026-12-15, issue #9):
+- **Thought clouds are an engine feature now**: `vfx: thought` (icon or `icons` list, `dark`/`glow` keys, `appear`) over a head, `crowds[].thoughts` (0..1) for the crowd; pictograms live in `src/engine/avatar/icons.ts`. Put clouds at y 7.6 (size 3.4) over adults and y 4.9 (size 2.3) over the child.
+- **A big cloud must hang FAR away** (z -95, y 36, size 50) and be filmed from 100+ studs; closer than that the camera sits inside it and the frame turns flat grey or white (three storyboard rounds). Keep `glow` at 0.2 for a lit cloud, bloom does the rest.
+- **Default rain is far too thick for 720x1280**: use `count 1300, length 2.2, width 0.016, opacity 0.32` (helper RAINX in projects/chmurka/make_story.py). The water vfx needs grey `deep/light/line` colours in a storm; the default is turquoise pool.
+- **Crowd members stand between camera and subject in close shots**: end the crowd rectangle behind the subject (`z1`) and widen the gap (`gap` 9-10) around a prop like the bench; a sign in front of a kiosk worker hid her face, so put signs on the roof.
+- **Since 15.12.2026 nothing goes to YouTube before Michał's OK**: studio-render only renders and checks, preview is a draft release (`preview/podglad.json`), upload happens after his comment "OK" (studio-zatwierdz.yml). `youtube.json` needs `"issue": <number>` so the workflow can answer in the right issue.
+
 From the Shorts research (2026-12-14):
 - **Read `lab/zasady-shorts.md` before writing any script, title or description**, and run
   `python scripts/shorts_check.py projects/<name>` on script.txt and youtube.json; fix every „DO POPRAWY” line before
