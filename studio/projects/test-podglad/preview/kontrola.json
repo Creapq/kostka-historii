@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "49499440909",
+  "project": "test-podglad",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 168,
+    "speech_end": 5.05,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 5.6,
+    "frames": 168,
+    "min_frame_std": 39.3,
+    "longest_still_s": 0.03,
+    "audio_s": 5.59,
+    "last_sound_s": 5.5,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.22,
+    "clip_frac": 2.6091364503816793e-05,
+    "clip_runs": 0,
+    "sheet_tiles": 4
+  },
+  "video_sha256": "fcafdd99e7306d030abd829fd3a46bed1d0283150c43f9eae48032a4334f9d3d"
+}
