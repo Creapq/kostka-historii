@@ -10,10 +10,10 @@ on:
         description: "ID uruchomienia „Studio - render i wrzutka”, z którego brać film"
         required: true
       privacy:
-        description: "unlisted = niepubliczny; zaplanuj = po OK Michała: publikacja o najbliższej wolnej 17:00"
+        description: "Tylko po OK Michała: zaplanuj = wrzutka i publikacja o najbliższej wolnej 17:00 (brak = odmowa)"
         type: choice
-        options: [unlisted, zaplanuj]
-        default: unlisted
+        options: [brak, zaplanuj]
+        default: brak
 
 permissions:
   contents: write
@@ -29,6 +29,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Czy jest OK Michała?
+        env:
+          PRIVACY: ${{ inputs.privacy }}
+        run: |
+          # Zasada Michała (15.12.2026): nic nie trafia na YouTube (nawet niepublicznie) przed jego OK.
+          # OK daje komentarz „OK” w zgłoszeniu (studio-zatwierdz.yml) albo sesja Claude na jego słowo w czacie.
+          [ "$PRIVACY" = zaplanuj ] || { echo "::error::Odmowa: wrzutka na YouTube tylko po OK Michała (privacy=zaplanuj, zwykle przez studio-zatwierdz.yml). Daj mu podgląd z preview/podglad.json."; exit 1; }
       - name: Czy wolno publikować?
         env:
           PROJECT: ${{ inputs.project }}

@@ -7,9 +7,9 @@ on:
         description: "Folder projektu w studio/projects (np. echo)"
         required: true
       upload:
-        description: "Wrzucić na YouTube?"
+        description: "Nieużywane: wrzutka na YouTube dopiero po OK Michała (studio-zatwierdz.yml)"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -159,22 +159,9 @@ jobs:
           git add -f "studio/projects/$PROJECT/preview/podglad.json"
           git commit -m "Podgląd filmu $PROJECT (run $RUN_ID) [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
-      - name: Upload na YouTube (niepubliczny, do podglądu)
-        if: inputs.upload && steps.gate.outputs.ok == 'true'
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python -m kostka.upload studio/projects/${{ inputs.project }}/youtube.json video.mp4
-      - name: Zapisz ID filmu
-        if: inputs.upload && steps.gate.outputs.ok == 'true'
-        run: |
-          git config user.name "kostka-bot"
-          git config user.email "kostka-bot@users.noreply.github.com"
-          git add studio/projects/*/uploaded.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Wrzucono film ${{ inputs.project }} [skip ci]"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - name: Bez wrzutki przed OK Michała
+        if: inputs.upload
+        run: echo "::notice::upload=true jest ignorowane. Film czeka na OK Michała (podgląd w preview/podglad.json, potem studio-zatwierdz.yml)."
       - name: Wynik kontroli
         if: always()
         run: |
