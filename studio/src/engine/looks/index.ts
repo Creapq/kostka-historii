@@ -46,7 +46,7 @@ looks.add("SUNNY_TOY", {
   sky: { top: "#2f7fd8", horizon: "#9fcbf2", gradientHeight: 0.45, haze: "#d8ecfb", hazeHeight: 0.04, cloudLight: "#ffffff", cloudDark: "#d6e4f4", cloudCover: 0.12, cloudScale: 0.8, cloudSeed: 4 },
   fog: { color: "#cfe3f6", density: 0.0022 },
   lights: { hemi: { sky: "#d6e8ff", ground: "#d8a888", intensity: 0.85 }, key: { color: "#fff0da", intensity: 2.3, from: [-0.6, 0.7, 0.75], shadow: true } },
-  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.22, radius: 0.7, threshold: 0.9 }, ao: { radius: 1.2, intensity: 0.8 }, grade: { saturation: 1.12, contrast: 1.04, lift: [0, 0, 0], gain: [1.03, 1.0, 0.97], gamma: 1, vignette: 0.12 } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.1, radius: 0.6, threshold: 1.0 }, ao: { radius: 1.2, intensity: 0.8 }, grade: { saturation: 1.12, contrast: 1.04, lift: [0, 0, 0], gain: [1.03, 1.0, 0.97], gamma: 1, vignette: 0.12 } },
   env: 0.6,
 });
 

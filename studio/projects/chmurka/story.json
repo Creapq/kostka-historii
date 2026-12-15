@@ -12,52 +12,12 @@
   {
    "id": "01_rule",
    "cue": 0,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -511,52 +471,12 @@
   {
    "id": "02_thoughts",
    "cue": 4,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -964,52 +884,12 @@
   {
    "id": "03_nothing",
    "cue": 8,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -1375,52 +1255,12 @@
   {
    "id": "04_stare",
    "cue": 12,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -1828,52 +1668,12 @@
   {
    "id": "05_noSecrets",
    "cue": 17,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -2279,52 +2079,12 @@
   {
    "id": "06_hide",
    "cue": 21,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -2698,52 +2458,12 @@
   {
    "id": "07_umbrella",
    "cue": 25,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -3118,52 +2838,12 @@
   {
    "id": "08_toBench",
    "cue": 31,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -3539,52 +3219,12 @@
   {
    "id": "09_benchUmb",
    "cue": 35,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -3993,46 +3633,12 @@
   {
    "id": "10_kiosk",
    "cue": 36,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -4419,11 +4025,6 @@
      "type": "transition",
      "at": 0,
      "gain": -5
-    },
-    {
-     "type": "transition",
-     "at": 0,
-     "gain": -5
     }
    ],
    "motionBlur": "off"
@@ -4431,46 +4032,12 @@
   {
    "id": "11_cookie",
    "cue": 40,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -4857,46 +4424,12 @@
   {
    "id": "12_ball",
    "cue": 42,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -5299,46 +4832,12 @@
   {
    "id": "13_pancakes",
    "cue": 46,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -5734,46 +5233,12 @@
   {
    "id": "14_zero",
    "cue": 52,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -6174,46 +5639,12 @@
   {
    "id": "15_kid",
    "cue": 55,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -6614,46 +6045,12 @@
   {
    "id": "16_announce",
    "cue": 60,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -7093,46 +6490,12 @@
   {
    "id": "17_quote1",
    "cue": 64,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -7523,46 +6886,12 @@
   {
    "id": "18_reactT",
    "cue": 70,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -7946,46 +7275,12 @@
   {
    "id": "19_luck",
    "cue": 73,
-   "set": "fireStreet",
+   "set": "sunnyStreet",
    "setParams": {
-    "bowls": null
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_SUN",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "fog": {
-     "color": "#cfdcf2",
-     "density": 0.0026
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 0.95
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 3.2,
-      "from": [
-       0.55,
-       0.62,
-       0.6
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -8386,52 +7681,12 @@
   {
    "id": "20_fest",
    "cue": 80,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -9331,11 +8586,6 @@
      "type": "transition",
      "at": 0,
      "gain": -5
-    },
-    {
-     "type": "transition",
-     "at": 0,
-     "gain": -5
     }
    ],
    "motionBlur": "off"
@@ -9343,52 +8593,12 @@
   {
    "id": "21_fest2",
    "cue": 82,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -10293,52 +9503,12 @@
   {
    "id": "22_silence",
    "cue": 85,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -11242,52 +10412,12 @@
   {
    "id": "23_pocket",
    "cue": 88,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -12191,52 +11321,12 @@
   {
    "id": "24_point",
    "cue": 91,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -13185,52 +12275,12 @@
   {
    "id": "25_laugh",
    "cue": 96,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#4f86d8",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.36,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#dfe6ff",
-      "ground": "#9a948c",
-      "intensity": 1.0
-     },
-     "key": {
-      "color": "#fff0d8",
-      "intensity": 2.8,
-      "from": [
-       0.5,
-       0.62,
-       0.62
-      ],
-      "shadow": true
-     }
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -14363,19 +13413,10 @@
   {
    "id": "27_rain",
    "cue": 105,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -15365,19 +14406,10 @@
   {
    "id": "28_boats",
    "cue": 107,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -16554,19 +15586,10 @@
   {
    "id": "29_boats2",
    "cue": 109,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -17764,19 +16787,10 @@
   {
    "id": "30_unlucky",
    "cue": 111,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -18794,19 +17808,10 @@
   {
    "id": "31_ring",
    "cue": 115,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -19783,8 +18788,11 @@
   {
    "id": "32_slip",
    "cue": 120,
-   "set": "waterStreet",
-   "setParams": {},
+   "set": "sunnyStreet",
+   "setParams": {
+    "road": 10,
+    "pavement": 6
+   },
    "look": "DAY_SUN",
    "lookOverrides": {
     "sky": {
@@ -20212,31 +19220,15 @@
      ]
     }
    ],
-   "motionBlur": "off",
-   "sfx": [
-    {
-     "type": "transition",
-     "at": 0,
-     "gain": -5
-    }
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "33_runaway",
    "cue": 128,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -20645,11 +19637,6 @@
     {
      "type": "transition",
      "at": 0
-    },
-    {
-     "type": "transition",
-     "at": 0,
-     "gain": -5
     }
    ],
    "motionBlur": "off"
@@ -20657,19 +19644,10 @@
   {
    "id": "34_bolt",
    "cue": 134,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -21088,19 +20066,10 @@
   {
    "id": "35_smile",
    "cue": 139,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -21499,19 +20468,10 @@
   {
    "id": "36_darker",
    "cue": 142,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -21937,19 +20897,10 @@
   {
    "id": "37_crowdQuote",
    "cue": 146,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -22379,19 +21330,10 @@
   {
    "id": "38_notebook",
    "cue": 155,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -22817,19 +21759,10 @@
   {
    "id": "39_verdict",
    "cue": 158,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -23273,19 +22206,10 @@
   {
    "id": "40_kind",
    "cue": 161,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -23681,19 +22605,10 @@
   {
    "id": "41_giveCookie",
    "cue": 168,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -24124,19 +23039,10 @@
   {
    "id": "42_bite",
    "cue": 175,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -24546,19 +23452,10 @@
   {
    "id": "43_memory",
    "cue": 183,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -24983,19 +23880,10 @@
   {
    "id": "44_clench",
    "cue": 189,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -25412,19 +24300,10 @@
   {
    "id": "45_flash",
    "cue": 195,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -25849,19 +24728,10 @@
   {
    "id": "46_notStranger",
    "cue": 199,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -26527,19 +25397,10 @@
   {
    "id": "48_walkhill",
    "cue": 210,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
    "look": "DAY_COOL",
    "lookOverrides": {
@@ -28804,56 +27665,12 @@
   {
    "id": "55_allLook",
    "cue": 242,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -29816,56 +28633,12 @@
   {
    "id": "56_mouths",
    "cue": 245,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -30830,56 +29603,12 @@
   {
    "id": "57_ducks",
    "cue": 249,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -31809,56 +30538,12 @@
   {
    "id": "58_snort",
    "cue": 257,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -32788,56 +31473,12 @@
   {
    "id": "59_town",
    "cue": 259,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -33825,56 +32466,12 @@
   {
    "id": "60_quote3",
    "cue": 261,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -34879,56 +33476,12 @@
   {
    "id": "61_morning",
    "cue": 271,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -35314,56 +33867,12 @@
   {
    "id": "62_empty",
    "cue": 275,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -35740,56 +34249,12 @@
   {
    "id": "63_wave",
    "cue": 279,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -36199,56 +34664,12 @@
   {
    "id": "64_skysmile",
    "cue": 284,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,
@@ -36614,56 +35035,12 @@
   {
    "id": "65_umbrellaEnd",
    "cue": 291,
-   "set": "tabletPlaza",
+   "set": "sunnyStreet",
    "setParams": {
-    "sign": {
-     "x": -9.55,
-     "y": -80,
-     "z": -18,
-     "w": 4,
-     "h": 7,
-     "panel": "#786a92",
-     "trim": "#847690",
-     "glyph": "#8f8068",
-     "yaw": 0
-    }
+    "road": 10,
+    "pavement": 6
    },
-   "look": "DAY_COOL",
-   "lookOverrides": {
-    "sky": {
-     "top": "#6fa0e0",
-     "horizon": "#b4d2f4",
-     "gradientHeight": 0.5,
-     "haze": "#e2edf9",
-     "hazeHeight": 0.06,
-     "cloudLight": "#ffffff",
-     "cloudDark": "#aebcd8",
-     "cloudCover": 0.3,
-     "cloudScale": 1.3,
-     "cloudSeed": 5
-    },
-    "lights": {
-     "hemi": {
-      "sky": "#e4eaff",
-      "ground": "#a09a8c",
-      "intensity": 1.1
-     },
-     "key": {
-      "color": "#fff0d0",
-      "intensity": 3.0,
-      "from": [
-       0.5,
-       0.55,
-       0.6
-      ],
-      "shadow": true
-     }
-    },
-    "fog": {
-     "color": "#d8e2f4",
-     "density": 0.003
-    }
-   },
+   "look": "SUNNY_TOY",
    "shadow": {
     "focus": [
      0,

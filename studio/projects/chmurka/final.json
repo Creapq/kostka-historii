@@ -7,21 +7,12 @@
    {
     "id": "01_rule",
     "frames": 29,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -462,57 +453,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "02_thoughts",
     "frames": 47,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "kioskarka",
@@ -915,57 +866,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "03_nothing",
     "frames": 20,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -1326,57 +1237,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "04_stare",
     "frames": 72,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -1773,57 +1644,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "05_noSecrets",
     "frames": 29,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "kioskarka",
@@ -2224,57 +2055,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "06_hide",
     "frames": 36,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -2643,57 +2434,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "07_umbrella",
     "frames": 75,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -3063,57 +2814,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "08_toBench",
     "frames": 28,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -3496,57 +3207,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "09_benchUmb",
     "frames": 26,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -3962,47 +3633,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "10_kiosk",
     "frames": 31,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "kioskarka",
@@ -4384,51 +4025,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "11_cookie",
     "frames": 31,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "kioskarka",
@@ -4810,51 +4417,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "12_ball",
     "frames": 47,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "rysiek",
@@ -5246,51 +4819,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "13_pancakes",
     "frames": 62,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "burmistrz",
@@ -5681,51 +5220,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "14_zero",
     "frames": 55,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "burmistrz",
@@ -6121,51 +5626,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "15_kid",
     "frames": 49,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "dziecko",
@@ -6555,51 +6026,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "16_announce",
     "frames": 54,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "dziecko",
@@ -7051,51 +6488,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "17_quote1",
     "frames": 53,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "burmistrz",
@@ -7506,51 +6909,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "18_reactT",
     "frames": 58,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -7929,51 +7298,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "19_luck",
     "frames": 91,
-    "set": "fireStreet",
+    "set": "sunnyStreet",
     "setParams": {
-     "bowls": null
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_SUN",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "burmistrz",
@@ -8369,61 +7704,17 @@
       "bothWays": true
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "fog": {
-      "color": "#cfdcf2",
-      "density": 0.0026
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 0.95
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 3.2,
-       "from": [
-        0.55,
-        0.62,
-        0.6
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "20_fest",
     "frames": 20,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -9318,57 +8609,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "21_fest2",
     "frames": 43,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -10281,57 +9532,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "22_silence",
     "frames": 26,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -11230,57 +10441,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "23_pocket",
     "frames": 37,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -12179,57 +11350,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "24_point",
     "frames": 60,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "rysiek",
@@ -13166,57 +12297,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "25_laugh",
     "frames": 41,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -14119,37 +13210,6 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#4f86d8",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.36,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#dfe6ff",
-       "ground": "#9a948c",
-       "intensity": 1
-      },
-      "key": {
-       "color": "#fff0d8",
-       "intensity": 2.8,
-       "from": [
-        0.5,
-        0.62,
-        0.62
-       ],
-       "shadow": true
-      }
-     }
-    },
     "motionBlur": "off"
    },
    {
@@ -14363,19 +13423,10 @@
    {
     "id": "27_rain",
     "frames": 33,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -15358,19 +14409,10 @@
    {
     "id": "28_boats",
     "frames": 30,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [],
@@ -16547,19 +15589,10 @@
    {
     "id": "29_boats2",
     "frames": 29,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -17757,19 +16790,10 @@
    {
     "id": "30_unlucky",
     "frames": 82,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -18803,19 +17827,10 @@
    {
     "id": "31_ring",
     "frames": 56,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -19792,8 +18807,11 @@
    {
     "id": "32_slip",
     "frames": 90,
-    "set": "waterStreet",
-    "setParams": {},
+    "set": "sunnyStreet",
+    "setParams": {
+     "road": 10,
+     "pavement": 6
+    },
     "look": "DAY_SUN",
     "actors": [
      {
@@ -20238,19 +19256,10 @@
    {
     "id": "33_runaway",
     "frames": 70,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -20667,19 +19676,10 @@
    {
     "id": "34_bolt",
     "frames": 56,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -21097,19 +20097,10 @@
    {
     "id": "35_smile",
     "frames": 45,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -21501,19 +20492,10 @@
    {
     "id": "36_darker",
     "frames": 61,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -21928,19 +20910,10 @@
    {
     "id": "37_crowdQuote",
     "frames": 115,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -22370,19 +21343,10 @@
    {
     "id": "38_notebook",
     "frames": 51,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -22801,19 +21765,10 @@
    {
     "id": "39_verdict",
     "frames": 58,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -23264,19 +22219,10 @@
    {
     "id": "40_kind",
     "frames": 70,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -23672,19 +22618,10 @@
    {
     "id": "41_giveCookie",
     "frames": 77,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -24109,19 +23046,10 @@
    {
     "id": "42_bite",
     "frames": 72,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -24524,19 +23452,10 @@
    {
     "id": "43_memory",
     "frames": 90,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -24954,19 +23873,10 @@
    {
     "id": "44_clench",
     "frames": 103,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -25382,19 +24292,10 @@
    {
     "id": "45_flash",
     "frames": 62,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -25813,19 +24714,10 @@
    {
     "id": "46_notStranger",
     "frames": 48,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -26480,19 +25372,10 @@
    {
     "id": "48_walkhill",
     "frames": 36,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
     "look": "DAY_COOL",
     "actors": [
@@ -28744,21 +27627,12 @@
    {
     "id": "55_allLook",
     "frames": 29,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [],
     "camera": {
      "fov": 47,
@@ -29709,61 +28583,17 @@
       "walk": 0
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "56_mouths",
     "frames": 63,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "rysiek",
@@ -30723,61 +29553,17 @@
       ]
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "57_ducks",
     "frames": 98,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [],
     "camera": {
      "fov": 47,
@@ -31696,61 +30482,17 @@
       ]
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "58_snort",
     "frames": 40,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "burmistrz",
@@ -32669,61 +31411,17 @@
       ]
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "59_town",
     "frames": 37,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "rysiek",
@@ -33706,61 +32404,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "60_quote3",
     "frames": 144,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "burmistrz",
@@ -34801,61 +33455,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "61_morning",
     "frames": 48,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -35241,61 +33851,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "62_empty",
     "frames": 48,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "tola",
@@ -35660,61 +34226,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "63_wave",
     "frames": 53,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [
      {
       "character": "rysiek",
@@ -36119,61 +34641,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "64_skysmile",
     "frames": 77,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [],
     "camera": {
      "fov": 47,
@@ -36534,61 +35012,17 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    },
    {
     "id": "65_umbrellaEnd",
     "frames": 90,
-    "set": "tabletPlaza",
+    "set": "sunnyStreet",
     "setParams": {
-     "sign": {
-      "x": -9.55,
-      "y": -80,
-      "z": -18,
-      "w": 4,
-      "h": 7,
-      "panel": "#786a92",
-      "trim": "#847690",
-      "glyph": "#8f8068",
-      "yaw": 0
-     }
+     "road": 10,
+     "pavement": 6
     },
-    "look": "DAY_COOL",
+    "look": "SUNNY_TOY",
     "actors": [],
     "camera": {
      "fov": 47,
@@ -36968,47 +35402,15 @@
       "run": false
      }
     ],
-    "lookOverrides": {
-     "sky": {
-      "top": "#6fa0e0",
-      "horizon": "#b4d2f4",
-      "gradientHeight": 0.5,
-      "haze": "#e2edf9",
-      "hazeHeight": 0.06,
-      "cloudLight": "#ffffff",
-      "cloudDark": "#aebcd8",
-      "cloudCover": 0.3,
-      "cloudScale": 1.3,
-      "cloudSeed": 5
-     },
-     "lights": {
-      "hemi": {
-       "sky": "#e4eaff",
-       "ground": "#a09a8c",
-       "intensity": 1.1
-      },
-      "key": {
-       "color": "#fff0d0",
-       "intensity": 3,
-       "from": [
-        0.5,
-        0.55,
-        0.6
-       ],
-       "shadow": true
-      }
-     },
-     "fog": {
-      "color": "#d8e2f4",
-      "density": 0.003
-     }
-    },
     "motionBlur": "off"
    }
   ],
   "cast": {
    "tola": {
     "skin": "#f6dcc4",
+    "gear": {
+     "lashes": true
+    },
     "scale": 0.92,
     "hair": {
      "style": "braid",
@@ -37058,7 +35460,8 @@
    "kioskarka": {
     "skin": "#e9c3a2",
     "gear": {
-     "glasses": "#3a2a22"
+     "glasses": "#3a2a22",
+     "lashes": true
     },
     "hair": {
      "style": "bun",

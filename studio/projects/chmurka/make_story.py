@@ -236,6 +236,13 @@ SCENES["festyn"] = dict(SCENES["plaza"])
 SCENES["festynJ"] = dict(SCENES["plaza"], lookOverrides={**SCENES["plaza"]["lookOverrides"], **CLEARING})
 SCENES["rano"] = dict(SCENES["plaza"], lookOverrides={**SCENES["plaza"]["lookOverrides"], **CLEARING})
 
+# ---- STYL KANAŁU (studio/lab/lessons.md): wszystkie miejsca w mieście = sunnyStreet; dzień pogodny = look SUNNY_TOY, burza/zmierzch/noc zostają
+SUNNY_SCENES = {"street", "ulica", "plaza", "plac", "festyn", "festynJ", "rano"}
+for _k, _v in SCENES.items():
+    if _v["set"] in ("fireStreet", "waterStreet", "tabletPlaza"):
+        _v["set"] = "sunnyStreet"; _v["setParams"] = {"road": 10, "pavement": 6}
+        if _k in SUNNY_SCENES: _v["look"] = "SUNNY_TOY"; _v.pop("lookOverrides", None)
+
 # ---- dekoracje
 def BENCH(x, z, rot=0):
     r = dict(rotY=rot)

@@ -19,7 +19,10 @@
     "shoes": "#f4f1ea"
    }
   },
-  "scale": 0.92
+  "scale": 0.92,
+  "gear": {
+   "lashes": true
+  }
  },
  "burmistrz": {
   "skin": "#e8b896",
@@ -50,7 +53,8 @@
  "kioskarka": {
   "skin": "#e9c3a2",
   "gear": {
-   "glasses": "#3a2a22"
+   "glasses": "#3a2a22",
+   "lashes": true
   },
   "hair": {
    "style": "bun",
