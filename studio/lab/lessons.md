@@ -5,6 +5,15 @@ new lessons at the top of "Open" (newest first). A lesson must name the thing to
 and the evidence. When a lesson has been built into the engine or a preset default, move it to "Built in".
 Remove a lesson that turned out to be wrong, and say so in the report.
 
+## STYL KANAŁU (Michał zatwierdził 15.12.2026, obowiązuje w KAŻDYM filmie)
+
+Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy LEGO a Robloxem”: nasze proporcje klocków, błyszczący plastik, zaokrąglone krawędzie, żywe twarze, kolorowe miasto, ciepłe słońce. Dobieraj szczegóły do historii (miejsce, pora, pogoda), ale wygląd zostaje ten sam.
+- **Dzień na zewnątrz**: `look: "SUNNY_TOY"` (jasne niebieskie niebo, ciepłe słońce, połysk). Inne looki tylko gdy historia tego wymaga (noc, burza, wnętrze), i wtedy też z kolorowym, bogatym tłem.
+- **Miasto / ulica**: `set: "sunnyStreet"` (ceglany bruk, chodniki, kolorowe kamienice z zaokrąglonymi szczytami, markizy, skrzynki z kwiatami, drzewa, latarnie, ławki, miasto na końcu). Parametry: `walls`, `roofs`, `awnings`, `trees`, `lamps`, `benches`, `road`, `pavement`. Plac, ulica i pole mają też gęstą zabudowę w tle (`sets/skyline.ts`).
+- **Postacie**: połysk i zaokrąglenia są domyślne w silniku. Każda twarz ma brwi (domyślnie miękkie). Kobietom i dziewczynkom dawaj `gear: {"lashes": true}`. Fryzury gładkie z `hair.ts` (warkocz, kok, bob, long, ponytail, sidePart, curly...).
+- **Czego NIE kopiować**: kształtów figurek LEGO (dłonie w kształcie litery C, głowa i nogi figurki, wypustka na głowie), logo i nazw LEGO ani Roblox.
+- Pierwszy kadr (okładka Shorta) ma wyglądać jak miniaturka: bohater blisko, wyraźna mina, kolorowe tło, słońce.
+
 ## Open
 
 From "chmurka" (2026-12-15, issue #9):

@@ -26,8 +26,10 @@ export const headGeometry = () => {
 const LIMB = new RoundedBoxGeometry(1, 2, 1, 4, 0.14);
 const LEG = new RoundedBoxGeometry(0.975, 2, 1, 4, 0.14); // the two legs touch; a hairline gap reads as the seam
 const TORSO = new RoundedBoxGeometry(2, 2, 1, 4, 0.16);
-const ROUGH = 0.85; // avatars are matte: no visible specular in the reference
-const mat = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: ROUGH, metalness: 0, ...o });
+// Glossy toy plastic (Michał 15.12, thumbnail style): low roughness plus a clear coat gives soft sky reflections and
+// bright specular highlights from the sun while the colour stays saturated.
+const ROUGH = 0.38;
+const mat = (o: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial({ roughness: ROUGH, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.18, ...o });
 const d2r = Math.PI / 180;
 
 export class Avatar {
@@ -43,7 +45,7 @@ export class Avatar {
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
     const W = def.width ?? 1;
-    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : ""].filter(Boolean).join("|");
+    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : "", def.gear?.lashes ? "l1" : ""].filter(Boolean).join("|");
     this.root.add(this.lean);
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
 
@@ -72,7 +74,7 @@ export class Avatar {
     }
 
     this.head.position.set(0, 3.96, 0);
-    this.headMat = mat({ roughness: 0.7 });
+    this.headMat = mat({ roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 }); // skin: softer sheen so the face never blows out
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
     this.head.add(buildHair(def.hair.style, def.hair.color));
     this.lean.add(this.head);

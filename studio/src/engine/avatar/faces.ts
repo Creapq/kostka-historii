@@ -2,7 +2,7 @@
 // measured on the reference: eye centres (0.33, 0.44) / (0.67, 0.44), eye radius 0.115, mouth centre (0.5, 0.85),
 // line width 0.022. A face is a combination of eyes + brows + mouth; expressions are named combinations.
 export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chevron" | "dots" | "lines";
-export type Brows = "none" | "angry" | "worried" | "oneArch";
+export type Brows = "none" | "soft" | "angry" | "worried" | "oneArch";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy";
 export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
@@ -55,8 +55,14 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     switch (spec.eyes) {
       case "open":
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + ly), P(0.046), 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + lx - 0.016), P(ey + ly - 0.018), P(0.015), 0, Math.PI * 2); g.fill(); g.fillStyle = INK; // highlight
+        { // big glossy iris (thumbnail style): dark brown to black, two catch-lights
+          const ix = P(cx + lx), iy = P(ey + ly), ir = P(0.066);
+          const irg = g.createRadialGradient(ix, iy + ir * 0.3, ir * 0.1, ix, iy, ir);
+          irg.addColorStop(0, "#4a2c1c"); irg.addColorStop(0.55, "#1a0e08"); irg.addColorStop(1, INK);
+          g.fillStyle = irg; g.beginPath(); g.arc(ix, iy, ir, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#fff"; g.beginPath(); g.arc(ix - P(0.022), iy - P(0.024), P(0.021), 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(ix + P(0.02), iy + P(0.022), P(0.009), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
+        }
         break;
       case "hollow":
         g.fillStyle = INK; g.beginPath(); g.arc(P(cx), P(ey), P(0.16), 0, Math.PI * 2); g.fill();
@@ -87,7 +93,12 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         break;
     }
     g.lineWidth = lw * 1.35;
-    switch (spec.brows) {
+    switch (spec.brows ?? "soft") {
+      case "soft": { // default: a soft tapered brown brow, so every face reads alive
+        g.save(); g.strokeStyle = "#3a2216"; g.lineWidth = lw * 1.25;
+        g.beginPath(); g.moveTo(P(cx - side * 0.1), P(ey - er - 0.035)); g.quadraticCurveTo(P(cx - side * 0.01), P(ey - er - 0.085), P(cx + side * 0.1), P(ey - er - 0.05)); g.stroke();
+        g.restore(); break;
+      }
       case "angry": line([[cx + side * 0.12, ey - er - 0.07], [cx - side * 0.09, ey - er + 0.035]]); break;
       case "worried": line([[cx + side * 0.11, ey - er - 0.005], [cx - side * 0.07, ey - er - 0.07]]); break;
       case "oneArch":
@@ -154,6 +165,16 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
       g.quadraticCurveTo(P(0.4), P(0.66), P(0.27), P(0.72)); g.quadraticCurveTo(P(0.2), P(0.78), P(0.25), P(0.79));
       g.quadraticCurveTo(P(0.36), P(0.77), P(0.5), P(0.76)); g.quadraticCurveTo(P(0.64), P(0.77), P(0.75), P(0.79));
       g.quadraticCurveTo(P(0.8), P(0.78), P(0.73), P(0.72)); g.quadraticCurveTo(P(0.6), P(0.66), P(0.5), P(0.7)); g.closePath(); g.fill();
+    }
+    if (part[0] === "l") { // eyelashes: three curved flicks at the outer top of each open eye
+      g.strokeStyle = INK; g.lineWidth = 0.024 * S; g.lineCap = "round";
+      ex.forEach((cx, i) => {
+        const side = i === 0 ? -1 : 1;
+        for (let k = 0; k < 3; k++) {
+          const a = -Math.PI / 2 + side * (0.55 + k * 0.32), x0 = cx + Math.cos(a) * er, y0 = ey + Math.sin(a) * er;
+          g.beginPath(); g.moveTo(P(x0), P(y0)); g.quadraticCurveTo(P(x0 + side * 0.03), P(y0 - 0.02), P(x0 + side * 0.05 + Math.cos(a) * 0.02), P(y0 - 0.035 + k * 0.012)); g.stroke();
+        }
+      });
     }
     if (part[0] === "g") {
       g.strokeStyle = col; g.lineWidth = 0.028 * S;

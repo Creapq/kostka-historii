@@ -13,6 +13,8 @@ export type LookPreset = {
     key: { color: string; intensity: number; from: [number, number, number]; shadow?: boolean };
   };
   post: PostParams;
+  /** strength of the soft sky reflections on glossy plastic (scene.environment); default 0.3 */
+  env?: number;
 };
 export const looks = new Registry<LookPreset>("look");
 
@@ -38,9 +40,40 @@ looks.add("PEACH_HIGHKEY", {"sky": {"top": "#f4c2a2", "horizon": "#fdeedd", "gra
 looks.add("DUSK_MAGENTA", {"sky": {"top": "#b784a3", "horizon": "#cd91aa", "gradientHeight": 0.5, "haze": "#cd91aa", "hazeHeight": 0.03, "cloudLight": "#ffffff", "cloudDark": "#cd91aa", "cloudCover": 0.15, "cloudScale": 1, "cloudSeed": 2}, "fog": {"color": "#b88aa2", "density": 0.003}, "lights": {"hemi": {"sky": "#b98aa8", "ground": "#3a1c22", "intensity": 0.8}, "key": {"color": "#ffb49a", "intensity": 1.2, "from": [0.6, 0.21, 0.6], "shadow": true}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.6, "threshold": 1.0}, "ao": {"radius": 1.5, "intensity": 1}, "grade": {"saturation": 1.1, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 0.95, 0.98], "gamma": 1, "vignette": 0}}});
 looks.add("INTERIOR_NEUTRAL", {"sky": {"top": "#cfd9e6", "horizon": "#e6ecf2", "gradientHeight": 0.5, "haze": "#e6ecf2", "hazeHeight": 0.03, "cloudLight": "#ffffff", "cloudDark": "#e6ecf2", "cloudCover": 0.0, "cloudScale": 1, "cloudSeed": 2}, "fog": {"color": "#d8d0c8", "density": 0.0005}, "lights": {"hemi": {"sky": "#cfc6bc", "ground": "#6b5a4c", "intensity": 0.9}, "key": {"color": "#fff0dc", "intensity": 2.5, "from": [-0.8, 0.64, 0.25], "shadow": true}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.25, "radius": 0.6, "threshold": 1.0}, "ao": {"radius": 1.2, "intensity": 1.2}, "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.05, 1.0, 0.92], "gamma": 1, "vignette": 0}}});
 
+/** SUNNY_TOY (Michał 15.12, style of the "Pusto?!" thumbnail): clear saturated blue sky, warm low-ish sun, glossy plastic
+ *  highlights from a strong sky reflection, warm bounce from the ground, gentle bloom on the highlights. */
+looks.add("SUNNY_TOY", {
+  sky: { top: "#2f7fd8", horizon: "#9fcbf2", gradientHeight: 0.45, haze: "#d8ecfb", hazeHeight: 0.04, cloudLight: "#ffffff", cloudDark: "#d6e4f4", cloudCover: 0.12, cloudScale: 0.8, cloudSeed: 4 },
+  fog: { color: "#cfe3f6", density: 0.0022 },
+  lights: { hemi: { sky: "#d6e8ff", ground: "#d8a888", intensity: 0.85 }, key: { color: "#fff0da", intensity: 2.3, from: [-0.6, 0.7, 0.75], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.22, radius: 0.7, threshold: 0.9 }, ao: { radius: 1.2, intensity: 0.8 }, grade: { saturation: 1.12, contrast: 1.04, lift: [0, 0, 0], gain: [1.03, 1.0, 0.97], gamma: 1, vignette: 0.12 } },
+  env: 0.6,
+});
+
+/** an equirectangular sky/ground gradient with a warm sun spot, used as scene.environment for glossy reflections */
+const envTexture = (look: LookPreset) => {
+  const W = 256, H = 128, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d")!;
+  const grd = g.createLinearGradient(0, 0, 0, H);
+  grd.addColorStop(0, look.sky.top); grd.addColorStop(0.46, look.sky.horizon); grd.addColorStop(0.5, look.sky.haze);
+  grd.addColorStop(0.54, look.lights.hemi.ground); grd.addColorStop(1, new THREE.Color(look.lights.hemi.ground).multiplyScalar(0.6).getStyle());
+  g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  const [fx, fy, fz] = look.lights.key.from, az = Math.atan2(fx, fz), el = Math.asin(fy / Math.hypot(fx, fy, fz));
+  const sx = ((az / (Math.PI * 2) + 0.75) % 1) * W, sy = (0.5 - el / Math.PI) * H;
+  const sun = g.createRadialGradient(sx, sy, 0, sx, sy, 22);
+  sun.addColorStop(0, "rgba(255,250,235,1)"); sun.addColorStop(1, "rgba(255,250,235,0)");
+  g.fillStyle = sun; g.fillRect(sx - 24, sy - 24, 48, 48);
+  const t = new THREE.CanvasTexture(c);
+  t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+
 /** add sky, fog and lights to a scene. The shadow box is fitted once around `focus` (never per frame). */
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
   scene.add(buildSky(look.sky));
+  scene.environment = envTexture(look);
+  scene.environmentIntensity = look.env ?? 0.3;
   scene.fog = new THREE.FogExp2(look.fog.color, look.fog.density);
   const l = look.lights;
   scene.add(new THREE.HemisphereLight(l.hemi.sky, l.hemi.ground, l.hemi.intensity));

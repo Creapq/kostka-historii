@@ -17,7 +17,7 @@ const torso = z.discriminatedUnion("kind", [
 export const characterDef = z.object({
   skin: hex,
   /** drawn on the face: moustache and/or glasses (colour) */
-  gear: z.object({ moustache: hex.optional(), glasses: hex.optional() }).strict().optional(),
+  gear: z.object({ moustache: hex.optional(), glasses: hex.optional(), lashes: z.boolean().optional() }).strict().optional(),
   /** body width multiplier (1 = normal, 1.3 = round) */
   width: z.number().min(0.8).max(1.6).optional(),
   /** height of the whole figure (1 = adult; a child is about 0.55) */

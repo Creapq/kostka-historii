@@ -35,10 +35,10 @@ const ball = (r: number) => new THREE.SphereGeometry(r, 24, 16);
 export const buildHair = (style: HairStyle, color: string) => {
   const grp = new THREE.Group();
   if (style === "bald") return grp;
-  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0 });
+  const mat = new THREE.MeshPhysicalMaterial({ color, roughness: 0.4, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.2 }); // glossy plastic hair
   // a slightly darker and a slightly lighter shade for locks and ties, so shapes separate without outlines
   const c = new THREE.Color(color);
-  const dark = new THREE.MeshStandardMaterial({ color: c.clone().multiplyScalar(0.78), roughness: 0.62 });
+  const dark = new THREE.MeshPhysicalMaterial({ color: c.clone().multiplyScalar(0.78), roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.2 });
   const tieMat = new THREE.MeshStandardMaterial({ color: "#d94a4a", roughness: 0.5 });
   const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: V3, rot: V3 = [0, 0, 0], s: V3 = [1, 1, 1]) => {
     const mesh = new THREE.Mesh(geo, m);
@@ -135,13 +135,13 @@ export const buildHair = (style: HairStyle, color: string) => {
       break;
     case "braid": { // a cap with a soft fringe and a thick plait over the shoulder
       baseCap(0.68, 0.52);
-      add(shell(0.6, 0.12, 110, 250, 0.55), mat, [0, 0.45, 0]); // hair gathered at the back
+      add(shell(0.6, 0.12, 62, 298, 0.62), mat, [0, 0.4, 0]); // hair framing the face down to the jaw, gathered at the back
       add(ball(0.24), mat, [0.2, 1.02, 0.42], [0, 0, -0.45], [1.5, 0.5, 0.9]); // side-swept fringe
       const pts: V3[] = [[0.55, 0.68, 0.22], [0.66, 0.42, 0.42]];
       for (let k = 0; k < 6; k++) pts.push([0.72, 0.16 - k * 0.27, 0.62]);
       chain(pts, 0.21, 0.15, true);
       add(new THREE.TorusGeometry(0.11, 0.05, 10, 20), tieMat, [0.72, 0.16 - 6 * 0.27 + 0.06, 0.62], [Math.PI / 2, 0, 0]);
-      add(new THREE.ConeGeometry(0.13, 0.28, 16), mat, [0.72, 0.16 - 6 * 0.27 - 0.12, 0.62], [Math.PI, 0, 0]); // the brushy tip
+      add(ball(0.13), mat, [0.72, 0.16 - 6 * 0.27 - 0.12, 0.62], [0, 0, 0], [1, 1.5, 0.9]); // the soft tip
       break;
     }
     case "capVisor": // a ball cap worn forward: dome above the eyes, a curved visor above the brows, a button on top

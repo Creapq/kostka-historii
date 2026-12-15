@@ -10,6 +10,7 @@ import { vfx, type Vfx } from "../vfx";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
+import { buildSunnyStreet, SUNNY_STREET, type SunnyStreetParams } from "./sunnyStreet";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -39,6 +40,7 @@ const street = (base: TownStreetParams): SetBuilder => (scene, p, seed) => {
   });
 };
 sets.add("fireStreet", street(FIRE_STREET));
+sets.add("sunnyStreet", (scene, p) => buildSunnyStreet(scene, { ...SUNNY_STREET, ...(p as Partial<SunnyStreetParams>) }));
 sets.add("waterStreet", street(WATER_STREET));
 sets.add("kitchen", (scene, p) => {
   const q = p as Partial<KitchenParams>;
