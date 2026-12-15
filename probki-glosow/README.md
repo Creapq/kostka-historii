@@ -1,6 +1,3 @@
 # Próbki głosów
 
-- [Liam](liam.mp3) {}
-- [Adam](adam.mp3) {}
-- [Brian](brian.mp3) {}
-- [Daniel](daniel.mp3) {}
+- [UgBBYS2sOqTuMpoF3BR0](ugbbys2soqtumpof3br0.mp3) {}
