@@ -1,0 +1,812 @@
+[
+ {
+  "n": 1,
+  "id": "01_rule",
+  "t": 0,
+  "dur": 1.13,
+  "line": "U nas dzwonek liczy",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, whip-in, push-in 28 %"
+ },
+ {
+  "n": 2,
+  "id": "02_bell",
+  "t": 1.13,
+  "dur": 2.23,
+  "line": "uczniów z dziennika, a nie ludzi.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 14 %, shake"
+ },
+ {
+  "n": 3,
+  "id": "03_busStill",
+  "t": 3.37,
+  "dur": 1.27,
+  "line": "Dopóki bije, autobus",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 24 %"
+ },
+ {
+  "n": 4,
+  "id": "04_driverWait",
+  "t": 4.63,
+  "dur": 0.97,
+  "line": "nie ruszy.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 5,
+  "id": "05_emptyYard",
+  "t": 5.6,
+  "dur": 1.13,
+  "line": "Szkoła była pusta, a",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 6,
+  "id": "06_ringOne",
+  "t": 6.73,
+  "dur": 2.8,
+  "line": "dzwonek uparcie bił: raz.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 7,
+  "id": "07_window",
+  "t": 9.53,
+  "dur": 1.1,
+  "line": "Siedziałem przy oknie,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 8,
+  "id": "08_glass",
+  "t": 10.63,
+  "dur": 2,
+  "line": "o które walczę od września.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 9,
+  "id": "09_cold",
+  "t": 12.63,
+  "dur": 0.97,
+  "line": "Szyja mi marzła,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 3 %, shake"
+ },
+ {
+  "n": 10,
+  "id": "10_ink",
+  "t": 13.6,
+  "dur": 1.43,
+  "line": "palec miałem w atramencie,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 11,
+  "id": "11_hide",
+  "t": 15.03,
+  "dur": 1.23,
+  "line": "mniejsza z tym.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 12,
+  "id": "12_flashA",
+  "t": 16.27,
+  "dur": 1,
+  "line": "Dzwonek bił już za",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 13,
+  "id": "13_sleeper",
+  "t": 17.27,
+  "dur": 0.93,
+  "line": "śpiocha z szatni i",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 14,
+  "id": "14_lost",
+  "t": 18.2,
+  "dur": 1.57,
+  "line": "za zapominalskiego.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 15,
+  "id": "15_director",
+  "t": 19.77,
+  "dur": 1.1,
+  "line": "A raz za dyrektora,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 16,
+  "id": "16_book",
+  "t": 20.87,
+  "dur": 2.67,
+  "line": "bo za nieoddaną książkę z podstawówki",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 17,
+  "id": "17_registry",
+  "t": 23.53,
+  "dur": 1.93,
+  "line": "dalej wisi w dzienniku.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 18,
+  "id": "18_point",
+  "t": 25.47,
+  "dur": 1.1,
+  "line": "„To na pewno Antek”,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 19,
+  "id": "19_heads",
+  "t": 26.57,
+  "dur": 2.73,
+  "line": "powiedziałem tak, żeby cały autobus słyszał.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 20,
+  "id": "20_shoes",
+  "t": 29.3,
+  "dur": 1.83,
+  "line": "Antek ma wiecznie rozwiązane buty",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 21,
+  "id": "21_late",
+  "t": 31.13,
+  "dur": 1.8,
+  "line": "i zawsze się spóźnia.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 22,
+  "id": "22_tying",
+  "t": 32.93,
+  "dur": 1.53,
+  "line": "Tylko że Antek siedział z tyłu",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 23,
+  "id": "23_tongue",
+  "t": 34.47,
+  "dur": 1.7,
+  "line": "i wiązał buta.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 24,
+  "id": "24_suspect",
+  "t": 36.17,
+  "dur": 0.93,
+  "line": "Pierwszy raz w życiu,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 25,
+  "id": "25_innocent",
+  "t": 37.1,
+  "dur": 2.3,
+  "line": "więc na pewno coś kombinował.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 26,
+  "id": "26_guard",
+  "t": 39.4,
+  "dur": 0.8,
+  "line": "Ja nie wstawałem, bo",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 27,
+  "id": "27_palm",
+  "t": 40.2,
+  "dur": 2.53,
+  "line": "ktoś musi pilnować okna.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 28,
+  "id": "28_mustache",
+  "t": 42.73,
+  "dur": 1.33,
+  "line": "Kierowca podkręcił wąsa",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 29,
+  "id": "29_watch",
+  "t": 44.07,
+  "dur": 1.63,
+  "line": "i dał nam kwadrans.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 30,
+  "id": "30_overnight",
+  "t": 45.7,
+  "dur": 1.47,
+  "line": "„Potem nocujemy w autobusie,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 31,
+  "id": "31_snore",
+  "t": 47.17,
+  "dur": 1.53,
+  "line": "a ja chrapię.”",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 32,
+  "id": "32_secretary",
+  "t": 48.7,
+  "dur": 1.97,
+  "line": "Dziennik był w zamkniętym sekretariacie, a",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 33,
+  "id": "33_keys",
+  "t": 50.67,
+  "dur": 1.63,
+  "line": "z czterdziestu kluczy woźnego",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 34,
+  "id": "34_noKey",
+  "t": 52.3,
+  "dur": 1.77,
+  "line": "żaden nie pasował.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 35,
+  "id": "35_lockers",
+  "t": 54.07,
+  "dur": 0.83,
+  "line": "No to otworzył nimi",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 36,
+  "id": "36_offended",
+  "t": 54.9,
+  "dur": 1.87,
+  "line": "chociaż wszystkie szafki.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 37,
+  "id": "37_bounce",
+  "t": 56.77,
+  "dur": 2.13,
+  "line": "Przy każdym biciu drzwiczki podskakiwały,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 26 %, shake"
+ },
+ {
+  "n": 38,
+  "id": "38_jump",
+  "t": 58.9,
+  "dur": 2.13,
+  "line": "a woźny razem z nimi.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 14 %, shake"
+ },
+ {
+  "n": 39,
+  "id": "39_kitchenA",
+  "t": 61.03,
+  "dur": 1.5,
+  "line": "Pani Basia przeszukała kuchnię,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 40,
+  "id": "40_pots",
+  "t": 62.53,
+  "dur": 1.53,
+  "line": "nawet garnki.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 17 %, shake"
+ },
+ {
+  "n": 41,
+  "id": "41_engine",
+  "t": 64.07,
+  "dur": 1.37,
+  "line": "Kierowca odpalił silnik,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 17 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_shake",
+  "t": 65.43,
+  "dur": 1.9,
+  "line": "tak dla postrachu.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 21 %, shake"
+ },
+ {
+  "n": 43,
+  "id": "43_wipe",
+  "t": 67.33,
+  "dur": 1.37,
+  "line": "Przetarłem szybę rękawem i",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 44,
+  "id": "44_squint",
+  "t": 68.7,
+  "dur": 2.57,
+  "line": "spojrzałem na dziedziniec.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 45,
+  "id": "45_through",
+  "t": 71.27,
+  "dur": 1.7,
+  "line": "Bałwan stał tyłem, a",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 46,
+  "id": "46_neck",
+  "t": 72.97,
+  "dur": 0.7,
+  "line": "na szyi miał",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 47,
+  "id": "47_scarf",
+  "t": 73.67,
+  "dur": 2.1,
+  "line": "szalik w paski.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 48,
+  "id": "48_mine",
+  "t": 75.77,
+  "dur": 1.53,
+  "line": "Mój szalik.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 32 %"
+ },
+ {
+  "n": 49,
+  "id": "49_rolling",
+  "t": 77.3,
+  "dur": 1.13,
+  "line": "Ulepiłem go na przerwie i",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 50,
+  "id": "50_wrap",
+  "t": 78.43,
+  "dur": 0.87,
+  "line": "dałem mu na imię",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 51,
+  "id": "51_name",
+  "t": 79.3,
+  "dur": 1.17,
+  "line": "Bolek Bałwan.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 52,
+  "id": "52_desk",
+  "t": 80.47,
+  "dur": 1.03,
+  "line": "A potem wpisałem go",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 53,
+  "id": "53_drop",
+  "t": 81.5,
+  "dur": 1.5,
+  "line": "atramentem do dziennika,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 3 %"
+ },
+ {
+  "n": 54,
+  "id": "54_giggle",
+  "t": 83,
+  "dur": 1.17,
+  "line": "dla żartu.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 55,
+  "id": "55_present",
+  "t": 84.17,
+  "dur": 1.37,
+  "line": "No i Bolek był obecny.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 29 %"
+ },
+ {
+  "n": 56,
+  "id": "56_standUp",
+  "t": 85.53,
+  "dur": 1.77,
+  "line": "Wstałem i zacząłem: „To",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 57,
+  "id": "57_frozen",
+  "t": 87.3,
+  "dur": 1.4,
+  "line": "na pewno…”",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 25 %"
+ },
+ {
+  "n": 58,
+  "id": "58_lookAntek",
+  "t": 88.7,
+  "dur": 1.03,
+  "line": "Spojrzałem na Antka",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 59,
+  "id": "59_allStare",
+  "t": 89.73,
+  "dur": 1.63,
+  "line": "i na całą klasę.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 60,
+  "id": "60_me",
+  "t": 91.37,
+  "dur": 1.3,
+  "line": "„…ja.”",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 61,
+  "id": "61_lace",
+  "t": 92.67,
+  "dur": 2.3,
+  "line": "Antek aż upuścił sznurówkę.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 62,
+  "id": "62_sigh",
+  "t": 94.97,
+  "dur": 1.87,
+  "line": "Pani Basia westchnęła:",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 63,
+  "id": "63_inkRule",
+  "t": 96.83,
+  "dur": 1.83,
+  "line": "„Atramentu w dzienniku się nie skreśla,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 64,
+  "id": "64_rides",
+  "t": 98.67,
+  "dur": 2.47,
+  "line": "więc Bolek jedzie z nami.”",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 65,
+  "id": "65_runBelly",
+  "t": 101.13,
+  "dur": 1.17,
+  "line": "Pobiegłem po niego, a",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 66,
+  "id": "66_head",
+  "t": 102.3,
+  "dur": 1.8,
+  "line": "woźny niósł głowę.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 67,
+  "id": "67_door",
+  "t": 104.1,
+  "dur": 1.47,
+  "line": "Kiedy Bolek wjechał do autobusu,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 68,
+  "id": "68_zero",
+  "t": 105.57,
+  "dur": 2.2,
+  "line": "tablica przed szkołą pokazała zero.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, whip-in, push-in 30 %"
+ },
+ {
+  "n": 69,
+  "id": "69_silent",
+  "t": 107.77,
+  "dur": 1.17,
+  "line": "Dzwonek zamilkł, a",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 11 %"
+ },
+ {
+  "n": 70,
+  "id": "70_leaves",
+  "t": 108.93,
+  "dur": 1.73,
+  "line": "kierowca ruszył od razu.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 34 %"
+ },
+ {
+  "n": 71,
+  "id": "71_seatBolek",
+  "t": 110.67,
+  "dur": 1.3,
+  "line": "Pani Basia posadziła Bolka",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 20 %"
+ },
+ {
+  "n": 72,
+  "id": "72_openWin",
+  "t": 111.97,
+  "dur": 0.93,
+  "line": "przy otwartym oknie,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 73,
+  "id": "73_melt",
+  "t": 112.9,
+  "dur": 1.87,
+  "line": "żeby się nie roztopił.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 74,
+  "id": "74_mySeat",
+  "t": 114.77,
+  "dur": 2.13,
+  "line": "Przy moim oknie, oczywiście.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 75,
+  "id": "75_reach",
+  "t": 116.9,
+  "dur": 1.07,
+  "line": "Sięgnąłem po szalik, ale",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 76,
+  "id": "76_headShake",
+  "t": 117.97,
+  "dur": 1.9,
+  "line": "pani Basia pokręciła głową:",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 77,
+  "id": "77_wag",
+  "t": 119.87,
+  "dur": 2.83,
+  "line": "„Uczniów się nie rozbiera.”",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 78,
+  "id": "78_cold2",
+  "t": 122.7,
+  "dur": 1.43,
+  "line": "Siedziałem obok z gołą szyją",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 79,
+  "id": "79_chatter",
+  "t": 124.13,
+  "dur": 1.77,
+  "line": "i dzwoniłem zębami.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 80,
+  "id": "80_driveBy",
+  "t": 125.9,
+  "dur": 0.97,
+  "line": "Mój szalik ma lepsze",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 81,
+  "id": "81_endClose",
+  "t": 126.87,
+  "dur": 2.1,
+  "line": "miejsce niż ja.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium"
+ }
+]

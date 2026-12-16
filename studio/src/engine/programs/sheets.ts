@@ -37,7 +37,7 @@ programs.add("sheet.cast", (e, props) => {
   const cast = castOf(props), ids = Object.keys(cast);
   const names = (props.names ?? null) as Record<string, string> | null, still = !!props.still, withCat = !!props.cat;
   const avatars: Avatar[] = [];
-  grid(e, ids.length + (withCat ? 1 : 0), 5, 4.4, 6.5, (i, x, z) => {
+  grid(e, ids.length + (withCat ? 1 : 0), Number(props.perRow ?? 5), 4.4, Number(props.rowGap ?? 6.5), (i, x, z) => {
     if (i < ids.length) {
       const a = new Avatar(cast[ids[i]], "neutralTalk");
       a.root.position.set(x, 0, z); a.root.scale.setScalar(cast[ids[i]].scale ?? 1);

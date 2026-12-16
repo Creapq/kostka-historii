@@ -504,9 +504,9 @@ vfx.add("props", (p) => {
         const pos = it.pos ?? [0, 0, 0], to = it.to ?? pos, pv = it.pivot ?? pos;
         grp.position.set(base.x + (to[0] - pos[0]) * u, base.y + (to[1] - pos[1]) * u, base.z + (to[2] - pos[2]) * u);
         const rx = (it.rotX ?? 0) + ((it.rotX1 ?? it.rotX ?? 0) - (it.rotX ?? 0)) * u, ry = (it.rotY ?? 0) + ((it.rotY1 ?? it.rotY ?? 0) - (it.rotY ?? 0)) * u;
-        let rz = (it.rotZ ?? 0) + ((it.rotZ1 ?? it.rotZ ?? 0) - (it.rotZ ?? 0)) * u, wx = 0;
-        if (it.wobble) { const w = it.wobble, v = (w.amp ?? 2) * Math.sin((f / (w.period ?? 20)) * Math.PI * 2 + (w.phase ?? 0)); if (w.axis === "x") wx = v; else rz += v; }
-        grp.rotation.set(D(rx + wx), D(ry), D(rz));
+        let rz = (it.rotZ ?? 0) + ((it.rotZ1 ?? it.rotZ ?? 0) - (it.rotZ ?? 0)) * u, wx = 0, wy = 0;
+        if (it.wobble) { const w = it.wobble, v = (w.amp ?? 2) * Math.sin((f / (w.period ?? 20)) * Math.PI * 2 + (w.phase ?? 0)); if (w.axis === "x") wx = v; else if (w.axis === "y") wy = v; else rz += v; }
+        grp.rotation.set(D(rx + wx), D(ry + wy), D(rz));
         void pv;
       }
     },

@@ -1,0 +1,73 @@
+"""Własne dźwięki syntezowane kodem (bez cudzych nagrań): dzwonek szkolny, klakson, gwizdek, silnik, klucze itp.
+usage: python scripts/sfx_synth.py [nazwa ...]   (bez argumentów: wszystkie). Zapisuje sfx/<nazwa>.wav (48 kHz, mono, 16 bit)."""
+import sys, wave
+import numpy as np
+
+SR = 48000
+rng = np.random.default_rng(7)
+T = lambda d: np.arange(int(d * SR)) / SR
+
+def bell():            # "bim": uderzenie w dzwon, częściowe tony nieharmoniczne
+    t = T(1.8); y = np.zeros_like(t)
+    for f, a, d in [(520, 1.0, 0.9), (1040 * 1.005, 0.55, 0.6), (1560 * 0.99, 0.35, 0.45), (2310, 0.25, 0.3), (3180, 0.12, 0.2), (260, 0.4, 1.2)]:
+        y += a * np.sin(2 * np.pi * f * t) * np.exp(-t / d)
+    y += np.convolve(rng.standard_normal(len(t)), np.ones(6) / 6, "same") * np.exp(-t / 0.01) * 0.5
+    return y * 0.5
+
+def horn():            # klakson: dwa tony naraz, krótkie
+    t = T(0.55); env = np.minimum(1, t / 0.02) * np.minimum(1, (0.55 - t) / 0.05)
+    y = sum(np.sign(np.sin(2 * np.pi * f * t)) * 0.5 + np.sin(2 * np.pi * f * t) for f in (392, 494))
+    return np.convolve(y, np.ones(4) / 4, "same") * env * 0.22
+
+def whistle():         # gwizdek: wysoki ton z drżeniem
+    t = T(0.7); f = 2900 + 120 * np.sin(2 * np.pi * 38 * t)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t / 0.03) * np.minimum(1, (0.7 - t) / 0.06) * 0.35
+
+def engine():          # silnik: niski warkot, rozruch i praca
+    t = T(2.2); f = 38 + 22 * np.minimum(1, t / 0.8) + 3 * np.sin(2 * np.pi * 11 * t)
+    ph = np.cumsum(f) / SR
+    y = sum(np.sin(2 * np.pi * ph * k) / k for k in (1, 2, 3, 4)) * (1 + 0.5 * np.sin(2 * np.pi * 24 * t))
+    y += np.convolve(rng.standard_normal(len(t)), np.ones(30) / 30, "same") * 3
+    return y * np.minimum(1, t / 0.3) * np.minimum(1, (2.2 - t) / 0.3) * 0.22
+
+def keys():            # klucze: brzęk metalu
+    t = T(0.9); y = np.zeros_like(t)
+    for s in (0, 0.07, 0.13, 0.22, 0.3, 0.41, 0.5):
+        m = t >= s; tt = np.where(m, t - s, 0)
+        for f in rng.uniform(3000, 7500, 3): y += m * np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.05) * 0.25
+    return y * 0.5
+
+def squeak():          # pisk siedzenia
+    t = T(0.35); f = 900 + 1400 * t / 0.35 + 80 * np.sin(2 * np.pi * 40 * t)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.35) * 0.25
+
+def snore():           # chrapanie: dwa wdechy
+    t = T(1.8); y = np.zeros_like(t)
+    for s in (0.1, 1.0):
+        env = np.clip(np.sin(np.pi * (t - s) / 0.7), 0, None) ** 1.5 * ((t >= s) & (t < s + 0.7))
+        y += env * np.sign(np.sin(2 * np.pi * 70 * t)) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t)) * np.convolve(rng.standard_normal(len(t)), np.ones(8) / 8, "same") * 2
+    return np.convolve(y, np.ones(20) / 20, "same") * 0.35
+
+def chatter():         # szczękanie zębami
+    t = T(1.0); y = np.zeros_like(t)
+    for s in np.arange(0.0, 0.9, 0.055):
+        m = t >= s; tt = np.where(m, t - s, 0); y += m * np.sin(2 * np.pi * 1900 * tt) * np.exp(-tt / 0.006) * 0.4
+    return y
+
+def creak():           # zgrzyt drzwiczek
+    t = T(0.6); f = 300 + 180 * np.sin(2 * np.pi * 7 * t) + 200 * t
+    y = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3
+    return np.convolve(y, np.ones(6) / 6, "same") * np.sin(np.pi * t / 0.6) * 0.5
+
+def thump():           # łup: drzwiczki
+    t = T(0.25); return np.sin(2 * np.pi * 120 * t * np.exp(-t * 5)) * np.exp(-t / 0.05) * 0.5
+
+def plop():            # pac: sznurówka
+    t = T(0.18); return np.sin(2 * np.pi * (300 - 900 * t) * t) * np.exp(-t / 0.03) * 0.5
+
+SOUNDS = dict(bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop)
+for name in (sys.argv[1:] or SOUNDS):
+    y = SOUNDS[name](); y = y / max(1e-6, np.abs(y).max()) * 0.8
+    with wave.open(f"sfx/{name}.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32767).astype(np.int16).tobytes())
+    print(name, f"{len(y) / SR:.2f}s")
