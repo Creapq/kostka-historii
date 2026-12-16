@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "49791571487",
+  "project": "dzwonek",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 3869,
+    "speech_end": 127.618,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 128.966678,
+    "frames": 3869,
+    "min_frame_std": 23.94,
+    "longest_still_s": 0.2,
+    "audio_s": 128.96,
+    "last_sound_s": 127.7,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.9,
+    "clip_frac": 2.1001344086021505e-06,
+    "clip_runs": 1,
+    "sheet_tiles": 81
+  },
+  "video_sha256": "a084650e3d9f3bff248d63c2d8616c21004e859079e240cafa0eb5f2d4971211"
+}
