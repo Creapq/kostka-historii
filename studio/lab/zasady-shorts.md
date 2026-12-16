@@ -121,3 +121,11 @@ Wnioski (mała próba, bez danych z Analytics, więc to hipotezy do sprawdzenia 
 Mechanizm do powtarzania (nie treść): dziwna, łatwa do wyobrażenia zasada w tytule i w 1. zdaniu, zasada widoczna
 w 1. kadrze, ciepły zwrot. Guzik i Newton zostają (nie usuwamy, §9); po 72 h od dziś sprawdzić, czy nie ruszyły
 z opóźnieniem jak Niedziela, i dopisać wynik w `analiza-filmow.md`.
+
+## 12. Jak robią to viralowe animowane Shorty (research 16.12.2026, po odrzuconym „dzwonku”)
+
+Źródła: zestawienie hitów „Roblox storytelling” na virlo.ai (np. „In this town, the day before you die, your shadow disappears” 7,8 mln), streszczenia kompilacji „In This Town / In This World”, poradnik „How to Make Viral In This Town Shorts Using Claude”, devforum.roblox.com i poradniki o retencji animacji.
+- **Historia**: jedna prosta zasada w 1. zdaniu → konflikt w ciągu ~5 s → osobista stawka (rodzina, przyjaciel, dom) → odkrycie → zwrot, który zmienia sens zasady. Jedna linia fabuły, bez wątków pobocznych. Hity trwają ok. 2–3 min.
+- **Obraz**: zasada widoczna na ekranie; postać duża na środku kadru; zbliżenia na emocje, plany ogólne tylko do pokazania miejsca; niskie słońce i cienie; spokojne, celowe ruchy kamery; gotowe, dopracowane otoczenie zamiast budowanych na szybko modeli; najpierw szary układ ujęć, potem detale.
+- **Dźwięk**: każda akcja ma efekt, muzyka pod nastrój, głos zawsze najlepiej słyszalny.
+- **U nas**: „dzwonek” złamał prawie wszystko (6 wątków pobocznych, wnętrze autobusu z pudełek, szkoła w secie kuchni). Ograniczenia w lessons.md „PROSTA, CZYSTA ANIMACJA” i kontrola studio/scripts/scene_check.py (blokuje render).

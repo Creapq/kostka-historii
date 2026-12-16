@@ -16,6 +16,18 @@ Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy L
 - **Standard: każdy kadr co najmniej tak dobry jak wzór** (Michał: „bogate tło, ładne kolorowe postacie, dużo się dzieje”). Tło nigdy puste ani szare: ludzie, tłum, rekwizyty, drzewa, chmurki, ptaki. Każda postać w innym, nasyconym kolorze.
 - **Przed renderem uruchom `python studio/scripts/style_check.py studio/projects/<nazwa> --strict`** i popraw każde „DO POPRAWY” (wyjątek tylko, gdy historia wprost tego wymaga, np. noc; wtedy napisz dlaczego w komentarzu). Render też ją pokazuje w podsumowaniu. Porównaj storyboard z studio/lab/styl-wzor.png.
 
+## PROSTA, CZYSTA ANIMACJA (Michał 16.12.2026 po filmie „dzwonek”: „autobus jak gówno, tekstury na siebie nachodzą”; obowiązuje w KAŻDYM filmie)
+
+„Dzwonek” odpadł, bo bot składał duże rzeczy z gołych pudełek: autobus z zewnątrz i w środku, siedzenia zasłaniające dzieci do piersi, słupki przed twarzami, kamera wewnątrz brył, szkoła grana w secie kuchni. scene_check znalazł w nim 327 błędów, w Echo 0.
+- **Akcja tylko w gotowych setach**: `sunnyStreet` (ulica), `tabletPlaza` (plac), `waterCourtyard`/`fireCourtyard` (dziedziniec), `kitchen` (kuchnia, dom), `nightField` (pole nocą), `volcano`, `aerialKingdoms` (widok z góry). Najwyżej 3 miejsca w filmie. Set ma pasować do miejsca z tekstu: szkoły, klasy, sklepu, autobusu nie udawaj kuchnią z szafkami.
+- **Bez wnętrz pojazdów i budynków, których silnik nie ma** (autobus, auto, pociąg, samolot, klasa, sklep, kościół). Jeśli historia ich potrzebuje: pokaż z zewnątrz, z daleka, jako tło, a ludzi przed nimi na ulicy. Lepiej zmienić scenę w scenariuszu niż budować model.
+- **Rekwizyt z najwyżej ~12 brył**, prosty i czytelny w 1 s (tablica, skrzynia, ławka, lampa). Żadnych składanych pojazdów, maszyn, mebli z wieloma częściami. Więcej niż 140 brył w ujęciu = ZA DUŻO BRYŁ.
+- **Dwie bryły nigdy nie mają ściany w tej samej płaszczyźnie** (to są „nachodzące tekstury”, migoczą). Nakładka (szyba, pas, napis) wystaje co najmniej 0.02 przed ścianę. Płaska rzecz leży 0.02 nad ziemią.
+- **Postacie stoją wolno**: nic nie przechodzi przez tułów ani nogi, nic nie stoi między kamerą a twarzą mówiącego. Nie „sadzaj” postaci w pudełkach (silnik nie ma pozy siedzącej).
+- **Kamera zawsze na zewnątrz brył**, a zbliżenie przedmiotu nie wypełnia całego kadru jednym kolorem (bałwan w „dzwonku”).
+- **Kadr jak w viralowych animowanych Shortsach** (research 16.12: hity „In this town…”, poradniki twórców historii z klocków): w każdym ujęciu JEDNA rzecz na środku i ostro (twarz mówiącego w zbliżeniu, głowa i tułów na ~1/3 kadru, albo ważny przedmiot); tło ładne, ale spokojne i dalej (nic nie stoi między kamerą a twarzą); zbliżenia na emocję, plan ogólny tylko do pokazania miejsca; ruch kamery spokojny i celowy (najazd, lekki obrót), szybkie „whip” tylko na zwrotach; niskie, ciepłe słońce z cieniami; każda akcja ma swój dźwięk. Najpierw ułóż szare ujęcia (pozycje i kamera), obejrzyj storyboard, dopiero potem detale.
+- **Przed renderem: `python studio/scripts/scene_check.py studio/projects/<nazwa>` ma dać 0 błędów „DO POPRAWY”**. Uwagi (nogi w bryle, ZA DUŻO BRYŁ) poprawiaj, gdy tylko się da.
+
 ## Open
 
 From "dzwonek" (2026-12-16, issue #12):

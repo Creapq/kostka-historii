@@ -118,7 +118,11 @@ def in_view(cam, tgt, pt, fov_deg, aspect=720 / 1280):
 
 
 def check(proj):
-    story = json.load(open(os.path.join(proj, "story.json"), encoding="utf-8"))
+    sp = os.path.join(proj, "story.json")
+    if os.path.exists(sp):
+        story = json.load(open(sp, encoding="utf-8"))
+    else:  # sam final.json: {"shots": {"shots": [...]}}
+        story = json.load(open(os.path.join(proj, "final.json"), encoding="utf-8")).get("shots", {})
     cast = {}
     cp = os.path.join(proj, "cast.json")
     if os.path.exists(cp):

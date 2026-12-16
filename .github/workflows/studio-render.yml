@@ -35,6 +35,8 @@ jobs:
         env:
           PROJECT: ${{ inputs.project }}
         run: '[[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu"; exit 1; }'
+      - name: Kontrola geometrii (nachodzące tekstury, kamera w bryle, zasłonięte twarze)
+        run: python3 studio/scripts/scene_check.py studio/projects/${{ inputs.project }} | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
       - id: r
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
