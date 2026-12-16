@@ -18,6 +18,13 @@ Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy L
 
 ## Open
 
+From "dzwonek" (2026-12-16, issue #12):
+- **Portrait frames are narrow**: at 12 studs and fov 47 only about ±3 studs fit sideways. Keep two-person shots within x ±1.8 of the camera axis or pull back to 14+ (flashA lost both children at x ±4).
+- **Interior cameras sit inside seat boxes easily**: put the camera in the aisle (x 0) and keep seat backs on the camera side only for people facing the camera; a seat back between camera and a person who faces away hides them (shoes shot, Antek).
+- **Ground-level detail needs a lift**: people standing on a 0.3 floor box sink 0.3 (laces vanished); give them `lift` equal to the floor height.
+- **Render storyboard frames with `--concurrency=4` at most (4 CPUs) and at most 2-3 renders in parallel**: six parallel renders were killed for memory and left white or black placeholder frames; check every frame after patching single shots.
+- **Own sounds are cheap**: `scripts/sfx_synth.py` makes bell, horn, whistle, engine, keys etc. in code (no foreign recordings); the style check wants at most 10% empty shots, so put a person or crowd in every exterior.
+
 From the hits analysis (2026-12-15, zasady-shorts.md §10–11):
 - **Title states the world's rule as a concrete picture** ("W tym mieście każdy ma myśli nad głową"), never a vague
   "Nikt nie…" (guzik 13 views, newton 8, hits 1100–1500). The same rule must be heard in the first 2 sentences;
