@@ -478,7 +478,7 @@ vfx.add("props", (p) => {
   const anim: { grp: THREE.Group; base: THREE.Vector3; it: any }[] = [];
   for (const it of (p.items ?? []) as any[]) {
     const s = it.size ?? [1, 1, 1];
-    const geo = it.shape === "cyl" ? new THREE.CylinderGeometry(s[0], s[2] ?? s[0], s[1], 20) : new THREE.BoxGeometry(s[0], s[1], s[2]);
+    const geo = it.shape === "cyl" ? new THREE.CylinderGeometry(s[0], s[2] ?? s[0], s[1], 20) : it.shape === "sphere" ? new THREE.SphereGeometry(s[0], 28, 20) : it.shape === "cone" ? new THREE.ConeGeometry(s[0], s[1], 16) : new THREE.BoxGeometry(s[0], s[1], s[2]);
     const mk = (color: string, map?: THREE.Texture) => new THREE.MeshStandardMaterial({ color: map ? "#ffffff" : color, map, roughness: 0.9, emissive: it.glow ? new THREE.Color(color) : new THREE.Color(0), emissiveIntensity: it.glow ?? 0 });
     const col = it.color ?? "#8a7a6a";
     const mat: THREE.Material | THREE.Material[] = it.shape === "plate"

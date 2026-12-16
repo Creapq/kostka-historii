@@ -64,15 +64,25 @@ export class Avatar {
       this.shoulder[s].rotation.order = "ZXY";
       const arm = shadow(new THREE.Mesh(LIMB, [armM, armM, armTop, hand, armM, armM]));
       arm.position.set(sx * 0.5, -1, 0);
+      if (def.gear?.ink && s === "R") { const ink = new THREE.MeshStandardMaterial({ color: def.gear.ink, roughness: 0.6 }); const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.04), ink); b1.position.set(0, -0.72, 0.51); const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.45, 0.6), ink); b2.position.set(-0.51, -0.74, 0); arm.add(b1, b2); }
       this.shoulder[s].add(arm);
       this.lean.add(this.shoulder[s]);
       this.hip[s].position.set(sx * 0.5, 2, 0);
       const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
       leg.position.y = -1;
+      if (def.gear?.laces) { // untied laces trailing in front of the shoe
+        const lm = new THREE.MeshStandardMaterial({ color: def.gear.laces, roughness: 0.8 });
+        for (const [dx, ry, ln] of [[-0.18, 0.35, 1.0], [0.2, -0.3, 0.75]] as const) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, ln), lm); l.position.set(dx, -0.96, 0.5 + ln / 2); l.rotation.y = ry; leg.add(l); }
+      }
       this.hip[s].add(leg);
       this.lean.add(this.hip[s]);
     }
 
+    if (def.gear?.whistle) { // a cord in a V from the shoulders and a small whistle on the chest
+      const cm = new THREE.MeshStandardMaterial({ color: "#2a2a30", roughness: 0.8 });
+      for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.25, 0.05), cm); c.position.set(sx * 0.33, 3.45, 0.53); c.rotation.z = sx * 0.4; this.lean.add(c); }
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 12), mat({ color: def.gear.whistle })); w.position.set(0, 2.85, 0.6); w.rotation.z = Math.PI / 2; this.lean.add(w);
+    }
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 }); // skin: softer sheen so the face never blows out
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
