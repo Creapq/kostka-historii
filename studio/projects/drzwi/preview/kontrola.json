@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "50560683661",
+  "project": "drzwi",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 3658,
+    "speech_end": 120.592,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 121.933333,
+    "frames": 3658,
+    "min_frame_std": 33.68,
+    "longest_still_s": 0.03,
+    "audio_s": 121.92,
+    "last_sound_s": 120.6,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.26,
+    "clip_frac": 1.8796478565179352e-06,
+    "clip_runs": 1,
+    "sheet_tiles": 60
+  },
+  "video_sha256": "2e64b343e61826de785e6ac1467e133012e7974ba91cd233fb016f05ef563db8"
+}
