@@ -65,7 +65,22 @@ def thump():           # łup: drzwiczki
 def plop():            # pac: sznurówka
     t = T(0.18); return np.sin(2 * np.pi * (300 - 900 * t) * t) * np.exp(-t / 0.03) * 0.5
 
-SOUNDS = dict(bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop)
+def slam():            # trzask: drzwi zatrzaskują się (niski łomot + krótki suchy trzask zamka + pogłos)
+    t = T(0.7)
+    boom = np.sin(2 * np.pi * 70 * t * np.exp(-t * 3)) * np.exp(-t / 0.12)
+    crack = rng.standard_normal(len(t)) * np.exp(-t / 0.012) * 0.8
+    latch = np.sin(2 * np.pi * 1800 * t) * np.exp(-((t - 0.035) ** 2) / 0.00001) * 0.4
+    tail = np.convolve(rng.standard_normal(len(t)) * np.exp(-t / 0.15), np.ones(40) / 40, "same") * 0.25
+    return boom + crack + latch + tail
+
+def wind():            # wiatr: szum filtrowany, powoli falujący (3 s, do zapętlania)
+    t = T(3.0); n = rng.standard_normal(len(t))
+    y = np.convolve(n, np.ones(60) / 60, "same") - np.convolve(n, np.ones(400) / 400, "same")
+    env = 0.6 + 0.4 * np.sin(2 * np.pi * t / 3.0) ** 2
+    fade = np.minimum(1, np.minimum(t / 0.3, (3.0 - t) / 0.3))
+    return y * env * fade
+
+SOUNDS = dict(bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
 for name in (sys.argv[1:] or SOUNDS):
     y = SOUNDS[name](); y = y / max(1e-6, np.abs(y).max()) * 0.8
     with wave.open(f"sfx/{name}.wav", "wb") as w:

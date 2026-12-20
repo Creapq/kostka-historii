@@ -1,0 +1,602 @@
+[
+ {
+  "n": 1,
+  "id": "01_rule",
+  "t": 0,
+  "dur": 1.2,
+  "line": "U nas drzwi nie zamkną",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, pull-back x1.6"
+ },
+ {
+  "n": 2,
+  "id": "02_sign",
+  "t": 1.2,
+  "dur": 2.03,
+  "line": "się, dopóki kogoś brakuje w domu.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 3,
+  "id": "03_neighbour",
+  "t": 3.23,
+  "dur": 2.3,
+  "line": "Dopiero kiedy wróci ostatni domownik,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 4,
+  "id": "04_slamS",
+  "t": 5.53,
+  "dur": 1.7,
+  "line": "zatrzaskują się same.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 20 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05_olek",
+  "t": 7.23,
+  "dur": 2.27,
+  "line": "U sąsiadów ostatni jest zawsze Olek,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 6,
+  "id": "06_olekFace",
+  "t": 9.5,
+  "dur": 1.3,
+  "line": "codziennie o piątej.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 7,
+  "id": "07_slamO",
+  "t": 10.8,
+  "dur": 0.8,
+  "line": "Trzask.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 6 %, shake"
+ },
+ {
+  "n": 8,
+  "id": "08_watch",
+  "t": 11.6,
+  "dur": 1.33,
+  "line": "To Olek wrócił.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 9,
+  "id": "09_doorway",
+  "t": 12.93,
+  "dur": 2.13,
+  "line": "Nasze stały otworem od pół roku,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 10,
+  "id": "10_sea",
+  "t": 15.07,
+  "dur": 1.7,
+  "line": "bo tata pracował na morzu.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 11,
+  "id": "11_twoOfThree",
+  "t": 16.77,
+  "dur": 2,
+  "line": "Nad drzwiami świeciło dwa na trzy,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 12,
+  "id": "12_mamaAndMe",
+  "t": 18.77,
+  "dur": 1.6,
+  "line": "czyli mama i ja.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 31 %"
+ },
+ {
+  "n": 13,
+  "id": "13_hook",
+  "t": 20.37,
+  "dur": 2.2,
+  "line": "Patrzyłam na pusty haczyk taty i",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 14,
+  "id": "14_fear",
+  "t": 22.57,
+  "dur": 2.83,
+  "line": "bałam się, że kiedyś zaświeci dwa na dwa.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 15,
+  "id": "15_snowIn",
+  "t": 25.4,
+  "dur": 2.27,
+  "line": "Tata miał wrócić dopiero wiosną, a był",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 16,
+  "id": "16_snowPile",
+  "t": 27.67,
+  "dur": 2.33,
+  "line": "grudzień i śnieg wpadał do środka.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 17,
+  "id": "17_bundled",
+  "t": 30,
+  "dur": 2.6,
+  "line": "Nawet w kuchni chodziłam w czapce i szaliku.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 18,
+  "id": "18_mamaShrug",
+  "t": 32.6,
+  "dur": 2.77,
+  "line": "Mama mówiła, że przynajmniej nie trzeba wietrzyć.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 19,
+  "id": "19_plan",
+  "t": 35.37,
+  "dur": 1.57,
+  "line": "W piątek miałam dość marznięcia",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 8 %"
+ },
+ {
+  "n": 20,
+  "id": "20_eyeDoor",
+  "t": 36.93,
+  "dur": 1.87,
+  "line": "i postanowiłam oszukać drzwi.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 21,
+  "id": "21_sneak",
+  "t": 38.8,
+  "dur": 1.77,
+  "line": "Jak na haczyku taty zawiśnie moja",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 22,
+  "id": "22_fooled",
+  "t": 40.57,
+  "dur": 2.3,
+  "line": "kurtka, to może się nabiorą.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 23,
+  "id": "23_tiptoe",
+  "t": 42.87,
+  "dur": 2.57,
+  "line": "Haczyk był wysoko, więc stanęłam na palcach,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 24,
+  "id": "24_hatDown",
+  "t": 45.43,
+  "dur": 1.7,
+  "line": "a czapka zjechała mi na oczy.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 25,
+  "id": "25_hang",
+  "t": 47.13,
+  "dur": 1.87,
+  "line": "Zawiesiłam kurtkę po omacku i",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 26,
+  "id": "26_slamHome",
+  "t": 49,
+  "dur": 1.6,
+  "line": "wtedy usłyszałam trzask.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 10 %, shake"
+ },
+ {
+  "n": 27,
+  "id": "27_fixHat",
+  "t": 50.6,
+  "dur": 1.37,
+  "line": "Poprawiłam czapkę, a",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 28,
+  "id": "28_threeThree",
+  "t": 51.97,
+  "dur": 3.2,
+  "line": "nad zamkniętymi drzwiami świeciło trzy na trzy.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 29,
+  "id": "29_proud",
+  "t": 55.17,
+  "dur": 1.73,
+  "line": "Nabrały się, więc byłam dumna",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 8 %"
+ },
+ {
+  "n": 30,
+  "id": "30_threeSec",
+  "t": 56.9,
+  "dur": 1.6,
+  "line": "jakieś trzy sekundy.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 31,
+  "id": "31_realize",
+  "t": 58.5,
+  "dur": 1.5,
+  "line": "A potem pomyślałam, że taty",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 32,
+  "id": "32_full",
+  "t": 60,
+  "dur": 2.5,
+  "line": "już nie wpuszczą, bo mają komplet.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 10 %"
+ },
+ {
+  "n": 33,
+  "id": "33_grab",
+  "t": 62.5,
+  "dur": 2,
+  "line": "Zerwałam kurtkę z haczyka, ale",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 34,
+  "id": "34_stillThree",
+  "t": 64.5,
+  "dur": 1.87,
+  "line": "dalej świeciło trzy na trzy.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 35,
+  "id": "35_shout",
+  "t": 66.37,
+  "dur": 4.53,
+  "line": "„Mamo, drzwi myślą, że moja kurtka to tata!”, zawołałam.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 36,
+  "id": "36_tea",
+  "t": 70.9,
+  "dur": 2.33,
+  "line": "Mama wyszła z kuchni z trzema herbatami i",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 37,
+  "id": "37_calm",
+  "t": 73.23,
+  "dur": 1.5,
+  "line": "wcale się nie przejęła.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 38,
+  "id": "38_explain",
+  "t": 74.73,
+  "dur": 2.5,
+  "line": "„No to im to wytłumacz”, powiedziała.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 39,
+  "id": "39_scold",
+  "t": 77.23,
+  "dur": 2.07,
+  "line": "Wygarnęłam drzwiom prosto w klamkę,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 40,
+  "id": "40_cantCount",
+  "t": 79.3,
+  "dur": 1.43,
+  "line": "że nie umieją liczyć.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 41,
+  "id": "41_outside",
+  "t": 80.73,
+  "dur": 1.77,
+  "line": "Nie pomogło, więc wyniosłam kurtkę",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 42,
+  "id": "42_bench",
+  "t": 82.5,
+  "dur": 2.27,
+  "line": "na dwór i zostawiłam na ławce.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 43,
+  "id": "43_backIn",
+  "t": 84.77,
+  "dur": 1.87,
+  "line": "Wróciłam bez niej i znowu trzask,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 4 %, shake"
+ },
+ {
+  "n": 44,
+  "id": "44_again33",
+  "t": 86.63,
+  "dur": 1.13,
+  "line": "trzy na trzy.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 10 %"
+ },
+ {
+  "n": 45,
+  "id": "45_wipe",
+  "t": 87.77,
+  "dur": 3.9,
+  "line": "„Lena, wytrzyj chociaż ten śnieg”, poprosiła mama.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 46,
+  "id": "46_bend",
+  "t": 91.67,
+  "dur": 1.53,
+  "line": "Schyliłam się, a tam",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 47,
+  "id": "47_prints",
+  "t": 93.2,
+  "dur": 2.2,
+  "line": "ślady dwa razy większe od moich.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 48,
+  "id": "48_trail",
+  "t": 95.4,
+  "dur": 1.27,
+  "line": "Szły od drzwi prosto do",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 49,
+  "id": "49_noReturn",
+  "t": 96.67,
+  "dur": 1.8,
+  "line": "kuchni i żaden nie wracał.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 50,
+  "id": "50_click",
+  "t": 98.47,
+  "dur": 2.43,
+  "line": "Tamten trzask to wcale nie była kurtka.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 15 %"
+ },
+ {
+  "n": 51,
+  "id": "51_itWasDad",
+  "t": 100.9,
+  "dur": 1.2,
+  "line": "To był tata.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 52,
+  "id": "52_dad",
+  "t": 102.1,
+  "dur": 1.33,
+  "line": "Wyjrzał z kuchni z butem w",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 53,
+  "id": "53_early",
+  "t": 103.43,
+  "dur": 2.1,
+  "line": "ręku, kilka miesięcy przed czasem.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 54,
+  "id": "54_hug",
+  "t": 105.53,
+  "dur": 2.6,
+  "line": "„Od kiedy tu jesteś?”, zapytałam w jego płaszcz.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 55,
+  "id": "55_since",
+  "t": 108.13,
+  "dur": 2.4,
+  "line": "„Odkąd ci czapka zjechała na oczy.”",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 56,
+  "id": "56_boot",
+  "t": 110.53,
+  "dur": 1.57,
+  "line": "„Chciałem cię zaskoczyć, ale mama",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 57,
+  "id": "57_rules",
+  "t": 112.1,
+  "dur": 1.8,
+  "line": "kazała najpierw zdjąć buty.”",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 58,
+  "id": "58_coat",
+  "t": 113.9,
+  "dur": 2.37,
+  "line": "Powiesił płaszcz na swoim haczyku,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 59,
+  "id": "59_sorry",
+  "t": 116.27,
+  "dur": 1.9,
+  "line": "a ja przeprosiłam drzwi.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 60,
+  "id": "60_window",
+  "t": 118.17,
+  "dur": 3.77,
+  "line": "I pierwszy raz tej zimy zdjęłam w domu czapkę.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, pull-back x1.5"
+ }
+]

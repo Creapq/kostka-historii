@@ -83,6 +83,11 @@ export class Avatar {
       for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.25, 0.05), cm); c.position.set(sx * 0.33, 3.45, 0.53); c.rotation.z = sx * 0.4; this.lean.add(c); }
       const w = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 12), mat({ color: def.gear.whistle })); w.position.set(0, 2.85, 0.6); w.rotation.z = Math.PI / 2; this.lean.add(w);
     }
+    if (def.gear?.scarf) { // a knitted scarf: a thick ring round the neck and one long end down the chest
+      const sm = mat({ color: def.gear.scarf, roughness: 0.85 });
+      const ring = shadow(new THREE.Mesh(new RoundedBoxGeometry(2.2 * W, 0.42, 1.2, 3, 0.12), sm)); ring.position.set(0, 4.02, 0); this.lean.add(ring);
+      const tail = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.55, 1.35, 0.14, 3, 0.05), sm)); tail.position.set(0.42 * W, 3.25, 0.6); tail.rotation.z = 0.06; this.lean.add(tail);
+    }
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 }); // skin: softer sheen so the face never blows out
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));

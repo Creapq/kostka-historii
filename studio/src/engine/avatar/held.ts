@@ -2,8 +2,8 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys", color0?: string) => {
-      const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : "#e84a3a");
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot", color0?: string) => {
+      const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
       if (prop === "umbrella") {
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 4.4, 8), std("#4a3a30")); pole.position.y = 0.0;
@@ -18,6 +18,21 @@ export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" 
         const ck = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.22, 16), std("#d9a05a")); ck.rotation.x = Math.PI / 2 - 0.5;
         for (const [x, y] of [[-0.25, 0.2], [0.25, 0.3], [0.1, -0.3], [-0.3, -0.25]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.1), std("#4a2a18")); c.position.set(x, y, 0.2); ck.add(c); c.rotation.x = -Math.PI / 2; c.position.set(x, 0.12, y); }
         g.add(ck); g.position.set(0, 0.2, 0.9);
+      } else if (prop === "jacket") { // a puffy jacket held by the collar: body, two hanging sleeves, a zip
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.9, 0.45), std(col)); body.position.y = -0.85;
+        const zip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.7, 0.06), std("#2a2a30")); zip.position.set(0, -0.85, 0.25);
+        const collar = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.3, 0.55), std("#2a2a30")); collar.position.y = 0.15;
+        for (const sx of [-1, 1]) { const sl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.7, 0.42), std(col)); sl.position.set(sx * 0.98, -0.95, 0); sl.rotation.z = sx * 0.12; g.add(sl); }
+        g.add(body, zip, collar); g.position.set(0, -0.1, 0.62);
+      } else if (prop === "tray") { // a tray held in front with three steaming mugs
+        const tr = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 1.3), std(col)); g.add(tr);
+        [-0.75, 0, 0.75].forEach((x, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.24, 0.55, 14), std(["#e84a3a", "#3a7ae8", "#f2c230"][i])); m.position.set(x, 0.34, 0); const t = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 12), std("#7a4a22")); t.position.set(x, 0.6, 0); g.add(m, t); });
+        g.position.set(-0.6, 0.15, 1.0);
+      } else if (prop === "boot") { // a big snowy boot held by the shaft
+        const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.3, 0.8), std(col)); shaft.position.y = -0.55;
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.55, 1.5), std(col)); foot.position.set(0, -1.0, 0.4);
+        const snow = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.14, 1.56), std("#f2f6fc")); snow.position.set(0, -1.32, 0.4);
+        g.add(shaft, foot, snow); g.position.set(0, 0.1, 0.55);
       } else if (prop === "keys") {
         const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 6, 14), new THREE.MeshStandardMaterial({ color: "#b8bcc4", roughness: 0.3, metalness: 0.6 })); ring.rotation.y = Math.PI / 2; g.add(ring);
         ["#d8b03a", "#b8bcc4", "#d8b03a", "#9a8a6a", "#b8bcc4", "#d8b03a"].forEach((c, i) => { const k = new THREE.Group(); const a = (i / 6) * Math.PI * 2 + 0.4; k.position.set(0, -Math.cos(a) * 0.42 - 0.42, Math.sin(a) * 0.42); k.rotation.x = a * 0.6;
