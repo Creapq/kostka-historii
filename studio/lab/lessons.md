@@ -30,6 +30,13 @@ Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy L
 
 ## Open
 
+From "drzwi" (2026-12-20, issue #14):
+- **Doors with a counter are a reusable helper**: `DOOR()` in `projects/drzwi/make_story.py` builds frame, swinging leaf (pivot + `rotY`→`rotY1`), glowing doorway and a plate that swaps text on one frame (old plate `to` far behind the wall, new one from there). Every part sits 0.02+ off the wall, or scene_check flags it (360 errors in the first draft).
+- **Street lamps and benches of sunnyStreet stand right in front of facade doors**: set `lamps: false, benches: false` when the story happens at a house door.
+- **Snow flakes near the camera read as big white squares**: size 0.08 outdoors, 0.06 indoors and only a small box at the open door.
+- **A character facing a wall shows the back of the head from the room side**: turn them sideways (yaw ±90) and put the camera on the side they face.
+- **Snow footprints read as paper sheets on a pale floor**: make the floor dark wood (`floor`, `floorDark`) and build each print from a sole and a heel.
+
 From "dzwonek" (2026-12-16, issue #12):
 - **Portrait frames are narrow**: at 12 studs and fov 47 only about ±3 studs fit sideways. Keep two-person shots within x ±1.8 of the camera axis or pull back to 14+ (flashA lost both children at x ±4).
 - **Interior cameras sit inside seat boxes easily**: put the camera in the aisle (x 0) and keep seat backs on the camera side only for people facing the camera; a seat back between camera and a person who faces away hides them (shoes shot, Antek).
