@@ -13,6 +13,8 @@ klockowa animacja 9:16 z napisami → upload na YouTube jako Short.
 
 Lektor: ElevenLabs (sekret `ELEVENLABS_API_KEY`, pole `eleven`: `voice` nazwa lub ID, `model` domyślnie eleven_v3, `stability`, `style`, `speed`); bez klucza albo przy błędzie zapasowo Piper. `"tts": "piper"` wymusza Pipera. Próbki głosów: akcja „Próbki głosów”.
 
+Język filmu (od 21.12.2026): nowe filmy na zmianę po angielsku i po polsku. `studio/nastepny_jezyk.txt` = język następnego filmu; `python studio/scripts/jezyk.py studio/projects/<nazwa> [en|pl]` nadaje projektowi `jezyk.txt` i przełącza plik. Z `jezyk.txt` korzystają lektor (`lektor.yml`, `voice=auto`: PL Hubert/Karolina, EN Liam/Brian), `shorts_check.py` i wrzutka na YouTube (`defaultLanguage`). Szczegóły: `studio/lab/zasady-shorts.md` §13.
+
 Muzyka: pole `music` (tajemnicza, wesola, smutna, napiecie, brak), `music_volume` (domyślnie 0.22); generowana kodem, ściszana pod lektorem.
 
 Postacie: klockowe ludziki (nogi, tułów, ręce, kanciasta głowa) z własnymi minami.
