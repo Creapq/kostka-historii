@@ -58,7 +58,7 @@ export const shotSpec = z.object({
   crowds: z.array(z.object({
     palette: z.enum(["fire", "water"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), thoughts: z.number().min(0).max(1).optional(), seed: z.number().optional(),
-    mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(), glow: z.number().min(0).max(1).optional(),
+    mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(), glow: z.number().min(0).max(1).optional(), groups: z.number().min(0).max(1).optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
   lookOverrides: z.record(z.unknown()).optional(),
@@ -66,6 +66,8 @@ export const shotSpec = z.object({
   motionBlur: z.union([z.literal("auto"), z.literal("off"), z.array(z.tuple([z.number(), z.number()]))]).optional(),
   /** local frame shown on the shot's first frame (default 0). Storyboards use it to show one chosen frame per shot */
   startAt: z.number().optional(),
+  /** length of the shot this one-frame storyboard shot was cut from, so its extras stand where they will in the film */
+  fullFrames: z.number().int().positive().optional(),
 }).strict();
 
 export const shotsFile = z.object({ fps: z.literal(30), width: z.number().int(), height: z.number().int(), shots: z.array(shotSpec).min(1),

@@ -1,12 +1,13 @@
 // Instanced crowds: hundreds of simplified avatars (two legs, torso, two arms, head with a drawn face, hair cap) in a
-// few draw calls. Members stand, cheer, walk or run; walkers really travel across the ground and wrap around inside
-// the crowd's rectangle. Every member has a face (grouped by skin and expression) and blinks.
+// few draw calls. Members stand, chat, cheer, walk or run; who goes where is planned in crowdMotion.ts
+// (walkers cross the crowd's rectangle in one direction and never turn back). Every member has a face (grouped by skin and expression) and blinks.
 // Everything is a function of (frame, seed).
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
+import { idleLook, planCrowd, type Occupant } from "./crowdMotion";
 import { ICON_NAMES, iconTexture } from "./icons";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -41,20 +42,25 @@ export type CrowdSpec = {
   seed?: number;
   /** which faces the members wear (default calm; cheer > 0.4 defaults to cheer) */
   mood?: string;
-  /** fraction that walk (0..1); they travel along walkDir (degrees, default = facing), half of them the other way if bothWays */
+  /** fraction that walk (0..1); they travel along walkDir (degrees, default = facing), half of them the other way if bothWays.
+   *  Each one keeps one direction for the whole shot, so give the rectangle at least 0.2 (run 0.42) x frames studs of length */
   walk?: number;
   walkDir?: number;
   bothWays?: boolean;
   /** studs per frame (walk 0.2, run 0.42) and running pose */
   speed?: number;
   run?: boolean;
+  /** fraction of the standing members that chat in groups of 2-3 (default 0.7 in a crowd that walks, else 0) */
+  groups?: number;
   /** fraction of the members whose right hand glows (a promise not kept yet); they hold that hand a little forward */
   glow?: number;
 };
 
-export const buildCrowd = (spec: CrowdSpec) => {
-  const n = spec.count, seed = spec.seed ?? 1, r = rng(seed), pal = PALETTES[spec.palette];
+/** frames: length of the shot; others: actors and earlier crowds of the shot, whom the members keep clear of */
+export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] = []) => {
+  const members = planCrowd(spec, frames, others), n = members.length, seed = spec.seed ?? 1, r = rng(seed), pal = PALETTES[spec.palette];
   const g = new THREE.Group();
+  if (!n) return { object: g, update: () => {}, members };   // nobody fits
   const m = (roughness = 0.85) => new THREE.MeshStandardMaterial({ roughness });
   const mk = (geo: THREE.BufferGeometry, count = n) => {
     const im = new THREE.InstancedMesh(geo, m(), count);
@@ -68,45 +74,16 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const legL = mk(leg()), legR = mk(leg()), torso = mk(rb(2, 2, 1, 0.16));
   const armL = mk(rb(1, 2, 1, 0.14).translate(0.5, -1, 0)), armR = mk(rb(1, 2, 1, 0.14).translate(-0.5, -1, 0));
   const hair = mk(new THREE.SphereGeometry(0.67, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2 * 0.95).scale(1, 0.78, 1).rotateX(-0.18));
-  const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
-  const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
-  const speed = spec.speed ?? (spec.run ? 0.42 : 0.2), stride = spec.run ? 6.5 : 4.6;
-  const all = Array.from({ length: n }, (_, i) => {
-    const walking = r() < (spec.walk ?? 0), back = !!spec.bothWays && r() < 0.5;
+  const stride = spec.run ? 6.5 : 4.6;
+  const who = members.map((m, i) => {
+    const s0 = m.state(0);
     return {
-      x: x0 + r() * W, z: z0 + r() * D, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
-      cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, i,
+      m, i, x: s0.x, z: s0.z, yaw: s0.yaw, walking: m.walking,
+      cheer: !m.walking && !m.chat && r() < (spec.cheer ?? 0.15), spear: !m.chat && r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45,
       skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, px: 0, pz: 0, pb: 0, pyaw: 0,
     };
   });
-  // personal space (Michał 21.12, „promise”: extras walked through each other, "jak mrówek"): every walker gets a lane
-  // of its own across the walking direction, standers keep SPACE from each other and off the lanes; whoever does not
-  // fit is left out, so a crowd never gets denser than people really stand.
-  const SPACE = 3.4, alongX = Math.abs(Math.sin(walkYaw)) > Math.abs(Math.cos(walkYaw));
-  const c0 = alongX ? z0 : x0, cSpan = alongX ? D : W, nLanes = Math.max(1, Math.floor(cSpan / SPACE) + 1);
-  const lanes = Array.from({ length: nLanes }, (_, k) => c0 + (nLanes === 1 ? cSpan / 2 : (k * cSpan) / (nLanes - 1)));
-  const freeLanes = lanes.map((_, k) => k).sort((a, b) => hash01(a + 31, seed) - hash01(b + 31, seed)), usedLanes: number[] = [];
-  const kept: typeof all = [];
-  for (const w of all) if (w.walking) {
-    const k = freeLanes.shift();
-    if (k === undefined) continue;
-    if (alongX) w.z = lanes[k]; else w.x = lanes[k];
-    usedLanes.push(lanes[k]); kept.push(w);
-  }
-  const standers: typeof all = [];
-  for (const w of all) if (!w.walking) {
-    for (let t = 0; t < 40; t++) {
-      const x = t ? x0 + hash01(w.i * 97 + t, seed + 7) * W : w.x, z = t ? z0 + hash01(w.i * 89 + t, seed + 11) * D : w.z;
-      const cross = alongX ? z : x;
-      if (usedLanes.some((l) => Math.abs(l - cross) < SPACE)) continue;
-      if (standers.some((o) => Math.hypot(o.x - x, o.z - z) < SPACE)) continue;
-      w.x = x; w.z = z; standers.push(w); kept.push(w); break;
-    }
-  }
-  const who = kept.sort((a, b) => a.i - b.i);
-  who.forEach((w, i) => { w.i = i; });
-  for (const o of g.children) if (o instanceof THREE.InstancedMesh) o.count = who.length;
   const c = new THREE.Color();
   who.forEach((w, i) => {
     const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
@@ -160,38 +137,40 @@ export const buildCrowd = (spec: CrowdSpec) => {
   }
   const thoughtY = 8.6;
   const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
-  const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
+  const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0, ry = 0) => {
     local.makeTranslation(x, y, z);
+    if (ry) local.multiply(rot.makeRotationY(ry));
     if (rx) local.multiply(rot.makeRotationX(rx));
     im.setMatrixAt(i, out.multiplyMatrices(base, local));
   };
-  const wrap = (v: number, lo: number, span: number) => lo + ((((v - lo) % span) + span) % span);
   const update = (f: number) => {
     for (const w of who) {
-      let up = 0, upR = 0, bob = 0, swing = 0, x = w.x, z = w.z, yaw = w.yaw;
+      const st = w.m.state(f), { x, z, yaw, pace } = st, still = 1 - pace, chat = w.m.chat;
+      // standing people breathe and look around; a crowd that watches something keeps its eyes on it
+      const breath = 0.03 * Math.sin(f * 0.09 + w.phase);
+      let up = 0, upR = 0, bob = 0, swing = 0, look = still * idleLook(f, w.i, seed, chat ? 0.25 : w.walking || spec.walk ? 0.55 : 0.15);
       if (w.walking) {
-        const dist = speed * w.rate * f + w.phase * 3;
-        // walk to the end of the rectangle, turn round, walk back (no popping from one end to the other)
-        const alongX = Math.abs(Math.sin(w.travel)) > Math.abs(Math.cos(w.travel)), L = alongX ? W : D, sign = (alongX ? Math.sin(w.travel) : Math.cos(w.travel)) >= 0 ? 1 : -1;
-        const s0 = alongX ? w.x - x0 : w.z - z0, u = wrap(s0 + sign * dist, 0, 2 * L), fwd = u < L, s = fwd ? u : 2 * L - u;
-        if (alongX) x = x0 + s; else z = z0 + s;
-        yaw = alongX ? (fwd ? Math.PI / 2 : -Math.PI / 2) : fwd ? 0 : Math.PI;
-        const ph = (dist / stride) * Math.PI * 2;
-        swing = Math.sin(ph) * (spec.run ? 0.96 : 0.61); bob = 0.08 * Math.abs(Math.sin(ph));
-        up = spec.run ? -0.7 : -swing * 0.85; upR = spec.run ? -0.7 : swing * 0.85;
+        const ph = (st.dist / stride) * Math.PI * 2;
+        swing = pace * Math.sin(ph) * (spec.run ? 0.96 : 0.61); bob = pace * 0.08 * Math.abs(Math.sin(ph));
+        up = spec.run ? -0.7 * pace : -swing * 0.85; upR = spec.run ? -0.7 * pace : swing * 0.85;
       } else if (w.cheer) {
         const t = ((f * w.rate + w.phase) / 12) * Math.PI * 2;
         up = (162 + 12 * Math.sin(t)) * (Math.PI / 180); upR = up * 0.93;
-        bob = 0.15 * Math.abs(Math.sin(t));
+        bob = 0.15 * Math.abs(Math.sin(t)); look = 0;
+      } else if (chat) {
+        // they take turns talking: about 1.7 s each, the speaker's hand moves
+        const u = f / 50 + hash01(chat.id * 7 + 1, seed) * 6, turn = Math.floor(u) % chat.of, k = Math.sin((u - Math.floor(u)) * Math.PI);
+        if (turn === chat.k) upR = k * (0.55 + 0.15 * Math.sin(f * 0.35));
       } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
-      if (glowSet.has(w.i) && !spec.run) upR = w.walking ? 0.55 : 0.75;      // the glowing hand is held up a little, so it reads
+      up += still * breath; upR += still * breath;
+      if (glowSet.has(w.i) && !spec.run) upR = w.walking ? 0.55 : 0.75; // the glowing hand is held up a little, so it reads
       base.makeRotationY(yaw).setPosition(x, bob, z);
-      if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
+      if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42 * pace)); // lean into the run
       put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
-      put(torso, w.i, 0, 3, 0); put(hair, w.i, 0, 4.72, 0);
+      put(torso, w.i, 0, 3, 0); put(hair, w.i, 0, 4.72, 0, 0, look);
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
-      put(grp.im, w.slot, 0, 3.96, 0);
+      put(grp.im, w.slot, 0, 3.96, 0, 0, look);
       w.px = x; w.pz = z; w.pb = bob; w.pyaw = yaw;
     }
     if (glowIm) {
@@ -224,5 +203,5 @@ export const buildCrowd = (spec: CrowdSpec) => {
     }
   };
   update(0);
-  return { object: g, update };
+  return { object: g, update, members };
 };

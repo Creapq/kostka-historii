@@ -26,6 +26,13 @@ Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy L
 - **Mimika.** Twarze są teraz większe i wyraźniejsze (większe oczy z brązową tęczówką, grube brwi, usta 1.4x, otwarty uśmiech `dotSmile`, uniesione brwi przy radości i zdziwieniu). Wykorzystaj to: w każdym ujęciu mina pasuje do zdania, zmienia się na ważnym słowie (`faces` z `word`), przy mocnej emocji zbliżenie na twarz (`close`), a dziecko (skala 0.6) kręć z jego wysokości, żeby twarz była duża.
 - **Kontrola obrazu przed renderem:** obejrzyj storyboard i sprawdź każdy kadr: czy tło jest pełne (nie gołe), czy mina jest czytelna, czy nic nie przenika przez postacie.
 
+## STATYŚCI NATURALNIE (Michał 21.12.2026: „niech wyglądają naturalnie, a nie chodzą w przód i w tył”; obowiązuje w KAŻDYM filmie)
+
+Silnik (`src/engine/avatar/crowdMotion.ts`) sam pilnuje: idący statysta ma jeden kierunek przez całe ujęcie, część raz przystaje i rusza dalej, a kto dojdzie do końca prostokąta, zatrzymuje się. Stojący rozmawiają w grupkach 2-3 osób. Nikt nie przechodzi przez innych statystów ani przez bohaterów; kto się nie mieści, odpada.
+- **Prostokąt `area` długi w kierunku marszu**: co najmniej 0.2 × liczba klatek ujęcia (bieg 0.42 ×), najlepiej 25-40 studów. W krótszym statyści szybko dochodzą i stoją.
+- **Ulica**: `walk` 0.4-0.6, `bothWays: true`, `count` 5-9 na prostokąt 10 × 30. `groups` (0..1) ustawia, ile stojących rozmawia (domyślnie 0.7, gdy `walk` > 0). Widownia patrząca na coś: `walk` 0 i `facing` w stronę tej rzeczy.
+- Nie udawaj przechodnia postacią z `path` tam i z powrotem: ścieżka tła też idzie w jedną stronę.
+
 ## PROSTA, CZYSTA ANIMACJA (Michał 16.12.2026 po filmie „dzwonek”: „autobus jak gówno, tekstury na siebie nachodzą”; obowiązuje w KAŻDYM filmie)
 
 „Dzwonek” odpadł, bo bot składał duże rzeczy z gołych pudełek: autobus z zewnątrz i w środku, siedzenia zasłaniające dzieci do piersi, słupki przed twarzami, kamera wewnątrz brył, szkoła grana w secie kuchni. scene_check znalazł w nim 327 błędów, w Echo 0.
