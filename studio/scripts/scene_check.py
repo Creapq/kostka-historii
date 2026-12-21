@@ -73,6 +73,33 @@ KITCHEN_BACK = -10.7   # lico tylnej ściany pokoju
 KITCHEN_LEFT = -14.7   # lico lewej ściany
 
 
+STREET = {"road": 8, "pavement": 4.5, "z0": 14, "z1": -150, "trees": True, "lamps": True, "benches": True, "clear": []}
+
+
+def street_furniture(sp):
+    """drzewa, latarnie i ławki, które sunnyStreet stawia sam (ta sama pętla co w sunnyStreet.ts): (x, z), promień, wysokość, nazwa"""
+    p = {**STREET, **sp}
+    out, xs = [], p["road"] + 1.3
+    clear = p.get("clear") or []
+    def kept(cx, cz, rad):
+        return any(cx + rad > min(a, c) and cx - rad < max(a, c) and cz + rad > min(b, d) and cz - rad < max(b, d) for a, b, c, d in clear)
+    z, k = p["z0"] - 6, 0
+    while z > p["z1"]:
+        for sx in (-1, 1):
+            x, odd = sx * xs, (k + (1 if sx > 0 else 0)) % 2 == 0
+            if kept(x, z, 2.6 if odd and p["trees"] else 0.6):
+                continue
+            if p["trees"] and odd:
+                out.append(((x, z), 2.3, 7.5, "drzewo"))
+            elif p["lamps"]:
+                out.append(((x, z), 0.4, 6.3, "latarnię"))
+                if p["benches"] and k % 3 == 1 and not kept(sx * (xs + 1.6), z - 4, 1.4):
+                    out.append(((sx * (xs + 1.6), z - 4), 1.4, 1.6, "ławkę"))
+        z -= 11
+        k += 1
+    return out
+
+
 def fmt(v):
     return "[" + ", ".join(f"{x:g}" for x in v) + "]"
 
@@ -243,6 +270,17 @@ def check(proj):
                     o = overlap(b[0], b[1], [x0, 0, KITCHEN_BACK], [x1, y1, KITCHEN_BACK + dep])
                     if min(o) > 0.05:
                         errs.append(f"{sid}: BRYŁA W MEBLACH SETU: {b[3]} wchodzi w {name} (set stawia je sam; usuń bryłę albo dodaj [{x0:g}, {x1:g}] do setParams.clear)")
+                        break
+        # 3e. set sunnyStreet: rekwizyty w drzewach i latarniach, które set stawia sam (sunnyStreet.ts)
+        if sh.get("set") == "sunnyStreet":
+            for pos, rad, top, name in street_furniture(sh.get("setParams", {}) or {}):
+                for b in bxs:
+                    if b[0][1] > top or b[1][1] < 0.2 or (b[1][1] - b[0][1] < 0.15 and b[1][1] < 0.6):
+                        continue  # nad drzewem albo płaska warstwa na ziemi (śnieg, chodnik)
+                    dx = max(b[0][0] - pos[0], 0, pos[0] - b[1][0])
+                    dz = max(b[0][2] - pos[1], 0, pos[1] - b[1][2])
+                    if dx * dx + dz * dz < rad * rad:
+                        errs.append(f"{sid}: BRYŁA W MEBLACH SETU: {b[3]} wchodzi w {name} ulicy (x={pos[0]:g}, z={pos[1]:g}); dodaj ten kawałek do setParams.clear [x0, z0, x1, z1], nie wyłączaj trees/lamps/benches")
                         break
         # 4. migotanie (coplanarne ściany z tą samą normalną)
         seen = set()
