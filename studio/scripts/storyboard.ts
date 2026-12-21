@@ -43,7 +43,7 @@ shots.forEach((s, i) => {
   rows.push(`| ${i + 1} | ${(start / FPS).toFixed(2)} | ${(s.frames / FPS).toFixed(2)} | ${line || "(silent)"} | ${s.set} | ${s.look} | ${who} | ${extras || "—"} | ${describeCamera(s)} | ${snd || "—"} |`);
   // the storyboard frame: this shot reduced to one frame, showing its middle
   const { frames, ...rest } = s;
-  boardShots.push({ ...rest, frames: 1, startAt: mid, motionBlur: "off" });
+  boardShots.push({ ...rest, frames: 1, fullFrames: frames, startAt: mid, motionBlur: "off" });
   let cap = "";
   for (const c of fin.captions) if (c.f <= start + mid) cap = c.w; else break;
   boardCaps.push({ w: cap, f: i });

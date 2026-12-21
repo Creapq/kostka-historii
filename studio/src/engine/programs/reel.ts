@@ -15,6 +15,7 @@ import { programs, type Engine, type Stage } from "../Engine";
 import { applyLook, contactShadow, looks } from "../looks";
 import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
+import type { Occupant } from "../avatar/crowdMotion";
 import { vfx } from "../vfx";
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
@@ -88,8 +89,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     const q = v as Record<string, any>;   // "follow": index of the actor this effect travels with, "lag": frames it trails behind
     return { ...built, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0 };
   });
+  // extras keep clear of the actors and of the crowds built before them, over the whole length of the shot
+  const taken: Occupant[] = actors.map(({ at, path, a }) => ({ at: (f) => { const [x, z] = at(f); return [x, z]; }, moving: !!path, yaw: THREE.MathUtils.degToRad(a.yaw ?? 0) }));
   const crowds = (spec.crowds ?? []).map((c, k) => {
-    const built = buildCrowd({ ...c, seed: c.seed ?? seed + k });
+    const built = buildCrowd({ ...c, seed: c.seed ?? seed + k }, spec.fullFrames ?? spec.frames, taken);
+    taken.push(...built.members);
     scene.add(built.object);
     return built;
   });
