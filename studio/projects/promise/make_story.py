@@ -35,7 +35,8 @@ HOME_L = {"lights": {"hemi": {"sky": "#f0e0d0", "ground": "#8a7a6a", "intensity"
 
 DZ_, LAMP_Z = -66.0, -58.0          # Mia's green door (left facade, x -11) and the broken lamp (right, x 8.3)
 TOWN_P = {"road": 7, "pavement": 4, "walls": ["#f3d27a", "#e9a98f", "#a9cbe0", "#b8d8b0", "#d9785c", "#f0c0a8", "#c8b0e0"],
-          "clear": [[7.4, LAMP_Z - 1.6, 9.2, LAMP_Z + 1.6], [-10.8, DZ_ - 4.5, -6.4, DZ_ + 4.0]]}
+          "clear": [[7.4, LAMP_Z - 1.6, 9.2, LAMP_Z + 1.6], [-10.8, DZ_ - 4.5, -6.4, DZ_ + 4.0]],
+          "plain": [[-11.5, DZ_ - 2.6, -10.5, DZ_ + 2.6]]}   # no painted windows/door/shop around Mia's green door (Michał 21.12)
 HOME_P = {"table": None, "chairs": [], "clear": [[4.6, 8.2]], "window": {"z": -5.5, "width": 5, "y0": 6.0, "y1": 9.8, "glow": 0.95, "sky": "#f6c8a0"}}
 SCENES = {
     "day": dict(set="sunnyStreet", setParams=TOWN_P, look="SUNNY_TOY", lookOverrides=DAY, shadow={"focus": [0, 0, -16], "extent": 40}),
@@ -99,8 +100,8 @@ def SQUARE(leo=False, leo_at=None, night=False, extra=()):
     out = [props(*BOARD(leo, leo_at), *FOUNTAIN(night), *PLANTERS, *extra), steam([0, 4.6, FZ], n=8, spread=1.2, rise=4, size=2.0, color="#e8f4ff", op=0.5, period=60)]
     if night: out.append({"type": "stars", "count": 420, "radius": 1500, "size": 3.2, "opacity": 0.9})
     return out
-def SQ_CROWD(seed=1, glow=0.35, mood="calm", n=10, cheer=0.0):
-    return [crowd([-6.4, -24, -4.9, -15], 4, "water", 70, seed, mood=mood, glow=glow, cheer=cheer), crowd([4.9, -24, 6.4, -15], 4, "fire", -70, seed + 3, mood=mood, glow=glow, cheer=cheer),
+def SQ_CROWD(seed=1, glow=0.35, mood="calm", n=5, cheer=0.0):
+    return [crowd([-6.4, -24, -4.9, -15], 3, "water", 70, seed, mood=mood, glow=glow, cheer=cheer), crowd([4.9, -24, 6.4, -15], 3, "fire", -70, seed + 3, mood=mood, glow=glow, cheer=cheer),
             crowd([-6, -78, 6, -46], n, "water", 0, seed + 5, mood="calm", walk=0.6, walkDir=0, bothWays=True, glow=glow)]
 
 # ---------------------------------------------------------------- our street: broken lamp, Mia's green door
@@ -132,9 +133,9 @@ def STREET(open_=False, window=False, bunny=False, night=False):
     out = [props(*BROKEN(), *DOOR(open_, window), *(BUNNY() if bunny else []))]
     if night: out.append({"type": "stars", "count": 420, "radius": 1500, "size": 3.2, "opacity": 0.9})
     return out
-def ST_CROWD(seed=1, glow=0.3, n=10):
+def ST_CROWD(seed=1, glow=0.3, n=5):
     return [crowd([-5, -110, 5, -76], n, "water", 0, seed, mood="calm", walk=0.7, walkDir=0, bothWays=True, glow=glow),
-            crowd([7.6, -52, 9.8, -44], 3, "fire", -90, seed + 2, mood="calm", glow=glow, walk=0.4, walkDir=0, bothWays=True)]
+            crowd([7.6, -52, 9.8, -44], 2, "fire", -90, seed + 2, mood="calm", glow=glow, walk=0.4, walkDir=0, bothWays=True)]
 
 # ---------------------------------------------------------------- kitchen: cookie jar on the worktop, key rack on the free wall
 JAR = [cyl([-9.6, 3.92, -9.4], 0.62, 1.2, "#f4e4c8"), cyl([-9.6, 4.6, -9.4], 0.66, 0.16, "#e8803a"), sph([-9.6, 4.8, -9.4], 0.16, "#e8803a"),
@@ -181,7 +182,7 @@ S("rule", cu, "day", [LEO(-1.0, -10.0, "mouthSmall", yaw=25, faces=[(c(1, 5), "b
   cam([0.2, 3.4, -10.8], [-1.0, 3.7, -4.2], push=0.08, whip=3), vfx=SQUARE(), crowds=SQ_CROWD(1, 0.5))
 cu = c(1, 6); sfx(cu, "kroki", 0, -14, dur=2.2)
 S("everyone", cu, "day", [], cam([0, 2.4, -18], [2.4, 9.0, 4.0], push=0.12),
-  vfx=SQUARE(), crowds=SQ_CROWD(2, 0.55, n=14) + [crowd([-5, -20, 5, -11], 9, "fire", 0, 7, walk=0.8, walkDir=90, bothWays=True, glow=0.7)])
+  vfx=SQUARE(), crowds=SQ_CROWD(2, 0.55, n=6) + [crowd([-5, -20, 5, -11], 5, "fire", 0, 7, walk=0.8, walkDir=90, bothWays=True, glow=0.7)])
 cu = c(2)
 S("sister", cu, "day", [LEO(-1.3, -10.0, "dotSmile", yaw=35, talk=True), MIA(1.3, -10.2, "bigHappy", yaw=-35, look=[-0.04, 0])],
   med(0, -10.1, side=0.8, dist=9.5, h=3.6, ty=2.9), vfx=SQUARE(), crowds=SQ_CROWD(3))
@@ -233,9 +234,9 @@ cu = c(9, 5)
 S("scared", cu, "dusk", [MIA(0.4, -52.0, "nervous", yaw=-30, look=[-0.04, -0.01], faces=[(c(9, 8), "worried")])], miaC(0.4, -52.0, side=1.6, dist=5.0), vfx=STREET(), crowds=ST_CROWD(2))
 cu = c(10); sfx(cu, "riser_fear", 0, -12)
 S("lamp", cu, "dusk", [MIA(-2.6, -49.0, "worried", yaw=-10, path=[{"f": 0, "pos": [-2.6, -50.0]}, {"f": 30, "pos": [-2.6, -48.8]}], faces=[(c(10, 5), "hollowShock")])],
-  cam([2.4, 3.8, -60], [-4.4, 4.6, -40.0], push=0.1), vfx=STREET(), crowds=ST_CROWD(3, n=6))
+  cam([2.4, 3.8, -60], [-4.4, 4.6, -40.0], push=0.1), vfx=STREET(), crowds=ST_CROWD(3, n=4))
 cu = c(10, 6); sfx(cu, "wiatr", 0, -14, dur=2.4)
-S("brokenLamp", cu, "dusk", [], cam([8.3, 6.0, LAMP_Z], [4.6, 2.6, LAMP_Z + 6.4], push=0.12), vfx=STREET(), crowds=ST_CROWD(4, n=6))
+S("brokenLamp", cu, "dusk", [], cam([8.3, 6.0, LAMP_Z], [4.6, 2.6, LAMP_Z + 6.4], push=0.12), vfx=STREET(), crowds=ST_CROWD(4, n=4))
 
 # ================================================================ E. the promise (11-14)
 cu = c(11)
