@@ -75,9 +75,17 @@ def taken_times(yt, skip_id=None):
     return out
 
 
-def next_slot(taken, now=None, day=None):
-    """Najbliższa 17:00 czasu polskiego, co najmniej 15 min od teraz i >= 23 h od innych publikacji."""
+def next_slot(taken, now=None, day=None, at=None):
+    """Najbliższa 17:00 czasu polskiego, co najmniej 15 min od teraz i >= 23 h od innych publikacji.
+    day + at = dokładny termin wybrany przez Michała: bez sprawdzania odstępu od innych filmów."""
     now = now or datetime.now(timezone.utc)
+    if at:
+        if not day:
+            sys.exit("Godzina wymaga podania dnia")
+        slot = datetime.combine(day, at, tzinfo=WARSAW)
+        if slot < now + timedelta(minutes=15):
+            sys.exit(f"Termin {slot:%Y-%m-%d %H:%M} już minął albo jest za blisko")
+        return slot
     d = day or now.astimezone(WARSAW).date()
     for _ in range(60):
         slot = datetime.combine(d, time(SLOT_HOUR), tzinfo=WARSAW)
@@ -92,8 +100,8 @@ def next_slot(taken, now=None, day=None):
     sys.exit("Brak wolnego terminu w 60 dniach")
 
 
-def schedule(video_id, day=None):
-    """Po OK Michała: film staje się prywatny z publishAt, YouTube sam opublikuje go o 17:00."""
+def schedule(video_id, day=None, at=None):
+    """Po OK Michała: film staje się prywatny z publishAt, YouTube sam opublikuje go o 17:00 (albo o godzinie `at`)."""
     yt = youtube()
     items = yt.videos().list(part="status", id=video_id).execute().get("items", [])
     if not items:
@@ -101,7 +109,8 @@ def schedule(video_id, day=None):
     st = items[0]["status"]
     if st.get("privacyStatus") == "public":
         sys.exit(f"{video_id} jest już publiczny")
-    slot = next_slot(taken_times(yt, skip_id=video_id), day=date.fromisoformat(day) if day else None)
+    slot = next_slot(taken_times(yt, skip_id=video_id), day=date.fromisoformat(day) if day else None,
+                     at=time.fromisoformat(at) if at else None)
     keep = {k: st[k] for k in ("selfDeclaredMadeForKids", "embeddable", "license", "publicStatsViewable", "containsSyntheticMedia") if k in st}
     keep["privacyStatus"] = "private"  # YouTube wymaga private przy publishAt
     keep["publishAt"] = slot.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
@@ -213,6 +222,7 @@ if __name__ == "__main__":
     ap.add_argument("--set-privacy", nargs=2, metavar=("VIDEO_ID", "PRIVACY"), help="zmień widoczność filmu: public / unlisted / private")
     ap.add_argument("--schedule", metavar="VIDEO_ID", help="zaplanuj publikację na najbliższą wolną 17:00 czasu polskiego")
     ap.add_argument("--day", help="z --schedule: konkretny dzień RRRR-MM-DD")
+    ap.add_argument("--hour", help="z --schedule i --day: dokładna godzina GG:MM czasu polskiego (domyślnie 17:00)")
     ap.add_argument("--hashtags", nargs=2, metavar=("VIDEO_ID", "HASHTAGI"), help="podmień hashtagi w opisie wrzuconego filmu (bez #shorts)")
     a = ap.parse_args()
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
@@ -221,7 +231,7 @@ if __name__ == "__main__":
     if a.hashtags:
         set_hashtags(*a.hashtags)
     elif a.schedule:
-        print("SCHEDULED=" + schedule(a.schedule, a.day))
+        print("SCHEDULED=" + schedule(a.schedule, a.day, a.hour))
     elif a.set_privacy:
         set_privacy(*a.set_privacy)
     elif a.story and a.video:
