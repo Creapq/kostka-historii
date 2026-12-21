@@ -2,12 +2,14 @@
 usage: python eleven_narration.py projects/<name> [glos]
 Zapisuje projects/<name>/audio/narration.wav i projects/<name>/words.json
 (format jak align.py: {"speech_end": s, "words": [{"w", "t", "end"}]}, jedno słowo skryptu na wpis).
-Wymaga ELEVENLABS_API_KEY. Głos: nazwa z listy premade (Liam, Brian, ...) albo ID."""
+Wymaga ELEVENLABS_API_KEY. Głos: nazwa z listy PREMADE (Hubert, Karolina, Liam, Brian, ...) albo ID."""
 import base64, json, os, re, subprocess, sys, urllib.request, urllib.error
 from pathlib import Path
 
 PREMADE = {"Liam": "TX3LPaxmHKxFdv7VOQHJ", "Brian": "nPczCjzI2devNBz1zQrb", "Adam": "pNInz6obpgDQGcFmaJgB",
-           "Daniel": "onwK4e9ZLuTAKqWW03F9", "George": "JBFqnCBsd6RWkjm6tJpb"}
+           "Daniel": "onwK4e9ZLuTAKqWW03F9", "George": "JBFqnCBsd6RWkjm6tJpb",
+           # Głosy z biblioteki (wybór Michała 21.12.2026), działają po ID bez dodawania do konta.
+           "Hubert": "KhfdX4niDeMJpuDrWRaF", "Karolina": "RroFlTO0oC59Gs3J9NAd"}
 
 
 def call(vid, body):

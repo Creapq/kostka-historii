@@ -6,8 +6,8 @@ on:
         description: "projekt w studio/projects, np. echo"
         required: true
       voice:
-        description: "głos ElevenLabs (Liam / Brian / ID)"
-        default: "Brian"
+        description: "głos ElevenLabs (Hubert / Karolina / ID; Liam=Hubert, Brian=Karolina)"
+        default: "Karolina"
 permissions:
   contents: write
 concurrency:
@@ -31,6 +31,8 @@ jobs:
         run: |
           [[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ && "$VOICE" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu lub głosu"; exit 1; }
           P="projects/$PROJECT"; ASKED="$VOICE"
+          # Od 21.12.2026 stała para to Hubert i Karolina. Stare nazwy z kolejki automatu: Liam -> Hubert, Brian -> Karolina.
+          case "$VOICE" in Liam) VOICE=Hubert ;; Brian) VOICE=Karolina ;; esac
           # Głos na stałe dla projektu (ustawiony przez jednorazowy głos przy pierwszym nagraniu): ponowne nagrania tym samym głosem.
           if [[ -f "$P/glos.txt" ]]; then
             VOICE=$(tr -dc 'A-Za-z0-9_-' < "$P/glos.txt")
@@ -52,7 +54,10 @@ jobs:
           git add -f $P/audio/narration.wav $P/words.json
           [[ -f $P/glos.txt ]] && git add $P/glos.txt
           git diff --cached --quiet && exit 0
-          if [[ "$VOICE_USED" != "$VOICE_ASKED" ]]; then
+          if [[ ( "$VOICE_ASKED" == Liam && "$VOICE_USED" == Hubert ) || ( "$VOICE_ASKED" == Brian && "$VOICE_USED" == Karolina ) ]]; then
+            # Kolejka automatu (Liam/Brian) idzie dalej; w nawiasie głos, który naprawdę nagrał.
+            MSG="Lektor $VOICE_ASKED (głos $VOICE_USED): ${{ inputs.project }} [skip ci]"
+          elif [[ "$VOICE_USED" != "$VOICE_ASKED" ]]; then
             # Kolejka Liam/Brian idzie dalej tak, jakby nagrał zamówiony głos.
             MSG="Lektor $VOICE_ASKED (jednorazowo głos $VOICE_USED): ${{ inputs.project }} [skip ci]"
           else
