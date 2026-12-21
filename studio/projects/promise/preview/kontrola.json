@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "run_id": "50867684758",
+  "run_id": "50877532243",
   "project": "promise",
   "errors": [],
   "warnings": [],
@@ -13,7 +13,7 @@
     "fps": 30.0,
     "duration": 109.9,
     "frames": 3297,
-    "min_frame_std": 27.52,
+    "min_frame_std": 27.06,
     "longest_still_s": 0.03,
     "audio_s": 109.89,
     "last_sound_s": 108.6,
@@ -23,5 +23,5 @@
     "clip_runs": 1,
     "sheet_tiles": 65
   },
-  "video_sha256": "9d286822f7f60d4ede4dd7b5ed37fb59a3c1edb333d3a1b48747a1f1cd72fdab"
+  "video_sha256": "90f4c52cc0d0be156d48d52ba3b83ea34c4b5f88da663c4a162c49499e3808f0"
 }
