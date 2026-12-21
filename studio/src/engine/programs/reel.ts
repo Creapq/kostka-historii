@@ -8,6 +8,7 @@ import { evalClip, clips, type Pose } from "../anim/clips";
 import { Avatar } from "../avatar/build";
 import { attachHeld } from "../avatar/held";
 import { attachGlow } from "../avatar/glow";
+import { attachDial } from "../avatar/dial";
 import { EXPRESSIONS } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
@@ -61,8 +62,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball") attachHeld(av, a.prop, a.propColor);
-    const glow = a.glow ? attachGlow(av, a.glow) : null;
+    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball" || a.prop === "jar" || a.prop === "jarOpen" || a.prop === "bags") attachHeld(av, a.prop, a.propColor);
+    const glow0 = a.glow ? attachGlow(av, a.glow) : null, dial = a.dial ? attachDial(av, a.dial) : null;
+    const glow = glow0 || dial ? (f: number) => { glow0?.(f); dial?.(f); } : null;
     const blob = contactShadow(3.4 * (a.scale ?? def.scale ?? 1), a.lift ? 0 : a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);

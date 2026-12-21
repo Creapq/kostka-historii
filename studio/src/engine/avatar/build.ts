@@ -83,6 +83,12 @@ export class Avatar {
       for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.25, 0.05), cm); c.position.set(sx * 0.33, 3.45, 0.53); c.rotation.z = sx * 0.4; this.lean.add(c); }
       const w = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 12), mat({ color: def.gear.whistle })); w.position.set(0, 2.85, 0.6); w.rotation.z = Math.PI / 2; this.lean.add(w);
     }
+    if (def.gear?.stain) { // a splash of ketchup on the shirt front: a blob and two drips, a hair in front of the torso
+      const sm = new THREE.MeshPhysicalMaterial({ color: def.gear.stain, roughness: 0.25, clearcoat: 0.8 });
+      for (const [x, y, sx, sy] of [[0.32, 3.35, 0.62, 0.46], [0.1, 3.1, 0.22, 0.4], [0.5, 3.05, 0.18, 0.3], [-0.05, 3.55, 0.2, 0.18]] as const) {
+        const b = new THREE.Mesh(new THREE.CircleGeometry(0.5, 20), sm); b.scale.set(sx, sy, 1); b.position.set(x * W, y, 0.515); this.lean.add(b);
+      }
+    }
     if (def.gear?.scarf) { // a knitted scarf: a thick ring round the neck and one long end down the chest
       const sm = mat({ color: def.gear.scarf, roughness: 0.85 });
       const ring = shadow(new THREE.Mesh(new RoundedBoxGeometry(2.2 * W, 0.42, 1.2, 3, 0.12), sm)); ring.position.set(0, 4.02, 0); this.lean.add(ring);
@@ -97,6 +103,14 @@ export class Avatar {
       const fold = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.2, 0.36, 3, 0.08), mm)); fold.position.set(0, 0.55, 0.52); this.head.add(fold);
     }
     this.head.add(buildHair(def.hair.style, def.hair.color));
+    if (def.gear?.flower) { // a pansy stuck on top of the head (pokretlo: Mr Wiesio after landing in the flower bed)
+      const fl = new THREE.Group(), pm = mat({ color: def.gear.flower, roughness: 0.6 }), cm = mat({ color: "#f6d02a", roughness: 0.5 });
+      for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; const p = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), pm); p.scale.set(1, 0.35, 1); p.position.set(Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2); fl.add(p); }
+      const ctr = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), cm); ctr.position.y = 0.06; fl.add(ctr);
+      const lf = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 6), mat({ color: "#3d8a36" })); lf.scale.set(1.4, 0.25, 0.6); lf.position.set(0.25, -0.05, -0.15); fl.add(lf);
+      fl.position.set(0.12, 1.42, 0.05); fl.rotation.z = -0.25;
+      this.head.add(fl);
+    }
     this.lean.add(this.head);
     this.setExpression(expression);
   }

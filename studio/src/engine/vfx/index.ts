@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { Registry } from "../core/registry";
 import { hash01, rng } from "../core/rng";
 import { softDiscTexture } from "../tex/textures";
+import { buildDialProp } from "../avatar/dial";
 import { registerSkala } from "./skala";
 import { registerThought } from "./thought";
 
@@ -554,6 +555,7 @@ export const buildCat = (p: Record<string, any>) => {
 };
 vfx.add("cat", (p) => buildCat(p));
 
+vfx.add("dial", (p) => buildDialProp(p));
 registerSkala(vfx);
 registerThought(vfx);
 

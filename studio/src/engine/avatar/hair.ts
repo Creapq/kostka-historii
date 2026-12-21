@@ -2,7 +2,7 @@
 // Everything is smooth-shaded with rounded ends (no faceted cones or hard boxes), so hair reads soft next to the blocky body.
 import * as THREE from "three";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "braid" | "capVisor" | "beanieHigh";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "braid" | "capVisor" | "beanieHigh" | "pigtails" | "pigtailsWild" | "messy";
 
 type V3 = [number, number, number];
 const d2r = Math.PI / 180;
@@ -94,6 +94,28 @@ export const buildHair = (style: HairStyle, color: string) => {
       baseCap(0.68, 0.5);
       add(new THREE.TorusGeometry(0.12, 0.045, 10, 20), tieMat, [0, 0.92, -0.66], [0, 0, 0]);
       chain([[0, 0.9, -0.74], [0, 0.6, -0.86], [0, 0.25, -0.86], [0.02, -0.08, -0.8], [0.03, -0.38, -0.74]], 0.18, 0.1);
+      break;
+    case "pigtails": // two side bunches tied high behind the ears, hanging down to the shoulders (never over the face)
+    case "pigtailsWild": { // the same, blown out sideways after a fast run, plus a few stray tufts on top
+      baseCap(0.68, 0.5);
+      fringe(1.0);
+      const wild = style === "pigtailsWild";
+      for (const sx of [-1, 1]) {
+        add(new THREE.TorusGeometry(0.12, 0.045, 10, 20), tieMat, [sx * 0.66, 0.98, -0.2], [0, Math.PI / 2, 0]);
+        chain(wild ? [[sx * 0.76, 1.0, -0.22], [sx * 1.02, 1.08, -0.26], [sx * 1.28, 1.2, -0.3], [sx * 1.5, 1.34, -0.32]]
+                   : [[sx * 0.74, 0.96, -0.22], [sx * 0.84, 0.66, -0.26], [sx * 0.86, 0.36, -0.26], [sx * 0.82, 0.1, -0.22]], 0.17, 0.1);
+      }
+      if (wild) for (let i = 0; i < 5; i++) { const a = i * 1.3; add(new THREE.ConeGeometry(0.11, 0.34, 12), i % 2 ? dark : mat, [Math.cos(a) * 0.3, 1.22, Math.sin(a) * 0.3 - 0.06], [Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6]); }
+      break;
+    }
+    case "messy": // tousled: a full cap with locks sticking out every way (top and sides, never over the eyes)
+      baseCap(0.69, 0.52);
+      for (let i = 0; i < 11; i++) {
+        const a = i * 0.62 + 0.3, rr = 0.26 + (i % 3) * 0.12;
+        add(new THREE.ConeGeometry(0.15, 0.42 + (i % 2) * 0.12, 14), i % 2 ? dark : mat, [Math.cos(a) * rr, 1.2 - (i % 3) * 0.04, Math.sin(a) * rr - 0.12], [Math.sin(a) * 0.75, 0, -Math.cos(a) * 0.75]);
+      }
+      for (const sx of [-1, 1]) add(new THREE.ConeGeometry(0.13, 0.36, 12), mat, [sx * 0.66, 0.98, -0.1], [0, 0, -sx * 1.25]);
+      add(ball(0.24), mat, [-0.18, 1.02, 0.42], [0, 0, 0.4], [1.5, 0.5, 0.9]);
       break;
     case "tufts": // short soft tufts
       baseCap(0.66, 0.44);
