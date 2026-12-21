@@ -47,6 +47,13 @@ Silnik (`src/engine/avatar/crowdMotion.ts`) sam pilnuje: idący statysta ma jede
 
 ## Open
 
+From "pokretlo" (2026-12-21, issue #24, first speed-dial film):
+- **Never use `motionBlur` ranges in a film**: a blurred frame (8 samples) takes 30+ s on swangle, and every render chunk starting on one died on Remotion's 33 s first-frame timeout (run 50896918115, 4 of 20 chunks). For speed use the new actor `trail` (see-through copies; `trailLag` in frames so copies sit ~1 stud apart: 0.9 at 1 stud/frame, 0.2 at 5) — it also smears fast-shaking arms (`jarShake`).
+- **The speed dial is an engine feature**: actor `dial` {v, changes [{f, v, rust}], rust}, crowd `dial` (fraction), vfx `dial` for close inserts (pos, r, changes); `src/engine/avatar/dial.ts`. A pure white face bloomed out in full sun until it got a grey tint (#c4c0b8).
+- **Face and belt in one close-up**: a 0.76 kid needs distance ~6.4 with target y 3.0 (`kubaD` in projects/pokretlo/make_story.py); at 4.4 the head was cut and the caption sat on the dial. Clips that bring a hand to the belt (`dialTwist`) hide the dial: keep the inward roll small (-8).
+- **Runners and tracking shots: camera ahead, looking back** (again, as in "promise"): four storyboard shots (cantStop, caught, dadBlur, focus) first showed only backs of heads.
+- **Insert shots of a prop need a frame around it**: a 3.2-wide coat patch behind the dial filled the frame yellow; 2.6 wide with the camera ~5 away shows the square around it.
+
 From "promise" (2026-12-21, issue #20, first English film):
 - **A glowing hand is an engine feature now**: actor `glow` (`hand` R/L/pocket, `on`/`off` frames with a flash, `size`, `light`) and crowd `glow` (fraction of passers-by with a glowing right hand), in `src/engine/avatar/glow.ts`. Keep `size` at 1.0-1.3: the first storyboard used 2.2 and the halo covered whole faces.
 - **Never raise a glowing (or any lit) hand with `handUpQuick` in a close-up**: at 120 degrees it sits in front of the face. Use the new `showHand` clip (hand at chest height, out to the side) and put the camera on the character's left side (`side` +2), so the hand lights the face without hiding it.
