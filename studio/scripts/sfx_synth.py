@@ -80,7 +80,33 @@ def wind():            # wiatr: szum filtrowany, powoli falujący (3 s, do zapę
     fade = np.minimum(1, np.minimum(t / 0.3, (3.0 - t) / 0.3))
     return y * env * fade
 
-SOUNDS = dict(bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
+def yawn():            # ziew: oddech w górę, otwarte "aaa" i opadający wydech (1.4 s)
+    t = T(1.4); u = t / 1.4
+    f = 210 + 170 * np.sin(np.pi * np.clip(u * 1.2, 0, 1)) - 80 * np.clip(u - 0.55, 0, 1)
+    tone = sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k for k in (1, 2, 3)) * 0.18
+    breath = np.convolve(rng.standard_normal(len(t)), np.ones(14) / 14, "same") * 0.9
+    env = np.sin(np.pi * np.clip(u, 0, 1)) ** 1.6
+    return (tone + breath * 0.5) * env
+
+def rumble():          # dudnienie wulkanu: niski, falujący grzmot (3 s)
+    t = T(3.0); n = rng.standard_normal(len(t))
+    y = np.convolve(n, np.ones(700) / 700, "same") * 6 + np.sin(2 * np.pi * (38 + 6 * np.sin(2 * np.pi * 0.7 * t)) * t) * 0.8
+    return y * (0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * t) ** 2) * np.minimum(1, np.minimum(t / 0.3, (3.0 - t) / 0.4))
+
+def hum():             # nucenie: jedna nuta, lekko falująca (2 s), „nudna piosenka”
+    t = T(2.0); f = 196 + 3 * np.sin(2 * np.pi * 5 * t)
+    y = sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k for k in (1, 2, 3, 4)) * 0.3
+    return y * np.minimum(1, np.minimum(t / 0.2, (2.0 - t) / 0.25))
+
+def applause():        # oklaski: gęste, krótkie trzaski szumu, narastające i cichnące (2.6 s)
+    t = T(2.6); y = np.zeros_like(t)
+    for s in np.sort(rng.uniform(0.0, 2.5, 190)):
+        m = t >= s; tt = np.where(m, t - s, 0)
+        y += m * rng.standard_normal(len(t)) * np.exp(-tt / 0.012) * rng.uniform(0.2, 0.6)
+    y = np.convolve(y, np.ones(3) / 3, "same")
+    return y * np.minimum(1, np.minimum(t / 0.25, (2.6 - t) / 0.5))
+
+SOUNDS = dict(oklaski=applause, ziew=yawn, dudnienie=rumble, nucenie=hum, bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
 for name in (sys.argv[1:] or SOUNDS):
     y = SOUNDS[name](); y = y / max(1e-6, np.abs(y).max()) * 0.8
     with wave.open(f"sfx/{name}.wav", "wb") as w:

@@ -515,14 +515,14 @@ vfx.add("props", (p) => {
 
 /** a fluffy cat made of boxes. pos [x,z], yaw (0 faces +Z), pose "sit" | "walk" | "yawn", size 1 = 2.2 studs long; optional to [x,z] with f0/f1 */
 export const buildCat = (p: Record<string, any>) => {
-  const body = p.color ?? "#e07a2a", belly = p.belly ?? "#f2b878", ink = "#1a1210";
+  const body = p.color ?? "#e07a2a", belly = p.belly ?? "#f2b878", ink = "#1a1210", stripe = p.stripe ?? "#c85a1a";
   const root = new THREE.Group(), cat = new THREE.Group(); root.add(cat);
   const box = (c: string, sz: [number, number, number], pos: [number, number, number], par: THREE.Object3D = cat) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(...sz), new THREE.MeshStandardMaterial({ color: c, roughness: 1 }));
     m.position.set(...pos); m.castShadow = m.receiveShadow = true; par.add(m); return m;
   };
   box(body, [1.5, 1.35, 2.3], [0, 1.15, 0]); box(belly, [1.2, 0.5, 1.8], [0, 0.62, 0.1]);
-  box("#c85a1a", [1.52, 0.2, 0.5], [0, 1.6, 0.3]); box("#c85a1a", [1.52, 0.2, 0.5], [0, 1.6, -0.5]);
+  box(stripe, [1.52, 0.2, 0.5], [0, 1.6, 0.3]); box(stripe, [1.52, 0.2, 0.5], [0, 1.6, -0.5]);
   const head = new THREE.Group(); head.position.set(0, 1.9, 1.15); cat.add(head);
   box(body, [1.3, 1.1, 1.1], [0, 0, 0.2], head); box(belly, [0.6, 0.35, 0.3], [0, -0.25, 0.8], head);
   box(body, [0.4, 0.45, 0.25], [-0.45, 0.72, 0.1], head); box(body, [0.4, 0.45, 0.25], [0.45, 0.72, 0.1], head);
@@ -530,11 +530,11 @@ export const buildCat = (p: Record<string, any>) => {
   box("#e8e0a0", [0.28, 0.2, 0.06], [-0.3, 0.12, 0.76], head); box("#e8e0a0", [0.28, 0.2, 0.06], [0.3, 0.12, 0.76], head);
   box(ink, [0.07, 0.2, 0.08], [-0.3, 0.12, 0.8], head); box(ink, [0.07, 0.2, 0.08], [0.3, 0.12, 0.8], head);
   box("#d86a78", [0.2, 0.14, 0.08], [0, -0.05, 0.78], head);
-  const yawn = box("#7a2a2a", [0.5, 0.05, 0.1], [0, -0.28, 0.76], head);
+  const yawn = box("#8a2a34", [0.62, 0.05, 0.1], [0, -0.3, 0.8], head);
   const legs: THREE.Mesh[] = [];
   for (const [x, z] of [[-0.5, 0.8], [0.5, 0.8], [-0.5, -0.8], [0.5, -0.8]]) legs.push(box(body, [0.42, 0.9, 0.42], [x, 0.45, z]));
   const tail = new THREE.Group(); tail.position.set(0, 1.4, -1.15); cat.add(tail);
-  box(body, [0.45, 0.45, 1.6], [0, 0.2, -0.7], tail); box("#c85a1a", [0.47, 0.47, 0.35], [0, 0.2, -1.45], tail); tail.rotation.x = -0.9;
+  box(body, [0.45, 0.45, 1.6], [0, 0.2, -0.7], tail); box(stripe, [0.47, 0.47, 0.35], [0, 0.2, -1.45], tail); tail.rotation.x = -0.9;
   const sc = (p.size ?? 1) * 0.85; root.scale.setScalar(sc);
   const pos = p.pos ?? [0, 0], to = p.to ?? pos, f0 = p.f0 ?? 0, f1 = p.f1 ?? 30, pose = p.pose ?? "sit";
   const yaw = THREE.MathUtils.degToRad(p.yaw ?? 0);
@@ -548,7 +548,7 @@ export const buildCat = (p: Record<string, any>) => {
       legs.forEach((l, i) => { l.rotation.x = walking ? 0.5 * Math.sin(f * 0.5 + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) : 0; });
       cat.position.y = walking ? 0.06 * Math.abs(Math.sin(f * 0.5)) : 0;
       const y = pose === "yawn" ? Math.min(1, Math.max(0, (f - (p.yawnAt ?? 0)) / 8)) : 0;
-      head.rotation.x = -0.35 * y; yawn.scale.set(1, 1 + 8 * y, 1); yawn.visible = y > 0.02;
+      head.rotation.x = -0.35 * y; yawn.scale.set(1, 1 + 11 * y, 1); yawn.visible = y > 0.02;
     },
   };
 };
@@ -556,3 +556,34 @@ vfx.add("cat", (p) => buildCat(p));
 
 registerSkala(vfx);
 registerThought(vfx);
+
+/** a ring of smoke (torus) that rises and grows: pos, size (ring radius at the end), f0..f1 (frames), rise, color; faces the camera side (+Z) */
+vfx.add("smokering", (p) => {
+  const at: [number, number, number] = p.pos ?? [0, 0, 0], size = p.size ?? 3, f0 = p.f0 ?? 0, f1 = p.f1 ?? 40, rise = p.rise ?? 4;
+  const mat = new THREE.MeshBasicMaterial({ color: p.color ?? "#f2eef0", transparent: true, opacity: 0, fog: false });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.24, 14, 40), mat);
+  ring.rotation.x = THREE.MathUtils.degToRad(p.tilt ?? 20);
+  return {
+    object: ring,
+    update: (f) => {
+      const u = Math.min(1, Math.max(0, (f - f0) / Math.max(1, f1 - f0))), e = 1 - (1 - u) * (1 - u);
+      ring.visible = f >= f0;
+      ring.position.set(at[0], at[1] + rise * e, at[2]); ring.scale.setScalar(Math.max(0.05, size * (0.3 + 0.7 * e)));
+      mat.opacity = f < f0 ? 0 : 0.88 * Math.min(1, u * 6) * (1 - Math.max(0, (u - 0.8) / 0.2) * (p.fade === false ? 0 : 0.7));
+    },
+  };
+});
+
+/** a dome of stars: count, radius (sky distance), opacity; twinkles slowly */
+vfx.add("stars", (p, seed) => {
+  const n = p.count ?? 420, R = p.radius ?? 900, r = rng(seed);
+  const pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const a = r() * Math.PI * 2, e = 0.12 + r() * 1.35; // elevation 7..85 degrees
+    pos.set([Math.cos(a) * Math.cos(e) * R, Math.sin(e) * R, Math.sin(a) * Math.cos(e) * R], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ color: p.color ?? "#fff6d8", size: p.size ?? 3.4, sizeAttenuation: false, transparent: true, opacity: p.opacity ?? 0.9, depthWrite: false, fog: false });
+  const pts = new THREE.Points(g, mat); pts.frustumCulled = false;
+  return { object: pts, update: (f) => { mat.opacity = (p.opacity ?? 0.9) * (0.85 + 0.15 * Math.sin(f * 0.07)); } };
+});

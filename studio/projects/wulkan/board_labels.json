@@ -1,0 +1,592 @@
+[
+ {
+  "n": 1,
+  "id": "01_rule",
+  "t": 0,
+  "dur": 1.43,
+  "line": "W moim mieście wulkan śpi",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in"
+ },
+ {
+  "n": 2,
+  "id": "02_volcanoSleeps",
+  "t": 1.43,
+  "dur": 2.97,
+  "line": "tylko wtedy, gdy dziadek zaśpiewa mu kołysankę.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "very wide, push-in 5 %"
+ },
+ {
+  "n": 3,
+  "id": "03_thanks",
+  "t": 4.4,
+  "dur": 3.23,
+  "line": "Śpiewa codziennie na placu, całe miasto mu dziękuje, a",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 4,
+  "id": "04_front",
+  "t": 7.63,
+  "dur": 1.77,
+  "line": "ja stoję w pierwszym rzędzie.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 42 %"
+ },
+ {
+  "n": 5,
+  "id": "05_kitchen",
+  "t": 9.4,
+  "dur": 2.5,
+  "line": "Ćwiczy też w kuchni, pod samym wulkanem,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 6,
+  "id": "06_boring",
+  "t": 11.9,
+  "dur": 2.33,
+  "line": "i to najnudniejsza piosenka świata.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 7,
+  "id": "07_grandYawn",
+  "t": 14.23,
+  "dur": 2.03,
+  "line": "W połowie zwrotki zawsze ziewa,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 8,
+  "id": "08_catYawn",
+  "t": 16.27,
+  "dur": 2.07,
+  "line": "a kotka Sadza razem z nim.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 9,
+  "id": "09_snort",
+  "t": 18.33,
+  "dur": 2.87,
+  "line": "„Dziadku, ty usypiasz sam siebie!”, parsknęłam.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 10,
+  "id": "10_secondVerse",
+  "t": 21.2,
+  "dur": 3.2,
+  "line": "„Poczekaj, druga zwrotka jest jeszcze nudniejsza.”",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 11,
+  "id": "11_envy",
+  "t": 24.4,
+  "dur": 1.67,
+  "line": "Ja też chciałabym coś umieć, żeby",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 12,
+  "id": "12_proud",
+  "t": 26.07,
+  "dur": 1.5,
+  "line": "dziadek był ze mnie dumny.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 13,
+  "id": "13_shySing",
+  "t": 27.57,
+  "dur": 1.47,
+  "line": "Tylko że kiedy ja śpiewam,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 25 %"
+ },
+ {
+  "n": 14,
+  "id": "14_catLeaves",
+  "t": 29.03,
+  "dur": 1.7,
+  "line": "Sadza wychodzi z kuchni.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 15,
+  "id": "15_paper",
+  "t": 30.73,
+  "dur": 1.7,
+  "line": "Dziadek dał mi kartkę z kołysanką,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 16,
+  "id": "16_hide",
+  "t": 32.43,
+  "dur": 0.9,
+  "line": "a ja szybko ją",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 17,
+  "id": "17_pocket",
+  "t": 33.33,
+  "dur": 1.07,
+  "line": "schowałam.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 18,
+  "id": "18_hoarse",
+  "t": 34.4,
+  "dur": 1.47,
+  "line": "W piątek dziadek ochrypł i",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 19,
+  "id": "19_scarf",
+  "t": 35.87,
+  "dur": 2,
+  "line": "stanął na placu w szaliku po nos.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 20,
+  "id": "20_signBlink",
+  "t": 37.87,
+  "dur": 1.97,
+  "line": "A tablica zaczęła mrugać:",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 21,
+  "id": "21_awake",
+  "t": 39.83,
+  "dur": 1.53,
+  "line": "„WULKAN SIĘ BUDZI”.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 10 %, shake"
+ },
+ {
+  "n": 22,
+  "id": "22_mayorBench",
+  "t": 41.37,
+  "dur": 2.03,
+  "line": "Burmistrz Bąk wskoczył na ławkę:",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, whip-in, push-in 3 %"
+ },
+ {
+  "n": 23,
+  "id": "23_mayorShout",
+  "t": 43.4,
+  "dur": 2.53,
+  "line": "„Wyprowadzamy miasto! To wina dziadka!”",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium"
+ },
+ {
+  "n": 24,
+  "id": "24_grandRed",
+  "t": 45.93,
+  "dur": 1.57,
+  "line": "Dziadek poczerwieniał, a",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 25,
+  "id": "25_lookHome",
+  "t": 47.5,
+  "dur": 0.83,
+  "line": "ja spojrzałam na",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 28 %"
+ },
+ {
+  "n": 26,
+  "id": "26_ourHouse",
+  "t": 48.33,
+  "dur": 1.73,
+  "line": "nasz dom pod wulkanem.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 27,
+  "id": "27_pullPaper",
+  "t": 50.07,
+  "dur": 2.93,
+  "line": "Wyciągnęłam kartkę, zanim zdążyłam się rozmyślić.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 28,
+  "id": "28_singSoft",
+  "t": 53,
+  "dur": 1.6,
+  "line": "Zaśpiewałam tak cicho, że",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 29,
+  "id": "29_offKey",
+  "t": 54.6,
+  "dur": 2.23,
+  "line": "i tak wszyscy usłyszeli, jak fałszuję.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 30,
+  "id": "30_giggle",
+  "t": 56.83,
+  "dur": 1.07,
+  "line": "Ktoś parsknął, potem",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 31,
+  "id": "31_laughedAt",
+  "t": 57.9,
+  "dur": 1.03,
+  "line": "pół placu.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 32,
+  "id": "32_walkUp",
+  "t": 58.93,
+  "dur": 2.67,
+  "line": "Więc poszłam zaśpiewać wulkanowi prosto do ucha,",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 33,
+  "id": "33_nobodyLaughs",
+  "t": 61.6,
+  "dur": 1.7,
+  "line": "bo tam nikt się nie śmieje.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, whip-in, push-in 26 %"
+ },
+ {
+  "n": 34,
+  "id": "34_noAudience",
+  "t": 63.3,
+  "dur": 1.2,
+  "line": "Bez widowni, nie licząc",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "very wide, push-in 3 %"
+ },
+ {
+  "n": 35,
+  "id": "35_scream",
+  "t": 64.5,
+  "dur": 2.63,
+  "line": "Sadzy, wydarłam się na całe gardło.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 36,
+  "id": "36_twiceSmoke",
+  "t": 67.13,
+  "dur": 1.27,
+  "line": "Wulkan zadymił dwa razy",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "very wide, shake"
+ },
+ {
+  "n": 37,
+  "id": "37_ofCourse",
+  "t": 68.4,
+  "dur": 1.53,
+  "line": "mocniej, no jasne.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 38,
+  "id": "38_catYawnBig",
+  "t": 69.93,
+  "dur": 1.87,
+  "line": "Wtedy Sadza ziewnęła tak szeroko, że",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 39,
+  "id": "39_teeth",
+  "t": 71.8,
+  "dur": 1.9,
+  "line": "zobaczyłam wszystkie jej ząbki.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 40,
+  "id": "40_meYawn",
+  "t": 73.7,
+  "dur": 2.53,
+  "line": "Ja też ziewnęłam, bo zawsze tak mam.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 41,
+  "id": "41_craterAir",
+  "t": 76.23,
+  "dur": 1.93,
+  "line": "A wulkan zrobił małe, okrągłe",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "very wide"
+ },
+ {
+  "n": 42,
+  "id": "42_smokeUaa",
+  "t": 78.17,
+  "dur": 2.4,
+  "line": "„uaaa” z dymu.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "very wide"
+ },
+ {
+  "n": 43,
+  "id": "43_understand",
+  "t": 80.57,
+  "dur": 1.8,
+  "line": "Zrozumiałam: wulkan usypia",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, whip-in, push-in 11 %"
+ },
+ {
+  "n": 44,
+  "id": "44_yawnNotSong",
+  "t": 82.37,
+  "dur": 2.03,
+  "line": "nie śpiew, tylko ziewanie.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 45,
+  "id": "45_runIn",
+  "t": 84.4,
+  "dur": 1.97,
+  "line": "Przybiegli dziadek, burmistrz",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "medium"
+ },
+ {
+  "n": 46,
+  "id": "46_halfTown",
+  "t": 86.37,
+  "dur": 2.6,
+  "line": "i pół miasta, już spakowani.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 47,
+  "id": "47_singBoring",
+  "t": 88.97,
+  "dur": 2.33,
+  "line": "Zaśpiewałam najnudniej, jak umiałam:",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 48,
+  "id": "48_oneNote",
+  "t": 91.3,
+  "dur": 3.4,
+  "line": "wolno, na jednej nucie, bo tylko jedną trafiam.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 49,
+  "id": "49_bigYawn",
+  "t": 94.7,
+  "dur": 2.83,
+  "line": "W połowie zwrotki ziewnęłam z całej siły.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up"
+ },
+ {
+  "n": 50,
+  "id": "50_grandYawn2",
+  "t": 97.53,
+  "dur": 1.07,
+  "line": "Ziewnął dziadek,",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 51,
+  "id": "51_mayorYawn",
+  "t": 98.6,
+  "dur": 1.2,
+  "line": "ziewnął burmistrz,",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 52,
+  "id": "52_cityYawn",
+  "t": 99.8,
+  "dur": 1.97,
+  "line": "ziewnęło całe miasto.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 53,
+  "id": "53_ring",
+  "t": 101.77,
+  "dur": 2,
+  "line": "A wulkan puścił kółko z dymu i",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "very wide, push-in 12 %, rising"
+ },
+ {
+  "n": 54,
+  "id": "54_capOn",
+  "t": 103.77,
+  "dur": 2.07,
+  "line": "zasnął z chmurą na czubku.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "very wide, whip-in, push-in 14 %, rising"
+ },
+ {
+  "n": 55,
+  "id": "55_sorry",
+  "t": 105.83,
+  "dur": 3.5,
+  "line": "Burmistrz, ziewając, przeprosił dziadka przed całym miastem.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, whip-in, push-in 15 %"
+ },
+ {
+  "n": 56,
+  "id": "56_hoarseSays",
+  "t": 109.33,
+  "dur": 1.63,
+  "line": "Dziadek wychrypiał: „Jej",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 57,
+  "id": "57_secondBetter",
+  "t": 110.97,
+  "dur": 2.6,
+  "line": "druga zwrotka jest jeszcze nudniejsza.”",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 58,
+  "id": "58_finale",
+  "t": 113.57,
+  "dur": 0.9,
+  "line": "I teraz to ja",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 59,
+  "id": "59_finaleWide",
+  "t": 114.47,
+  "dur": 3.2,
+  "line": "jestem najnudniejsza w całym mieście.",
+  "look": "SUNNY_TOY",
+  "set": "volcano",
+  "camera": "very wide"
+ }
+]

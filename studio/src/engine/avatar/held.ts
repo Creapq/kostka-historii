@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
       if (prop === "umbrella") {
@@ -28,6 +28,16 @@ export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" 
         const tr = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 1.3), std(col)); g.add(tr);
         [-0.75, 0, 0.75].forEach((x, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.24, 0.55, 14), std(["#e84a3a", "#3a7ae8", "#f2c230"][i])); m.position.set(x, 0.34, 0); const t = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 12), std("#7a4a22")); t.position.set(x, 0.6, 0); g.add(m, t); });
         g.position.set(-0.6, 0.15, 1.0);
+      } else if (prop === "suitcase") { // a small travel case carried by the handle
+        const cs = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.2, 0.6), std(col)); cs.position.y = -1.2;
+        const hd = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.12, 0.12), std("#2a2a30")); hd.position.y = -0.55;
+        const bd = new THREE.Mesh(new THREE.BoxGeometry(1.74, 0.12, 0.64), std("#f2c230")); bd.position.y = -1.2;
+        g.add(cs, hd, bd); g.position.set(0, 0.1, 0.1);
+      } else if (prop === "paper") { // a sheet with music notes, held up in the right hand
+        const pg = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.0, 0.06), std("#fbf6e6")); pg.position.y = 0.5;
+        for (const y of [0.1, 0.45, 0.8, 1.15]) { const ln = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 0.02), std("#3a3a48")); ln.position.set(0, y, 0.04); g.add(ln); }
+        for (const [x, y] of [[-0.35, 0.28], [0.1, 0.62], [0.45, 0.98]]) { const nt = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), std("#1a1a22")); nt.position.set(x, y, 0.05); g.add(nt); }
+        g.add(pg); g.position.set(0.1, 0.3, 0.6); g.rotation.set(-0.15, 0, 0);
       } else if (prop === "boot") { // a big snowy boot held by the shaft
         const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.3, 0.8), std(col)); shaft.position.y = -0.55;
         const foot = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.55, 1.5), std(col)); foot.position.set(0, -1.0, 0.4);

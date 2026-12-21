@@ -1,0 +1,158 @@
+{
+ "hania": {
+  "skin": "#f2cdb0",
+  "hair": {
+   "style": "braid",
+   "color": "#5a3418"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#f08a24"
+   },
+   "sleeves": {
+    "color": "#f08a24"
+   },
+   "legs": {
+    "color": "#3a4a8a",
+    "shoes": "#7a4a2a"
+   }
+  },
+  "gear": {
+   "lashes": true
+  },
+  "scale": 0.62
+ },
+ "dziadek": {
+  "skin": "#e8b892",
+  "hair": {
+   "style": "sidePart",
+   "color": "#e8e4dc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#2f8a5e",
+    "trim": "#1e5a3c"
+   },
+   "sleeves": {
+    "color": "#2f8a5e"
+   },
+   "legs": {
+    "color": "#4a4a5a",
+    "shoes": "#3a2a22"
+   }
+  },
+  "gear": {
+   "moustache": "#d8d4cc",
+   "glasses": "#6a4a2a"
+  }
+ },
+ "dziadekSzalik": {
+  "skin": "#e8b892",
+  "hair": {
+   "style": "sidePart",
+   "color": "#e8e4dc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#2f8a5e",
+    "trim": "#1e5a3c"
+   },
+   "sleeves": {
+    "color": "#2f8a5e"
+   },
+   "legs": {
+    "color": "#4a4a5a",
+    "shoes": "#3a2a22"
+   }
+  },
+  "gear": {
+   "moustache": "#d8d4cc",
+   "glasses": "#6a4a2a",
+   "scarf": "#d8302a",
+   "muffle": "#d8302a"
+  }
+ },
+ "dziadekChrypa": {
+  "skin": "#e8b892",
+  "hair": {
+   "style": "sidePart",
+   "color": "#e8e4dc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#2f8a5e",
+    "trim": "#1e5a3c"
+   },
+   "sleeves": {
+    "color": "#2f8a5e"
+   },
+   "legs": {
+    "color": "#4a4a5a",
+    "shoes": "#3a2a22"
+   }
+  },
+  "gear": {
+   "moustache": "#d8d4cc",
+   "glasses": "#6a4a2a",
+   "scarf": "#d8302a"
+  }
+ },
+ "burmistrz": {
+  "skin": "#e0ac7e",
+  "hair": {
+   "style": "bald",
+   "color": "#2a1a10"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "sash",
+    "color": "#8a3ac8",
+    "sash": "#f2c230",
+    "trim": "#5a2488"
+   },
+   "sleeves": {
+    "color": "#8a3ac8"
+   },
+   "legs": {
+    "color": "#2e2a48",
+    "shoes": "#1e1a18"
+   }
+  },
+  "gear": {
+   "moustache": "#2a1a10"
+  },
+  "scale": 1.05,
+  "width": 1.3
+ },
+ "dziadekCzerwony": {
+  "skin": "#e8644c",
+  "hair": {
+   "style": "sidePart",
+   "color": "#e8e4dc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#2f8a5e",
+    "trim": "#1e5a3c"
+   },
+   "sleeves": {
+    "color": "#2f8a5e"
+   },
+   "legs": {
+    "color": "#4a4a5a",
+    "shoes": "#3a2a22"
+   }
+  },
+  "gear": {
+   "moustache": "#d8d4cc",
+   "glasses": "#6a4a2a",
+   "scarf": "#d8302a",
+   "muffle": "#d8302a"
+  }
+ }
+}

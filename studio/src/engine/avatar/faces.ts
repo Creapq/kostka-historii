@@ -30,6 +30,7 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   dotSmile: { eyes: "dots", mouth: "wideU" }, // E16
   eyesClosedTalk: { eyes: "lines", mouth: "smallD" },
   mouthSmall: { eyes: "open", brows: "raised", mouth: "o" },
+  yawn: { eyes: "lines", brows: "soft", mouth: "scream" }, // wide sleepy yawn (wulkan)
 };
 
 const INK = "#0b0b0b";

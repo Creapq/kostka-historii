@@ -13,10 +13,13 @@ export type VolcanoParams = {
   ground: string; groundDark: string;
   houses: { count: number; wall: string; roof: string; lit: number } | null;
   erupt: boolean; smoke: boolean;
+  /** a flowery meadow with round trees and a dirt path on the plain in front of the cone (the story's own hillside) */
+  meadow: { flowers: number; trees: number; zFrom: number; zTo: number; path: number } | null;
 };
 export const VOLCANO_DEFAULTS: VolcanoParams = {
   distance: 260, radius: 150, height: 170, rock: "#4a4046", rockDark: "#1c1618", lava: "#ff6a1c", lavaGlow: 1.6, cracks: 70,
   ground: "#8a8a6a", groundDark: "#5e6048", houses: { count: 26, wall: "#cfc8bc", roof: "#8a3a30", lit: 0.2 }, erupt: false, smoke: true,
+  meadow: { flowers: 520, trees: 16, zFrom: 34, zTo: -24, path: 3.2 },
 };
 
 export const buildVolcano = (scene: THREE.Scene, p: VolcanoParams, seed: number): Vfx[] => {
@@ -72,6 +75,38 @@ export const buildVolcano = (scene: THREE.Scene, p: VolcanoParams, seed: number)
       const win = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.9), hr() < h.lit ? lit : unlit); win.position.set(x, hh * 0.55, z + 4.55);
       body.castShadow = true;
       scene.add(body, holder, win);
+    }
+  }
+
+  if (p.meadow) {
+    const m = p.meadow, mr = rng(seed + 9), cols = ["#f2c230", "#e84a6a", "#ffffff", "#f08ab0", "#7a8cf0", "#ff8a3a"];
+    // a dirt path winding down the middle
+    const dirt = new THREE.MeshStandardMaterial({ color: "#c9a06a", roughness: 1 });
+    for (let z = m.zFrom; z > m.zTo; z -= 5) {
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(m.path, 0.05, 5.2), dirt);
+      seg.position.set(Math.sin(z * 0.11) * 2.2, 0.03, z - 2.5); seg.rotation.y = Math.cos(z * 0.11) * 0.2; seg.receiveShadow = true; scene.add(seg);
+    }
+    const stem = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 5), new THREE.MeshStandardMaterial({ color: "#3f8a3a", roughness: 1 }), m.flowers);
+    const head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), new THREE.MeshStandardMaterial({ roughness: 0.6 }), m.flowers);
+    const M = new THREE.Matrix4(), col = new THREE.Color();
+    for (let i = 0; i < m.flowers; i++) {
+      let x = (mr() - 0.5) * 80, z = m.zTo + mr() * (m.zFrom - m.zTo);
+      if (Math.abs(x - Math.sin(z * 0.11) * 2.2) < m.path * 0.8) x += (x < 0 ? -1 : 1) * m.path;
+      const s = 0.8 + mr() * 0.8;
+      stem.setMatrixAt(i, M.compose(new THREE.Vector3(x, 0.45 * s, z), new THREE.Quaternion(), new THREE.Vector3(1, s, 1)));
+      head.setMatrixAt(i, M.compose(new THREE.Vector3(x, 0.95 * s, z), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.8, s)));
+      head.setColorAt(i, col.set(cols[Math.floor(mr() * cols.length)]));
+    }
+    scene.add(stem, head);
+    const bark = new THREE.MeshStandardMaterial({ color: "#6a4a32", roughness: 0.9 });
+    const leaf = [new THREE.MeshPhysicalMaterial({ color: "#4fa040", roughness: 0.5, clearcoat: 0.3 }), new THREE.MeshPhysicalMaterial({ color: "#3d8a36", roughness: 0.5, clearcoat: 0.3 })];
+    for (let i = 0; i < m.trees; i++) {
+      const side = i % 2 ? 1 : -1, x = side * (7 + mr() * 26), z = m.zTo + 4 + mr() * (m.zFrom - m.zTo - 4), s = 0.9 + mr() * 0.6;
+      const t = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.42, 4.4, 10), bark); trunk.position.y = 2.2; t.add(trunk);
+      for (let j = 0; j < 5; j++) { const a = j * 1.3, rr = j === 0 ? 0 : 1.1; const b = new THREE.Mesh(new THREE.SphereGeometry(1.4 + mr() * 0.4, 18, 12), leaf[j % 2]); b.position.set(Math.cos(a) * rr, 5.3 + (j === 0 ? 0.9 : mr() * 0.6), Math.sin(a) * rr); t.add(b); }
+      t.traverse((o) => { o.castShadow = true; });
+      t.scale.setScalar(s); t.position.set(x, 0, z); scene.add(t);
     }
   }
 

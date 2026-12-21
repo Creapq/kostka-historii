@@ -91,6 +91,11 @@ export class Avatar {
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 }); // skin: softer sheen so the face never blows out
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
+    if (def.gear?.muffle) { // a scarf wound up over mouth and nose: eyes and brows stay free (wulkan, hoarse grandfather)
+      const mm = mat({ color: def.gear.muffle, roughness: 0.85 });
+      const wrap = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.7, 0.6, 32), mm)); wrap.position.set(0, 0.26, 0); this.head.add(wrap);
+      const fold = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.2, 0.36, 3, 0.08), mm)); fold.position.set(0, 0.55, 0.52); this.head.add(fold);
+    }
     this.head.add(buildHair(def.hair.style, def.hair.color));
     this.lean.add(this.head);
     this.setExpression(expression);

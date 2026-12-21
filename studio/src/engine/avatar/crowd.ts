@@ -22,6 +22,7 @@ export const MOODS: Record<string, string[]> = {
   worried: ["worried", "blank", "nervous", "neutralTalk"],
   panic: ["scream", "worried", "hollowShock", "nervous", "scream"],
   cheer: ["bigHappy", "laugh", "happyArcs", "bigHappy"],
+  yawn: ["yawn", "yawn", "eyesClosedTalk", "yawn", "happyArcs"],
   stunned: ["blank", "hollowShock", "blank", "worried"],
 };
 
