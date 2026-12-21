@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "50790884312",
+  "project": "wulkan",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 3530,
+    "speech_end": 116.343,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 117.666667,
+    "frames": 3530,
+    "min_frame_std": 20.17,
+    "longest_still_s": 1.43,
+    "audio_s": 117.65,
+    "last_sound_s": 116.4,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.39,
+    "clip_frac": 2.1248866727107887e-06,
+    "clip_runs": 1,
+    "sheet_tiles": 59
+  },
+  "video_sha256": "2baafa4450b8cb83ccb98d0c0846908b31a4b8c50e28eae17e5edbbaeb5123b1"
+}
