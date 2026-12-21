@@ -50,8 +50,13 @@ się psuje → 2 nieudane próby, stawka rośnie → zwrot → krótki finał.
 
 ## 7. Tytuł, opis, tagi
 - Tytuł ≤ 50 znaków, ciekawość + zasada świata, bez zdradzania finału, max 1 emoji. Polski język, bez CAPSLOCKA całości.
-- Opis: 1–2 zdania haczyka (słowa kluczowe naturalnie), linia o serii/kanale, informacja o AI, 2–3 hashtagi.
-- Tagi: 5–10 trafnych, bez upychania.
+- Opis: 1–2 zdania haczyka (słowa kluczowe naturalnie), linia o serii/kanale, informacja o AI, na końcu 3–5 hashtagów.
+- **Hashtagi (Michał 21.12.2026): NIGDY #shorts, #short, #youtubeshorts** (YouTube sam rozpoznaje Shorta po formacie, a te
+  hashtagi zajmują miejsce i nic nie dają). Zamiast nich hashtagi z TEMATU filmu, żeby trafił do ludzi, którzy szukają tego
+  tematu: co najmniej 2–3 z rzeczy, miejsca, sytuacji albo emocji z historii (np. dla „drzwi”: #drzwi #zima #tata #rodzina),
+  najwyżej 1–2 ogólne (#animacja, #historyjka). Pierwsze 3 hashtagi YouTube pokazuje nad tytułem, więc najmocniejsze
+  tematyczne idą pierwsze. Hashtagów nie ma w tytule. upload.py i tak wycina #shorts z tytułu, opisu i tagów.
+- Tagi: 5–10 trafnych, z tematu (bez „shorts”), bez upychania.
 - Po publikacji dodaj „powiązany film” (inny nasz Short) w YouTube Studio.
 - Oznaczenie „treści syntetyczne” nie jest wymagane dla kreskówek, ale u nas i tak jest ustawiane (upload.py).
 

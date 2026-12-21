@@ -26,6 +26,20 @@ row(sunny / dayf >= 0.8, "ujęcia dzienne w SUNNY_TOY (≥ 80%)", f"{100 * sunny
 old = [s["id"] for s in shots if s.get("set") in OLD_TOWN]
 row(not old, "ulica = sunnyStreet (nie fire/waterStreet)", old[:5] or "tak", "zamień set na sunnyStreet, chyba że historia wymaga innego miejsca")
 
+# sceneria (Michał 21.12.2026 po „drzwi”: „sceneria wybrakowana i biedna”): nie wyłączaj wyposażenia setów
+POOR = []
+for s_ in shots:
+    sp = s_.get("setParams", {}) or {}
+    if s_.get("set") == "sunnyStreet":
+        off = [k for k in ("trees", "lamps", "benches", "awnings") if sp.get(k) is False or sp.get(k) == 0]
+        if off: POOR.append(f"{s_['id']}: ulica bez {', '.join(off)}")
+    if s_.get("set") == "kitchen" and sp.get("dressing") == "none":
+        POOR.append(f"{s_['id']}: dom bez wystroju (dressing none)")
+row(not POOR, "pełna sceneria (ulica z drzewami, latarniami, ławkami; dom umeblowany)", POOR[:4] or "tak",
+    "nie wyłączaj trees/lamps/benches; w domu zostaw dressing \"full\" i odsuń tylko kawałek ściany przez setParams.clear")
+uniq = {json.dumps(s_.get("setParams", {}), sort_keys=True) + s_.get("set", "") for s_ in shots}
+print(f"  info        {'różne wersje miejsc (set + setParams)':44s} {len(uniq)}")
+
 def busy(s):
     n = len(s.get("actors", [])) + sum(c.get("count", 0) > 0 for c in s.get("crowds", []))
     props = sum(len(v.get("items", [])) for v in s.get("vfx", []) if v.get("type") == "props")

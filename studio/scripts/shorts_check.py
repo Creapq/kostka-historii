@@ -91,12 +91,21 @@ if os.path.exists(yt_path):
         common = sorted(tw & fw)
         row(bool(common), "tytuł = to, co słychać w 1.–2. zdaniu", common or "nic wspólnego",
             "pierwsze sekundy mają dowieźć obietnicę tytułu (to samo słowo/zasada)")
-    tags_h = re.findall(r"#\w+", d)
-    row(1 <= len(tags_h) <= 3, "2–3 hashtagi w opisie", tags_h)
+    # hashtagi (Michał 21.12.2026): bez #shorts, 3–5 tematycznych, żeby film trafiał do ludzi szukających tematu
+    tags_h = re.findall(r"#(\w+)", d)
+    SHORTS = {"shorts", "short", "youtubeshorts", "shortsvideo", "shortvideo", "ytshorts"}
+    GENERIC_H = SHORTS | {"animacja", "historia", "historyjka", "bajka", "kreskówka", "fyp", "viral", "dlaciebie", "foryou", "kostkahistorii"}
+    bad = [h for h in tags_h if h.lower() in SHORTS] + [x for x in yt.get("tags", []) if x.strip().lower().lstrip("#") in SHORTS]
+    row(not bad, "bez #shorts w opisie i tagach", bad or "brak", "usuń #shorts; YouTube sam rozpozna Shorta, a miejsce zajmij hashtagiem z tematu")
+    row(3 <= len(tags_h) <= 5, "3–5 hashtagów w opisie", ["#" + h for h in tags_h])
+    story_txt = (t + " " + d.split("#")[0] + " " + (" ".join(S) if os.path.exists(script_path) else "")).lower()
+    topical = [h for h in tags_h if h.lower() not in GENERIC_H and any(STEM(w) == STEM(h.lower()) or w.startswith(h.lower()[:5]) for w in words(story_txt) if len(w) >= 4)]
+    row(len(topical) >= 2, "co najmniej 2 hashtagi z tematu filmu", ["#" + h for h in topical] or "brak",
+        "hashtagi z rzeczy, miejsca i emocji z historii (np. #drzwi #zima #tata), nie same ogólne #animacja")
     row(bool(re.search(r"\bAI\b|sztuczn\w+ inteligencj", d)), "opis mówi o użyciu AI", "tak" if re.search(r"\bAI\b", d) else "nie")
     first = d.split("\n")[0]
     row(20 <= len(first) <= 220, "1. linia opisu = haczyk (20–220 zn.)", f"{len(first)} zn.")
-    row(5 <= len(yt.get("tags", [])) <= 12, "5–12 tagów", len(yt.get("tags", [])))
+    row(5 <= len(yt.get("tags", [])) <= 12, "5–12 tagów (bez „shorts”)", len(yt.get("tags", [])))
     # podobieństwo do innych tytułów (szablonowość)
     others = []
     for f in glob.glob(os.path.join(projects_dir, "*", "youtube.json")):

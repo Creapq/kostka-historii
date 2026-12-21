@@ -17,13 +17,16 @@ export type SunnyStreetParams = {
   z0: number; z1: number;
   walls: string[]; roofs: string[]; awnings: string[];
   trees: boolean; lamps: boolean; benches: boolean;
+  /** rectangles [x0, z0, x1, z1] kept free of trees, lamps and benches (a story's own door, bench, stall), so the
+   *  street furniture stays on everywhere else. Never switch trees/lamps/benches off for that (21.12, „drzwi”). */
+  clear: [number, number, number, number][];
 };
 export const SUNNY_STREET: SunnyStreetParams = {
   seed: 5, road: 8, pavement: 4.5, z0: 14, z1: -150,
   walls: ["#f3d27a", "#f2e6cf", "#e9a98f", "#a9cbe0", "#b8d8b0", "#d9785c", "#f0c0a8", "#e6d3a8"],
   roofs: ["#b8563a", "#8a4a3a", "#5a6a8a", "#a0502e"],
   awnings: ["#e0a020", "#2f8a5a", "#c83a3a", "#3a6ab8"],
-  trees: true, lamps: true, benches: true,
+  trees: true, lamps: true, benches: true, clear: [],
 };
 
 const brickCanvas = (seed: number) => {
@@ -164,6 +167,8 @@ export const buildSunnyStreet = (scene: THREE.Scene, p: SunnyStreetParams) => {
   for (let z = p.z0 - 6, k = 0; z > p.z1; z -= 11, k++) {
     for (const sx of [-1, 1]) {
       const x = sx * xs, odd = (k + (sx > 0 ? 1 : 0)) % 2 === 0;
+      const kept = (cx: number, cz: number, rad: number) => (p.clear ?? []).some(([x0, z0, x1, z1]) => cx + rad > Math.min(x0, x1) && cx - rad < Math.max(x0, x1) && cz + rad > Math.min(z0, z1) && cz - rad < Math.max(z0, z1));
+      if (kept(x, z, odd && p.trees ? 2.6 : 0.6)) continue;
       if (p.trees && odd) {
         const t = new THREE.Group();
         const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.4, 4.4, 12), bark); trunk.position.y = 2.2; t.add(trunk);
@@ -182,7 +187,7 @@ export const buildSunnyStreet = (scene: THREE.Scene, p: SunnyStreetParams) => {
         const cap = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.4, 6), iron); cap.position.y = 6.05; l.add(cap);
         l.traverse((o) => { o.castShadow = true; });
         l.position.set(x, 0.35, z); scene.add(l);
-        if (p.benches && k % 3 === 1) {
+        if (p.benches && k % 3 === 1 && !kept(sx * (xs + 1.6), z - 4, 1.4)) {
           const bn = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: "#8a5a32", roughness: 0.6 });
           const seat = new THREE.Mesh(new RoundedBoxGeometry(0.8, 0.15, 2.6, 2, 0.06), wood); seat.position.y = 0.8; bn.add(seat);
           const back = new THREE.Mesh(new RoundedBoxGeometry(0.15, 0.7, 2.6, 2, 0.06), wood); back.position.set(sx * 0.35, 1.25, 0); bn.add(back);
