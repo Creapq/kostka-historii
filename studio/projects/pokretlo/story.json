@@ -2460,6 +2460,8 @@
      "dial": {
       "v": 9
      },
+     "trail": 6,
+     "trailLag": 0.18,
      "path": [
       {
        "f": 0,
@@ -2801,12 +2803,7 @@
      "gain": -10
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     16
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "07_zosia",
@@ -5170,6 +5167,8 @@
      "dial": {
       "v": 9
      },
+     "trail": 5,
+     "trailLag": 0.25,
      "path": [
       {
        "f": 0,
@@ -5212,6 +5211,8 @@
      "dial": {
       "v": 9
      },
+     "trail": 5,
+     "trailLag": 0.25,
      "path": [
       {
        "f": 3,
@@ -5572,12 +5573,7 @@
      "gain": -5
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     22
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "13_last",
@@ -7059,6 +7055,8 @@
      "dial": {
       "v": 10
      },
+     "trail": 5,
+     "trailLag": 0.3,
      "path": [
       {
        "f": 0,
@@ -7377,12 +7375,7 @@
      "gain": -5
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     40
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "17_slowmo",
@@ -8026,6 +8019,8 @@
      "dial": {
       "v": 10
      },
+     "trail": 5,
+     "trailLag": 0.2,
      "path": [
       {
        "f": 0,
@@ -8356,12 +8351,7 @@
      "gain": -5
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     20
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "19_seeIt",
@@ -10244,7 +10234,9 @@
      "dial": {
       "v": 10
      },
-     "prop": "jar"
+     "prop": "jar",
+     "trail": 3,
+     "trailLag": 0.5
     },
     {
      "character": "kuba",
@@ -10346,12 +10338,7 @@
      "gain": -12
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     400
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "24_blurHands",
@@ -10453,7 +10440,9 @@
      "dial": {
       "v": 10
      },
-     "prop": "jar"
+     "prop": "jar",
+     "trail": 3,
+     "trailLag": 0.5
     }
    ],
    "camera": {
@@ -10500,12 +10489,7 @@
      "gain": -10
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     400
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "25_giveJar",
@@ -16229,6 +16213,8 @@
       "v": 10,
       "rust": true
      },
+     "trail": 6,
+     "trailLag": 0.9,
      "path": [
       {
        "f": 0,
@@ -17059,12 +17045,7 @@
      "gain": -12
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     400
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "36_kubaPanic",
@@ -17226,6 +17207,8 @@
       "v": 10,
       "rust": true
      },
+     "trail": 6,
+     "trailLag": 0.9,
      "path": [
       {
        "f": 0,
@@ -17974,12 +17957,7 @@
      "gain": -10
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     400
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "37_cantStop",
@@ -18856,6 +18834,8 @@
       "v": 10,
       "rust": true
      },
+     "trail": 5,
+     "trailLag": 0.3,
      "path": [
       {
        "f": 0,
@@ -19436,12 +19416,7 @@
      "gain": -4
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     14
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "39_right",
@@ -19607,6 +19582,8 @@
       "v": 10,
       "rust": true
      },
+     "trail": 5,
+     "trailLag": 0.3,
      "path": [
       {
        "f": 0,
@@ -20187,12 +20164,7 @@
      "gain": -4
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     14
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "40_dad",
@@ -21038,6 +21010,8 @@
       "v": 10,
       "rust": true
      },
+     "trail": 6,
+     "trailLag": 0.9,
      "path": [
       {
        "f": 0,
@@ -21276,6 +21250,8 @@
      "dial": {
       "v": 10
      },
+     "trail": 5,
+     "trailLag": 0.9,
      "path": [
       {
        "f": 0,
@@ -22052,12 +22028,7 @@
      "gain": -4
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     400
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "42_caught",
@@ -22949,6 +22920,8 @@
      "dial": {
       "v": 10
      },
+     "trail": 3,
+     "trailLag": 0.5,
      "path": [
       {
        "f": 0,
@@ -23534,12 +23507,7 @@
      "gain": -10
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     400
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "44_air1",
@@ -23703,6 +23671,8 @@
       "v": 10,
       "rust": true
      },
+     "trail": 5,
+     "trailLag": 0.3,
      "path": [
       {
        "f": 0,
@@ -24288,12 +24258,7 @@
      "gain": -10
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     14
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "45_bench",
@@ -25171,6 +25136,8 @@
       "v": 10,
       "rust": true
      },
+     "trail": 5,
+     "trailLag": 0.3,
      "path": [
       {
        "f": 2,
@@ -25756,12 +25723,7 @@
      "gain": -10
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     16
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "47_wiesio",
@@ -26617,6 +26579,8 @@
      "dial": {
       "v": 10
      },
+     "trail": 5,
+     "trailLag": 0.25,
      "path": [
       {
        "f": 0,
@@ -27226,12 +27190,7 @@
      "gain": -6
     }
    ],
-   "motionBlur": [
-    [
-     0,
-     12
-    ]
-   ]
+   "motionBlur": "off"
   },
   {
    "id": "49_howCatch",

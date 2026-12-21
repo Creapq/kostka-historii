@@ -157,7 +157,7 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), blur=None, **over):
         for ch in v.get("changes", []) if v.get("type") == "dial" else []:
             ex.append({"type": "click", "at": ch["f"], "gain": -4})
     if ex: s["sfx"] = ex
-    s["motionBlur"] = blur if blur else "off"
+    s["motionBlur"] = "off"   # rozmycie (8 próbek) jest za wolne w renderze; smugi robi "trail"
     shots.append(s)
 L = lambda w, cue: fr(w) - fr(cue)     # lokalna klatka słowa w w ujęciu od cue
 D = lambda v, *ch, **k: {"v": v, **({"changes": [{"f": f, "v": x} for f, x in ch]} if ch else {}), **k}
@@ -190,7 +190,7 @@ S("twist", cu, "morning", [A("pani", 1.4, -14.0, -25, "dotSmile", prop="bags", c
                            KUBA(-1.8, -12.4, "neutralTalk", yaw=35, look=[0.04, 0.0])],
   med(0, -13.2, side=0.8, dist=8.6, h=3.6, ty=3.0), vfx=STREET(), crowds=ST_CROWD(7))
 cu = c(3, 4); n_ = fr(c(4)) - fr(cu)
-S("gone", cu, "morning", [A("pani", 1.4, -14.0, None, "smug", prop="bags", clips=[("runLeaning", -1000)], dial=D(9), path=[{"f": 0, "pos": [1.4, -14.0]}, {"f": 3, "pos": [1.6, -16.0]}, {"f": 14, "pos": [2.6, -60.0]}]),
+S("gone", cu, "morning", [A("pani", 1.4, -14.0, None, "smug", prop="bags", clips=[("runLeaning", -1000)], dial=D(9), trail=6, trailLag=0.18, path=[{"f": 0, "pos": [1.4, -14.0]}, {"f": 3, "pos": [1.6, -16.0]}, {"f": 14, "pos": [2.6, -60.0]}]),
                           KUBA(-1.8, -12.4, "worried", yaw=20, faces=[(c(3, 7), "nervous")], look=[0.05, -0.02])],
   med(-0.4, -13.6, side=-1.0, dist=8.4, h=3.6, ty=3.0, push=0.05), vfx=STREET(), crowds=ST_CROWD(8, n=3), blur=[[0, 16]])
 sfx(cu, "whoosh_air", 1, -4)
@@ -213,8 +213,8 @@ if cu:
     S("kubaSmile", cu, "morning", [KUBA(-3.4, DZ_ + 2.0, "dotSmile", yaw=-30, faces=[], look=[-0.04, 0.0])], kubaC(-3.4, DZ_ + 2.0, side=0.6, dist=6.0), vfx=STREET(), crowds=ST_CROWD(13, n=3))
 # ================================================================ koleżanki na dziewiątkach (6)
 cu = c(6); sfx(cu, "whoosh_air", 2, -4); sfx(cu, "whoosh_short", 8, -5)
-S("friends", cu, "morning", [A("kola", -1.4, -26.0, None, "laugh", clips=[("runLeaning", -1000)], dial=D(9), path=[{"f": 0, "pos": [-1.6, -6.0]}, {"f": 16, "pos": [-1.2, -46.0]}]),
-                             A("kolb", 1.6, -26.0, None, "bigHappy", clips=[("runLeaning", -1000)], dial=D(9), path=[{"f": 3, "pos": [1.4, -6.0]}, {"f": 19, "pos": [1.8, -46.0]}]),
+S("friends", cu, "morning", [A("kola", -1.4, -26.0, None, "laugh", clips=[("runLeaning", -1000)], dial=D(9), trail=5, trailLag=0.25, path=[{"f": 0, "pos": [-1.6, -6.0]}, {"f": 16, "pos": [-1.2, -46.0]}]),
+                             A("kolb", 1.6, -26.0, None, "bigHappy", clips=[("runLeaning", -1000)], dial=D(9), trail=5, trailLag=0.25, path=[{"f": 3, "pos": [1.4, -6.0]}, {"f": 19, "pos": [1.8, -46.0]}]),
                              ZOS(-1.6, -21.0, "dotSmile", yaw=10, look=[0.0, -0.02]), KUBA(1.6, -21.4, "blank", yaw=-10)],
   cam([0, 2.4, -21.0], [0.4, 2.6, -12.4], push=0.04), vfx=STREET(), crowds=ST_CROWD(14, n=3), blur=[[0, 22]])
 cu = c(6, 5); sfx(cu, "kroki", 0, -14, dur=2.2)
@@ -228,7 +228,7 @@ cu = c(7)
 S("plusy", cu, "morning", [KUBA(0.2, -14.0, "smug", yaw=5, clips=[("pointUp", c(7, 2))], faces=[(c(7, 2), "happyArcs")])], kubaD(0.2, -14.0, side=1.2, dist=5.6, ty=2.9, h=3.2, whip=3),
   vfx=STREET(), crowds=[RUSH(17, (-6, -60, 6, -24), 5)])
 cu = c(8); sfx(cu, "whoosh_air", 0, -5)
-S("fast", cu, "morning", [A("keczup", 1.0, -20.0, None, "neutralTalk", clips=[("runLeaning", -1000)], dial=D(10), path=[{"f": 0, "pos": [1.6, -40.0]}, {"f": 26, "pos": [1.6, -4.0]}]),
+S("fast", cu, "morning", [A("keczup", 1.0, -20.0, None, "neutralTalk", clips=[("runLeaning", -1000)], dial=D(10), trail=5, trailLag=0.3, path=[{"f": 0, "pos": [1.6, -40.0]}, {"f": 26, "pos": [1.6, -4.0]}]),
                           KUBA(-1.8, -16.0, "deadpan", yaw=30, look=[0.04, 0.0])],
   cam([-0.4, 3.0, -18.0], [-0.6, 3.4, -8.4], push=0.04), vfx=STREET(), crowds=[RUSH(18, (-6, -70, 6, -26), 6)], blur=[[0, 40]])
 cu = c(8, 3); n_ = fr(c(9)) - fr(cu); sfx(cu, "riser", 0, -12, lead=0.4)
@@ -237,7 +237,7 @@ S("slowmo", cu, "morning", [A("pani", 1.6, -19.0, 180, "dotSmile", prop="bags", 
                             KUBA(-2.2, -14.6, "happyArcs", yaw=175, faces=[(c(8, 6), "smug")])],
   cam([-0.8, 3.2, -17.0], [1.8, 3.9, -33.0], push=0.05), vfx=STREET(), crowds=[crowd([0.8, -26, 6, -19], 3, "water", 180, 19, mood="calm", walk=1.0, walkDir=180, run=True, speed=0.02)])
 cu = c(9); sfx(cu, "whoosh_short", 2, -5)
-S("passBy", cu, "morning", [A("keczup", 2.2, -14.0, None, "neutralTalk", clips=[("runLeaning", -1000)], dial=D(10), path=[{"f": 0, "pos": [2.2, -2.0]}, {"f": 18, "pos": [2.2, -46.0]}]),
+S("passBy", cu, "morning", [A("keczup", 2.2, -14.0, None, "neutralTalk", clips=[("runLeaning", -1000)], dial=D(10), trail=5, trailLag=0.2, path=[{"f": 0, "pos": [2.2, -2.0]}, {"f": 18, "pos": [2.2, -46.0]}]),
                             KUBA(-1.0, -14.0, "smug", yaw=10)],
   kubaC(-1.0, -14.0, side=-1.6, dist=7.0), vfx=STREET(), crowds=ST_CROWD(20, n=3), blur=[[0, 20]])
 cu = c(9, 3); n_ = fr(c(9, 8)) - fr(cu)
@@ -257,12 +257,11 @@ S("steel", cu, "morning", [KUBA(0.2, -14.0, "smug", yaw=-10, clips=[("armsUp", 2
 # ================================================================ B. kuchnia: słoik (11-12)
 TX, TZ = -9.0, -6.6
 cu = c(11)
-S("kitchen", cu, "home", [TATA(TX, TZ, "grittedAngry", yaw=30, prop="jar", clips=[("jarShake", -1000)], faces=[(c(11, 5), "angryTalk")]),
+S("kitchen", cu, "home", [TATA(TX, TZ, "grittedAngry", yaw=30, prop="jar", trail=3, trailLag=0.5, clips=[("jarShake", -1000)], faces=[(c(11, 5), "angryTalk")]),
                           KUBA(-4.4, -5.2, "blank", yaw=-40, look=[-0.04, 0.0]), ZOS(-1.6, -4.6, "nervous", yaw=-50, look=[-0.04, -0.02])],
   cam([-5.8, 3.6, -6.0], [-1.0, 4.4, 5.0], push=0.06), blur="auto")
-shots[-1]["motionBlur"] = [[0, 400]]
 cu = c(11, 8); sfx(cu, "zgrzyt", 0, -10)
-S("blurHands", cu, "home", [TATA(TX, TZ, "angryTalk", yaw=20, prop="jar", clips=[("jarShake", -1000)], faces=[(c(11, 12), "grittedAngry")])],
+S("blurHands", cu, "home", [TATA(TX, TZ, "angryTalk", yaw=20, prop="jar", trail=3, trailLag=0.5, clips=[("jarShake", -1000)], faces=[(c(11, 12), "grittedAngry")])],
   taC(TX, TZ, side=1.4, dist=7.2, ty=4.0, h=4.4), blur=[[0, 400]])
 cu = c(12)
 S("giveJar", cu, "home", [TATA(-6.2, -6.6, "deadpan", yaw=-35, prop="jar", clips=[("showHand", 0)], faces=[(c(12, 2), "nervous")]),
@@ -301,48 +300,48 @@ S("stuck10", cu, "after", [ZOS(1.0, KZ + 8.2, "hollowShock", yaw=-5, dial=D(10, 
 # ================================================================ D. smuga w kółko (16-20)
 RZ = 5.2   # promień biegu wokół klombu
 cu = c(16); n_ = fr(c(16, 7)) - fr(cu); sfx(cu, "whoosh_air", 0, -4); sfx(cu, "riser_fear", 0, -12)
-S("circling", cu, "after", [ZOS(0, KZ + RZ, "scream", yaw=None, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=circle(0, KZ, RZ, 0, n_ + 2, 0.0, n_ / 34)),
+S("circling", cu, "after", [ZOS(0, KZ + RZ, "scream", yaw=None, dial=D(10, rust=True), trail=6, trailLag=0.9, clips=[("runLeaning", -1000)], path=circle(0, KZ, RZ, 0, n_ + 2, 0.0, n_ / 34)),
                             KUBA(-1.8, KZ + 9.6, "hollowShock", yaw=-160)],
   cam([0, 1.8, KZ], [3.0, 9.0, KZ + 17.0], push=0.06), vfx=PLAC(), crowds=WATCHERS(8), blur=[[0, 400]])
 cu = c(16, 7); n_ = fr(c(17)) - fr(cu)
 S("kubaPanic", cu, "after", [KUBA(-0.4, KZ + 9.0, "scream", yaw=0, faces=[(c(16, 9), "hollowShock")]),
-                             ZOS(0, KZ + RZ, "scream", yaw=None, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=circle(0, KZ, RZ, 0, n_ + 2, 1.6, n_ / 34))],
+                             ZOS(0, KZ + RZ, "scream", yaw=None, dial=D(10, rust=True), trail=6, trailLag=0.9, clips=[("runLeaning", -1000)], path=circle(0, KZ, RZ, 0, n_ + 2, 1.6, n_ / 34))],
   kubaC(-0.4, KZ + 9.0, side=1.0, dist=6.2, ty=3.4, h=3.6), vfx=PLAC(), crowds=WATCHERS(9), blur=[[0, 400]])
 cu = c(17); n_ = fr(c(17, 6)) - fr(cu)
 S("cantStop", cu, "after", [ZOS(-2.0, KZ + 10.0, "scream", yaw=None, talk=True, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-2.0, KZ + 9.0]}, {"f": n_, "pos": [-2.0, KZ - 3.0]}], look=[0.0, -0.03])],
   track([-2.0, 2.8, KZ + 9.0], [-0.2, 3.2, KZ + 3.4], [-2.0, 2.8, KZ - 3.0], [-0.2, 3.2, KZ - 8.6]), vfx=PLAC(), crowds=WATCHERS(10))
 cu = c(17, 6); n_ = fr(c(17, 9)) - fr(cu); sfx(cu, "whoosh_short", 2, -4)
 S("left", cu, "after", [KUBA(0.6, KZ + 8.0, "scream", yaw=-15, look=[-0.05, 0.0]),
-                        ZOS(-2.6, KZ + 7.2, "scream", yaw=None, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-2.6, KZ + 16.0]}, {"f": 10, "pos": [-2.6, KZ - 6.0]}])],
+                        ZOS(-2.6, KZ + 7.2, "scream", yaw=None, dial=D(10, rust=True), trail=5, trailLag=0.3, clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-2.6, KZ + 16.0]}, {"f": 10, "pos": [-2.6, KZ - 6.0]}])],
   kubaC(0.6, KZ + 8.0, side=0.0, dist=6.4), vfx=PLAC(), crowds=WATCHERS(11), blur=[[0, 14]])
 cu = c(17, 9); n_ = fr(c(18)) - fr(cu); sfx(cu, "whoosh_air", 2, -4)
 S("right", cu, "after", [KUBA(0.6, KZ + 8.0, "hollowShock", yaw=15, look=[0.05, 0.0]),
-                         ZOS(3.4, KZ + 7.0, "scream", yaw=None, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [3.4, KZ - 6.0]}, {"f": 10, "pos": [3.4, KZ + 16.0]}])],
+                         ZOS(3.4, KZ + 7.0, "scream", yaw=None, dial=D(10, rust=True), trail=5, trailLag=0.3, clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [3.4, KZ - 6.0]}, {"f": 10, "pos": [3.4, KZ + 16.0]}])],
   kubaC(0.6, KZ + 8.0, side=0.6, dist=6.4), vfx=PLAC(), crowds=WATCHERS(12), blur=[[0, 14]])
 cu = c(18)
 S("dad", cu, "after", [TATA(-3.0, KZ + 9.0, "angryFrown", yaw=20, clips=[("dialTwist", 2)], faces=[(c(18, 3), "grittedAngry")])], taC(-3.0, KZ + 9.0, side=-0.4, dist=6.8, ty=3.6, h=4.0),
   vfx=PLAC(), crowds=WATCHERS(13))
 cu = c(18, 5); n_ = fr(c(19)) - fr(cu); sfx(cu, "whoosh_air", 0, -4)
-S("chase", cu, "after", [ZOS(0, KZ + RZ, "scream", yaw=None, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=circle(0, KZ, RZ, 0, n_ + 2, 0.6, n_ / 34)),
-                         TATA(0, KZ + RZ + 3.0, "grittedAngry", yaw=None, clips=[("runLeaning", -1000)], path=circle(0, KZ, RZ + 2.2, 0, n_ + 2, -0.5, n_ / 40))],
+S("chase", cu, "after", [ZOS(0, KZ + RZ, "scream", yaw=None, dial=D(10, rust=True), trail=6, trailLag=0.9, clips=[("runLeaning", -1000)], path=circle(0, KZ, RZ, 0, n_ + 2, 0.6, n_ / 34)),
+                         TATA(0, KZ + RZ + 3.0, "grittedAngry", yaw=None, trail=5, trailLag=0.9, clips=[("runLeaning", -1000)], path=circle(0, KZ, RZ + 2.2, 0, n_ + 2, -0.5, n_ / 40))],
   cam([0, 2.2, KZ], [-3.0, 10.0, KZ + 18.0], push=0.06), vfx=PLAC(), crowds=WATCHERS(14), blur=[[0, 400]])
 cu = c(19); n_ = fr(c(19, 3)) - fr(cu)
 S("caught", cu, "after", [ZOS(-1.4, KZ + 12, "scream", yaw=None, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-1.4, KZ + 12.0]}, {"f": n_, "pos": [-1.4, KZ + 2.0]}]),
                           TATA(1.6, KZ + 12, "angryTalk", yaw=None, clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [1.6, KZ + 12.6]}, {"f": n_, "pos": [1.6, KZ + 2.6]}])],
   track([0, 3.0, KZ + 11.0], [3.0, 4.0, KZ + 3.6], [0, 3.0, KZ + 1.0], [3.0, 4.0, KZ - 6.4]), vfx=PLAC(), crowds=WATCHERS(15))
 cu = c(19, 3); n_ = fr(c(20)) - fr(cu); sfx(cu, "zgrzyt", 0, -10)
-S("dadBlur", cu, "after", [TATA(1.6, KZ + 10, "nervous", yaw=None, clips=[("runLeaning", -1000), ("jarShake", -1000)], faces=[(c(19, 7), "grittedAngry")], path=[{"f": 0, "pos": [1.6, KZ + 10.6]}, {"f": n_, "pos": [1.6, KZ + 2.6]}])],
+S("dadBlur", cu, "after", [TATA(1.6, KZ + 10, "nervous", yaw=None, trail=3, trailLag=0.5, clips=[("runLeaning", -1000), ("jarShake", -1000)], faces=[(c(19, 7), "grittedAngry")], path=[{"f": 0, "pos": [1.6, KZ + 10.6]}, {"f": n_, "pos": [1.6, KZ + 2.6]}])],
   track([1.6, 4.3, KZ + 10.0], [3.2, 4.9, KZ + 2.0], [1.6, 4.3, KZ + 2.0], [3.2, 4.9, KZ - 6.0]), vfx=PLAC(), crowds=WATCHERS(16), blur=[[0, 400]])
 cu = c(20); n_ = fr(c(20, 2)) - fr(cu); sfx(cu, "whoosh_short", 3, -5)
 S("air1", cu, "after", [TATA(-0.6, KZ + 9.0, "angryTalk", yaw=-20, clips=[("reachBoth", 0)], faces=[(c(20, 1), "hollowShock")]),
-                        ZOS(-4.0, KZ + 7.0, "scream", yaw=None, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-4.0, KZ + 16.0]}, {"f": 10, "pos": [-4.0, KZ - 4.0]}])],
+                        ZOS(-4.0, KZ + 7.0, "scream", yaw=None, dial=D(10, rust=True), trail=5, trailLag=0.3, clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-4.0, KZ + 16.0]}, {"f": 10, "pos": [-4.0, KZ - 4.0]}])],
   taC(-0.6, KZ + 9.0, side=1.0, dist=8.6, ty=3.8, h=4.2), vfx=PLAC(), crowds=WATCHERS(17), blur=[[0, 14]])
 cu = c(20, 2); sfx(cu, "pac", 4, -8)
 S("bench", cu, "after", [TATA(BX - 2.4, BZ_ + 0.4, "grittedAngry", yaw=70, clips=[("reachBoth", 0)], faces=[(c(20, 3), "angryFrown")])],
   cam([BX - 1.6, 3.6, BZ_ + 0.2], [BX + 0.6, 4.6, BZ_ + 8.6], push=0.05), vfx=PLAC(), crowds=WATCHERS(18))
 cu = c(20, 4); sfx(cu, "whoosh_air", 4, -5)
 S("air2", cu, "after", [TATA(0.4, KZ + 9.0, "angryFrown", yaw=15, clips=[("reachBoth", 2)], faces=[(c(20, 6), "disgust")]),
-                        ZOS(3.6, KZ + 7.0, "scream", yaw=None, dial=D(10, rust=True), clips=[("runLeaning", -1000)], path=[{"f": 2, "pos": [3.6, KZ - 4.0]}, {"f": 12, "pos": [3.6, KZ + 16.0]}])],
+                        ZOS(3.6, KZ + 7.0, "scream", yaw=None, dial=D(10, rust=True), trail=5, trailLag=0.3, clips=[("runLeaning", -1000)], path=[{"f": 2, "pos": [3.6, KZ - 4.0]}, {"f": 12, "pos": [3.6, KZ + 16.0]}])],
   taC(0.4, KZ + 9.0, side=-1.0, dist=8.6, ty=3.8, h=4.2), vfx=PLAC(), crowds=WATCHERS(19), blur=[[0, 16]])
 
 # ================================================================ E. pan Wiesio (21-22)
@@ -351,7 +350,7 @@ cu = c(21)
 S("wiesio", cu, "after", [WIES(WX, WZ, "smug", yaw=20, clips=[("dialTwist", 0)], dial=D(3, (L(c(21, 6), cu), 10)), faces=[(c(21, 6), "angryFrown")])],
   taC(WX, WZ, side=1.4, dist=7.2), vfx=PLAC(), crowds=WATCHERS(20))
 cu = c(21, 7); n_ = fr(c(22)) - fr(cu); sfx(cu, "whoosh_air", 0, -4); sfx(cu, "pac", 12, -4); sfx(cu, "lup", 13, -6)
-S("klomb", cu, "after", [WIES(-4.0, KZ + 4.0, "hollowShock", yaw=None, clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-9.0, KZ + 9.0]}, {"f": 11, "pos": [-0.6, KZ + 0.6]}, {"f": 13, "pos": [0.0, KZ + 0.4]}]),
+S("klomb", cu, "after", [WIES(-4.0, KZ + 4.0, "hollowShock", yaw=None, trail=5, trailLag=0.25, clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-9.0, KZ + 9.0]}, {"f": 11, "pos": [-0.6, KZ + 0.6]}, {"f": 13, "pos": [0.0, KZ + 0.4]}]),
                          ],
   cam([-1.0, 2.6, KZ + 1.0], [3.4, 6.0, KZ + 13.4], push=0.06, shake=IMPACT(12)), vfx=PLAC(), crowds=WATCHERS(21, "stunned"), blur=[[0, 12]])
 cu = c(22)

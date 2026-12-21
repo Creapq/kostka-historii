@@ -43,6 +43,10 @@ export const actorSpec = z.object({
   glow: z.object({ hand: z.enum(["R", "L", "pocket"]).optional(), on: z.number().optional(), off: z.number().optional(), size: z.number().positive().optional(), light: z.number().min(0).optional(), color: z.string().optional() }).strict().optional(),
   /** a speed dial at the belt (pokretlo): number v (1..10), changes = [{f, v}] clicks to another number on local frame f,
    *  rust = a rusty, stuck dial, size scales it (1 = readable in a close-up) */
+  /** a speed trail (pokretlo): this many see-through copies of the figure trailing behind it along its path,
+   *  trailLag frames apart (default 0.35). A cheap stand-in for motion blur, which is too slow to render */
+  trail: z.number().int().min(1).max(8).optional(),
+  trailLag: z.number().positive().optional(),
   dial: z.object({ v: z.number().int().min(1).max(10), changes: z.array(z.object({ f: z.number(), v: z.number().int().min(1).max(10), rust: z.boolean().optional() }).strict()).optional(), rust: z.boolean().optional(), size: z.number().positive().optional() }).strict().optional(),
 }).strict();
 

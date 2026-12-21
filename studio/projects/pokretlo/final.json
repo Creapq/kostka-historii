@@ -2347,6 +2347,8 @@
        }
       ],
       "prop": "bags",
+      "trail": 6,
+      "trailLag": 0.18,
       "dial": {
        "v": 9
       }
@@ -2733,12 +2735,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      16
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "07_zosia",
@@ -5004,6 +5001,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.25,
       "dial": {
        "v": 9
       }
@@ -5046,6 +5045,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.25,
       "dial": {
        "v": 9
       }
@@ -5453,12 +5454,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      22
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "13_last",
@@ -6849,6 +6845,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.3,
       "dial": {
        "v": 10
       }
@@ -7219,12 +7217,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      40
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "17_slowmo",
@@ -7796,6 +7789,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.2,
       "dial": {
        "v": 10
       }
@@ -8178,12 +8173,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      20
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "19_seeIt",
@@ -9972,6 +9962,8 @@
        }
       ],
       "prop": "jar",
+      "trail": 3,
+      "trailLag": 0.5,
       "dial": {
        "v": 10
       }
@@ -10115,12 +10107,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      400
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "24_blurHands",
@@ -10164,6 +10151,8 @@
        }
       ],
       "prop": "jar",
+      "trail": 3,
+      "trailLag": 0.5,
       "dial": {
        "v": 10
       }
@@ -10257,12 +10246,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      400
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "25_giveJar",
@@ -16085,6 +16069,8 @@
         ]
        }
       ],
+      "trail": 6,
+      "trailLag": 0.9,
       "dial": {
        "v": 10,
        "rust": true
@@ -16739,12 +16725,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      400
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "36_kubaPanic",
@@ -17014,6 +16995,8 @@
         ]
        }
       ],
+      "trail": 6,
+      "trailLag": 0.9,
       "dial": {
        "v": 10,
        "rust": true
@@ -17647,12 +17630,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      400
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "37_cantStop",
@@ -18494,6 +18472,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.3,
       "dial": {
        "v": 10,
        "rust": true
@@ -19127,12 +19107,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      14
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "39_right",
@@ -19238,6 +19213,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.3,
       "dial": {
        "v": 10,
        "rust": true
@@ -19871,12 +19848,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      14
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "40_dad",
@@ -20851,6 +20823,8 @@
         ]
        }
       ],
+      "trail": 6,
+      "trailLag": 0.9,
       "dial": {
        "v": 10,
        "rust": true
@@ -21090,6 +21064,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.9,
       "dial": {
        "v": 10
       }
@@ -21722,12 +21698,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      400
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "42_caught",
@@ -22560,6 +22531,8 @@
         ]
        }
       ],
+      "trail": 3,
+      "trailLag": 0.5,
       "dial": {
        "v": 10
       }
@@ -23192,12 +23165,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      400
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "44_air1",
@@ -23301,6 +23269,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.3,
       "dial": {
        "v": 10,
        "rust": true
@@ -23934,12 +23904,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      14
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "45_bench",
@@ -24745,6 +24710,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.3,
       "dial": {
        "v": 10,
        "rust": true
@@ -25378,12 +25345,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      16
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "47_wiesio",
@@ -26175,6 +26137,8 @@
         ]
        }
       ],
+      "trail": 5,
+      "trailLag": 0.25,
       "dial": {
        "v": 10
       }
@@ -26819,12 +26783,7 @@
       }
      }
     },
-    "motionBlur": [
-     [
-      0,
-      12
-     ]
-    ]
+    "motionBlur": "off"
    },
    {
     "id": "49_howCatch",

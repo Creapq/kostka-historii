@@ -65,6 +65,16 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball" || a.prop === "jar" || a.prop === "jarOpen" || a.prop === "bags") attachHeld(av, a.prop, a.propColor);
     const glow0 = a.glow ? attachGlow(av, a.glow) : null, dial = a.dial ? attachDial(av, a.dial) : null;
     const glow = glow0 || dial ? (f: number) => { glow0?.(f); dial?.(f); } : null;
+    // speed trail: see-through copies of the figure that follow it a fraction of a frame later (no shadows, no depth writes)
+    const ghosts: Avatar[] = [];
+    for (let k = 1; k <= (a.trail ?? 0); k++) {
+      const gh = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
+      gh.root.rotation.order = "YXZ"; gh.root.scale.setScalar(a.scale ?? def.scale ?? 1);
+      const op = 0.5 * (1 - (k - 1) / (a.trail ?? 1)) + 0.06;
+      const fade = (m: THREE.Material) => { const c = m.clone(); c.transparent = true; c.opacity = op; c.depthWrite = false; return c; };
+      gh.root.traverse((o) => { const mesh = o as THREE.Mesh; if (mesh.isMesh) { mesh.material = Array.isArray(mesh.material) ? mesh.material.map(fade) : fade(mesh.material); mesh.castShadow = false; mesh.renderOrder = 2; } });
+      scene.add(gh.root); ghosts.push(gh);
+    }
     const blob = contactShadow(3.4 * (a.scale ?? def.scale ?? 1), a.lift ? 0 : a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -82,7 +92,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path, glow };
+    return { av, a, at, blob, path, glow, ghosts };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -100,16 +110,20 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path, glow }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, glow, ghosts }, ai) => {
       glow?.(local);
       const [x, z, dist, heading] = at(local);
       av.root.position.set(x, a.lift ?? 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
-      const pose: Pose = {};
-      for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
-        // a walker's steps follow the ground: the loop advances with the distance covered, not with time
-        const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
-        Object.assign(pose, evalClip(c.clip, t));
-      }
+      const poseAt = (lf: number, d: number) => {
+        const p: Pose = {};
+        for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (lf >= c.at) {
+          // a walker's steps follow the ground: the loop advances with the distance covered, not with time
+          const t = path && STRIDE[c.clip] ? (d / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : lf - c.at;
+          Object.assign(p, evalClip(c.clip, t));
+        }
+        return p;
+      };
+      const pose: Pose = poseAt(local, dist);
       const k = Math.ceil(local);                                   // faces change on whole frames
       const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
       const mouth = word ? TALK[(Math.floor((k - word[0]) / 3) + (word[1] - word[0] > 9 ? 0 : 1)) % TALK.length] : undefined;
@@ -117,6 +131,10 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
       av.setPose(pose);
+      ghosts.forEach((gh, k) => {
+        const gl = local - (k + 1) * (a.trailLag ?? 0.35), [gx, gz, gd, gyaw] = at(gl);
+        gh.root.position.set(gx, a.lift ?? 0, gz); gh.root.rotation.y = gyaw; gh.setPose(poseAt(gl, gd));   // a moment earlier: fast arms smear too
+      });
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
     });
     evalCamera(camera, spec.camera, local, seed);
