@@ -9,6 +9,11 @@ Sprawdza każde ujęcie (bryły z vfx "props", postacie z "actors", klucze kamer
 - MIGOTANIE: dwie bryły mają ścianę w tej samej płaszczyźnie i z tej samej strony (z-fighting, plamy i paski
   migające z klatki na klatkę), albo płaska bryła leży dokładnie na ziemi.
 - ZA DUŻO BRYŁ: ujęcie składa się z bardzo wielu pudełek (składane modele aut, autobusów itd. wychodzą brzydko).
+- GŁOWA W BRYLE: rekwizyt (także ruchomy, w punkcie startu i końca) przechodzi przez głowę postaci.
+- POSTACIE NACHODZĄ: dwie postacie stoją w sobie (tułowie się przenikają), albo tak blisko, że ręce/rzecz w ręce
+  wchodzą w drugą postać (przytulas, kurtka w ręce obok kogoś). Silnik nie ma pozy przytulania: stań obok, 2.4+ odstępu.
+- ŚCIANA SETU: w secie kitchen bryła ma ścianę dokładnie na ścianie pokoju (tył z = -10.7, lewa x = -14.7) albo
+  wchodzi w meble, które set stawia sam (szafki, lodówka, komoda; dressing "full"), a nie ma ich w setParams.clear.
 Bryły obrócone (rotX/Y/Z, mrot*) i ruchome (to, rot*1, wobble) liczone są tylko w ostatnim punkcie (ZA DUŻO BRYŁ).
 Kod wyjścia 1, gdy jest jakikolwiek błąd (DO POPRAWY). --strict: ostrzeżenia też są błędami.
 """
@@ -42,6 +47,30 @@ def boxes_of(shot):
             hi = [p[i] + s[i] / 2 for i in range(3)]
             out.append((lo, hi, it.get("color", "#8a7a6a"), f"bryła pos={fmt(p)} size={fmt(s)} {it.get('color', '')}"))
     return out, total
+
+
+def moving_boxes(shot):
+    """rekwizyty ruchome i obrócone o 90/0 stopni: pudełko w punkcie startu i końca (do kontroli głów)"""
+    out = []
+    for v in shot.get("vfx", []) or []:
+        if v.get("type") != "props":
+            continue
+        for it in v.get("items", []) or []:
+            if "to" not in it or it.get("shape", "box") not in ("box", "plate"):
+                continue
+            s = it.get("size", [1, 1, 1])
+            if len(s) < 3:
+                continue
+            for p in (it.get("pos", [0, 0, 0]), it["to"]):
+                out.append(([p[i] - s[i] / 2 for i in range(3)], [p[i] + s[i] / 2 for i in range(3)], it.get("color", ""), f"ruchoma bryła pos={fmt(p)} size={fmt(s)} {it.get('color', '')}"))
+    return out
+
+
+# meble, które set kitchen stawia sam przy dressing "full" (homeDressing.ts): (x0, x1, y1, głębokość od ściany)
+KITCHEN_FURNITURE = [(-14.65, -6.2, 3.5, 2.35, "szafki kuchenne"), (-5.9, -3.3, 7.2, 2.1, "lodówka"), (9.0, 13.8, 2.9, 1.65, "komoda")]
+ARM_CLIPS = {"castUpBoth", "armsUp", "reachForward", "shrugOut", "wave", "pointUp", "handUpQuick", "hug"}
+KITCHEN_BACK = -10.7   # lico tylnej ściany pokoju
+KITCHEN_LEFT = -14.7   # lico lewej ściany
 
 
 def fmt(v):
@@ -171,6 +200,50 @@ def check(proj):
                 else:
                     continue
                 break
+        # 3b. głowy w bryłach (statycznych i ruchomych)
+        acts = [(a, actor_parts(a, cast)) for a in (sh.get("actors", []) or [])]
+        for a, parts in acts:
+            if not parts:
+                continue
+            torso, legs, head, sc = parts
+            hb = ([head[0] - 0.55 * sc, head[1] - 0.6 * sc, head[2] - 0.55 * sc], [head[0] + 0.55 * sc, head[1] + 0.65 * sc, head[2] + 0.55 * sc])
+            for b in bxs + moving_boxes(sh):
+                o = overlap(hb[0], hb[1], b[0], b[1])
+                if min(o) > 0.1 * sc:
+                    errs.append(f"{sid}: GŁOWA W BRYLE: głowa {a['character']} przechodzi przez {b[3]}")
+                    break
+        # 3c. postacie nachodzą na siebie
+        for i in range(len(acts)):
+            for j in range(i + 1, len(acts)):
+                (a, pa), (b, pb) = acts[i], acts[j]
+                if not pa or not pb:
+                    continue
+                o = overlap(pa[0][0], pa[0][1], pb[0][0], pb[0][1])
+                d = math.dist(a["pos"], b["pos"])
+                reach = 1.9 * max(pa[3], pb[3]) + (1.0 if a.get("prop") or b.get("prop") or a.get("clips") or b.get("clips") else 0.4)
+                if min(o) > 0.05:
+                    errs.append(f"{sid}: POSTACIE NACHODZĄ: {a['character']} i {b['character']} stoją w sobie (odstęp {d:.1f}); rozsuń na 2.4+")
+                elif d < reach and any(c.get("clip") in ARM_CLIPS for c in (a.get("clips", []) or []) + (b.get("clips", []) or [])) or (d < reach and (a.get("prop") or b.get("prop"))):
+                    errs.append(f"{sid}: POSTACIE NACHODZĄ: {a['character']} i {b['character']} za blisko ({d:.1f} < {reach:.1f}) przy ruchu rąk albo rzeczy w ręce; ręka przejdzie przez drugą postać (silnik nie ma przytulania: stańcie obok)")
+                elif d < reach:
+                    warns.append(f"{sid}: postacie {a['character']} i {b['character']} bardzo blisko ({d:.1f} < {reach:.1f}); ręce lub rzecz w ręce wejdą w drugą postać")
+        # 3d. set kitchen: rekwizyty na licu ściany pokoju i w meblach setu
+        if sh.get("set") == "kitchen":
+            spar = sh.get("setParams", {}) or {}
+            clear = spar.get("clear", []) or []
+            dressed = spar.get("dressing", "full") != "none"
+            for b in bxs:
+                if abs(b[0][2] - KITCHEN_BACK) < EPS_PLANE or abs(b[0][0] - KITCHEN_LEFT) < EPS_PLANE:
+                    errs.append(f"{sid}: MIGOTANIE ZE ŚCIANĄ SETU: {b[3]} leży dokładnie na ścianie pokoju; odsuń o 0.03")
+                if not dressed:
+                    continue
+                for x0, x1, y1, dep, name in KITCHEN_FURNITURE:
+                    if any(max(x0, min(c)) < min(x1, max(c)) for c in clear):
+                        continue
+                    o = overlap(b[0], b[1], [x0, 0, KITCHEN_BACK], [x1, y1, KITCHEN_BACK + dep])
+                    if min(o) > 0.05:
+                        errs.append(f"{sid}: BRYŁA W MEBLACH SETU: {b[3]} wchodzi w {name} (set stawia je sam; usuń bryłę albo dodaj [{x0:g}, {x1:g}] do setParams.clear)")
+                        break
         # 4. migotanie (coplanarne ściany z tą samą normalną)
         seen = set()
         for i in range(len(bxs)):
@@ -218,6 +291,13 @@ def main():
         print("UWAGA", w)
     if len(warns) > 40:
         print(f"... i jeszcze {len(warns) - 40} uwag")
+    kinds = {}
+    for e in errs:
+        k = e.split(": ", 2)[1] if e.count(": ") >= 2 else e
+        k = k.split(":")[0]
+        kinds[k] = kinds.get(k, 0) + 1
+    if kinds:
+        print("rodzaje błędów: " + ", ".join(f"{k} x{n}" for k, n in sorted(kinds.items(), key=lambda kv: -kv[1])))
     print(f"scene_check: {len(errs)} błędów, {len(warns)} uwag")
     sys.exit(1 if errs or (strict and warns) else 0)
 

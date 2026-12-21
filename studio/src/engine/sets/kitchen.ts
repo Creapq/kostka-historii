@@ -5,11 +5,14 @@ import * as THREE from "three";
 import { rng } from "../core/rng";
 import { makeCanvas, noiseCanvas, toTexture } from "../tex/textures";
 import { fieldFromCanvas, reliefMaterial, rubbleMaterial } from "../tex/relief";
+import { buildHomeDressing, plankCanvas, type HomeDressing } from "./homeDressing";
 
 export type KitchenParams = {
   width: number; depth: number; height: number;
   wall: string; wallDark: string; mortar: string; brickRows: number; brickRepeat: number;
-  tile: string; tileDark: string; tileBand: [number, number];
+  tile: string; tileDark: string;
+  /** full-width tile band on the back wall: [y0, y1], or null (the dressed home has a backsplash instead) */
+  tileBand: [number, number] | null;
   /** low band of rough stone on the back wall: [y0, y1], or null */
   stoneBand: [number, number] | null; stone: string; stoneDark: string;
   floor: string; floorDark: string; ceiling: string;
@@ -17,17 +20,44 @@ export type KitchenParams = {
   table: { x: number; z: number; yaw: number; length: number; width: number; height: number; color: string } | null;
   chairs: { x: number; z: number; yaw: number }[];
   chair: string;
+  /** "full" (default): a furnished, colourful home (kitchen run, fridge, pictures, clock, sideboard, plants, curtains,
+   *  rug, pendant lamp); "none": the bare room of the first films */
+  dressing: HomeDressing;
+  /** x ranges of the back wall the furnishing leaves free for the story's own door, hook or sign */
+  clear: [number, number][];
+  /** "planks" (default, warm wooden floor) or "concrete" */
+  floorKind: "planks" | "concrete";
+  /** "wallpaper" (default, pastel with a soft pattern) or "brick" */
+  wallKind: "wallpaper" | "brick";
+  cabinets: string; counter: string; fridge: string; accent: string;
 };
 export const KITCHEN_DEFAULTS: KitchenParams = {
   width: 30, depth: 22, height: 11.5,
-  wall: "#c4ae9a", wallDark: "#a8927e", mortar: "#9a8672", brickRows: 20, brickRepeat: 4.5,
-  tile: "#7d8fae", tileDark: "#62728e", tileBand: [6.6, 8.8],
-  stoneBand: [2.2, 4.2], stone: "#8a94a6", stoneDark: "#5c6474",
-  floor: "#e6e4e0", floorDark: "#c4c2be", ceiling: "#b4b0aa",
+  wall: "#f8dcc0", wallDark: "#f0c8a2", mortar: "#9a8672", brickRows: 20, brickRepeat: 4.5,
+  tile: "#7d8fae", tileDark: "#62728e", tileBand: null,
+  stoneBand: null, stone: "#8a94a6", stoneDark: "#5c6474", // the dark stone band read as a hole in the wall (drzwi)
+  floor: "#d8a06a", floorDark: "#a8703e", ceiling: "#f2e8da",
   window: { z: -5.5, width: 5, y0: 6.0, y1: 9.8, glow: 0.98, sky: "#dfeaf8" },
   table: { x: -6.4, z: -3.0, yaw: 90, length: 15, width: 2.6, height: 3.0, color: "#c8a468" },
   chairs: [{ x: 2.0, z: 2.9, yaw: 215 }, { x: 1.0, z: -5.3, yaw: 290 }],
   chair: "#f0ede6",
+  dressing: "full", clear: [], floorKind: "planks", wallKind: "wallpaper",
+  cabinets: "#f2c268", counter: "#f6f2ea", fridge: "#9ad8c8", accent: "#7ec8e0",
+};
+
+/** pastel wallpaper: soft vertical stripes with small flowers, and a wainscot-coloured lower part is left to the set */
+const wallpaperCanvas = (p: KitchenParams) => {
+  const S = 512, { canvas, ctx } = makeCanvas(S);
+  ctx.fillStyle = p.wall; ctx.fillRect(0, 0, S, S);
+  ctx.fillStyle = p.wallDark; for (let x = 0; x < S; x += 64) ctx.fillRect(x, 0, 22, S);
+  ctx.globalAlpha = 0.85;
+  for (let y = 16; y < S; y += 64) for (let x = 41; x < S; x += 64) {
+    const yy = y + ((x / 64) % 2) * 32;
+    ctx.fillStyle = "#ffffff"; for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; ctx.beginPath(); ctx.arc(x + Math.cos(a) * 4, yy + Math.sin(a) * 4, 3.2, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = "#f2c230"; ctx.beginPath(); ctx.arc(x, yy, 2.4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  return canvas;
 };
 
 const brickCanvas = (p: KitchenParams, seed: number) => {
@@ -59,6 +89,7 @@ export const buildKitchen = (scene: THREE.Scene, p: KitchenParams) => {
   // bricks: relief from the drawing itself (mortar is the dark, low part)
   const brickHeight = fieldFromCanvas(brick);
   const wallMat = (len: number, hh: number) => {
+    if (p.wallKind === "wallpaper") return new THREE.MeshStandardMaterial({ map: toTexture(wallpaperCanvas(p), [len / 6, hh / 6]), roughness: 0.85 });
     const c = document.createElement("canvas"); c.width = c.height = brick.width; c.getContext("2d")!.drawImage(brick, 0, 0);
     return reliefMaterial(c, brickHeight, { repeat: [len / R, hh / R], strength: 2.5, cavity: 0.2, roughness: 0.9 });
   };
@@ -66,7 +97,8 @@ export const buildKitchen = (scene: THREE.Scene, p: KitchenParams) => {
     const c = noiseCanvas({ size: 512, seed, dark, light, baseCells: 18, octaves: 5, contrast: 1.4, grain: 0.4 });
     return new THREE.MeshStandardMaterial({ map: toTexture(c, [rep, rep]), bumpMap: toTexture(c, [rep, rep]), bumpScale: 1, roughness: 0.85 });
   };
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, D * 3), concrete(p.floorDark, p.floor, 8, 8));
+  const planks = () => { const t = toTexture(plankCanvas(p.floor, p.floorDark), [W * 3 / 9, D * 3 / 9]); return new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.3 }); };
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, D * 3), p.floorKind === "planks" ? planks() : concrete(p.floorDark, p.floor, 8, 8));
   floor.rotation.x = -Math.PI / 2; floor.position.z = D * 0.5; floor.receiveShadow = true;
   scene.add(floor);
   const ceilMat = concrete("#8a8680", p.ceiling, 6, 9);
@@ -77,10 +109,12 @@ export const buildKitchen = (scene: THREE.Scene, p: KitchenParams) => {
   const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.6), wallMat(W, H));
   back.position.set(0, H / 2, -D / 2); back.receiveShadow = true;
   scene.add(back);
-  const [b0, b1] = p.tileBand;
-  const backBand = new THREE.Mesh(new THREE.BoxGeometry(W, b1 - b0, 0.25), new THREE.MeshStandardMaterial({ map: toTexture(tileCanvas(p, 5), [W / (4 * (b1 - b0)), 1]), roughness: 0.4 }));
-  backBand.position.set(0, (b0 + b1) / 2, -D / 2 + 0.4);
-  scene.add(backBand);
+  if (p.tileBand) {
+    const [b0, b1] = p.tileBand;
+    const backBand = new THREE.Mesh(new THREE.BoxGeometry(W, b1 - b0, 0.25), new THREE.MeshStandardMaterial({ map: toTexture(tileCanvas(p, 5), [W / (4 * (b1 - b0)), 1]), roughness: 0.4 }));
+    backBand.position.set(0, (b0 + b1) / 2, -D / 2 + 0.4);
+    scene.add(backBand);
+  }
   if (p.stoneBand) {
     const [s0, s1] = p.stoneBand;
     const stone = rubbleMaterial({ seed: 12, size: 512, courses: { rows: 8, width: [1.2, 3], rowVar: 0.35, joint: 0.2, round: 0.35, wobble: 0.2 }, light: p.stone, dark: p.stoneDark, mortar: "#2c3038", repeat: [W * 0.62 / 6, (s1 - s0) / 6], strength: 4, variation: 1.2 }).material;
@@ -135,4 +169,5 @@ export const buildKitchen = (scene: THREE.Scene, p: KitchenParams) => {
     furniture.push(chair);
   }
   for (const g of furniture) { g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); scene.add(g); }
+  if (p.dressing !== "none") buildHomeDressing(scene, { width: W, depth: D, height: H, window: p.window, clear: p.clear ?? [], cabinets: p.cabinets, counter: p.counter, fridge: p.fridge, accent: p.accent });
 };

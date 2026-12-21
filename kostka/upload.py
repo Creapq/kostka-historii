@@ -1,6 +1,7 @@
 """Wrzuca wyrenderowanego Shorta na YouTube (YouTube Data API v3)."""
 import argparse
 import json
+import re
 import os
 import sys
 from datetime import date, datetime, time, timedelta, timezone
@@ -113,6 +114,43 @@ def schedule(video_id, day=None):
     return local
 
 
+GENERIC_SHORTS_TAGS = {"shorts", "short", "youtubeshorts", "shortsvideo", "shortvideo", "ytshorts"}
+
+
+def strip_shorts_tags(text):
+    """usuwa #shorts, #short, #youtubeshorts itp. (zostawia hashtagi tematyczne) i puste resztki linii"""
+    out = re.sub(r"(?i)(?<!\w)#(?:" + "|".join(sorted(GENERIC_SHORTS_TAGS, key=len, reverse=True)) + r")\b", "", text)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return "\n".join(l.rstrip() for l in out.split("\n")).strip()
+
+
+def set_hashtags(video_id, hashtags):
+    """Michał 21.12.2026: już wrzucony film bez #shorts, z hashtagami z tematu. Podmienia linię hashtagów w opisie
+    (ostatnia linia złożona z samych hashtagów) na `hashtags`, wycina #shorts z tytułu, opisu i tagów."""
+    tags_new = re.findall(r"#[^\s#]+", hashtags)
+    if not 1 <= len(tags_new) <= 5 or any(t.lower().lstrip("#") in GENERIC_SHORTS_TAGS for t in tags_new):
+        sys.exit("Podaj 1-5 hashtagów z tematu filmu, bez #shorts")
+    yt = youtube()
+    items = yt.videos().list(part="snippet", id=video_id).execute().get("items", [])
+    if not items:
+        sys.exit(f"Nie ma filmu {video_id} na kanale")
+    sn = items[0]["snippet"]
+    lines = strip_shorts_tags(sn.get("description", "")).split("\n")
+    while lines and (not lines[-1].strip() or re.fullmatch(r"(\s*#[^\s#]+)+\s*", lines[-1])):
+        lines.pop()
+    desc = "\n".join(lines).rstrip() + "\n\n" + " ".join(tags_new)
+    body = {"id": video_id, "snippet": {
+        "title": strip_shorts_tags(sn["title"]).strip()[:100],
+        "description": desc[:4900],
+        "categoryId": sn.get("categoryId", "1"),
+        "tags": [t for t in sn.get("tags", []) if t.strip().lower().lstrip("#") not in GENERIC_SHORTS_TAGS],
+        **({"defaultLanguage": sn["defaultLanguage"]} if sn.get("defaultLanguage") else {}),
+        **({"defaultAudioLanguage": sn["defaultAudioLanguage"]} if sn.get("defaultAudioLanguage") else {}),
+    }}
+    yt.videos().update(part="snippet", body=body).execute()
+    print(f"{video_id}: tytuł „{body['snippet']['title']}”, hashtagi {' '.join(tags_new)}")
+
+
 def upload(story_path, video_path):
     story_path = Path(story_path)
     story = json.loads(story_path.read_text(encoding="utf-8"))
@@ -120,14 +158,14 @@ def upload(story_path, video_path):
     if marker.exists():
         print(f"Już wrzucone: {marker.read_text()}")
         return None
-    title = story["title"].strip()
-    if "#shorts" not in title.lower():
-        title = (title[:90] + " #Shorts")
+    # Michał 21.12.2026: bez #shorts w tytule, opisie i tagach (YouTube i tak rozpoznaje Shorta po formacie);
+    # zamiast tego hashtagi z tematu filmu, które przyciągają widzów szukających tego tematu.
+    title = strip_shorts_tags(story["title"]).strip()
     body = {
         "snippet": {
             "title": title[:100],
-            "description": story.get("description", "")[:4900],
-            "tags": story.get("tags", [])[:30],
+            "description": strip_shorts_tags(story.get("description", ""))[:4900],
+            "tags": [t for t in story.get("tags", []) if t.strip().lower().lstrip("#") not in GENERIC_SHORTS_TAGS][:30],
             "categoryId": story.get("category_id", "1"),  # 1 = Film i animacja
             "defaultLanguage": "pl",
             "defaultAudioLanguage": "pl",
@@ -163,11 +201,14 @@ if __name__ == "__main__":
     ap.add_argument("--set-privacy", nargs=2, metavar=("VIDEO_ID", "PRIVACY"), help="zmień widoczność filmu: public / unlisted / private")
     ap.add_argument("--schedule", metavar="VIDEO_ID", help="zaplanuj publikację na najbliższą wolną 17:00 czasu polskiego")
     ap.add_argument("--day", help="z --schedule: konkretny dzień RRRR-MM-DD")
+    ap.add_argument("--hashtags", nargs=2, metavar=("VIDEO_ID", "HASHTAGI"), help="podmień hashtagi w opisie wrzuconego filmu (bez #shorts)")
     a = ap.parse_args()
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
         if not os.environ.get(k):
             sys.exit(f"Brak sekretu {k}")
-    if a.schedule:
+    if a.hashtags:
+        set_hashtags(*a.hashtags)
+    elif a.schedule:
         print("SCHEDULED=" + schedule(a.schedule, a.day))
     elif a.set_privacy:
         set_privacy(*a.set_privacy)
