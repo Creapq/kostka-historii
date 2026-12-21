@@ -40,6 +40,13 @@ Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy L
 
 ## Open
 
+From "wulkan" (2026-12-21, issue #16):
+- **Frames are 0-indexed in storyboard renders**: `--frames=a-b` and `element-NN.jpeg` start at 0, so shot n is frame n-1. Re-render only changed shots (`--frames=k-k` into its own folder, copy over) instead of the whole board (5.5 min).
+- **Far camera targets need an explicit `to`**: `cam()` pushes 12 % of the distance toward the target, which at 100 studs moves the camera 12+ studs and puts the hero inside the lens or out of the frame. For targets beyond ~40 studs pass `push=0, to=[...]`, and aim the target only 10-15 degrees above the horizon so the hero stays in the lower third.
+- **The volcano set's own houses are 9-15 studs wide** (made for a 150-radius cone): set `houses: None` and build small colour houses as props (`VILL()` in `projects/wulkan/make_story.py`); the new `meadow` param adds flowers, trees and a path on the plain.
+- **The kitchen set still adds its old plank table and two chairs** next to the dressing: pass `table: None, chairs: []`, or they block half the shots.
+- **Street trees and lamps stand at x ±8.3 every 11 studs** (z 8, -3, -14, -25...): a camera at x 6.6, z -0.2 sat inside a tree (green frame). Keep street cameras within x ±5 or check the storyboard tile.
+
 From "drzwi" (2026-12-20, issue #14):
 - **Doors with a counter are a reusable helper**: `DOOR()` in `projects/drzwi/make_story.py` builds frame, swinging leaf (pivot + `rotY`→`rotY1`), glowing doorway and a plate that swaps text on one frame (old plate `to` far behind the wall, new one from there). Every part sits 0.02+ off the wall, or scene_check flags it (360 errors in the first draft).
 - **Street lamps and benches of sunnyStreet stand right in front of facade doors**: set `lamps: false, benches: false` when the story happens at a house door.
