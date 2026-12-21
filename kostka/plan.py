@@ -82,7 +82,7 @@ def eleven_voice_id(name_or_id):
 def tts_eleven(text, out_wav, cfg, prev_text=None, next_text=None):
     vid = eleven_voice_id(cfg.get("voice", "Liam"))
     model = cfg.get("model", "eleven_v3")
-    body = {"text": text, "model_id": model, "language_code": "pl",
+    body = {"text": text, "model_id": model, "language_code": cfg.get("language", "pl"),
             "voice_settings": {"stability": cfg.get("stability", 0.4), "similarity_boost": 0.8,
                                "style": cfg.get("style", 0.35), "speed": cfg.get("speed", 1.05)}}
     if model != "eleven_v3":

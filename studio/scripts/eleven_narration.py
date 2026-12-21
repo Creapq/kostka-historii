@@ -6,6 +6,9 @@ Wymaga ELEVENLABS_API_KEY. Głos: nazwa z listy PREMADE (Hubert, Karolina, Liam,
 import base64, json, os, re, subprocess, sys, urllib.request, urllib.error
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from jezyk import lang_of  # noqa: E402  (en/pl z projects/<nazwa>/jezyk.txt, domyślnie pl)
+
 PREMADE = {"Liam": "TX3LPaxmHKxFdv7VOQHJ", "Brian": "nPczCjzI2devNBz1zQrb", "Adam": "pNInz6obpgDQGcFmaJgB",
            "Daniel": "onwK4e9ZLuTAKqWW03F9", "George": "JBFqnCBsd6RWkjm6tJpb",
            # Głosy z biblioteki (wybór Michała 21.12.2026), działają po ID bez dodawania do konta.
@@ -30,7 +33,7 @@ def main(proj, voice="Brian"):
     spoken = re.sub(r"\s*\n\s*", " ", text)
     vid = PREMADE.get(voice, voice)
     cfg = json.loads((proj / "voice.json").read_text()) if (proj / "voice.json").exists() else {}
-    body = {"text": spoken, "model_id": cfg.get("model", "eleven_multilingual_v2"), "language_code": "pl",
+    body = {"text": spoken, "model_id": cfg.get("model", "eleven_multilingual_v2"), "language_code": lang_of(proj),
             "voice_settings": {"stability": cfg.get("stability", 0.45), "similarity_boost": 0.8,
                                "style": cfg.get("style", 0.3), "speed": cfg.get("speed", 1.08)}}
     try:
@@ -69,7 +72,7 @@ def main(proj, voice="Brian"):
     speech_end = out[-1]["end"] if out else 0
     (proj / "words.json").write_text(json.dumps({"speech_end": round(speech_end, 3), "words": out}, ensure_ascii=False, indent=1),
                                      encoding="utf-8")
-    print(f"lektor {voice}: {len(out)} słów, {speech_end:.1f} s, {len(spoken)} znaków")
+    print(f"lektor {voice} ({body['language_code']}): {len(out)} słów, {speech_end:.1f} s, {len(spoken)} znaków")
 
 
 if __name__ == "__main__":

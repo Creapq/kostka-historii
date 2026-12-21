@@ -7,6 +7,9 @@ usage: python verify_final.py <video.mp4> <project dir> <contact sheet out.jpg>
 import sys, json, subprocess, os
 import numpy as np, cv2, imageio_ffmpeg
 video, proj, sheet = sys.argv[1:4]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from jezyk import lang_of  # en/pl projektu (jezyk.txt), domyślnie pl
+LANG = lang_of(proj)
 fin = json.load(open(os.path.join(proj, "final.json"))); words = json.load(open(os.path.join(proj, "words.json")))
 cap = cv2.VideoCapture(video); n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); fps = cap.get(cv2.CAP_PROP_FPS)
 frames = []
@@ -38,7 +41,7 @@ loud = np.nonzero(20 * np.log10(rms) > -50)[0]; end = (loud[-1] + 1) * win / 160
 print(f"audio: {len(a) / 16000:.2f} s; last sound at {end:.2f} s (speech ends {words['speech_end']:.2f} s); silent hold {n / fps - end:.2f} s; level in the last 0.1 s of sound {20 * np.log10(rms[loud[-1] - 9:loud[-1] + 1].mean()):.1f} dBFS")
 try:
     from faster_whisper import WhisperModel
-    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, language="en")
+    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, language=LANG)
     heard = [w for s in segs for w in s.words]
     if len(heard) == len(fin["captions"]):
         d = [c["f"] / fps - w.start for c, w in zip(fin["captions"], heard)]

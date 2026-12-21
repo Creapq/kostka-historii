@@ -2,16 +2,19 @@
 usage: python align.py <narration.wav> <script.txt> <words.json>
 Output: [{"w": <word as written in the script>, "t": start seconds, "end": seconds}], one entry per script word.
 Whisper's words are matched to the script's words; script words it missed get interpolated times and are reported."""
-import sys, json, re, subprocess, difflib
+import sys, json, re, subprocess, difflib, os
 import numpy as np, imageio_ffmpeg
 from faster_whisper import WhisperModel
 
 wav, script_path, out = sys.argv[1:4]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from jezyk import lang_of  # język projektu, w którym leży script.txt (jezyk.txt), domyślnie pl
+LANG = lang_of(os.path.dirname(os.path.abspath(script_path)))
 raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
 audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
-segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(audio, word_timestamps=True, vad_filter=False, language="en")
+segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(audio, word_timestamps=True, vad_filter=False, language=LANG)
 heard = [w for s in segs for w in s.words]
-norm = lambda s: re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'"))
+norm = lambda s: re.sub(r"[^a-z0-9'ąćęłńóśźż]", "", s.lower().replace("’", "'"))
 script = [w for w in open(script_path, encoding="utf-8").read().split() if norm(w)]
 a, b = [norm(w) for w in script], [norm(w.word) for w in heard]
 times = [None] * len(script)
