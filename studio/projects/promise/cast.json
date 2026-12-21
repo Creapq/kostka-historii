@@ -1,0 +1,12 @@
+{
+ "leo": {"skin": "#f0c8a4", "hair": {"style": "sidePart", "color": "#6a3a1e"},
+  "outfit": {"torso": {"kind": "varsity", "color": "#2f7ae0", "strip": "#f4f4f8", "trim": "#1e5ab0"}, "sleeves": {"color": "#2f7ae0"}, "legs": {"color": "#3a4058", "shoes": "#e84a3a"}}, "scale": 0.76},
+ "mia": {"skin": "#f4d0b4", "gear": {"lashes": true}, "hair": {"style": "ponytail", "color": "#8a4a22"},
+  "outfit": {"torso": {"kind": "plain", "color": "#f6c628"}, "sleeves": {"color": "#f6c628", "length": 0.3}, "legs": {"color": "#f6c628", "length": 0.35, "shoes": "#e85a8a"}}, "scale": 0.58},
+ "grandma": {"skin": "#ecc4a4", "gear": {"lashes": true, "glasses": "#5a3a6a"}, "hair": {"style": "bun", "color": "#d4d4dc"}, "width": 1.1,
+  "outfit": {"torso": {"kind": "plain", "color": "#8a4ac8"}, "sleeves": {"color": "#8a4ac8"}, "legs": {"color": "#4a3a5a", "shoes": "#3a2a2a"}}, "scale": 0.95},
+ "otto": {"skin": "#e0ac7e", "hair": {"style": "spikyTop", "color": "#d8862a"},
+  "outfit": {"torso": {"kind": "coat", "color": "#2f9a48", "trim": "#1e6a30"}, "sleeves": {"color": "#2f9a48"}, "legs": {"color": "#3a4a6a", "shoes": "#2a2a30"}}, "scale": 0.76},
+ "lady": {"skin": "#c98f66", "gear": {"lashes": true}, "hair": {"style": "bob", "color": "#2a1a14"},
+  "outfit": {"torso": {"kind": "coat", "color": "#e8508a", "trim": "#a83a6a"}, "sleeves": {"color": "#e8508a"}, "legs": {"color": "#3a3a48", "shoes": "#2a2a30"}}}
+}

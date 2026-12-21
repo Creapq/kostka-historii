@@ -48,6 +48,8 @@ export type CrowdSpec = {
   /** studs per frame (walk 0.2, run 0.42) and running pose */
   speed?: number;
   run?: boolean;
+  /** fraction of the members whose right hand glows (a promise not kept yet); they hold that hand a little forward */
+  glow?: number;
 };
 
 export const buildCrowd = (spec: CrowdSpec) => {
@@ -75,7 +77,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     return {
       x: x0 + r() * W, z: z0 + r() * D, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
       cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, i,
-      skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, px: 0, pz: 0, pb: 0,
+      skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, px: 0, pz: 0, pb: 0, pyaw: 0,
     };
   });
   const c = new THREE.Color();
@@ -121,6 +123,14 @@ export const buildCrowd = (spec: CrowdSpec) => {
     thinkers.forEach((w, k) => { const name = ICON_NAMES[Math.floor(hash01(w.i * 7 + 2, seed + 4) * ICON_NAMES.length)]; if (!pics.has(name)) { const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.7, 1.7), new THREE.MeshBasicMaterial({ map: iconTexture(name), transparent: true, depthWrite: false, toneMapped: false }), thinkers.length); im.frustumCulled = false; im.count = 0; im.renderOrder = 3; g.add(im); pics.set(name, { im, members: [] }); } pics.get(name)!.members.push(w); void k; });
     for (const e of pics.values()) e.im.count = e.members.length;
   }
+  // glowing hands: a bright cube over the right hand of some members (bloom does the halo)
+  const glowers = who.filter((w) => hash01(w.i * 5 + 2, seed + 21) < (spec.glow ?? 0));
+  const glowSet = new Set(glowers.map((w) => w.i));
+  let glowIm: THREE.InstancedMesh | null = null;
+  if (glowers.length) {
+    glowIm = new THREE.InstancedMesh(new RoundedBoxGeometry(1.2, 0.7, 1.2, 2, 0.16).translate(-1.5, 0, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd23a").multiplyScalar(2.0), toneMapped: false }), glowers.length);
+    glowIm.frustumCulled = false; g.add(glowIm);
+  }
   const thoughtY = 8.6;
   const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
   const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
@@ -147,6 +157,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
         up = (162 + 12 * Math.sin(t)) * (Math.PI / 180); upR = up * 0.93;
         bob = 0.15 * Math.abs(Math.sin(t));
       } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
+      if (glowSet.has(w.i) && !spec.run) upR = w.walking ? 0.55 : 0.75;      // the glowing hand is held up a little, so it reads
       base.makeRotationY(yaw).setPosition(x, bob, z);
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
@@ -154,7 +165,19 @@ export const buildCrowd = (spec: CrowdSpec) => {
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
       put(grp.im, w.slot, 0, 3.96, 0);
-      w.px = x; w.pz = z; w.pb = bob;
+      w.px = x; w.pz = z; w.pb = bob; w.pyaw = yaw;
+    }
+    if (glowIm) {
+      const M = new THREE.Matrix4(), T = new THREE.Matrix4();
+      glowers.forEach((w, k) => {
+        const up = w.walking ? 0.55 : 0.75;
+        M.makeRotationY(w.pyaw).setPosition(w.px, w.pb, w.pz);
+        // hand end of the right arm: shoulder (-1, 4, 0), arm 2 long, swung forward by `up`
+        T.makeTranslation(0, 4 - 2.0 * Math.cos(up) + 0.28 * Math.cos(up), 2.0 * Math.sin(up) - 0.28 * Math.sin(up));
+        T.multiply(new THREE.Matrix4().makeRotationX(-up));
+        glowIm!.setMatrixAt(k, M.multiply(T));
+      });
+      glowIm.instanceMatrix.needsUpdate = true;
     }
     if (puffs) {
       const M = new THREE.Matrix4(), S = new THREE.Matrix4();

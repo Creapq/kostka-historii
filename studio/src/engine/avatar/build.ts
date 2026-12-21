@@ -131,6 +131,13 @@ export class Avatar {
     this.lean.position.y = v("rootY");
   }
 
+  /** attachment point on the torso (moves with the lean), e.g. light leaking from a pocket */
+  torsoAnchor() {
+    const a = new THREE.Object3D();
+    this.lean.add(a);
+    return a;
+  }
+
   /** attachment point at the end of an arm (for held props and hand VFX) */
   handAnchor(s: "L" | "R") {
     const a = new THREE.Object3D();

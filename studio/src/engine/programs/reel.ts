@@ -7,6 +7,7 @@ import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { Avatar } from "../avatar/build";
 import { attachHeld } from "../avatar/held";
+import { attachGlow } from "../avatar/glow";
 import { EXPRESSIONS } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
@@ -59,7 +60,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase") attachHeld(av, a.prop, a.propColor);
+    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball") attachHeld(av, a.prop, a.propColor);
+    const glow = a.glow ? attachGlow(av, a.glow) : null;
     const blob = contactShadow(3.4 * (a.scale ?? def.scale ?? 1), a.lift ? 0 : a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -77,7 +79,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path };
+    return { av, a, at, blob, path, glow };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -92,7 +94,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, glow }, ai) => {
+      glow?.(local);
       const [x, z, dist, heading] = at(local);
       av.root.position.set(x, a.lift ?? 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       const pose: Pose = {};

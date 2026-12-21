@@ -106,7 +106,38 @@ def applause():        # oklaski: gęste, krótkie trzaski szumu, narastające i
     y = np.convolve(y, np.ones(3) / 3, "same")
     return y * np.minimum(1, np.minimum(t / 0.25, (2.6 - t) / 0.5))
 
-SOUNDS = dict(oklaski=applause, ziew=yawn, dudnienie=rumble, nucenie=hum, bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
+def shine():           # blask: obietnica zapala się na dłoni, błyszczący, rosnący dzwoneczek (1.2 s)
+    t = T(1.2); y = np.zeros_like(t)
+    for i, f in enumerate((1320, 1760, 2217, 2640, 3520)):
+        s0 = i * 0.06; m = t >= s0; tt = np.where(m, t - s0, 0)
+        y += m * np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.35) * (0.9 - i * 0.12)
+    y += np.sin(2 * np.pi * (600 + 900 * np.minimum(1, t / 0.25)) * t) * np.exp(-t / 0.12) * 0.3
+    return y * np.minimum(1, t / 0.01)
+
+def fadeout():         # gaśnie: miękkie „pff” i opadający ton (0.8 s)
+    t = T(0.8); f = 1500 * np.exp(-t / 0.18) + 220
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.22) * 0.6
+    y += np.convolve(rng.standard_normal(len(t)), np.ones(20) / 20, "same") * np.exp(-t / 0.08) * 2.5
+    return y * np.minimum(1, t / 0.005)
+
+def fountain():        # fontanna: szemrząca woda (3 s, do zapętlania)
+    t = T(3.0); n = rng.standard_normal(len(t))
+    y = np.convolve(n, np.ones(3) / 3, "same") - np.convolve(n, np.ones(40) / 40, "same")
+    y *= 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 1.3 * t + np.sin(2 * np.pi * 0.4 * t)))
+    for s0 in rng.uniform(0, 2.9, 40):
+        m = t >= s0; tt = np.where(m, t - s0, 0)
+        y += m * np.sin(2 * np.pi * rng.uniform(900, 2200) * tt * (1 + 2 * tt)) * np.exp(-tt / 0.03) * 0.5
+    fade = np.minimum(1, np.minimum(t / 0.05, (3.0 - t) / 0.05))
+    return y * fade
+
+def steps():           # kroki: kilka miękkich kroków po bruku (2 s, do zapętlania)
+    t = T(2.0); y = np.zeros_like(t)
+    for k in range(6):
+        s0 = 0.05 + k * 0.33; m = t >= s0; tt = np.where(m, t - s0, 0)
+        y += m * (np.sin(2 * np.pi * 95 * tt) * np.exp(-tt / 0.03) + rng.standard_normal(len(t)) * np.exp(-tt / 0.012) * 0.5) * (1 if k % 2 else 0.8)
+    return y
+
+SOUNDS = dict(blask=shine, gasnie=fadeout, fontanna=fountain, kroki=steps, oklaski=applause, ziew=yawn, dudnienie=rumble, nucenie=hum, bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
 for name in (sys.argv[1:] or SOUNDS):
     y = SOUNDS[name](); y = y / max(1e-6, np.abs(y).max()) * 0.8
     with wave.open(f"sfx/{name}.wav", "wb") as w:

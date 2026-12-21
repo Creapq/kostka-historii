@@ -1,0 +1,652 @@
+[
+ {
+  "n": 1,
+  "id": "01_rule",
+  "t": 0,
+  "dur": 1.8,
+  "line": "In my town, every promise glows",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 18 %"
+ },
+ {
+  "n": 2,
+  "id": "02_everyone",
+  "t": 1.8,
+  "dur": 1.97,
+  "line": "on your hand until you keep it.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 3,
+  "id": "03_sister",
+  "t": 3.77,
+  "dur": 2,
+  "line": "Promise my sister Mia a cookie, and",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 23 %"
+ },
+ {
+  "n": 4,
+  "id": "04_palm",
+  "t": 5.77,
+  "dur": 1.6,
+  "line": "my palm lights up.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 5,
+  "id": "05_give",
+  "t": 7.37,
+  "dur": 0.9,
+  "line": "Give her the cookie, and",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 6,
+  "id": "06_popOut",
+  "t": 8.27,
+  "dur": 2.1,
+  "line": "pop, it goes out.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 7,
+  "id": "07_board",
+  "t": 10.37,
+  "dur": 2.2,
+  "line": "Glow overnight, and your name goes up",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 14 %"
+ },
+ {
+  "n": 8,
+  "id": "08_townBoard",
+  "t": 12.57,
+  "dur": 1.63,
+  "line": "on the town board.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, whip-in, push-in 17 %"
+ },
+ {
+  "n": 9,
+  "id": "09_breaker",
+  "t": 14.2,
+  "dur": 1.8,
+  "line": "The board says PROMISE BREAKER,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 14 %, shake"
+ },
+ {
+  "n": 10,
+  "id": "10_noPressure",
+  "t": 16,
+  "dur": 1.8,
+  "line": "so, no pressure.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 11,
+  "id": "11_otto",
+  "t": 17.8,
+  "dur": 2.3,
+  "line": "Otto's hand glowed all afternoon, until",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 12,
+  "id": "12_ball",
+  "t": 20.1,
+  "dur": 2.1,
+  "line": "he finally gave my ball back.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 13,
+  "id": "13_grandmaName",
+  "t": 22.2,
+  "dur": 1.23,
+  "line": "Grandma's name has been up there",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 14,
+  "id": "14_beforeBorn",
+  "t": 23.43,
+  "dur": 1.8,
+  "line": "since before I was born.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 15,
+  "id": "15_pocket",
+  "t": 25.23,
+  "dur": 1.83,
+  "line": "She keeps her hand in her pocket,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 16,
+  "id": "16_embarrassing",
+  "t": 27.07,
+  "dur": 1.93,
+  "line": "which is kind of embarrassing.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 17,
+  "id": "17_andMia",
+  "t": 29,
+  "dur": 2.5,
+  "line": "And Mia? She's six, and",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 21 %"
+ },
+ {
+  "n": 18,
+  "id": "18_scared",
+  "t": 31.5,
+  "dur": 1.67,
+  "line": "she's scared of the dark.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 19,
+  "id": "19_lamp",
+  "t": 33.17,
+  "dur": 1.2,
+  "line": "She won't walk home past the",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 11 %"
+ },
+ {
+  "n": 20,
+  "id": "20_brokenLamp",
+  "t": 34.37,
+  "dur": 2.1,
+  "line": "broken lamp on our street.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 11 %"
+ },
+ {
+  "n": 21,
+  "id": "21_chest",
+  "t": 36.47,
+  "dur": 1.87,
+  "line": "So I puffed out my chest.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 22,
+  "id": "22_always",
+  "t": 38.33,
+  "dur": 2.17,
+  "line": "\"I'll always walk you home.\"",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 23,
+  "id": "23_litUp",
+  "t": 40.5,
+  "dur": 0.93,
+  "line": "My hand lit up so",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 24,
+  "id": "24_squint",
+  "t": 41.43,
+  "dur": 1.97,
+  "line": "bright Mia had to squint.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 25,
+  "id": "25_easy",
+  "t": 43.4,
+  "dur": 1.67,
+  "line": "Easy, I thought.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 6 %"
+ },
+ {
+  "n": 26,
+  "id": "26_walkOnce",
+  "t": 45.07,
+  "dur": 1.97,
+  "line": "Walk her home once, done.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 27,
+  "id": "27_walkedHome",
+  "t": 47.03,
+  "dur": 1.27,
+  "line": "I walked her home.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 28,
+  "id": "28_stillGlowing",
+  "t": 48.3,
+  "dur": 1.47,
+  "line": "Still glowing.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 29,
+  "id": "29_morning",
+  "t": 49.77,
+  "dur": 1.03,
+  "line": "Next morning, my name was",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 30,
+  "id": "30_leoName",
+  "t": 50.8,
+  "dur": 0.77,
+  "line": "on the board,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, whip-in, push-in 14 %"
+ },
+ {
+  "n": 31,
+  "id": "31_underGrandma",
+  "t": 51.57,
+  "dur": 1.53,
+  "line": "right under Grandma's.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %, shake"
+ },
+ {
+  "n": 32,
+  "id": "32_ottoPoints",
+  "t": 53.1,
+  "dur": 1.37,
+  "line": "Otto pointed and yelled,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 23 %"
+ },
+ {
+  "n": 33,
+  "id": "33_laughing",
+  "t": 54.47,
+  "dur": 2.43,
+  "line": "\"Look who's a promise breaker now!\"",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 34,
+  "id": "34_shoes",
+  "t": 56.9,
+  "dur": 1.33,
+  "line": "Mia stared at her shoes like",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 35,
+  "id": "35_herFault",
+  "t": 58.23,
+  "dur": 1.73,
+  "line": "it was her fault.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 36,
+  "id": "36_tenTimes",
+  "t": 59.97,
+  "dur": 0.63,
+  "line": "So I walked her",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 37,
+  "id": "37_again",
+  "t": 60.6,
+  "dur": 1.8,
+  "line": "home ten more times.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, whip-in, push-in 12 %"
+ },
+ {
+  "n": 38,
+  "id": "38_jelly",
+  "t": 62.4,
+  "dur": 1.2,
+  "line": "My legs were jelly.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 39,
+  "id": "39_stillGlowing2",
+  "t": 63.6,
+  "dur": 1.63,
+  "line": "Still glowing.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 40,
+  "id": "40_hide",
+  "t": 65.23,
+  "dur": 1.5,
+  "line": "So I hid my hand like Grandma",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 41,
+  "id": "41_takeBack",
+  "t": 66.73,
+  "dur": 2.83,
+  "line": "and yelled, \"I take it back!\"",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 6 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_runsInside",
+  "t": 69.57,
+  "dur": 1.53,
+  "line": "Mia ran inside crying.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 43,
+  "id": "43_didntGoOut",
+  "t": 71.1,
+  "dur": 1.87,
+  "line": "And my hand didn't even go out.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 44,
+  "id": "44_askGrandma",
+  "t": 72.97,
+  "dur": 1.43,
+  "line": "In the kitchen, I asked Grandma",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 45,
+  "id": "45_switchOff",
+  "t": 74.4,
+  "dur": 1.57,
+  "line": "how to switch it off.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 46,
+  "id": "46_pullOut",
+  "t": 75.97,
+  "dur": 0.77,
+  "line": "She pulled her hand",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 47,
+  "id": "47_herHand",
+  "t": 76.73,
+  "dur": 1.43,
+  "line": "out of her pocket.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 48,
+  "id": "48_likeMine",
+  "t": 78.17,
+  "dur": 2.03,
+  "line": "It glowed just like mine.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 26 %"
+ },
+ {
+  "n": 49,
+  "id": "49_promisedMom",
+  "t": 80.2,
+  "dur": 2.1,
+  "line": "\"I promised your mom she'd always have cookies.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 50,
+  "id": "50_stillBaking",
+  "t": 82.3,
+  "dur": 1.53,
+  "line": "Still baking.\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 51,
+  "id": "51_clicked",
+  "t": 83.83,
+  "dur": 1.6,
+  "line": "Then it clicked.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 11 %"
+ },
+ {
+  "n": 52,
+  "id": "52_noLastDay",
+  "t": 85.43,
+  "dur": 1.77,
+  "line": "\"Always\" has no last day,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 53,
+  "id": "53_neverOut",
+  "t": 87.2,
+  "dur": 2,
+  "line": "so it never goes out.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 54,
+  "id": "54_twoHands",
+  "t": 89.2,
+  "dur": 1.5,
+  "line": "Grandma held her glowing hand",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 55,
+  "id": "55_nextToMine",
+  "t": 90.7,
+  "dur": 1.27,
+  "line": "up next to mine.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 56,
+  "id": "56_keys",
+  "t": 91.97,
+  "dur": 1.5,
+  "line": "\"Plus, I never lose my",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 57,
+  "id": "57_leoLaughs",
+  "t": 93.47,
+  "dur": 1.67,
+  "line": "keys in the dark.\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 58,
+  "id": "58_fountain",
+  "t": 95.13,
+  "dur": 1.4,
+  "line": "That night I met Mia by the",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 59,
+  "id": "59_flashlight",
+  "t": 96.53,
+  "dur": 2.73,
+  "line": "fountain, hand up like a flashlight.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 60,
+  "id": "60_ottoNight",
+  "t": 99.27,
+  "dur": 2.2,
+  "line": "Otto still points at the board.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 61,
+  "id": "61_wave",
+  "t": 101.47,
+  "dur": 1.47,
+  "line": "I just wave.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 62,
+  "id": "62_pastLamp",
+  "t": 102.93,
+  "dur": 1.07,
+  "line": "Past the broken lamp,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 63,
+  "id": "63_bunnies",
+  "t": 104,
+  "dur": 2.07,
+  "line": "she made shadow bunnies the whole way.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 64,
+  "id": "64_toCamera",
+  "t": 106.07,
+  "dur": 1.2,
+  "line": "Still glowing.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 65,
+  "id": "65_finale",
+  "t": 107.27,
+  "dur": 2.63,
+  "line": "That's how you know I'm keeping it.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, pull-back x1.5"
+ }
+]

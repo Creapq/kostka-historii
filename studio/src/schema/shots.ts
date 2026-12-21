@@ -30,7 +30,7 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "umbrella", "notebook", "blocks", "cookie", "keys", "jacket", "tray", "boot", "paper", "suitcase"]).optional(),
+  prop: z.enum(["spear", "umbrella", "notebook", "blocks", "cookie", "keys", "jacket", "tray", "boot", "paper", "suitcase", "ball"]).optional(),
   /** size of the whole figure (1 = normal; a baby is about 0.35) */
   scale: z.number().positive().optional(),
   /** height of the feet above the ground (studs), e.g. a baby held in arms or lying in a cradle */
@@ -38,6 +38,9 @@ export const actorSpec = z.object({
   /** tilt of the whole figure (degrees about its own sideways axis): 90 = lying on its back, face up */
   pitch: z.number().optional(),
   propColor: z.string().optional(),
+  /** a glowing hand (promise): hand "R" (default) | "L" | "pocket" (light leaking from the hoodie pocket); on/off = local frames
+   *  where it lights up / goes out with a small flash; size scales the halo, light the lamp it casts on faces */
+  glow: z.object({ hand: z.enum(["R", "L", "pocket"]).optional(), on: z.number().optional(), off: z.number().optional(), size: z.number().positive().optional(), light: z.number().min(0).optional(), color: z.string().optional() }).strict().optional(),
 }).strict();
 
 export const shotSpec = z.object({
@@ -55,7 +58,7 @@ export const shotSpec = z.object({
   crowds: z.array(z.object({
     palette: z.enum(["fire", "water"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), thoughts: z.number().min(0).max(1).optional(), seed: z.number().optional(),
-    mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
+    mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(), glow: z.number().min(0).max(1).optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
   lookOverrides: z.record(z.unknown()).optional(),

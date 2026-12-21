@@ -20,6 +20,13 @@ clips.add("wave", {
   },
 });
 clips.add("handUpQuick", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 2, v: 120, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 2, v: 15, ease: "snap" }] } });
+// a hand held up in front, a little inward (two glowing hands side by side, "promise")
+clips.add("handUpInR", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 82, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -14, ease: "snap" }] } });
+clips.add("handUpInL", { tracks: { "L.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 82, ease: "snap" }], "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -14, ease: "snap" }] } });
+// the glowing palm shown beside the body at chest height (never in front of the face)
+clips.add("showHand", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 72, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: 26, ease: "snap" }] } });
+// legs like jelly: the body sags and wobbles, arms hang a little out
+clips.add("jelly", { loop: true, period: 16, tracks: { rootY: [{ f: 0, v: -0.05 }, { f: 8, v: -0.3, ease: "sine" }, { f: 16, v: -0.05, ease: "sine" }], torsoPitch: [{ f: 0, v: 6 }, { f: 8, v: 12, ease: "sine" }, { f: 16, v: 6, ease: "sine" }], headRoll: [{ f: 0, v: -5 }, { f: 8, v: 5, ease: "sine" }, { f: 16, v: -5, ease: "sine" }], "L.hipPitch": [{ f: 0, v: 4 }, { f: 8, v: -6, ease: "sine" }, { f: 16, v: 4, ease: "sine" }], "R.hipPitch": [{ f: 0, v: -6 }, { f: 8, v: 4, ease: "sine" }, { f: 16, v: -6, ease: "sine" }] } });
 clips.add("pointUp", {
   tracks: {
     "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 2, v: 135, ease: "snap" }, { f: 3, v: 145, ease: "backOut" }, { f: 5, v: 140 }, { f: 18, v: 140 }, { f: 20, v: 0, ease: "snap" }],
