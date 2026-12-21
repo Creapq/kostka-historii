@@ -6,8 +6,8 @@ on:
         description: "projekt w studio/projects, np. echo"
         required: true
       voice:
-        description: "głos ElevenLabs (Hubert / Karolina / ID; Liam=Hubert, Brian=Karolina)"
-        default: "Karolina"
+        description: "auto (na zmianę w obrębie języka) / Liam / Brian / nazwa / ID. PL: Liam=Hubert, Brian=Karolina; EN: prawdziwi Liam i Brian"
+        default: "auto"
 permissions:
   contents: write
 concurrency:
@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 300   # historia commitów „Lektor …”, żeby voice=auto wiedział, kto nagrał ostatnio
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.13"
@@ -30,9 +32,21 @@ jobs:
         working-directory: studio
         run: |
           [[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ && "$VOICE" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu lub głosu"; exit 1; }
-          P="projects/$PROJECT"; ASKED="$VOICE"
-          # Od 21.12.2026 stała para to Hubert i Karolina. Stare nazwy z kolejki automatu: Liam -> Hubert, Brian -> Karolina.
-          case "$VOICE" in Liam) VOICE=Hubert ;; Brian) VOICE=Karolina ;; esac
+          P="projects/$PROJECT"
+          [[ -d "$P" ]] || { echo "::error::Nie ma projektu $P"; exit 1; }
+          # Język filmu (21.12.2026: na przemian EN i PL), z projects/<p>/jezyk.txt; brak pliku = polski.
+          LANG_=$(python scripts/jezyk.py "$P" --pokaz)
+          # voice=auto: kolejka „Liam/Brian” osobno dla każdego języka (ostatni commit „Lektor …” w tym języku -> drugi głos).
+          if [[ "$VOICE" == auto ]]; then
+            if [[ "$LANG_" == en ]]; then last=$(git log -n 300 --format=%s | grep '^Lektor ' | grep -m1 '\[en\]' || true)
+            else last=$(git log -n 300 --format=%s | grep '^Lektor ' | grep -v '\[en\]' | head -n1 || true); fi
+            [[ "$last" == "Lektor Liam"* ]] && VOICE=Brian || VOICE=Liam
+            echo "::notice::voice=auto ($LANG_): ostatnio „${last:-nic}”, teraz $VOICE"
+          fi
+          ASKED="$VOICE"
+          # Polski: od 21.12.2026 stała para to Hubert i Karolina (Liam -> Hubert, Brian -> Karolina).
+          # Angielski: Liam i Brian to rodzimi angielscy lektorzy ElevenLabs, więc zostają sobą.
+          if [[ "$LANG_" == pl ]]; then case "$VOICE" in Liam) VOICE=Hubert ;; Brian) VOICE=Karolina ;; esac; fi
           # Głos na stałe dla projektu (ustawiony przez jednorazowy głos przy pierwszym nagraniu): ponowne nagrania tym samym głosem.
           if [[ -f "$P/glos.txt" ]]; then
             VOICE=$(tr -dc 'A-Za-z0-9_-' < "$P/glos.txt")
@@ -45,7 +59,7 @@ jobs:
           fi
           [[ -n "$VOICE" ]] || { echo "::error::Pusty głos"; exit 1; }
           python scripts/eleven_narration.py "$P" "$VOICE"
-          { echo "VOICE_USED=$VOICE"; echo "VOICE_ASKED=$ASKED"; } >> "$GITHUB_ENV"
+          { echo "VOICE_USED=$VOICE"; echo "VOICE_ASKED=$ASKED"; echo "FILM_LANG=$LANG_"; } >> "$GITHUB_ENV"
       - name: Zapisz w repo
         run: |
           git config user.name "kostka-bot"
@@ -63,5 +77,7 @@ jobs:
           else
             MSG="Lektor $VOICE_USED: ${{ inputs.project }} [skip ci]"
           fi
+          # Angielskie filmy mają własną kolejkę głosów: znacznik [en] w commicie (czyta go voice=auto).
+          if [[ "$FILM_LANG" == en ]]; then MSG="${MSG% \[skip ci\]} [en] [skip ci]"; fi
           git commit -m "$MSG"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1

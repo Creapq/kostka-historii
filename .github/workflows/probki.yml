@@ -7,6 +7,10 @@ on:
         description: "Nazwy głosów oddzielone przecinkami (puste = 12 domyślnych)"
         required: false
         default: ""
+      jezyk:
+        description: "Język próbki: pl albo en"
+        required: false
+        default: "pl"
 
 permissions:
   contents: write
@@ -24,6 +28,7 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           VOICES: ${{ inputs.voices }}
+          PROBKI_JEZYK: ${{ inputs.jezyk }}
         run: |
           IFS=',' read -ra V <<< "$VOICES"
           python -m kostka.voice_samples "${V[@]}"

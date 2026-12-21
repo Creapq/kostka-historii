@@ -151,6 +151,15 @@ def set_hashtags(video_id, hashtags):
     print(f"{video_id}: tytuł „{body['snippet']['title']}”, hashtagi {' '.join(tags_new)}")
 
 
+def video_language(story, proj_dir):
+    """en/pl: pole "language" w youtube.json, potem jezyk.txt projektu, domyślnie pl."""
+    for v in (story.get("language"), (proj_dir / "jezyk.txt").read_text(encoding="utf-8").strip() if (proj_dir / "jezyk.txt").exists() else ""):
+        v = (v or "").strip().lower()[:2]
+        if v in ("en", "pl"):
+            return v
+    return "pl"
+
+
 def upload(story_path, video_path):
     story_path = Path(story_path)
     story = json.loads(story_path.read_text(encoding="utf-8"))
@@ -161,14 +170,17 @@ def upload(story_path, video_path):
     # Michał 21.12.2026: bez #shorts w tytule, opisie i tagach (YouTube i tak rozpoznaje Shorta po formacie);
     # zamiast tego hashtagi z tematu filmu, które przyciągają widzów szukających tego tematu.
     title = strip_shorts_tags(story["title"]).strip()
+    lang = video_language(story, story_path.parent)
     body = {
         "snippet": {
             "title": title[:100],
             "description": strip_shorts_tags(story.get("description", ""))[:4900],
             "tags": [t for t in story.get("tags", []) if t.strip().lower().lstrip("#") not in GENERIC_SHORTS_TAGS][:30],
             "categoryId": story.get("category_id", "1"),  # 1 = Film i animacja
-            "defaultLanguage": "pl",
-            "defaultAudioLanguage": "pl",
+            # Michał 21.12.2026: filmy na przemian po angielsku i po polsku. Język z youtube.json ("language")
+            # albo z jezyk.txt projektu; stare filmy bez tych pól są polskie.
+            "defaultLanguage": lang,
+            "defaultAudioLanguage": lang,
         },
         "status": {
             # Zasada Michała (14.12.2026): nowy film zawsze najpierw NIEPUBLICZNY do podglądu.

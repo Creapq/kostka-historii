@@ -134,3 +134,13 @@ z opóźnieniem jak Niedziela, i dopisać wynik w `analiza-filmow.md`.
 - **Obraz**: zasada widoczna na ekranie; postać duża na środku kadru; zbliżenia na emocje, plany ogólne tylko do pokazania miejsca; niskie słońce i cienie; spokojne, celowe ruchy kamery; gotowe, dopracowane otoczenie zamiast budowanych na szybko modeli; najpierw szary układ ujęć, potem detale.
 - **Dźwięk**: każda akcja ma efekt, muzyka pod nastrój, głos zawsze najlepiej słyszalny.
 - **U nas**: „dzwonek” złamał prawie wszystko (6 wątków pobocznych, wnętrze autobusu z pudełek, szkoła w secie kuchni). Ograniczenia w lessons.md „PROSTA, CZYSTA ANIMACJA” i kontrola studio/scripts/scene_check.py (blokuje render).
+
+## 13. Filmy na przemian po angielsku i po polsku (decyzja Michała 21.12.2026)
+Widownia polska jest mała, więc nowe filmy idą na zmianę: angielski, polski, angielski… Pierwszy angielski = pierwszy film po 21.12.2026.
+- Stan: `studio/nastepny_jezyk.txt` (`en`/`pl`) = język NASTĘPNEGO filmu. PLANER w OpenBocie czyta go z repo i dopisuje do wyniku linię `JĘZYK: EN` albo `JĘZYK: PL`; ta linia idzie przez PROMPTERA, SCENARZYSTĘ i KATA do zgłoszenia.
+- Automat na początku filmu: `python studio/scripts/jezyk.py studio/projects/<nazwa> [en|pl]` (język z linii `JĘZYK:` w zgłoszeniu, a bez niej z pliku). Skrypt zapisuje `projects/<nazwa>/jezyk.txt` i przełącza `nastepny_jezyk.txt` na drugi język; oba pliki w jednym commicie.
+- Angielski film = po angielsku wszystko, co widz słyszy i czyta: lektor, napisy, dialogi, tytuł, opis, hashtagi, tagi, tablice i napisy w kadrze. `youtube.json` ma `"language": "en"` (YouTube dostaje z niego język filmu i lektora). Polski film: `"language": "pl"`.
+- Te same zasady co wyżej (haczyk, kształt, finał, anty-slop), tylko po angielsku: naturalny potoczny angielski (jak opowieść kumpla), bez kalk z polskiego, bez klisz typu „little did I know”, „everything changed”, „but that's not all”. Pierwsze zdanie wzorem „In my town…”, „In this town…”. Tylko proste apostrofy (`don't`, nie `don’t`).
+- Długość jak po polsku: 260–320 słów, zdanie ≤ 14 słów, finał ≤ 10 słów. Hashtagi z tematu po angielsku (np. `#door #winter #dad`), nigdy `#shorts`.
+- Lektor: `lektor.yml` z `voice=auto` sam bierze głos na zmianę osobno w każdym języku: PL Hubert/Karolina, EN rodzimi angielscy Liam/Brian (commit „Lektor … [en]”).
+- `shorts_check.py` sprawdza angielski film angielskimi listami (powitania, wezwania, morał, klisze, nawiązania) i pilnuje, żeby w tekście, tytule i opisie nie było polskich liter.
