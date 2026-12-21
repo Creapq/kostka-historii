@@ -10,6 +10,7 @@ import { headTexture } from "./outfits";
 import { idleLook, planCrowd, type Occupant } from "./crowdMotion";
 import { ICON_NAMES, iconTexture } from "./icons";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { dialMesh } from "./dial";
 
 export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
@@ -54,6 +55,8 @@ export type CrowdSpec = {
   groups?: number;
   /** fraction of the members whose right hand glows (a promise not kept yet); they hold that hand a little forward */
   glow?: number;
+  /** fraction of the members with a speed dial at the belt (pokretlo), each showing a number from 2 to 10 */
+  dial?: number;
 };
 
 /** frames: length of the shot; others: actors and earlier crowds of the shot, whom the members keep clear of */
@@ -135,6 +138,15 @@ export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] =
     glowIm = new THREE.InstancedMesh(new RoundedBoxGeometry(1.2, 0.7, 1.2, 2, 0.16).translate(-1.5, 0, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd23a").multiplyScalar(2.0), toneMapped: false }), glowers.length);
     glowIm.frustumCulled = false; g.add(glowIm);
   }
+  // speed dials at the belt: one small group per member (belt + dial), moved with the member every frame
+  const dialers = who.filter((w) => hash01(w.i * 11 + 4, seed + 33) < (spec.dial ?? 0)).map((w) => {
+    const grp = new THREE.Group(); grp.matrixAutoUpdate = false;
+    const belt = new THREE.Mesh(new RoundedBoxGeometry(2.06, 0.26, 1.06, 2, 0.06), new THREE.MeshStandardMaterial({ color: "#2a2228", roughness: 0.6 })); belt.position.set(0, 2.16, 0);
+    const v = 2 + Math.floor(hash01(w.i * 13 + 7, seed + 41) * 9), { g: d } = dialMesh(0.44, Math.min(10, v));
+    d.position.set(-0.46, 2.42, 0.62);
+    grp.add(belt, d); g.add(grp);
+    return { w, grp };
+  });
   const thoughtY = 8.6;
   const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
   const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0, ry = 0) => {
@@ -173,6 +185,7 @@ export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] =
       put(grp.im, w.slot, 0, 3.96, 0, 0, look);
       w.px = x; w.pz = z; w.pb = bob; w.pyaw = yaw;
     }
+    for (const { w, grp } of dialers) { grp.matrix.makeRotationY(w.pyaw).setPosition(w.px, w.pb, w.pz); grp.matrixWorldNeedsUpdate = true; }
     if (glowIm) {
       const M = new THREE.Matrix4(), T = new THREE.Matrix4();
       glowers.forEach((w, k) => {

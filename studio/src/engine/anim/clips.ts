@@ -27,6 +27,21 @@ clips.add("handUpInL", { tracks: { "L.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v
 clips.add("showHand", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 72, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: 26, ease: "snap" }] } });
 // legs like jelly: the body sags and wobbles, arms hang a little out
 clips.add("jelly", { loop: true, period: 16, tracks: { rootY: [{ f: 0, v: -0.05 }, { f: 8, v: -0.3, ease: "sine" }, { f: 16, v: -0.05, ease: "sine" }], torsoPitch: [{ f: 0, v: 6 }, { f: 8, v: 12, ease: "sine" }, { f: 16, v: 6, ease: "sine" }], headRoll: [{ f: 0, v: -5 }, { f: 8, v: 5, ease: "sine" }, { f: 16, v: -5, ease: "sine" }], "L.hipPitch": [{ f: 0, v: 4 }, { f: 8, v: -6, ease: "sine" }, { f: 16, v: 4, ease: "sine" }], "R.hipPitch": [{ f: 0, v: -6 }, { f: 8, v: 4, ease: "sine" }, { f: 16, v: -6, ease: "sine" }] } });
+// pokretlo (21.12.2026): hands on the belt dial, clapping, a jar shaken so fast the arms blur, both arms reaching out
+clips.add("dialTwist", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 26, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "snap" }], headPitch: [{ f: 0, v: 0 }, { f: 4, v: 14, ease: "snap" }] } });
+clips.add("dialPull", { loop: true, period: 10, tracks: {
+  ...both("shoulderPitch", [{ f: 0, v: 30 }, { f: 5, v: 40, ease: "sine" }, { f: 10, v: 30, ease: "sine" }]), ...both("shoulderRoll", [{ f: 0, v: -22 }]),
+  torsoPitch: [{ f: 0, v: -4 }, { f: 5, v: -10, ease: "sine" }, { f: 10, v: -4, ease: "sine" }], headPitch: [{ f: 0, v: 10 }], headRoll: [{ f: 0, v: -4 }, { f: 5, v: 4, ease: "sine" }, { f: 10, v: -4, ease: "sine" }] } });
+clips.add("clap", { loop: true, period: 8, tracks: {
+  ...both("shoulderPitch", [{ f: 0, v: 72 }]), ...both("shoulderRoll", [{ f: 0, v: 6 }, { f: 4, v: -16, ease: "sine" }, { f: 8, v: 6, ease: "sine" }]) } });
+clips.add("jarShake", { loop: true, period: 3, tracks: {
+  ...both("shoulderPitch", [{ f: 0, v: 50 }, { f: 1.5, v: 82, ease: "sine" }, { f: 3, v: 50, ease: "sine" }]), "R.shoulderRoll": [{ f: 0, v: -18 }, { f: 1.5, v: 4, ease: "sine" }, { f: 3, v: -18, ease: "sine" }],
+  "L.shoulderRoll": [{ f: 0, v: 4 }, { f: 1.5, v: -18, ease: "sine" }, { f: 3, v: 4, ease: "sine" }], headPitch: [{ f: 0, v: 8 }] } });
+clips.add("holdUp", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 95, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -6, ease: "snap" }] } });
+clips.add("reachBoth", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 55, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: -12, ease: "snap" }]), torsoPitch: [{ f: 0, v: 0 }, { f: 3, v: 8, ease: "snap" }] } });
+clips.add("flail", { loop: true, period: 10, tracks: {
+  "L.shoulderPitch": [{ f: 0, v: 120 }, { f: 5, v: 160, ease: "sine" }, { f: 10, v: 120, ease: "sine" }], "R.shoulderPitch": [{ f: 0, v: 160 }, { f: 5, v: 120, ease: "sine" }, { f: 10, v: 160, ease: "sine" }],
+  ...both("shoulderRoll", [{ f: 0, v: 35 }]) } });
 clips.add("pointUp", {
   tracks: {
     "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 2, v: 135, ease: "snap" }, { f: 3, v: 145, ease: "backOut" }, { f: 5, v: 140 }, { f: 18, v: 140 }, { f: 20, v: 0, ease: "snap" }],

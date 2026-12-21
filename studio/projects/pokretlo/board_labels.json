@@ -1,0 +1,682 @@
+[
+ {
+  "n": 1,
+  "id": "01_rule",
+  "t": 0,
+  "dur": 1.83,
+  "line": "W moim mieście każdy ma przy pasku",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 19 %"
+ },
+ {
+  "n": 2,
+  "id": "02_dialRule",
+  "t": 1.83,
+  "dur": 1.53,
+  "line": "pokrętło prędkości.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 3,
+  "id": "03_stuck",
+  "t": 3.37,
+  "dur": 2.6,
+  "line": "Moje od urodzenia utknęło na jedynce,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 4,
+  "id": "04_slowest",
+  "t": 5.97,
+  "dur": 2.63,
+  "line": "najwolniejszej prędkości, jaka istnieje.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 5,
+  "id": "05_twist",
+  "t": 8.6,
+  "dur": 1.93,
+  "line": "Ludzie przekręcają pokrętło, klik,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 6,
+  "id": "06_gone",
+  "t": 10.53,
+  "dur": 1.23,
+  "line": "i już ich nie ma.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 7,
+  "id": "07_zosia",
+  "t": 11.77,
+  "dur": 1.87,
+  "line": "Rano Zosia, moja młodsza siostra,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 8,
+  "id": "08_waits",
+  "t": 13.63,
+  "dur": 1.47,
+  "line": "czeka na mnie przed domem.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 9,
+  "id": "09_snail",
+  "t": 15.1,
+  "dur": 1.33,
+  "line": "„Chodź, ślimaku”,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 10,
+  "id": "10_toOne",
+  "t": 16.43,
+  "dur": 2,
+  "line": "mówi i przekręca swoje pokrętło na",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 11,
+  "id": "11_kubaSmile",
+  "t": 18.43,
+  "dur": 0.97,
+  "line": "jedynkę.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 12,
+  "id": "12_friends",
+  "t": 19.4,
+  "dur": 2.2,
+  "line": "Jej koleżanki śmigają na dziewiątkach,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 13,
+  "id": "13_last",
+  "t": 21.6,
+  "dur": 0.87,
+  "line": "a Zosia przeze mnie",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 14,
+  "id": "14_lastFace",
+  "t": 22.47,
+  "dur": 1.57,
+  "line": "wszędzie jest ostatnia.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 15,
+  "id": "15_plusy",
+  "t": 24.03,
+  "dur": 2.3,
+  "line": "No dobra, jedynka ma też swoje plusy.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 4 %"
+ },
+ {
+  "n": 16,
+  "id": "16_fast",
+  "t": 26.33,
+  "dur": 1.17,
+  "line": "Wszystko, co szybkie,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 17,
+  "id": "17_slowmo",
+  "t": 27.5,
+  "dur": 1.77,
+  "line": "widzę jak na zwolnionym filmie.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 18,
+  "id": "18_passBy",
+  "t": 29.27,
+  "dur": 1.3,
+  "line": "Ludzie śmigają obok,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 19,
+  "id": "19_seeIt",
+  "t": 30.57,
+  "dur": 1.07,
+  "line": "a ja i tak widzę,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 20,
+  "id": "20_ketchup",
+  "t": 31.63,
+  "dur": 1.8,
+  "line": "kto ma keczup na koszuli.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 21,
+  "id": "21_pull",
+  "t": 33.43,
+  "dur": 2.1,
+  "line": "Od dwunastu lat mocuję się z pokrętłem,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 22,
+  "id": "22_steel",
+  "t": 35.53,
+  "dur": 1.8,
+  "line": "więc ręce mam ze stali.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 23,
+  "id": "23_kitchen",
+  "t": 37.33,
+  "dur": 2.83,
+  "line": "W domu tata na dziesiątce szarpie słoik ogórków,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 24,
+  "id": "24_blurHands",
+  "t": 40.17,
+  "dur": 1.87,
+  "line": "aż ręce mu się rozmazują.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 25,
+  "id": "25_giveJar",
+  "t": 42.03,
+  "dur": 1.43,
+  "line": "Potem daje go mnie.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 26,
+  "id": "26_pyk",
+  "t": 43.47,
+  "dur": 1.2,
+  "line": "Jeden obrót, pyk,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 27,
+  "id": "27_bravo",
+  "t": 44.67,
+  "dur": 1.47,
+  "line": "i Zosia bije brawo.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 28,
+  "id": "28_plac",
+  "t": 46.13,
+  "dur": 1.2,
+  "line": "Raz po południu na placu",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 29,
+  "id": "29_goWithDad",
+  "t": 47.33,
+  "dur": 2.63,
+  "line": "powiedziałem jej: „Leć z tatą, nie czekaj”.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 30,
+  "id": "30_weird",
+  "t": 49.97,
+  "dur": 1.27,
+  "line": "Popatrzyła dziwnie,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 31,
+  "id": "31_toTen",
+  "t": 51.23,
+  "dur": 1.53,
+  "line": "ale przekręciła na dziesiątkę,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 32,
+  "id": "32_years",
+  "t": 52.77,
+  "dur": 1.73,
+  "line": "której nie ruszała od lat.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 33,
+  "id": "33_rusty",
+  "t": 54.5,
+  "dur": 1.03,
+  "line": "Klik, i zardzewiała",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 34,
+  "id": "34_stuck10",
+  "t": 55.53,
+  "dur": 2.03,
+  "line": "dziesiątka zacięła się na amen.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %, shake"
+ },
+ {
+  "n": 35,
+  "id": "35_circling",
+  "t": 57.57,
+  "dur": 2.1,
+  "line": "Zosia zaczęła śmigać w kółko po placu",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 36,
+  "id": "36_kubaPanic",
+  "t": 59.67,
+  "dur": 1.57,
+  "line": "i nie mogła stanąć.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 37,
+  "id": "37_cantStop",
+  "t": 61.23,
+  "dur": 2.87,
+  "line": "„Kuba, nie umiem się zatrzymać!”, krzyczała",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, pan/whip"
+ },
+ {
+  "n": 38,
+  "id": "38_left",
+  "t": 64.1,
+  "dur": 0.67,
+  "line": "raz z lewej,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 39,
+  "id": "39_right",
+  "t": 64.77,
+  "dur": 1.13,
+  "line": "raz z prawej.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 40,
+  "id": "40_dad",
+  "t": 65.9,
+  "dur": 1.5,
+  "line": "Tata, i tak na dziesiątce,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 41,
+  "id": "41_chase",
+  "t": 67.4,
+  "dur": 1.87,
+  "line": "rzucił się do jej pokrętła.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 42,
+  "id": "42_caught",
+  "t": 69.27,
+  "dur": 0.87,
+  "line": "Dogonił ją, ale",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 43,
+  "id": "43_dadBlur",
+  "t": 70.13,
+  "dur": 2.57,
+  "line": "ręce rozmazywały mu się jak przy słoiku.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 44,
+  "id": "44_air1",
+  "t": 72.7,
+  "dur": 0.9,
+  "line": "Złapał powietrze,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 45,
+  "id": "45_bench",
+  "t": 73.6,
+  "dur": 0.93,
+  "line": "potem ławkę,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium"
+ },
+ {
+  "n": 46,
+  "id": "46_air2",
+  "t": 74.53,
+  "dur": 1.67,
+  "line": "potem znowu powietrze.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 47,
+  "id": "47_wiesio",
+  "t": 76.2,
+  "dur": 2.3,
+  "line": "Pan Wiesio z kamienicy obok też spróbował",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 48,
+  "id": "48_klomb",
+  "t": 78.5,
+  "dur": 1.53,
+  "line": "i wylądował w klombie.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 9 %, shake"
+ },
+ {
+  "n": 49,
+  "id": "49_howCatch",
+  "t": 80.03,
+  "dur": 2.53,
+  "line": "„Jak ją złapać, jak jej nawet nie widać?!”,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 50,
+  "id": "50_pansy",
+  "t": 82.57,
+  "dur": 1.8,
+  "line": "sapnął z bratkiem na głowie.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 51,
+  "id": "51_idea",
+  "t": 84.37,
+  "dur": 1.7,
+  "line": "A ja widziałem ją wyraźnie,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, whip-in, push-in 20 %"
+ },
+ {
+  "n": 52,
+  "id": "52_ketchupAgain",
+  "t": 86.07,
+  "dur": 1.83,
+  "line": "jak keczup na cudzej koszuli.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 53,
+  "id": "53_slowZosia",
+  "t": 87.9,
+  "dur": 1.9,
+  "line": "Dla mnie Zosia wcale nie śmigała,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 54,
+  "id": "54_focus",
+  "t": 89.8,
+  "dur": 1.77,
+  "line": "tylko biegła powoluśku.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 55,
+  "id": "55_seeDial",
+  "t": 91.57,
+  "dur": 3.77,
+  "line": "Widziałem nawet jej pokrętło i dziesiątkę, która się zakleszczyła.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 56,
+  "id": "56_wait",
+  "t": 95.33,
+  "dur": 1.83,
+  "line": "Poczekałem, aż przebiegnie obok,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 57,
+  "id": "57_grab",
+  "t": 97.17,
+  "dur": 1.97,
+  "line": "i złapałem je obiema rękami.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 58,
+  "id": "58_tight",
+  "t": 99.13,
+  "dur": 2.03,
+  "line": "Siedziało ciasno jak wieczko słoika,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 59,
+  "id": "59_dadShy",
+  "t": 101.17,
+  "dur": 1.93,
+  "line": "z którym tata nie dał rady.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 60,
+  "id": "60_click98",
+  "t": 103.1,
+  "dur": 1.8,
+  "line": "Klik, dziewięć, klik, osiem,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 61,
+  "id": "61_toOneAgain",
+  "t": 104.9,
+  "dur": 2.07,
+  "line": "i tak po kolei aż do jedynki.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 62,
+  "id": "62_stopped",
+  "t": 106.97,
+  "dur": 1.4,
+  "line": "Zosia stanęła obok mnie,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 63,
+  "id": "63_messyHair",
+  "t": 108.37,
+  "dur": 2.6,
+  "line": "czerwona i bardziej rozczochrana niż ja.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 64,
+  "id": "64_cover",
+  "t": 110.97,
+  "dur": 1.57,
+  "line": "Zasłoniła pokrętło ręką i",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 65,
+  "id": "65_chodz",
+  "t": 112.53,
+  "dur": 1.07,
+  "line": "powiedziała: „Chodź,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 66,
+  "id": "66_moved",
+  "t": 113.6,
+  "dur": 0.87,
+  "line": "ślimaku”.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 67,
+  "id": "67_walkSlow",
+  "t": 114.47,
+  "dur": 1.57,
+  "line": "Ja utknąłem na jedynce,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 3 %"
+ },
+ {
+  "n": 68,
+  "id": "68_chose",
+  "t": 116.03,
+  "dur": 2.73,
+  "line": "a Zosia ją sobie wybrała.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, pull-back x2.5"
+ }
+]

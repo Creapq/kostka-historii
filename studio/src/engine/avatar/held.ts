@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
       if (prop === "umbrella") {
@@ -47,6 +47,19 @@ export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" 
         const b = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 16), new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.35, clearcoat: 0.6 }));
         const band = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.06, 8, 28), std("#f6f2ea")); band.rotation.y = Math.PI / 2;
         g.add(b, band); g.position.set(0, -0.45, 0.75);
+      } else if (prop === "jar" || prop === "jarOpen") { // a jar of pickles: glassy green body, pickles inside, a red lid (jarOpen: no lid)
+        const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.5, 24), new THREE.MeshPhysicalMaterial({ color: "#bfe8c0", roughness: 0.1, transmission: 0, transparent: true, opacity: 0.55, clearcoat: 1 }));
+        const brine = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 1.2, 20), std("#9ac85a")); brine.position.y = -0.1;
+        for (const [x, z, ry] of [[-0.25, 0.2, 0.3], [0.22, 0.25, -0.4], [0, -0.25, 0.1]]) { const p = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.7, 4, 10), std("#3f7a2a")); p.position.set(x, -0.05, z + 0.12); p.rotation.set(0.1, ry, 0.15); g.add(p); }
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.58, 0.16, 24), std("#d8ecd8")); neck.position.y = 0.82;
+        g.add(glass, brine, neck);
+        if (prop === "jar") { const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.24, 24), new THREE.MeshPhysicalMaterial({ color: col === "#e84a3a" ? "#d8302a" : col, roughness: 0.3, clearcoat: 0.6 })); lid.position.y = 1.0; g.add(lid); }
+        g.position.set(0, -0.6, 0.85);
+      } else if (prop === "bags") { // a shopping bag with a baguette and greens sticking out
+        const bag = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.3, 0.7), std(color0 ?? "#e8c88a")); bag.position.y = -1.05;
+        const bread = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 1.0, 4, 10), std("#d89a4a")); bread.position.set(-0.25, -0.2, 0); bread.rotation.z = 0.25;
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), std("#4aa850")); leaf.position.set(0.3, -0.35, 0);
+        g.add(bag, bread, leaf); g.position.set(0, 0.1, 0.2);
       } else if (prop === "keys") {
         const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 6, 14), new THREE.MeshStandardMaterial({ color: "#b8bcc4", roughness: 0.3, metalness: 0.6 })); ring.rotation.y = Math.PI / 2; g.add(ring);
         ["#d8b03a", "#b8bcc4", "#d8b03a", "#9a8a6a", "#b8bcc4", "#d8b03a"].forEach((c, i) => { const k = new THREE.Group(); const a = (i / 6) * Math.PI * 2 + 0.4; k.position.set(0, -Math.cos(a) * 0.42 - 0.42, Math.sin(a) * 0.42); k.rotation.x = a * 0.6;
