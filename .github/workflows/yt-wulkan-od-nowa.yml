@@ -1,0 +1,103 @@
+name: YouTube - wulkan od nowa (jednorazowo, prośba Michała 21.12)
+
+# Michał 21.12.2026: usunąć film wulkan (_liTr6NbIKM) i wrzucić go od nowa z nowym opisem i hashtagami,
+# z miniaturką Dizajnera, publicznie od razu. Działa tylko na tej gałęzi i tylko raz
+# (gdy uploaded.json wciąż wskazuje stary film). Kolejność: kopia pliku -> sprawdzenie -> usunięcie -> wrzutka.
+on:
+  push:
+    branches: [claude/project-thread-qawk50]
+    paths: [.github/workflows/yt-wulkan-od-nowa.yml]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: yt-wulkan-od-nowa
+  cancel-in-progress: false
+
+env:
+  PROJECT: wulkan
+  OLD_ID: _liTr6NbIKM
+  RENDER_RUN: "50790884312"
+
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Czy to wciąż stary film?
+        run: |
+          vid=$(python3 -c "import json;print(json.load(open('studio/projects/$PROJECT/uploaded.json'))['video_id'])")
+          [ "$vid" = "$OLD_ID" ] || { echo "::error::uploaded.json wskazuje $vid, nie $OLD_ID; już zrobione, nic nie robię"; exit 1; }
+          [ -f studio/projects/$PROJECT/miniatura.jpg ] || { echo "::error::Brak miniatura.jpg"; exit 1; }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: video-${{ env.PROJECT }}
+          path: dl/
+          run-id: ${{ env.RENDER_RUN }}
+          github-token: ${{ github.token }}
+      - name: Zgodność pliku z kontrolą
+        run: |
+          want=$(python3 -c "import json;print(json.load(open('studio/projects/$PROJECT/preview/kontrola.json'))['video_sha256'])")
+          got=$(sha256sum dl/video.mp4 | cut -d' ' -f1)
+          echo "kontrola: $want"; echo "plik:     $got"
+          [ "$want" = "$got" ] || { echo "::error::Plik różni się od sprawdzonego"; exit 1; }
+      - name: Kopia filmu i miniaturki (szkic wydania, widoczny tylko dla właściciela)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dl/video.mp4 wulkan.mp4
+          gh release create "kopia-wulkan-$OLD_ID" wulkan.mp4 studio/projects/$PROJECT/miniatura.jpg \
+            --draft --target "$GITHUB_SHA" --title "Kopia: wulkan ($OLD_ID) przed ponowną wrzutką" \
+            --notes "Film i miniaturka zachowane przed usunięciem $OLD_ID (21.12.2026)."
+          gh release view "kopia-wulkan-$OLD_ID" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: pip install -q google-api-python-client google-auth
+      - name: Usuń stary film i wrzuć od nowa
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          from googleapiclient.http import MediaFileUpload
+          from kostka.upload import youtube, upload, set_privacy
+          d = Path("studio/projects") / os.environ["PROJECT"]
+          old = os.environ["OLD_ID"]
+          yt = youtube()
+          me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+          items = yt.videos().list(part="snippet,status", id=old).execute().get("items", [])
+          if not items:
+              sys.exit(f"::error::Nie widzę filmu {old}; nic nie usuwam")
+          if items[0]["snippet"]["channelId"] != me:
+              sys.exit("::error::Film nie jest z naszego kanału; nic nie usuwam")
+          print("Stary film:", items[0]["snippet"]["title"], items[0]["status"]["privacyStatus"])
+          yt.videos().delete(id=old).execute()
+          print("Usunięto", old)
+          (d / "uploaded.json").rename(d / "uploaded_stary.json")
+          info = upload(d / "youtube.json", "dl/video.mp4")
+          vid = info["video_id"]
+          r = yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(d / "miniatura.jpg"), mimetype="image/jpeg")).execute()
+          print("Miniaturka:", r.get("items", [{}])[0].get("default", {}).get("url", ""))
+          info["privacy"] = set_privacy(vid, "public")
+          info["poprzedni_film"] = old
+          (d / "uploaded.json").write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          (d / "uploaded_stary.json").unlink()
+          print("NOWY:", info["url"])
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"Nowy film: {info['url']} ({info['privacy']})\n")
+          PY
+      - name: Zapisz w repo
+        if: always()
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -A studio/projects/$PROJECT/uploaded.json studio/projects/$PROJECT/uploaded_stary.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Wulkan wrzucony od nowa [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && exit 0; sleep $((i * 5)); done; exit 1
