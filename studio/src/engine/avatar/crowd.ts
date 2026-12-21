@@ -72,7 +72,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
   const speed = spec.speed ?? (spec.run ? 0.42 : 0.2), stride = spec.run ? 6.5 : 4.6;
-  const who = Array.from({ length: n }, (_, i) => {
+  const all = Array.from({ length: n }, (_, i) => {
     const walking = r() < (spec.walk ?? 0), back = !!spec.bothWays && r() < 0.5;
     return {
       x: x0 + r() * W, z: z0 + r() * D, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
@@ -80,6 +80,33 @@ export const buildCrowd = (spec: CrowdSpec) => {
       skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, px: 0, pz: 0, pb: 0, pyaw: 0,
     };
   });
+  // personal space (Michał 21.12, „promise”: extras walked through each other, "jak mrówek"): every walker gets a lane
+  // of its own across the walking direction, standers keep SPACE from each other and off the lanes; whoever does not
+  // fit is left out, so a crowd never gets denser than people really stand.
+  const SPACE = 3.4, alongX = Math.abs(Math.sin(walkYaw)) > Math.abs(Math.cos(walkYaw));
+  const c0 = alongX ? z0 : x0, cSpan = alongX ? D : W, nLanes = Math.max(1, Math.floor(cSpan / SPACE) + 1);
+  const lanes = Array.from({ length: nLanes }, (_, k) => c0 + (nLanes === 1 ? cSpan / 2 : (k * cSpan) / (nLanes - 1)));
+  const freeLanes = lanes.map((_, k) => k).sort((a, b) => hash01(a + 31, seed) - hash01(b + 31, seed)), usedLanes: number[] = [];
+  const kept: typeof all = [];
+  for (const w of all) if (w.walking) {
+    const k = freeLanes.shift();
+    if (k === undefined) continue;
+    if (alongX) w.z = lanes[k]; else w.x = lanes[k];
+    usedLanes.push(lanes[k]); kept.push(w);
+  }
+  const standers: typeof all = [];
+  for (const w of all) if (!w.walking) {
+    for (let t = 0; t < 40; t++) {
+      const x = t ? x0 + hash01(w.i * 97 + t, seed + 7) * W : w.x, z = t ? z0 + hash01(w.i * 89 + t, seed + 11) * D : w.z;
+      const cross = alongX ? z : x;
+      if (usedLanes.some((l) => Math.abs(l - cross) < SPACE)) continue;
+      if (standers.some((o) => Math.hypot(o.x - x, o.z - z) < SPACE)) continue;
+      w.x = x; w.z = z; standers.push(w); kept.push(w); break;
+    }
+  }
+  const who = kept.sort((a, b) => a.i - b.i);
+  who.forEach((w, i) => { w.i = i; });
+  for (const o of g.children) if (o instanceof THREE.InstancedMesh) o.count = who.length;
   const c = new THREE.Color();
   who.forEach((w, i) => {
     const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];

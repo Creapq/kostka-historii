@@ -20,6 +20,10 @@ export type SunnyStreetParams = {
   /** rectangles [x0, z0, x1, z1] kept free of trees, lamps and benches (a story's own door, bench, stall), so the
    *  street furniture stays on everywhere else. Never switch trees/lamps/benches off for that (21.12, „drzwi”). */
   clear: [number, number, number, number][];
+  /** rectangles [x0, z0, x1, z1] in front of a facade where a story puts its own door or shop: every house whose front
+   *  touches one gets a plain ground and first floor (no painted windows, door, shop, awning or flower boxes), so the
+   *  prop never sits on top of painted windows (21.12, „promise”: the green door cut the windows above it). */
+  plain?: [number, number, number, number][];
 };
 export const SUNNY_STREET: SunnyStreetParams = {
   seed: 5, road: 8, pavement: 4.5, z0: 14, z1: -150,
@@ -49,12 +53,12 @@ const slabCanvas = () => {
 };
 
 /** facade of one townhouse: plaster, white-framed windows per floor, a shop front or a door on the ground floor */
-const facadeCanvas = (wall: string, floors: number, cols: number, shop: boolean, seed: number) => {
+const facadeCanvas = (wall: string, floors: number, cols: number, shop: boolean, seed: number, plain = false) => {
   const W = 128 * cols, H = 128 * floors, { canvas, ctx } = makeCanvas(W, H), r = rng(seed);
   ctx.fillStyle = wall; ctx.fillRect(0, 0, W, H);
   const base = new THREE.Color(wall), dark = `#${base.clone().multiplyScalar(0.8).getHexString()}`;
   ctx.fillStyle = dark; for (let f = 1; f < floors; f++) ctx.fillRect(0, f * 128 - 5, W, 8); // string courses
-  for (let f = 0; f < floors - 1; f++)
+  for (let f = 0; f < (plain ? floors - 2 : floors - 1); f++)
     for (let c = 0; c < cols; c++) {
       const x = c * 128 + 34, y = f * 128 + 22, w = 60, h = 80;
       ctx.fillStyle = "#fbf8f2"; ctx.beginPath(); ctx.roundRect(x - 7, y - 7, w + 14, h + 14, [18, 18, 4, 4]); ctx.fill();
@@ -64,6 +68,7 @@ const facadeCanvas = (wall: string, floors: number, cols: number, shop: boolean,
       if (r() < 0.35) { ctx.fillStyle = ["#2f6a4a", "#3a5a8a", "#8a3a3a"][Math.floor(r() * 3)]; ctx.fillRect(x - 22, y - 4, 14, h + 8); ctx.fillRect(x + w + 8, y - 4, 14, h + 8); } // shutters
     }
   const g0 = (floors - 1) * 128;
+  if (plain) return canvas;
   if (shop) {
     ctx.fillStyle = "#3a2a22"; ctx.fillRect(10, g0 + 16, W - 20, 112);
     const glass = ctx.createLinearGradient(0, g0, 0, g0 + 128); glass.addColorStop(0, "#bfe0f4"); glass.addColorStop(1, "#5a88a8");
@@ -116,9 +121,11 @@ export const buildSunnyStreet = (scene: THREE.Scene, p: SunnyStreetParams) => {
   for (const sx of [-1, 1]) {
     let z = p.z0, i = 0;
     while (z > p.z1) {
-      const w = 7 + r() * 4, floors = 3 + Math.floor(r() * 2), h = floors * 3.6, d = 12, cols = w > 9 ? 3 : 2, shop = r() < 0.5;
+      const w = 7 + r() * 4, floors = 3 + Math.floor(r() * 2), h = floors * 3.6, d = 12, cols = w > 9 ? 3 : 2, shop0 = r() < 0.5;
       const wall = p.walls[Math.floor(r() * p.walls.length)], kind = Math.floor(r() * 3);
-      const front = new THREE.MeshStandardMaterial({ map: toTexture(facadeCanvas(wall, floors, cols, shop, p.seed * 100 + i + (sx > 0 ? 50 : 0))), roughness: 0.75 });
+      const fx = sx * xFront, plain = (p.plain ?? []).some(([x0, z0, x1, z1]) => fx + 1 > Math.min(x0, x1) && fx - 1 < Math.max(x0, x1) && z > Math.min(z0, z1) && z - w < Math.max(z0, z1));
+      const shop = shop0 && !plain;
+      const front = new THREE.MeshStandardMaterial({ map: toTexture(facadeCanvas(wall, floors, cols, shop, p.seed * 100 + i + (sx > 0 ? 50 : 0), plain)), roughness: 0.75 });
       const side = new THREE.MeshStandardMaterial({ color: wall, roughness: 0.8 });
       const g = new THREE.Group();
       // local frame: facade faces +z, width along x; rotated so the facade faces the street
@@ -139,10 +146,11 @@ export const buildSunnyStreet = (scene: THREE.Scene, p: SunnyStreetParams) => {
         aw.rotation.x = -1.05; aw.position.set(0, h - (floors - 1) * 3.6 - 0.2, 0.95); g.add(aw);
         const val = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, w - 0.6, 10), white);
         val.rotation.z = Math.PI / 2; val.position.set(0, h - (floors - 1) * 3.6 - 1.15, 1.85); g.add(val);
-      }
+      } else if (shop0) r(); // a plain house skips its awning but keeps the draw
       // flower boxes under the first-floor windows
       const floorY = h - 3.6 * (floors - 1) + 0.6;
       for (let c = 0; c < cols; c++) if (r() < 0.6) {
+        if (plain) { for (let k = 0; k < 10; k++) r(); continue; } // same random draws, so the other houses stay as they were
         const x = (-0.5 + (c + 0.5) / cols) * w;
         const box = new THREE.Mesh(new RoundedBoxGeometry(1.8, 0.45, 0.5, 2, 0.12), new THREE.MeshStandardMaterial({ color: "#8a5a3a", roughness: 0.8 }));
         box.position.set(x, floorY, 0.3); g.add(box);
