@@ -7,6 +7,7 @@ użycie:
   python studio/scripts/jezyk.py studio/projects/<nazwa> [en|pl]
       Nadaje projektowi język (raz, na początku filmu): z argumentu (np. z linii „JĘZYK:” w zgłoszeniu)
       albo z nastepny_jezyk.txt, zapisuje jezyk.txt w projekcie i przełącza nastepny_jezyk.txt na drugi język.
+      Jeśli istnieje studio/nastepny_temat_<język>.md (jednorazowy temat), przenosi go do projektu jako temat.md.
       Gdy projekt ma już jezyk.txt, niczego nie zmienia (bezpieczne przy ponownym uruchomieniu).
   python studio/scripts/jezyk.py studio/projects/<nazwa> --pokaz
       Wypisuje język projektu (en/pl), niczego nie zmienia.
@@ -18,6 +19,9 @@ from pathlib import Path
 
 LANGS = ("pl", "en")
 NEXT_FILE = Path(__file__).resolve().parents[1] / "nastepny_jezyk.txt"
+# Jednorazowy temat dla następnego filmu w danym języku (np. adaptacja hitu z innego kanału, decyzja Michała).
+# Gdy projekt dostaje ten język, plik przechodzi do projektu jako temat.md, więc działa tylko raz.
+TOPIC_FILES = {lang: NEXT_FILE.parent / f"nastepny_temat_{lang}.md" for lang in LANGS}
 
 
 def norm(x):
@@ -73,6 +77,10 @@ def main(argv):
     (proj / "jezyk.txt").write_text(lang + "\n", encoding="utf-8")
     other = "pl" if lang == "en" else "en"
     NEXT_FILE.write_text(other + "\n", encoding="utf-8")
+    topic = TOPIC_FILES[lang]
+    if topic.exists():
+        topic.replace(proj / "temat.md")
+        print(f"{proj.name}: temat z {topic.name} przeniesiony do temat.md (zapisz też usunięcie pliku)", file=sys.stderr)
     print(f"{proj.name}: język {lang}; następny film: {other} (zapisz oba pliki w tym samym commicie)", file=sys.stderr)
     print(lang)
 
