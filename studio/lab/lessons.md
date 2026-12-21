@@ -40,6 +40,13 @@ Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy L
 
 ## Open
 
+From "promise" (2026-12-21, issue #20, first English film):
+- **A glowing hand is an engine feature now**: actor `glow` (`hand` R/L/pocket, `on`/`off` frames with a flash, `size`, `light`) and crowd `glow` (fraction of passers-by with a glowing right hand), in `src/engine/avatar/glow.ts`. Keep `size` at 1.0-1.3: the first storyboard used 2.2 and the halo covered whole faces.
+- **Never raise a glowing (or any lit) hand with `handUpQuick` in a close-up**: at 120 degrees it sits in front of the face. Use the new `showHand` clip (hand at chest height, out to the side) and put the camera on the character's left side (`side` +2), so the hand lights the face without hiding it.
+- **Walking shots need the camera AHEAD of the walkers** (camera further along the path, looking back): with the camera behind them both walk shots and "pastLamp" showed only the backs of heads. Same for a character looking at a door: turn them to the camera and let the door sit behind.
+- **A right-hand prop or glow points to the character's right (screen left when they face the camera)**: in the opening shot the lady's glowing hand was off frame until she was moved to the right of Leo and turned toward him. Place the person so the hand points into the frame.
+- **Re-render only the changed storyboard frames** (`--frames=n-n` per range, copy into the board folder): 11 fixed shots took about 3 minutes instead of 7 for the whole board.
+
 From "wulkan" (2026-12-21, issue #16):
 - **Frames are 0-indexed in storyboard renders**: `--frames=a-b` and `element-NN.jpeg` start at 0, so shot n is frame n-1. Re-render only changed shots (`--frames=k-k` into its own folder, copy over) instead of the whole board (5.5 min).
 - **Far camera targets need an explicit `to`**: `cam()` pushes 12 % of the distance toward the target, which at 100 studs moves the camera 12+ studs and puts the hero inside the lens or out of the frame. For targets beyond ~40 studs pass `push=0, to=[...]`, and aim the target only 10-15 degrees above the horizon so the hero stays in the lower third.
