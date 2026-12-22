@@ -1,0 +1,53 @@
+{
+ "speech_end": 9.121,
+ "model": "eleven_v4",
+ "words": [
+  {
+   "w": "Papafritas!",
+   "t": 0.08,
+   "end": 1.56,
+   "emph": true
+  },
+  {
+   "w": "Papa,",
+   "t": 1.76,
+   "end": 2.32,
+   "emph": true
+  },
+  {
+   "w": "papa,",
+   "t": 2.4,
+   "end": 2.88,
+   "emph": true
+  },
+  {
+   "w": "fritas!",
+   "t": 2.96,
+   "end": 3.8,
+   "emph": true
+  },
+  {
+   "w": "Hej!",
+   "t": 4.187,
+   "end": 4.68,
+   "emph": true
+  },
+  {
+   "w": "Papafritas!",
+   "t": 4.873,
+   "end": 6.24,
+   "emph": true
+  },
+  {
+   "w": "Tańcz!",
+   "t": 6.733,
+   "end": 7.28,
+   "emph": true
+  },
+  {
+   "w": "Papafritas!",
+   "t": 7.521,
+   "end": 9.121
+  }
+ ]
+}
