@@ -75,6 +75,7 @@ for s in J("sounds.json"):
     y = files[s["type"]]; i = int(s["t"] * SR); y = y[: N - i]; fx[i:i + len(y)] += y * 0.24 * 10 ** (s.get("gain", 0) / 20)
 fx = np.tanh(fx / 0.5) * 0.5 * 10 ** (-3.5 * talk / 20); fx[-fade:] *= np.linspace(1, 0, fade)
 mix = v + mus + fx; o = np.abs(mix) > 0.7; mix[o] = np.sign(mix[o]) * (0.7 + 0.26 * np.tanh((np.abs(mix[o]) - 0.7) / 0.26))
+mix *= 0.85                                                 # zapas na szczyty po kompresji AAC
 out = os.path.join(ST, "public", "audio", "zero.wav"); os.makedirs(os.path.dirname(out), exist_ok=True)
 with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 m = talk > 0.8; db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()))

@@ -334,6 +334,16 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
         P.set(at[0] + q.o[0] + q.v[0] * t, y, at[2] + q.o[2] + q.v[2] * t); E.set(q.w * t + i, q.w * t * 0.7, i); m.setMatrixAt(i, M.compose(P, Q.setFromEuler(E), S.set(q.s, q.s * 0.8, q.s * 1.1))); }); m.instanceMatrix.needsUpdate = true; } };
   });
 
+  // ---------------------------------------------------------------- a broken-off horn stuck in the ground
+  /** pos, h (length), r (thickness at the root), lean (degrees to the side), color, glow (colour of the hot break) */
+  vfx.add("horn", (p) => {
+    const g = new THREE.Group(), n = 11, H = p.h ?? 6, R = p.r ?? 0.8, bone = ["#d6c49e", "#b09a70"].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 })); g.position.set(...((p.pos ?? [0, 0, 0]) as V3)); g.rotation.y = (p.yaw ?? 0) * d2r;
+    let x = 0, y = -0.3, a = (p.lean ?? -22) * d2r; const seg = H / n;
+    for (let i = 0; i < n; i++) { const k = 1 - i / n, w = R * 2 * (k * 0.92 + 0.06); x += Math.sin(a) * seg * 0.5; y += Math.cos(a) * seg * 0.5; const o = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.42, w * 0.52, seg * 1.25, 8), bone[i % 2]); o.position.set(x, y, 0); o.rotation.z = -a; o.castShadow = o.receiveShadow = true; g.add(o); x += Math.sin(a) * seg * 0.5; y += Math.cos(a) * seg * 0.5; a += 0.13; }
+    const hot = glowSprite(p.glow ?? "#ff3a12", 0.7, R * 5); hot.position.set(0, 0.3, 0.6); g.add(hot);
+    return { object: g, update: () => {} };
+  });
+
   // ---------------------------------------------------------------- the crystal that measures auras, and its number
   /** pos, h, glow keys via `lit` [{f,v}], pal, crack (frame the fractures start to spread), blow (frame it shatters) */
   vfx.add("crystal", (p, seed) => {

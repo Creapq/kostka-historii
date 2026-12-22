@@ -60,7 +60,7 @@ cu = c(1, 3)
 S("budzi", cu, "bleki", [A("maly", 0, -2, face="blank", clips=["fists"], faces=[(c(1, 5), "hollowShock")])], cam([-1.6, 3.4, 9.5], [0, 7.4, -10], [-1.0, 3.2, 8.6], [0, 9.4, -10]),
   [aura(0, -2, "violet", 1, r=2.2, h=10), {**mount([0, -34, -34], 3.4, 0, y=[(4, 0), (22, 35, "easeOutCubic")], jaw=20, L_arm=40, R_arm=40, L_elbow=60, R_elbow=60), "glow": "#a44bff"}], (), [("aura", 0, -3), ("ryk_gora", 8, -5)])
 cu = c(1, 8)
-S("chodzi", cu, "noc", [A("maly", 0, -6, face="worried", clips=["walk"], to=[0, 2])], cam([1.6, 3.2, 12.5], [0, 6.4, -6], [1.6, 3.2, 14], [0, 6.4, -2]),
+S("chodzi", cu, "noc", [A("maly", 0, -6, face="worried", clips=["walk"], to=[0, 2])], cam([1.6, 3.2, 12.5], [0, 5.2, -6], [1.6, 3.2, 14], [0, 4.9, -2]),
   [{**mount([0, 0, -22], 1.7, 0, z=[(0, 0), (60, 13, "linear")], L_hip=[(0, 24), (12, -20), (24, 24), (36, -20), (48, 24), (60, -20)], R_hip=[(0, -20), (12, 24), (24, -20), (36, 24), (48, -20), (60, 24)], L_arm=[(0, -10), (12, 25), (24, -10), (36, 25), (48, -10), (60, 25)], R_arm=[(0, 25), (12, -10), (24, 25), (36, -10), (48, 25), (60, -10)]), "glow": "#a44bff"}], (), [("krok", 0, -4), ("krok", 12, -4), ("krok", 24, -4), ("krok", 36, -4)])
 # 2. wielkość kota
 cu = c(2)
@@ -90,7 +90,7 @@ cu = c(7, 5)
 S("97", cu, "czerw", [A("kasjan", 1.9, -3.4, 180, "coolSmirk", clips=[("reachForward", 0)], wind=2)], cam([-0.6, 3.4, 5.6], [0, 6.8, -9], [-0.4, 3.5, 4.6]), CRY(pal="red", lit=[{"f": 0, "v": 0.6}, {"f": 10, "v": 1.6}], keys=[{"f": 0, "t": "31"}, {"f": 3, "t": "58"}, {"f": 6, "t": "74"}, {"f": 9, "t": "89"}, {"f": 13, "t": "97"}]), BACK(12, "shock", 7), [("krysztal", 0, -4), ("cios", 13, -6)])
 # 8. aura rozdziera niebo, Król
 cu = c(8)
-S("aura", cu, "czerw", [A("kasjanMoc", 0, -2, 0, "coolSmirk", clips=["fists"], wind=3)], cam([-1.8, 2.4, 8.6], [0, 5.4, -2], [-1.0, 2.6, 7.2], [0, 6.2, -2], shake=SH(2)), [aura(0, -2, "red", 1), V("shockwave", pos=[0, 0, -2], size=16, on=1, life=16, pal="red", dome=False)], BACK(8, "shock", 8), [("aura", 0, 0), ("grzmot", 4, -4)])
+S("aura", cu, "czerw", [A("kasjanMoc", 0, -2, 0, "coolSmirk", clips=["fists"], wind=3)], cam([-1.8, 3.2, 8.6], [0, 4.7, -2], [-1.0, 3.4, 7.2], [0, 4.9, -2], shake=SH(2)), [aura(0, -2, "red", 1), V("shockwave", pos=[0, 0, -2], size=16, on=1, life=16, pal="red", dome=False)], BACK(8, "shock", 8), [("aura", 0, 0), ("grzmot", 4, -4)])
 cu = c(8, 2)
 S("niebo", cu, "czerw", [A("kasjanMoc", 0, -4, 180, "coolSmirk", clips=["fists"], wind=3)], cam([0.8, 2.6, 6.5], [0, 20, -40], [0.8, 2.6, 5.4], [0, 26, -40]), [aura(0, -4, "red", h=16), V("rift", pos=[0, 170, -240], size=360, pal="red", on=0, grow=10), V("bolts", a=[-14, 130, -160], b=[-20, 30, -120], n=3, w=0.9, spread=16, color="#ff6a4a"), V("flash", on=0, life=5, k=0.5, color="#ffd0c0")], BACK(8, "shock", 8), [("grzmot", 0, 0)])
 cu = c(8, 5)
@@ -103,7 +103,7 @@ S("naKolana", cu, "czerw", [A("kasjanMoc", 0, 0, 0, "coolSmirk", talk=[cu, c(9, 
 # 10. uklękli
 cu = c(10)
 KN = [(-5.2, -6), (-2.4, -8.5), (5.0, -6.5), (2.6, -9.5), (-6.6, -11), (6.8, -11.5)]
-S("ukleki", cu, "czerw", [A(["maly", "straznik", "burmistrz", "maly", "burmistrz", "maly"][i], x, z, 180, "worried", clips=[("kneel", 2 + i)]) for i, (x, z) in enumerate(KN)] , cam([0, 7.4, 11], [0, 9.4, -24], [0, 7.6, 9.5]), [king([0, 0, -82], 5, 0, headPitch=16), V("rift", pos=[0, 170, -260], size=330, pal="red")], (), [("lup", 4, -4)], params={"hall": False})
+S("ukleki", cu, "czerw", [A(["maly", "straznik", "burmistrz", "maly", "burmistrz", "maly"][i], x, z, 180, "worried", clips=[("kneel", 2 + i)]) for i, (x, z) in enumerate(KN)] , cam([0, 7.4, 11], [0, 7.2, -24], [0, 7.6, 9.5]), [king([0, 0, -82], 5, 0, headPitch=16), V("rift", pos=[0, 170, -260], size=330, pal="red")], (), [("lup", 4, -4)], params={"hall": False})
 cu = c(10, 2)
 S("burmistrz", cu, "czerw", [A("burmistrz", 0, 0, 0, "nervous", clips=[("kneel", 3)])], cam([1.4, 3.9, 8.0], [0, 4.0, 0], [1.2, 3.6, 7.4], [0, 3.3, 0]), (), (), [("lup", 5, -5)])
 # 11. ja nie, nowe spodnie
@@ -190,19 +190,15 @@ S("raz", cu, "bleki", [], cam([0, 40, 14], [0, 46, -128], [0, 41, 0], [-3, 47, -
 cu = c(26)
 S("pyl", cu, "bleki", [A("zeroMoc", 0, 0, 180, "cool")], cam([1.4, 3.4, 9], [0, 22, -50], [1.2, 3.4, 8]), [king([-6, 0, -84], 6, 4, burst=[(0, 0.02), (L(c(26, 5), cu), 0.72, "linear")], glow=1.2, jaw=44, L_arm=60, R_arm=60, headPitch=-20), V("steam", pos=[-6, 20, -80], count=18, spread=34, rise=20, size=26, period=70, opacity=0.35, color="#6a5a70")], [crowd([-18, -28, 18, -16], 10, "shock", 13)], [("gruz", 0, 0), ("wiatr", 0, -3)], params={"hall": False})
 cu = c(26, 5)
-def HORN(x, z, y0=0, f1=6):
-    it = []
-    for i in range(7):
-        w = 1.15 - i * 0.15; it.append({"shape": "box", "pos": [x + 0.03 * i * i, 0.4 + i * 0.85, z], "size": [w, 1.0, w], "color": ["#cdbb96", "#a8926a"][i % 2]})
-    return V("props", items=it)
-S("rog", cu, "bleki", [A("kasjan", 2.6, -5.5, -20, "hollowShock", wind=1)], cam([-1.0, 3.4, 6.8], [0.6, 3.6, -4], [-0.8, 3.4, 6.0], shake=SH(0, 12, 1.0)), [HORN(-1.6, -3), V("shockwave", pos=[-1.6, 0, -3], size=7, on=0, life=14, pal="blue", dome=False), V("debris", pos=[-1.6, 0, -3], n=24, power=0.3, size=0.5, on=0, area=1.5), V("embers", count=40, area=[-8, -12, 8, 2])], (), [("cios", 0, -2), ("bim", 1, -8)])
+HORN = lambda x, z: V("horn", pos=[x, 0, z], h=6.4, r=0.85)
+S("rog", cu, "bleki", [A("kasjan", 2.7, -7.5, -20, "hollowShock", wind=1)], cam([-0.6, 3.6, 7.6], [0.5, 3.7, -4], [-0.4, 3.6, 6.8], shake=SH(0, 12, 1.0)), [HORN(-1.2, -3), V("shockwave", pos=[-1.2, 0, -3], size=7, on=0, life=14, pal="blue", dome=False), V("debris", pos=[-1.2, 0, -3], n=24, power=0.3, size=0.5, on=0, area=1.5), V("embers", count=40, area=[-8, -12, 8, 2])], (), [("cios", 0, -2), ("bim", 1, -8)])
 # 27-28. kim ty jesteś, zero
 cu = c(27)
 S("kimTy", cu, "bleki", [A("kasjan", 0, 0, 0, "nervous", clips=[("kneelBoth", -20)], talk=[cu, c(27, 2)], wind=0.6, faces=[(c(27, 3), "worried")])], cam([0.9, 4.8, 7.8], [0, 3.8, 0], [0.7, 4.6, 7.0]), (), BACK(6, "scared", 14), [])
 cu = c(28)
 S("zero", cu, "bleki", [A("zero", 0, 0, 0, "cool", faces=[(c(28, 1), "coolSmirk")])], cam([1.0, 4.5, 8.2], [0, 4.8, 0], [0.7, 4.5, 6.8], [0, 4.85, 0]), [mount([0, 0, -80], 7, 0, headPitch=16)], (), [("puls", 0, 1)], params={"hall": False})
 cu = c(28, 2)
-S("doDomu", cu, "swit", [A("zero", 0, -4, 0, "cool", clips=["walk"], to=[0, 4])], cam([1.8, 3.0, 13], [0, 8.4, -6], [1.8, 3.0, 15.5], [0, 8.4, 0]), [mount([0, 0, -82], 6.5, 0, headPitch=14), HORN(-5.5, -8)], [crowd([-20, -25, -8, -12], 6, "shock", 15), crowd([8, -25, 20, -12], 6, "shock", 16)], [("kroki", 0, -4)], params={"hall": False})
+S("doDomu", cu, "swit", [A("zero", 0, -4, 0, "cool", clips=["walk"], to=[0, 4])], cam([1.8, 3.0, 13], [0, 6.0, -6], [1.8, 3.0, 15.5], [0, 5.8, 0]), [mount([0, 0, -98], 6.5, 0, headPitch=14), HORN(-5.5, -8)], [crowd([-20, -25, -8, -12], 6, "shock", 15), crowd([8, -25, 20, -12], 6, "shock", 16)], [("kroki", 0, -4)], params={"hall": False})
 # 29. góry już nie ma
 cu = c(29)
 S("bezGory", cu, "swit", [], cam([0, 16, 14], [0, 26, -100], [0, 19, 6], [0, 28, -100], ease="easeInOutSine"), (), [crowd([-16, -24, 16, -10], 10, "nervous", 17)], [("wiatr", 0, -5)], params={"hall": False})
