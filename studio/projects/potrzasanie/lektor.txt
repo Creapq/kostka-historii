@@ -12,9 +12,9 @@
 [sad, quietly] Została tylko jego czerwona czapka.
 [sad] Stałam nad nią i myślałam tylko: co ja powiem… MAMIE?
 [whispers, scared] A potwór gapił się na mnie, jakby liczył na DOKŁADKĘ.
-[suspenseful, building] I wtedy z budki z frytkami wyszła… PAPAFRITAS.
-[mischievously] Ta pani, której nikt nie zauważa, bo wszyscy patrzą na FRYTKI.
-[excited] Puściła mi oko i zaczęła tańczyć, KLAP, KLAP, jednym klapkiem!
+[suspenseful, building] I wtedy zza budki z frytkami wstał… PAPAFRITAS.
+[mischievously] Wielki ziemniak, którego NIKT nie zauważa, bo wszyscy patrzą na FRYTKI.
+[excited] Puścił mi oko i zaczął tańczyć, TUP, TUP, wielkimi butami!
 [whispers] A stopa potwora stuknęła… raz, drugi, TRZECI.
 [laughing] Próbował stać groźnie, naprawdę, ale biodra miały INNE zdanie.
 [shouting, joyful] Przy każdym jego podskoku ktoś wylatywał mu z brzucha, BUM!
