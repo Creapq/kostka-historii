@@ -151,7 +151,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       actors.forEach((o, j) => { if (j === ai) return; const [ox, oz] = o.at(local), d = Math.hypot(ox - x, oz - z); room = Math.min(room, Math.max(0, (d / ((size + o.size) / 2) - 3.3) / 2.4)); if (d < best) { best = d; const r = Math.atan2(ox - x, oz - z) - heading; other = (Math.atan2(Math.sin(r), Math.cos(r)) * 180) / Math.PI; } });
       const [px, pz] = at(local - 1), moving = !!path && Math.hypot(x - px, z - pz) > 0.01;
       const alive = addLife(pose, { f: local, seed: seed + ai * 97, faces: a.faces ?? [], talking: !!a.talk?.length && a.talk.some(([f0, f1]) => k >= f0 - 4 && k < f1 + 8), moving, handsFull: !!a.prop || (!!a.glow && a.glow.hand !== "pocket"), other, room, amount: life });
-      av.setPose(alive.pose);
+      av.setPose(alive.pose); av.tick(local, a.wind);
       ghosts.forEach((gh, k) => {
         const gl = local - (k + 1) * (a.trailLag ?? 0.35), [gx, gz, gd, gyaw] = at(gl);
         gh.root.position.set(gx, a.lift ?? 0, gz); gh.root.rotation.y = gyaw; gh.setPose(poseAt(gl, gd));   // a moment earlier: fast arms smear too

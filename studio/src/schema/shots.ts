@@ -42,6 +42,8 @@ export const actorSpec = z.object({
   /** tilt of the whole figure (degrees about its own sideways axis): 90 = lying on its back, face up */
   pitch: z.number().optional(),
   propColor: z.string().optional(),
+  /** how hard the wind pulls at the cape (gear.cape): 1 = a breeze, 3 = a storm */
+  wind: z.number().min(0).max(5).optional(),
   /** a glowing hand (promise): hand "R" (default) | "L" | "pocket" (light leaking from the hoodie pocket); on/off = local frames
    *  where it lights up / goes out with a small flash; size scales the halo, light the lamp it casts on faces */
   glow: z.object({ hand: z.enum(["R", "L", "pocket"]).optional(), on: z.number().optional(), off: z.number().optional(), size: z.number().positive().optional(), light: z.number().min(0).optional(), color: z.string().optional() }).strict().optional(),

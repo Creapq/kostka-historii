@@ -6,7 +6,7 @@
 import React, { useEffect, useState } from "react";
 import { continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
-export type Caption = { w: string; f: number; e?: boolean }; // text as displayed, first frame
+export type Caption = { w: string; f: number; e?: boolean; c?: string }; // text as displayed, first frame
 
 const FONT = "CaptionFont";
 // Poppins metrics (units per em 1000): ascender 1050, x-height 548
@@ -50,7 +50,7 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   return (
     <>
       <div style={{ ...base, color: "#000", transform: `translate(${s}px, ${s}px) ${move}` }}>{word}</div>
-      <div style={{ ...base, color: hot ? "#FFD91F" : "#FCFCFC", transform: move }}>{word}</div>
+      <div style={{ ...base, color: cur.c ?? (hot ? "#FFD91F"  : "#FCFCFC"), transform: move }}>{word}</div>
     </>
   );
 };
