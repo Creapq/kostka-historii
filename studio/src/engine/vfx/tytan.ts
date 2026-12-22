@@ -234,14 +234,14 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   const PAL: Record<string, [string, string, string]> = { red: ["#ffe6a8", "#ff3a12", "#8a0412"], blue: ["#f0fbff", "#3f9bff", "#1f22c8"], violet: ["#fbeaff", "#a44bff", "#3a0cae"], gold: ["#fffbe0", "#ffb21e", "#b84a00"] };
   /** pos, r (radius at the feet), h, pal, on (frame it ignites), off, gain; `front` 0..1 = how much burns in front of the figure */
   vfx.add("aura", (p, seed) => {
-    const [c0, c1, c2] = PAL[p.pal ?? "blue"], g = new THREE.Group(), R = p.r ?? 2.2, H = p.h ?? 9, on = p.on ?? -999, off = p.off ?? 1e9, gain = p.gain ?? 1.15;
+    const [c0, c1, c2] = PAL[p.pal ?? "blue"], g = new THREE.Group(), R = p.r ?? 2.2, H = p.h ?? 9, on = p.on ?? -999, off = p.off ?? 1e9, gain = p.gain ?? 0.72;
     g.position.set(...((p.pos ?? [0, 0, 0]) as V3));
     const prof = Array.from({ length: 22 }, (_, i) => { const u = i / 21; return new THREE.Vector2(R * (0.72 + 0.62 * Math.sin(Math.min(1, u * 1.6) * Math.PI * 0.62)) * (1 - 0.72 * u ** 1.8), H * u); });
     const geo = new THREE.LatheGeometry(prof, 40), ms: THREE.ShaderMaterial[] = [];
     const shell = (k: number, side: THREE.Side, gn: number, order: number) => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side, vertexShader: AURA_VERT, fragmentShader: AURA_FRAG, uniforms: { uT: { value: 0 }, uGain: { value: gn }, uSeed: { value: (seed % 53) + k * 7 }, uAsp: { value: 7 }, uCore: { value: hdr(c0, 1.5) }, uMid: { value: hdr(c1, 1.25) }, uEdge: { value: hdr(c2, 1) } } }); m.userData.g = gn; ms.push(m); const o = new THREE.Mesh(geo, m); o.scale.set(k, 0.9 + k * 0.12, k); o.renderOrder = order; g.add(o); };
-    shell(1, THREE.BackSide, gain, 3); shell(1.35, THREE.BackSide, gain * 0.6, 2); if ((p.front ?? 0.3) > 0) shell(1.12, THREE.FrontSide, gain * (p.front ?? 0.3), 5);
-    const pool = new THREE.Mesh(new THREE.PlaneGeometry(R * 7, R * 7), new THREE.MeshBasicMaterial({ map: disc(), color: hdr(c1, 0.75 * gain), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false })); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.06; g.add(pool);
-    const lamp = new THREE.PointLight(c1, 0, R * 14, 1.5); lamp.position.set(0, H * 0.35, R * 0.6); g.add(lamp);
+    shell(1, THREE.BackSide, gain, 3); shell(1.35, THREE.BackSide, gain * 0.6, 2); if ((p.front ?? 0.16) > 0) shell(1.12, THREE.FrontSide, gain * (p.front ?? 0.16), 5);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(R * 6, R * 6), new THREE.MeshBasicMaterial({ map: disc(), color: hdr(c1, 0.2 * gain), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false })); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.06; g.add(pool);
+    const lamp = new THREE.PointLight(c1, 0, R * 14, 1.5); lamp.position.set(0, H * 0.5, -R * 0.9); g.add(lamp);
     // square sparks torn upward, and arcs of lightning round the figure
     const N = p.sparks ?? 46, bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: hdr(c0, 1.6), fog: false }), N); bits.frustumCulled = false; g.add(bits);
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = p.up ?? 1;
@@ -250,8 +250,8 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
       g.visible = pop > 0.001; if (!g.visible) return;
       g.scale.set(0.75 + 0.25 * u, 0.25 + 0.75 * pop, 0.75 + 0.25 * u);
       for (const m of ms) { m.uniforms.uT.value = f / 30; m.uniforms.uGain.value = m.userData.g * pop * (0.93 + 0.14 * hash01(Math.floor(f / 2), seed)); }
-      lamp.intensity = (p.lamp ?? R * 26) * pop * (0.85 + 0.3 * hash01(Math.floor(f / 2), seed + 4)); (pool.material as THREE.MeshBasicMaterial).opacity = Math.min(1, pop);
-      for (let i = 0; i < N; i++) { const sp = 0.012 + hash01(i, 3) * 0.02, q = (((f * sp * UP + hash01(i, 5)) % 1) + 1) % 1, a = hash01(i, 7) * 6.28 + q * 1.5, rr = R * (0.7 + hash01(i, 9) * 1.1), s = R * 0.055 * (0.5 + hash01(i, 11)) * Math.sin(Math.PI * q) * pop; P.set(Math.cos(a) * rr, q * H * 1.1, Math.sin(a) * rr); E.set(f * 0.1 + i, f * 0.13, 0); bits.setMatrixAt(i, M.compose(P, Q.setFromEuler(E), S.setScalar(Math.max(0.0001, s)))); }
+      lamp.intensity = (p.lamp ?? R * 9) * pop * (0.85 + 0.3 * hash01(Math.floor(f / 2), seed + 4)); (pool.material as THREE.MeshBasicMaterial).opacity = Math.min(1, pop);
+      for (let i = 0; i < N; i++) { const sp = 0.012 + hash01(i, 3) * 0.02, q = (((f * sp * UP + hash01(i, 5)) % 1) + 1) % 1, a = hash01(i, 7) * 6.28 + q * 1.5, rr = R * (0.7 + hash01(i, 9) * 1.1), s = R * 0.03 * (0.5 + hash01(i, 11)) * Math.sin(Math.PI * q) * pop; P.set(Math.cos(a) * rr, q * H * 1.1, Math.sin(a) * rr); E.set(f * 0.1 + i, f * 0.13, 0); bits.setMatrixAt(i, M.compose(P, Q.setFromEuler(E), S.setScalar(Math.max(0.0001, s)))); }
       bits.instanceMatrix.needsUpdate = true;
     } };
   });

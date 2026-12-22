@@ -119,3 +119,11 @@ export const evalClip = (id: string, f: number): Pose => {
   for (const [name, keys] of Object.entries(c.tracks)) pose[name] = evalTrack(keys, lf);
   return pose;
 };
+// zero (22.12.2026): kneeling (knights style and on both knees), brushing dust off the trousers, a limp body in flight, hanging arms
+const hold = (v: number, n = 5, from = 0): Key[] => [{ f: 0, v: from }, { f: n, v, ease: "snap" }];
+clips.add("kneel", { tracks: { rootY: hold(-1), "R.hipPitch": hold(90), "R.knee": hold(90), "L.hipPitch": hold(0), "L.knee": hold(88), headPitch: hold(16), "R.shoulderPitch": hold(34), "R.elbow": hold(40), "L.shoulderPitch": hold(6), "R.shoulderRoll": hold(4), "L.shoulderRoll": hold(6) } });
+clips.add("kneelBoth", { tracks: { rootY: hold(-1), ...both("hipPitch", hold(0)), ...both("knee", hold(88)), ...both("shoulderPitch", hold(16)), ...both("shoulderRoll", hold(12)), waistPitch: hold(6) } });
+clips.add("brush", { loop: true, period: 14, tracks: { waistPitch: [{ f: 0, v: 14 }], headPitch: [{ f: 0, v: 20 }], "R.shoulderPitch": osc(34, 6, 14), "R.elbow": osc(30, 8, 14), "L.shoulderPitch": osc(6, 34, 14), "L.elbow": osc(8, 30, 14), ...both("shoulderRoll", [{ f: 0, v: 3 }]) } });
+clips.add("thrown", { tracks: { ...both("shoulderPitch", hold(105, 3)), ...both("shoulderRoll", hold(16, 3)), ...both("hipPitch", hold(62, 3)), ...both("knee", hold(18, 3)), waistPitch: hold(26, 3), headPitch: hold(14, 3) } });
+clips.add("calm", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 2 }]), ...both("shoulderRoll", [{ f: 0, v: 5 }]), ...both("elbow", [{ f: 0, v: 8 }]) } });
+clips.add("fists", { tracks: { ...both("shoulderPitch", hold(12, 4)), ...both("shoulderRoll", hold(24, 4)), ...both("elbow", hold(40, 4)), waistPitch: hold(-4, 4) } });
