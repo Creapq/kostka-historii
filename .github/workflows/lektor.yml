@@ -6,7 +6,7 @@ on:
         description: "projekt w studio/projects, np. echo"
         required: true
       voice:
-        description: "auto (na zmianę w obrębie języka) / Liam / Brian / nazwa / ID. PL: Liam=Hubert, Brian=Karolina; EN: prawdziwi Liam i Brian"
+        description: "auto (PL: kolejka Hubert, Karolina, Jakub, Mateusz, Vincent; EN: Liam/Brian na zmianę) / nazwa / ID"
         default: "auto"
 permissions:
   contents: write
@@ -36,15 +36,18 @@ jobs:
           [[ -d "$P" ]] || { echo "::error::Nie ma projektu $P"; exit 1; }
           # Język filmu (21.12.2026: na przemian EN i PL), z projects/<p>/jezyk.txt; brak pliku = polski.
           LANG_=$(python scripts/jezyk.py "$P" --pokaz)
-          # voice=auto: kolejka „Liam/Brian” osobno dla każdego języka (ostatni commit „Lektor …” w tym języku -> drugi głos).
+          # voice=auto: PL = następny głos z kolejki (scripts/kolejka_glosow.py), EN = Liam/Brian na zmianę.
           if [[ "$VOICE" == auto ]]; then
-            if [[ "$LANG_" == en ]]; then last=$(git log -n 300 --format=%s | grep '^Lektor ' | grep -m1 '\[en\]' || true)
-            else last=$(git log -n 300 --format=%s | grep '^Lektor ' | grep -v '\[en\]' | head -n1 || true); fi
-            [[ "$last" == "Lektor Liam"* ]] && VOICE=Brian || VOICE=Liam
-            echo "::notice::voice=auto ($LANG_): ostatnio „${last:-nic}”, teraz $VOICE"
+            if [[ "$LANG_" == en ]]; then
+              last=$(git log -n 300 --format=%s | grep '^Lektor ' | grep -m1 '\[en\]' || true)
+              [[ "$last" == "Lektor Liam"* ]] && VOICE=Brian || VOICE=Liam
+            else
+              VOICE=$(git log -n 300 --format=%s | python scripts/kolejka_glosow.py "$PROJECT")
+            fi
+            echo "::notice::voice=auto ($LANG_): teraz $VOICE"
           fi
           ASKED="$VOICE"
-          # Polski: od 21.12.2026 stała para to Hubert i Karolina (Liam -> Hubert, Brian -> Karolina).
+          # Polski: stare nazwy z promptów (Liam -> Hubert, Brian -> Karolina).
           # Angielski: Liam i Brian to rodzimi angielscy lektorzy ElevenLabs, więc zostają sobą.
           if [[ "$LANG_" == pl ]]; then case "$VOICE" in Liam) VOICE=Hubert ;; Brian) VOICE=Karolina ;; esac; fi
           # Głos na stałe dla projektu (ustawiony przez jednorazowy głos przy pierwszym nagraniu): ponowne nagrania tym samym głosem.

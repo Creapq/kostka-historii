@@ -68,6 +68,9 @@ T = {
     "generic_h": ({"animacja", "historia", "historyjka", "bajka", "kreskówka", "dlaciebie"},
                   {"animation", "animated", "story", "storytime", "storytelling", "cartoon", "3danimation"}),
     "ai": (r"\bAI\b|sztuczn\w+ inteligencj", r"\bAI\b|artificial intelligence"),
+    # zwrot do widza (zasady-shorts.md §16): „ty” w zaimku albo czasowniku w 2. osobie
+    "you": (r"\b(ty|ciebie|cię|ci|tobie|tobą|tw[oó]j\w*|two(ja|je|i|ich|im|imi)|\w+(łeś|łaś|esz|isz|ysz|asz))\b", r"\b(you|your|yours|you'\w+)\b"),
+    "you_skip": ({"nasz", "wasz", "łukasz", "tomasz", "klawisz", "afisz", "towarzysz"}, set()),
     "wpm": (175, 155),
 }
 TL = lambda k: T[k][1 if EN else 0]
@@ -96,6 +99,20 @@ if os.path.exists(script_path):
     row(not ask, "początek bez próśb o suby / o kanale", ask or "brak", "pierwsze sekundy dowożą obietnicę tytułu")
     info("haczyk = zasada świata?", "tak" if re.match(TL("hook"), low)
          else "sprawdź ręcznie, czy pierwsze zdanie mówi dziwną zasadę jak coś normalnego")
+    def to_viewer(s):  # cytaty pomijamy: „ty” do innej postaci to nie zwrot do widza
+        s = re.sub(r"[„“\"][^”\"]*[”\"]", " ", s).strip().lower()
+        s = re.sub(r"^ci\b", " ", s)  # „Ci, którzy…” na początku zdania
+        return [m.group(0) for m in re.finditer(TL("you"), s) if m.group(0) not in TL("you_skip")]
+    recorded = os.path.exists(os.path.join(proj, "words.json"))  # lektor nagrany: tekstu już nie zmieniamy
+    def rule16(ok, label, value, hint):
+        if ok or not recorded: row(ok, label, value, hint)
+        else: info(label, f"{value} (lektor już nagrany, zasada od następnego filmu)")
+    you = to_viewer(S[0]) + (to_viewer(S[1]) if len(S) > 1 else [])
+    rule16(bool(you), "1.–2. zdanie mówi do widza („ty”)", you[:3] or "nie",
+           "powiedz zasadę na „ty”: „wystarczy, że potrząśniesz prezentem, i zabiera cię potwór” (§16)")
+    endq = [s for s in S[-2:] if s.rstrip().endswith("?") and to_viewer(s)]
+    rule16(not endq, "koniec bez pytania do widza", endq or "brak", "film kończy się razem z historią (§16)")
+    info("klatka 0", "obejrzyj ją: czy bez dźwięku widać rzecz, która JUŻ idzie źle? (§16)")
     long_ = [(i + 1, n) for i, n in enumerate(L) if n > 14]
     row(not long_, "zdania ≤ 14 słów", long_[:6] or "wszystkie", "podziel długie zdania (jedno zdanie = jedno ujęcie)")
     row(L[-1] <= 10, "ostatnie zdanie ≤ 10 słów", f"{L[-1]}: {S[-1][:70]}", "finał krótki, potem cięcie")
