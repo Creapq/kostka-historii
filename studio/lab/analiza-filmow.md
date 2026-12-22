@@ -12,7 +12,9 @@ Dane: wyświetlenia/polubienia publiczne, a jeśli są, z YouTube Studio „Obej
 - Tytuł: (konkretna zasada czy mgła? pasuje do 1. zdania?)
 - Pierwszy kadr / miniatura: (widać zasadę bez dźwięku?)
 - Pierwsze zdanie: (≤ 14 słów, zasada jak coś normalnego?)
-- Obejrzane vs przesunięte / utrzymanie (jeśli są):
+- Pierwsza klatka: (co już idzie źle w sekundzie 0?)
+- Obejrzane vs przesunięte: (cel ≥ 75 %; słabe = klatka 0 i 1. zdanie)
+- Średni procent obejrzenia: (cel ≥ 79 %; słabe = gdzie spada wykres i przy którym zdaniu?)
 - Najbardziej prawdopodobna przyczyna (JEDNA):
 - Co zmieniamy w następnym filmie (JEDNA rzecz):
 ```

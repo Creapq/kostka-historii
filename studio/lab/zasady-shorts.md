@@ -158,3 +158,16 @@ Michał: „żeby każdy film dział się gdzie indziej, inna lokacja”, „pos
 - **Każda postać inna:** fryzura, kolor ubrania, wzrost, dodatek (okulary, czapka, szalik, wąsy). `style_check.py` wypisuje pary zbyt podobne. Statyści różnią się sami.
 - **Nikt nie wchodzi w tekstury:** błędy „POSTAĆ W MEBLACH SETU”, „POSTACIE NACHODZĄ”, „KAMERA W MEBLACH SETU” blokują render; sprawdzana jest cała ścieżka, nie tylko start.
 - **Stwory** w cast.json: `"creature": "papafritas"` albo `"monster"` (Papafritas = ogromny ziemniak, zawsze `scale` 3, na dworze i 12–20 jednostek za ludźmi; gotowe wpisy: `nastepny_temat_pl.md`, a po starcie filmu `temat.md` projektu). Rekwizyt `fries`, klipy `frytki` i `frytkiSkok`.
+
+## 16. Pierwsza klatka, „ty”, zero tłumaczenia, jeden pas (22.12.2026)
+Źródło: kanał unswipeable, „My Shorts Were Stuck at 1,200 Views. Then One Hit 261,000 in 22 Hours” (twPFzwcJNhY, wskazał Michał). Autor porównał hity i klapy z tych samych kanałów (567 Shortów, 38 kanałów) i własne 16 filmów. Sam zaznacza, że to wyniki jednego kanału, a nie prawo. Dochodzi do §1–§15, niczego nie kasuje.
+- **Pierwsza klatka = rzecz, która JUŻ idzie źle**, nie chwila przed nią. Jego film o wypadnięciu z samolotu zaczynał się od dwóch uśmiechniętych ludzi przy drzwiach i stracił 30 punktów oglądalności w 2 s. U nas: w klatce 0 zasada właśnie kogoś dopada (potwór już trzyma pana za kołnierz). Przed renderem zrób obraz klatki 0 (`npx remotion still … --frame=0`) i odpowiedz na pytanie „co tu idzie źle?”. Jeśli nie widać tego bez dźwięku, zmień ujęcie 1.
+- **Pierwsze zdanie jest o widzu.** Zasadę świata mówimy na „ty”: „W moim mieście wystarczy, że potrząśniesz prezentem, i zabiera cię potwór.” Najpóźniej 2. zdanie. Czas teraźniejszy albo przyszły (bez „zrobiłeś/zrobiłaś”). Dalej narrator w 1. osobie. Bez imienia bohatera na starcie. Budowa zdania inna w każdym filmie (§1, szablon).
+- **Nic nie stoi.** Każde zdanie ma własne ujęcie, a w ujęciu coś się rusza i odgrywa zdanie, nie tylko je ilustruje. Gdy film przystawał, żeby coś wytłumaczyć, wykres spadał za każdym razem. Zdanie, które tylko tłumaczy, wycinamy.
+- **Koniec razem z historią.** Bez pytania do widza na końcu: kosztowało 15 punktów oglądalności i dało 3 komentarze.
+- **Jeden pas kanału: zwykła rzecz z życia widza, która idzie źle** przez błąd, który popełnia każdy. Ten sam schemat scenariusza dawał 2,1 mln albo 45 tys. zależnie od tematu. U nas pasuje do tego „drzwi” (najlepszy film). Trend (§14) zostaje, ale przechodzi przez ten pas. Motyw wybrany przez Michała ma pierwszeństwo. Skutki śmieszne albo dziwne, bez grozy.
+- **Dwie liczby po publikacji** (YouTube Studio, wpis w `analiza-filmow.md`):
+  - „Obejrzane vs przesunięte” ocenia pierwszą sekundę. U niego 63 % = 1,2 tys., 67 % = 10 tys., 75 % = 26 tys., 79 % = 261 tys. wyświetleń. Cel: co najmniej 75 %.
+  - „Średni procent obejrzenia” ocenia resztę filmu. U niego wszystkie 5 filmów z wynikiem od 79 % wzwyż ruszyło, a z 11 słabszych tylko 2 przekroczyły 3 tys. Cel: co najmniej 79 %.
+  - Słaba pierwsza liczba: popraw klatkę 0 i 1. zdanie. Słaba druga: wytnij zdania, przy których wykres spada.
+- Kontrola w `shorts_check.py`: „1.–2. zdanie mówi do widza”, „koniec bez pytania do widza”. Filmy z nagranym już lektorem (`words.json`) dostają przy tym tylko „info”.
