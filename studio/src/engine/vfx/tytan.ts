@@ -286,10 +286,10 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
       const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r * (p.taper ?? 0.7), 1, 28, 1, true).translate(0, 0.5, 0), m); o.renderOrder = order; g.add(o); return { o, m, gn }; };
     const tubes = [mk(R, 1.1, 6), mk(R * 1.7, 0.45, 5)], q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
     for (const t of tubes) { t.o.position.copy(A); t.o.quaternion.copy(q); }
-    const s0 = glowSprite(c1, 1.1, R * 6), s1 = glowSprite(c0, 1.2, R * 8), lamp = new THREE.PointLight(c1, 0, R * 40, 1.3); s0.position.copy(A); g.add(s0, s1, lamp);
+    const s0 = glowSprite(c1, 1.1 * (p.gain ?? 1), R * 6), s1 = glowSprite(c0, 1.2 * (p.gain ?? 1), R * 8), lamp = new THREE.PointLight(c1, 0, R * 40, 1.3); s0.position.copy(A); g.add(s0, s1, lamp);
     return { object: g, update: (f) => {
       const u = Math.max(0, Math.min(1, (f - on) / grow)), d = Math.max(0, Math.min(1, (off - f) / 6)); g.visible = u > 0 && d > 0; if (!g.visible) return;
-      const w = d * (0.88 + 0.24 * hash01(Math.floor(f), seed)); for (const t of tubes) { t.o.scale.set(w, L * u, w); t.m.uniforms.uT.value = f / 30; t.m.uniforms.uG.value = t.gn; }
+      const w = d * (0.88 + 0.24 * hash01(Math.floor(f), seed)); for (const t of tubes) { t.o.scale.set(w, L * u, w); t.m.uniforms.uT.value = f / 30; t.m.uniforms.uG.value = t.gn * (p.gain ?? 1); }
       s1.position.lerpVectors(A, B, u); lamp.position.copy(s1.position); s1.scale.setScalar(R * (p.hit === false ? 3 : 8) * w); s0.scale.setScalar(R * 6 * w); lamp.intensity = (p.lamp ?? R * 160) * w;
     } };
   });
@@ -316,7 +316,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   vfx.add("rift", (p) => {
     const [c0, c1, c2] = PAL[p.pal ?? "red"], S = p.size ?? 300, on = p.on ?? -999, grow = p.grow ?? 14;
     const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uK: { value: 0 }, uC: { value: hdr(c0, 1.3) }, uM: { value: hdr(c1, 1.05) }, uE: { value: hdr(c2, 0.9) } }, vertexShader: `varying vec2 vP; void main() { vP = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `varying vec2 vP; uniform float uT, uK; uniform vec3 uC, uM, uE; ${NOISE} void main() { float r = length(vP), a = atan(vP.y, vP.x) + 2.6 * log(r + 0.05) + uT * 0.8; vec2 q = vec2(cos(a), sin(a)) * (1.5 + r * 2.0); float s = n(q * 2.1 + 9.0) * 0.6 + n(q * 5.0 + 3.0) * 0.4; float edge = smoothstep(uK, uK * 0.35, r); float arms = smoothstep(0.38, 0.78, s + (1.0 - r) * 0.2); float eye = smoothstep(0.17 * uK, 0.0, r); vec3 c = mix(uE, uM, arms) * (0.25 + arms) * edge; gl_FragColor = vec4(c + uC * eye * 1.4, 1.0); }` });
+      fragmentShader: `varying vec2 vP; uniform float uT, uK; uniform vec3 uC, uM, uE; ${NOISE} void main() { float r = length(vP), a = atan(vP.y, vP.x) + 2.6 * log(r + 0.05) + uT * 0.8; vec2 q = vec2(cos(a), sin(a)) * (1.5 + r * 2.0); float s = n(q * 2.1 + 9.0) * 0.6 + n(q * 5.0 + 3.0) * 0.4; float edge = smoothstep(uK, uK * 0.35, r); float arms = smoothstep(0.38, 0.78, s + (1.0 - r) * 0.2); float eye = smoothstep(0.09 * uK, 0.0, r); vec3 c = mix(uE, uM, arms) * (0.25 + arms) * edge; gl_FragColor = vec4(c + uC * eye * 0.9, 1.0); }` });
     const o = new THREE.Mesh(new THREE.PlaneGeometry(S, S), m); o.position.set(...((p.pos ?? [0, 120, -160]) as V3)); o.rotation.x = p.tilt ?? 1.15; o.renderOrder = -5;
     return { object: o, update: (f) => { m.uniforms.uT.value = f / 30; const u = Math.max(0, Math.min(1, (f - on) / grow)); m.uniforms.uK.value = 1 - (1 - u) ** 3; o.visible = u > 0; } };
   });
@@ -345,7 +345,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     for (const [x, z, k, r] of [[0, 0, 1, 0], [0.75, 0.3, 0.55, -0.32], [-0.7, 0.25, 0.62, 0.3], [0.1, -0.7, 0.5, 0.05]] as const) { const geo = new THREE.CylinderGeometry(0.42 * k * (H / 6) * 1.5, 0.62 * k * (H / 6) * 1.5, H * 0.72 * k, 6), tip = new THREE.ConeGeometry(0.42 * k * (H / 6) * 1.5, H * 0.28 * k, 6); const q = new THREE.Group(); q.position.set(x, 1.4, z); q.rotation.z = r; for (const [gg, y] of [[geo, H * 0.36 * k], [tip, H * 0.86 * k]] as const) { const o = new THREE.Mesh(gg, gem); o.position.y = y; o.castShadow = true; const w = new THREE.Mesh(gg, veins); w.position.y = y; w.scale.setScalar(1.015); q.add(o, w); } gems.add(q); }
     const lamp = new THREE.PointLight(c1, 0, 40, 1.5), halo = glowSprite(c1, 0.5, H * 2.4); lamp.position.y = halo.position.y = 1.4 + H * 0.5; g.add(lamp, halo);
     const shards = vfx.get("debris")({ pos: [0, 1.4 + H * 0.4, 0], n: 46, power: 0.55, size: 0.7, areaY: H * 0.7, colors: ["#bfe0ff", "#7fb4ff", "#ffffff"], emissive: c1, on: p.blow ?? 1e9 }, seed); g.add(shards.object);
-    return { object: g, update: (f, cam) => { const v = p.lit ? evalTrack(p.lit, f) : 0.1, cr = p.crack !== undefined ? Math.max(0, Math.min(1, (f - p.crack) / 20)) : 0, blown = f >= (p.blow ?? 1e9); gem.emissiveIntensity = 0.08 + v * 0.9; veins.color.setScalar(cr * 2.2); lamp.intensity = v * 130; halo.material.opacity = Math.min(1, v); halo.visible = v > 0.01 && !blown; gems.visible = !blown; shards.update(f, cam); } };
+    return { object: g, update: (f, cam) => { const v = p.lit ? evalTrack(p.lit, f) : 0.1, cr = p.crack !== undefined ? Math.max(0, Math.min(1, (f - p.crack) / 20)) : 0, blown = f >= (p.blow ?? 1e9); gem.emissiveIntensity = 0.08 + v * 0.9; veins.color.setScalar(cr * 0.8); lamp.intensity = v * 130; halo.material.opacity = Math.min(1, v); halo.visible = v > 0.01 && !blown; gems.visible = !blown; shards.update(f, cam); } };
   });
   /** glowing number in the air: pos, size, keys [{ f, t }] (text from that frame), color, glitch */
   vfx.add("counter", (p, seed) => {
@@ -362,7 +362,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     const o = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); o.frustumCulled = false; o.renderOrder = 50; return { o, m };
   };
   /** a full-frame flash: on (frame), life (frames to fade), color, k (strength, keep it under 0.8) */
-  vfx.add("flash", (p) => { const { o, m } = screen(`uniform vec3 uC; uniform float uA; void main() { gl_FragColor = vec4(uC, uA); }`, { uC: { value: new THREE.Color(p.color ?? "#ffffff") }, uA: { value: 0 } }, false); const on = p.on ?? 0, life = p.life ?? 6, k = p.k ?? 0.7; return { object: o, update: (f) => { const u = (f - on) / life; o.visible = u >= 0 && u < 1; m.uniforms.uA.value = k * (1 - u) ** 1.6; } }; });
+  vfx.add("flash", (p) => { const { o, m } = screen(`uniform vec3 uC; uniform float uA; void main() { gl_FragColor = vec4(uC, uA); }`, { uC: { value: new THREE.Color(p.color ?? "#ffffff") }, uA: { value: 0 } }, true); const on = p.on ?? 0, life = p.life ?? 6, k = p.k ?? 0.7; return { object: o, update: (f) => { const u = (f - on) / life; o.visible = u >= 0 && u < 1; m.uniforms.uA.value = k * (1 - u) ** 1.6; } }; });
   /** rays that rush toward a point of the frame: at [x, y] (0..1), color, k, on, off */
   vfx.add("speedlines", (p, seed) => { const { o, m } = screen(`varying vec2 vUv; uniform float uT, uA; uniform vec2 uP; uniform vec3 uC; ${NOISE} void main() { vec2 d = (vUv - uP) * vec2(0.5625, 1.0); float a = atan(d.y, d.x) * 28.0, r = length(d); float s = n(vec2(a, floor(uT) * 7.3)) * 0.65 + n(vec2(a * 2.7, floor(uT) * 3.1)) * 0.35; gl_FragColor = vec4(uC, smoothstep(0.58, 0.75, s) * smoothstep(0.16, 0.55, r) * uA); }`, { uT: { value: 0 }, uA: { value: p.k ?? 0.5 }, uP: { value: new THREE.Vector2(...((p.at ?? [0.5, 0.55]) as [number, number])) }, uC: { value: new THREE.Color(p.color ?? "#ffffff") } }, false); return { object: o, update: (f) => { m.uniforms.uT.value = f / 2 + (seed % 9); o.visible = f >= (p.on ?? -999) && f < (p.off ?? 1e9); } }; });
 };

@@ -33,7 +33,7 @@ def CRY(t="", lit=0.35, pal="blue", glitch=False, keys=None, crack=None, at=0):
 
 # ---------------------------------------------------------------- ludzie, kamera, ujęcie
 def A(ch, x, z, yaw=0, face="cool", clips=("calm",), faces=(), **kw):
-    return {"character": ch, "pos": [x, z], "yaw": yaw, "emote": False, "life": 0.45, "faces": [{"f": 0, "v": face}] + [{"word": w, "v": v} for w, v in faces],
+    return {"character": ch, "pos": [x, z], "yaw": yaw, "emote": False, "life": 0.45, **({"blink": False} if ch.startswith("zero") else {}), "faces": [{"f": 0, "v": face}] + [{"word": w, "v": v} for w, v in faces],
             "clips": [({"clip": q, "at": 0} if isinstance(q, str) else {"clip": q[0], "at": q[1]}) for q in clips], **kw}
 def cam(p0, t0, p1=None, t1=None, fov=47, shake=None, ease="easeOutCubic", **kw):
     p1 = p1 or [p0[i] + (t0[i] - p0[i]) * 0.07 for i in range(3)]
@@ -53,8 +53,8 @@ ROOFS = ["#2a2450", "#4a1f3a", "#1d2f4e", "#6a4a3a", "#3a2a56"]
 
 # 1. zasada: aura budzi potwora -------------------------------------------------
 cu = c(1)
-S("piesc", cu, "czerw", [A("zero", 0, 2, face="cool")], cam([0.9, 3.0, 9.6], [0, 9.6, -12], [0.5, 3.1, 8.8], [0, 8.6, -12], shake=RUMBLE(0.3)),
-  [king([1, 0, -54], 5, 0, jaw=[(0, 20), (12, 38)], lean=[(0, 6), (24, 26)], R_arm=[(0, 172), (10, 165), (30, 74, "easeInCubic")], R_elbow=[(0, 40), (30, 8)], R_grip=1, L_arm=30, L_elbow=70), V("rift", pos=[0, 170, -260], size=330, pal="red"), aura(0, 2, "blue", 14, r=1.9, h=8, gain=0.4)],
+S("piesc", cu, "czerw", [A("zero", 0, 2, face="cool")], cam([0.9, 2.8, 10.4], [0, 11.4, -12], [0.5, 2.9, 9.6], [0, 10.4, -12], shake=RUMBLE(0.3)),
+  [king([1, 0, -60], 5, 0, jaw=[(0, 20), (12, 38)], lean=[(0, 6), (20, 26)], R_arm=[(0, 172), (6, 165), (22, 74, "easeInCubic")], R_elbow=[(0, 40), (22, 8)], R_grip=1, L_arm=30, L_elbow=70), V("rift", pos=[0, 170, -260], size=330, pal="red"), aura(0, 2, "blue", 14, r=1.9, h=8, gain=0.4)],
   BACK(12), [("ryk_krol", 0, -1), ("dudnienie", 0, -8)])
 cu = c(1, 3)
 S("budzi", cu, "bleki", [A("maly", 0, -2, face="blank", clips=["fists"], faces=[(c(1, 5), "hollowShock")])], cam([-1.6, 3.4, 9.5], [0, 7.4, -10], [-1.0, 3.2, 8.6], [0, 9.4, -10]),
@@ -74,9 +74,9 @@ cu = c(3, 4)
 S("wylot", cu, "swit", [A("maly", 0, 6, 0, "worried", clips=["walk"], prop="suitcase", propColor="#7a4a2a", to=[0, 13])], cam([2.2, 3.4, 22], [0, 5.6, 4], [2.2, 3.4, 24.5], [0, 5.6, 10]), (), [crowd([-14, -12, 14, -4], 10, "angry", 4)], [("wiatr", 0, -6)])
 # 4. dwa zera
 cu = c(4)
-S("dotyk", cu, "noc", [A("zero", -2.9, -8.6, 78, "cool", clips=[("reachForward", 2)])], cam([-1.6, 4.4, 1.2], [-1.0, 4.4, -9], [-1.2, 4.5, 0.2]), CRY(lit=[{"f": 0, "v": 0.2}, {"f": 8, "v": 0.3}, {"f": 14, "v": 1.2}]), BACK(12, "nervous", 5), [("krysztal", 6, -5)])
+S("dotyk", cu, "noc", [A("zero", -3.4, -7.4, 66, "cool", clips=[("reachForward", 2)])], cam([-1.2, 4.2, 5.6], [-1.3, 4.6, -8], [-1.2, 4.3, 4.6]), CRY(lit=[{"f": 0, "v": 0.2}, {"f": 8, "v": 0.3}, {"f": 14, "v": 1.2}]), BACK(12, "nervous", 5), [("krysztal", 6, -5)])
 cu = c(4, 3)
-S("dwaZera", cu, "noc", [A("zero", 0, -2.2, 180, "cool")], cam([1.4, 3.6, 5.4], [0, 7.0, -9], [0.9, 3.7, 4.6]), CRY("00", 1.0, at=L(c(4, 5), cu)), BACK(12, "nervous", 5), [("bim", L(c(4, 5), cu), -5)])
+S("dwaZera", cu, "noc", [A("zero", -1.9, -3.4, 180, "cool")], cam([0.6, 3.4, 5.4], [0, 6.8, -9], [0.4, 3.5, 4.6]), CRY("00", 1.0, at=L(c(4, 5), cu)), BACK(12, "nervous", 5), [("bim", L(c(4, 5), cu), -5)])
 # 5. śmiech
 cu = c(5)
 S("smiech", cu, "noc", [A("kasjan", -1.7, -3, 10, "laugh", clips=["cheerLoop"]), A("burmistrz", 2.4, -4.4, -10, "laugh")], cam([-0.4, 4.6, 7], [0.2, 4.5, -4], [-0.2, 4.6, 6.2]), (), [crowd([-16, -22, 16, -8], 22, "laugh", 6, cheer=0.6)], [("smiech_tlum", 0, -1)])
@@ -87,14 +87,14 @@ S("gora", cu, "noc", [A("zero", 0, 2, 180, "cool")], cam([0, 6, 15], [0, 22, -40
 cu = c(7)
 S("kasjan", cu, "noc", [A("kasjan", 0, -10, 0, "coolSmirk", clips=["walk"], to=[0, -3.5], wind=1.8)], cam([-1.4, 3.6, 7.5], [0, 4.5, -8], [-1.4, 4.0, 5.4], [0, 4.7, -3.5]), (), BACK(12, "happy", 7), [("kroki", 0, -6), ("whoosh_air", 0, -8)])
 cu = c(7, 5)
-S("97", cu, "czerw", [A("kasjan", 0, -2.2, 180, "coolSmirk", clips=[("reachForward", 0)], wind=2)], cam([-1.6, 3.4, 5.6], [0, 7.0, -9], [-1.0, 3.5, 4.6]), CRY(pal="red", lit=[{"f": 0, "v": 0.6}, {"f": 10, "v": 1.6}], keys=[{"f": 0, "t": "31"}, {"f": 3, "t": "58"}, {"f": 6, "t": "74"}, {"f": 9, "t": "89"}, {"f": 13, "t": "97"}]), BACK(12, "shock", 7), [("krysztal", 0, -4), ("cios", 13, -6)])
+S("97", cu, "czerw", [A("kasjan", 1.9, -3.4, 180, "coolSmirk", clips=[("reachForward", 0)], wind=2)], cam([-0.6, 3.4, 5.6], [0, 6.8, -9], [-0.4, 3.5, 4.6]), CRY(pal="red", lit=[{"f": 0, "v": 0.6}, {"f": 10, "v": 1.6}], keys=[{"f": 0, "t": "31"}, {"f": 3, "t": "58"}, {"f": 6, "t": "74"}, {"f": 9, "t": "89"}, {"f": 13, "t": "97"}]), BACK(12, "shock", 7), [("krysztal", 0, -4), ("cios", 13, -6)])
 # 8. aura rozdziera niebo, Król
 cu = c(8)
 S("aura", cu, "czerw", [A("kasjanMoc", 0, -2, 0, "coolSmirk", clips=["fists"], wind=3)], cam([-1.8, 2.4, 8.6], [0, 5.4, -2], [-1.0, 2.6, 7.2], [0, 6.2, -2], shake=SH(2)), [aura(0, -2, "red", 1), V("shockwave", pos=[0, 0, -2], size=16, on=1, life=16, pal="red", dome=False)], BACK(8, "shock", 8), [("aura", 0, 0), ("grzmot", 4, -4)])
 cu = c(8, 2)
 S("niebo", cu, "czerw", [A("kasjanMoc", 0, -4, 180, "coolSmirk", clips=["fists"], wind=3)], cam([0.8, 2.6, 6.5], [0, 20, -40], [0.8, 2.6, 5.4], [0, 26, -40]), [aura(0, -4, "red", h=16), V("rift", pos=[0, 170, -240], size=360, pal="red", on=0, grow=10), V("bolts", a=[-14, 130, -160], b=[-20, 30, -120], n=3, w=0.9, spread=16, color="#ff6a4a"), V("flash", on=0, life=5, k=0.5, color="#ffd0c0")], BACK(8, "shock", 8), [("grzmot", 0, 0)])
 cu = c(8, 5)
-S("wstaje", cu, "czerw", [], cam([-6, 4, 6], [-22, 34, -86], [-7, 4, 2], [-24, 44, -100], shake=RUMBLE(0.3)), [king([-24, -62, -122], 7.5, 12, y=[(0, 0), (34, 60, "easeOutCubic")], jaw=[(20, 5), (34, 30)], L_arm=40, R_arm=30), V("rift", pos=[0, 190, -280], size=360, pal="red"), V("debris", pos=[-24, 6, -104], n=50, power=1.6, size=3, on=4, area=40)], [crowd([-16, -26, 16, -16], 10, "scared", 9)], [("dudnienie", 0, -2), ("gruz", 2, -4)])
+S("wstaje", cu, "czerw", [], cam([-6, 8, 4], [-22, 40, -86], [-8, 14, -8], [-24, 54, -100], shake=RUMBLE(0.3)), [king([-24, -62, -118], 8.4, 12, y=[(0, 0), (30, 62, "easeOutCubic")], jaw=[(20, 5), (34, 30)], L_arm=40, R_arm=30), V("rift", pos=[0, 190, -280], size=360, pal="red"), V("debris", pos=[-24, 6, -104], n=50, power=1.6, size=3, on=4, area=40)], [crowd([-16, -26, 16, -16], 10, "scared", 9)], [("dudnienie", 0, -2), ("gruz", 2, -4)])
 cu = c(8, 8)
 S("krolTwarz", cu, "czerw", [], cam([-5, 40, -62], [0, 62, -120], [-3, 44, -72], shake=SH(4, 30, 0.6)), [king([0, 0, -120], 7.5, 0, jaw=[(0, 6), (5, 42), (60, 40)], headPitch=[(0, 14), (6, -4)], L_arm=50, R_arm=50, L_elbow=80, R_elbow=80), V("rift", pos=[0, 200, -290], size=360, pal="red"), V("bolts", a=[-50, 150, -170], b=[-40, 40, -150], n=2, w=0.9, spread=10, color="#ff6a4a")], (), [("ryk_krol", 2, 1)], params={"hall": False})
 # 9. na kolana
@@ -103,7 +103,7 @@ S("naKolana", cu, "czerw", [A("kasjanMoc", 0, 0, 0, "coolSmirk", talk=[cu, c(9, 
 # 10. uklękli
 cu = c(10)
 KN = [(-5.2, -6), (-2.4, -8.5), (5.0, -6.5), (2.6, -9.5), (-6.6, -11), (6.8, -11.5)]
-S("ukleki", cu, "czerw", [A(["maly", "straznik", "burmistrz", "maly", "burmistrz", "maly"][i], x, z, 180, "worried", clips=[("kneel", 2 + i)]) for i, (x, z) in enumerate(KN)] , cam([0, 6.5, 9], [0, 8, -20], [0, 7, 7.5]), [king([0, 0, -74], 5, 0, headPitch=16), V("rift", pos=[0, 170, -260], size=330, pal="red")], (), [("lup", 4, -4)], params={"hall": False})
+S("ukleki", cu, "czerw", [A(["maly", "straznik", "burmistrz", "maly", "burmistrz", "maly"][i], x, z, 180, "worried", clips=[("kneel", 2 + i)]) for i, (x, z) in enumerate(KN)] , cam([0, 7.4, 11], [0, 9.4, -24], [0, 7.6, 9.5]), [king([0, 0, -82], 5, 0, headPitch=16), V("rift", pos=[0, 170, -260], size=330, pal="red")], (), [("lup", 4, -4)], params={"hall": False})
 cu = c(10, 2)
 S("burmistrz", cu, "czerw", [A("burmistrz", 0, 0, 0, "nervous", clips=[("kneel", 3)])], cam([1.4, 3.9, 8.0], [0, 4.0, 0], [1.2, 3.6, 7.4], [0, 3.3, 0]), (), (), [("lup", 5, -5)])
 # 11. ja nie, nowe spodnie
@@ -115,11 +115,11 @@ S("spodnie", cu, "czerw", [A("zero", 0, 0, 0, "coolSmirk", clips=["calm", "brush
 cu = c(12)
 S("machnal", cu, "czerw", [A("zero", 0, 2, 180, "cool")], cam([1.2, 3.6, 10], [0, 15, -30], [0.8, 3.4, 9]), [king([0, 0, -58], 5, 0, R_arm=[(0, 60), (8, 70), (22, 50, "easeInCubic")], R_roll=[(0, 70), (8, 80), (22, -30, "easeInCubic")], R_elbow=15, twist=[(0, -25), (8, -30), (22, 34, "easeInCubic")], jaw=20)], (), [("whoosh_air", 6, 0)], params={"hall": False})
 cu = c(12, 4)
-S("leci", cu, "czerw", [A("zero", -9, -4, -90, "hollowShock", clips=[("thrown", 0)], lift=2.4, trail=5, trailLag=0.7, to=[9, -4])], cam([-6, 4.4, 9], [-8, 4.6, -4], [7, 4.4, 9], [9, 4.6, -4], ease="linear"), [V("speedlines", at=[0.5, 0.5], k=0.35, color="#ffd0c0"), king([0, 0, -80], 5, 0)], (), [("whoosh_air", 0, 2), ("wiatr", 0, -6)], params={"hall": False})
+S("leci", cu, "czerw", [A("zero", -9, -4, -90, "hollowShock", clips=[("thrown", 0)], lift=2.4, trail=5, trailLag=0.7, to=[9, -4])], cam([-9, 4.4, 10], [-10.5, 4.8, -4], [6, 4.4, 10], [7.5, 4.8, -4], ease="linear"), [V("speedlines", at=[0.5, 0.5], k=0.35, color="#ffd0c0"), king([0, 0, -80], 5, 0)], (), [("whoosh_air", 0, 2), ("wiatr", 0, -6)], params={"hall": False})
 WALL = V("props", items=[{"shape": "box", "pos": [0, 5, -7], "size": [16, 10, 2.4], "color": "#4a4668"}] + [{"shape": "box", "pos": [x, y, -5.7], "size": [w, 1.5, 0.35], "color": q} for x, y, w, q in [(-6, 2, 2.6, "#5c5880"), (5.4, 1.3, 3, "#3c3858"), (-5, 7, 3.2, "#3c3858"), (5.8, 6.4, 2.6, "#5c5880"), (0, 9, 3, "#5c5880")]])
 cu = c(12, 8)
 S("mur", cu, "czerw", [A("zero", 0, 6, 0, "grittedAngry", clips=[("thrown", 0)], lift=2.2, path=[{"f": 0, "pos": [0, 4]}, {"f": 4, "pos": [0, -4.6]}, {"f": 300, "pos": [0, -4.6]}])], cam([1.4, 4.8, 9], [0, 4.6, -5], [1.0, 4.8, 8], shake=SH(4, 18, 1.4)),
-  [WALL, V("shockwave", pos=[0, 4.6, -5.4], size=9, on=4, life=14, pal="gold", tilt=[1.571, 0, 0], dome=False), V("debris", pos=[0, 5, -5], n=60, power=0.42, size=0.9, on=4, area=4, areaY=5, dir=[0, 0, 0.7], colors=["#4a4668", "#5c5880", "#3c3858"]), V("flash", on=4, life=4, k=0.45)], (), [("cios", 4, 2), ("gruz", 5, -3)], params={"hall": False})
+  [WALL, V("shockwave", pos=[0, 4.6, -5.4], size=9, on=4, life=14, pal="gold", tilt=[1.571, 0, 0], dome=False), V("debris", pos=[0, 5, -5], n=34, power=0.42, size=0.6, on=4, area=7, areaY=6, dir=[0, 0, 0.45], colors=["#4a4668", "#5c5880", "#3c3858"]), V("flash", on=4, life=4, k=0.45)], (), [("cios", 4, 2), ("gruz", 5, -3)], params={"hall": False})
 # 13. otrzepał spodnie
 cu = c(13)
 S("otrzepal", cu, "czerw", [A("zero", 0, 0, 0, "cool", clips=["calm", ("brush", L(c(13, 2), cu))])], cam([1.2, 4.0, 8.8], [0, 4.0, 0]), [WALL, V("steam", pos=[0, 0.6, -2.5], count=12, spread=5, rise=3, size=4, period=50, opacity=0.4, color="#8a7a98"), V("debris", pos=[0, 1, -3], n=26, power=0.12, size=0.9, on=-90, area=9)], (), [("pac", L(c(13, 2), cu), -4), ("pac", L(c(13, 2), cu) + 7, -4)], params={"hall": False})
@@ -127,20 +127,20 @@ S("otrzepal", cu, "czerw", [A("zero", 0, 0, 0, "cool", clips=["calm", ("brush", 
 cu = c(14)
 S("uderza", cu, "czerw", [A("zero", 0, 0, 180, "cool")], cam([0.8, 2.6, 8.4], [0, 14, -20], [0.8, 2.6, 7.6], [0, 11, -20]), [king([-8, 0, -46], 4.6, 6, R_arm=[(0, 170), (14, 176), (28, 62, "easeInCubic")], R_elbow=[(0, 50), (14, 60), (28, 4, "easeInCubic")], R_grip=1, lean=[(0, -8), (14, -12), (28, 40, "easeInCubic")], jaw=[(0, 10), (12, 40)])], (), [("ryk_krol", 0, -3), ("whoosh_air", 14, 0)], params={"hall": False})
 cu = c(14, 3)
-S("krater", cu, "czerw", [], cam([4, 14, 24], [0, 4, -6], [3, 12, 21], shake=SH(0, 24, 1.8)), [V("flash", on=0, life=6, k=0.7, color="#ffe8c0"), V("shockwave", pos=[0, 0, -6], size=34, on=0, life=26, pal="red"), V("shockwave", pos=[0, 0, -6], size=20, on=5, life=20, pal="gold", dome=False), V("debris", pos=[0, 0, -6], n=130, power=0.95, size=1.7, on=0, area=9, spread=0.75, colors=["#33324a", "#6a6886", "#4a4865"])], [crowd([-18, -28, 18, -20], 14, "scared", 10)], [("cios", 0, 4), ("gruz", 3, 0)], params={"hall": False})
+S("krater", cu, "czerw", [], cam([4, 14, 24], [0, 4, -6], [3, 12, 21], shake=SH(0, 24, 1.8)), [V("flash", on=0, life=6, k=0.7, color="#ffe8c0"), V("shockwave", pos=[0, 0, -6], size=34, on=0, life=26, pal="red"), V("shockwave", pos=[0, 0, -6], size=20, on=5, life=20, pal="gold", dome=False), V("debris", pos=[0, 0, -6], n=90, power=0.95, size=1.1, on=0, area=9, spread=0.75, colors=["#33324a", "#6a6886", "#4a4865"])], [crowd([-18, -28, 18, -20], 14, "scared", 10)], [("cios", 0, 4), ("gruz", 3, 0)], params={"hall": False})
 # 15. też wstałem
 cu = c(15)
 S("tezWstalem", cu, "czerw", [A("zeroMoc", 0, 0, 0, "cool")], cam([0.8, 3.0, 11], [0, 4.6, 0], [0.8, 4.2, 8.0], [0, 4.7, 0]), [aura(0, 0, "blue", 4, gain=0.35, h=7), V("steam", pos=[0, 0.4, 2.5], count=14, spread=7, rise=3, size=5, period=60, opacity=0.35, color="#8a7a98"), V("debris", pos=[0, 0, -2], n=40, power=0.2, size=1.3, on=-90, area=14), V("debris", pos=[0, 3, -3], n=14, power=0.05, size=0.6, on=-60, area=9, areaY=5, float=True)], (), [("puls", 2, 0), ("aura", 4, -7)], params={"hall": False})
 # 16-17. kryształ i strażnik
 cu = c(16)
-S("peka", cu, "noc", [], cam([1.4, 5.4, 1.5], [0, 5.6, -9], [0.8, 5.4, -0.6], shake=RUMBLE(0.18)), CRY("00", 1.0, crack=2, glitch=True), BACK(10, "scared", 11), [("krysztal", 2, 0), ("trzask", 8, -3), ("trzask", 16, -3)])
+S("peka", cu, "noc", [], cam([1.4, 5.6, 4.0], [0, 6.6, -9], [0.8, 5.6, 2.2], shake=RUMBLE(0.18)), CRY("00", 1.0, crack=2, glitch=True), BACK(10, "scared", 11), [("krysztal", 2, 0), ("trzask", 8, -3), ("trzask", 16, -3)])
 cu = c(16, 5)
 S("straznik", cu, "bleki", [A("straznik", 0, 0, 0, "worried", faces=[(c(16, 7), "hollowShock")])], cam([1.2, 4.9, 8.4], [0, 4.7, 0]), (), BACK(8, "scared", 12), [("puls", L(c(16, 7), cu), -3)])
 cu = c(17)
 S("nieMa", cu, "bleki", [A("straznik", 0, 0, 8, "worried", talk=[cu, c(17, 3)], faces=[(c(17, 4), "hollowShock")])], cam([-1.0, 4.9, 7.8], [0, 4.7, 0], [-0.8, 4.9, 6.9]), (), BACK(8, "scared", 12), [("dudnienie", 0, -8)])
 cu = c(17, 5)
 _n = max(8, L(c(17, 7), cu))
-S("licznik", cu, "bleki", [A("straznik", 0, -1.6, 180, "worried")], cam([1.6, 3.8, 6.0], [0, 7.4, -9], [0.8, 4.4, 3.4], [0, 8.4, -9], ease="easeInOutSine", shake=RUMBLE(0.25)),
+S("licznik", cu, "bleki", [A("straznik", -2.2, -3.0, 180, "worried")], cam([1.6, 3.8, 6.0], [0, 7.4, -9], [0.8, 4.4, 3.4], [0, 8.4, -9], ease="easeInOutSine", shake=RUMBLE(0.25)),
   CRY(lit=[{"f": 0, "v": 1.0}, {"f": _n, "v": 2.2}], crack=-40, glitch=True, keys=[{"f": 0, "t": "97"}, {"f": _n // 3, "t": "98"}, {"f": 2 * _n // 3, "t": "99"}, {"f": _n, "t": "00"}]), (), [("click", 0, -2), ("click", _n // 3, -2), ("click", 2 * _n // 3, -2), ("cios", _n, -2), ("krysztal", _n, -3)])
 # 18. oczy góry
 cu = c(18); _o = L(c(18, 4), cu)
@@ -164,43 +164,43 @@ cu = c(22)
 def duel(hit, **k): return [king([-33, 0, -128], 6.6, 90, R_arm=[(0, -40), (hit, 90, "easeInCubic")], R_elbow=[(0, 100), (hit, 4, "easeInCubic")], R_grip=1, L_arm=-20, L_elbow=80, L_grip=1, lean=[(0, -4), (hit, 15, "easeInCubic")], twist=[(0, -30), (hit, 14, "easeInCubic")], x=[(0, -10), (hit, 0, "easeInCubic"), (hit + 30, -4)], jaw=30, L_hip=26, R_hip=-18),
                             mount([34, 0, -128], 7.4, -90, L_arm=[(0, -40), (hit, 86, "easeInCubic")], L_elbow=[(0, 100), (hit, 4, "easeInCubic")], L_grip=1, R_arm=-20, R_elbow=80, R_grip=1, lean=[(0, -4), (hit, 11, "easeInCubic")], twist=[(0, 30), (hit, -14, "easeInCubic")], x=[(0, 10), (hit, 0, "easeInCubic")], jaw=12, R_hip=26, L_hip=-18)]
 _h = max(8, L(c(22, 3), cu) - 2)
-S("piescWpiesc", cu, "czerw", [], cam([0, 30, 0], [0, 47, -128], [0, 32, -14], [0, 48, -128], shake=SH(_h, 26, 2.0)), duel(_h) + [V("shockwave", pos=[0, 49, -122], size=48, on=_h, life=24, pal="gold", tilt=[1.571, 0, 0]), V("flash", on=_h, life=6, k=0.75, color="#fff4d8"), V("bolts", a=[0, 49, -120], b=[0, 90, -120], n=8, w=0.8, spread=60, on=_h, off=_h + 16, color="#ffe0a0")], (), [("whoosh_air", 0, 1), ("cios", _h, 5), ("grzmot", _h + 2, -2)], params={**OPEN, "clear": [[-60, -110, 60, -50]]})
+S("piescWpiesc", cu, "czerw", [], cam([0, 40, 14], [0, 45, -128], [0, 41, 2], [0, 46, -128], fov=58, shake=SH(_h, 26, 2.0)), duel(_h) + [V("shockwave", pos=[0, 49, -122], size=48, on=_h, life=24, pal="gold", tilt=[1.571, 0, 0]), V("flash", on=_h, life=6, k=0.75, color="#fff4d8"), V("bolts", a=[0, 49, -120], b=[0, 90, -120], n=8, w=0.8, spread=60, on=_h, off=_h + 16, color="#ffe0a0")], (), [("whoosh_air", 0, 1), ("cios", _h, 5), ("grzmot", _h + 2, -2)], params={**OPEN, "clear": [[-60, -110, 60, -50]]})
 cu = c(22, 5)
 S("dachy", cu, "czerw", [], cam([10, 26, 14], [0, 16, -60], [12, 30, 18], [0, 20, -60], shake=SH(0, 40, 1.2)), [V("debris", pos=[0, 20, -72], n=170, power=1.7, size=5, on=0, area=130, areaY=8, dir=[0, 0.1, 1.0], spread=0.6, g=0.03, colors=ROOFS), V("shockwave", pos=[0, 2, -90], size=110, on=-6, life=30, pal="gold"), V("debris", pos=[0, 14, -70], n=120, power=1.5, size=1.6, on=0, area=120, areaY=6, dir=[0, 0, 1], g=0.03, colors=["#ffb648", "#4a4570", "#5a4a66"])], (), [("gruz", 0, 3), ("wiatr", 0, 0)], params={"hall": False, "roofs": False})
 # 23. promień
 cu = c(23)
-S("zbiera", cu, "czerw", [], cam([-14, 14, -34], [0, 46, -120], [-8, 18, -46], [0, 52, -120], shake=RUMBLE(0.3)), [king([0, 0, -122], 7, 0, jaw=[(0, 6), (50, 34)], L_arm=[(0, 20), (30, 74)], R_arm=[(0, 20), (30, 74)], L_roll=[(0, 14), (30, -16)], R_roll=[(0, 14), (30, -16)], L_elbow=62, R_elbow=62, L_grip=0.3, R_grip=0.3, glow=[(0, 1), (50, 1.9)]), {**aura(0, -122, "red", 0, r=24, h=95), "sparks": 80, "front": 0.25}, V("rift", pos=[0, 220, -300], size=360, pal="red"), V("bolts", a=[-60, 180, -180], b=[-6, 60, -120], n=4, w=0.8, spread=30, color="#ff6a4a")], (), [("ladowanie", 0, 0)], params=OPEN)
+S("zbiera", cu, "czerw", [], cam([-12, 44, -22], [0, 46, -120], [-7, 44, -34], [0, 50, -120], shake=RUMBLE(0.3)), [king([0, 0, -122], 7, 0, jaw=[(0, 6), (50, 34)], L_arm=[(0, 20), (30, 74)], R_arm=[(0, 20), (30, 74)], L_roll=[(0, 14), (30, -16)], R_roll=[(0, 14), (30, -16)], L_elbow=62, R_elbow=62, L_grip=0.3, R_grip=0.3, glow=[(0, 1), (50, 1.9)]), {**aura(0, -122, "red", 0, r=24, h=95), "sparks": 80, "front": 0.25}, V("rift", pos=[0, 220, -300], size=360, pal="red"), V("bolts", a=[-60, 180, -180], b=[-6, 60, -120], n=4, w=0.8, spread=30, color="#ff6a4a")], (), [("ladowanie", 0, 0)], params=OPEN)
 cu = c(23, 6)
 S("paszcza", cu, "czerw", [], cam([-5, 54, -78], [0, 63, -120], [-2, 56, -88], shake=RUMBLE(0.45)), [king([0, 0, -120], 7.5, 0, jaw=[(0, 20), (20, 46)], headPitch=-2, glow=2.0, L_arm=60, R_arm=60, L_elbow=80, R_elbow=80), {**aura(0, -126, "red", r=26, h=100), "front": 0}, V("speedlines", at=[0.5, 0.42], k=0.3, color="#ff9a7a")], (), [("ladowanie", 0, 0)], params=OPEN)
-BEAM = dict(pal="red", r=3.6)
+BEAM = dict(pal="red", r=1.7, lamp=260)
 cu = c(23, 9)
-S("strzelil", cu, "czerw", [], cam([30, 26, -10], [2, 44, -130], [34, 28, -4], [6, 44, -120], shake=SH(3, 30, 1.1)), [king([-30, 0, -160], 7.5, 38, jaw=46, headPitch=4, L_arm=-36, R_arm=-36, L_roll=36, R_roll=36, L_grip=1, R_grip=1, lean=12), V("beam", **{"from": [-20, 62, -146], "to": [60, 40, -40]}, on=3, grow=4, **BEAM), V("flash", on=3, life=5, k=0.55, color="#ffd0c0")], (), [("promien", 2, 3)], params=OPEN)
+S("strzelil", cu, "czerw", [], cam([30, 26, -10], [2, 44, -130], [34, 28, -4], [6, 44, -120], shake=SH(3, 30, 1.1)), [king([-30, 0, -160], 7.5, 38, jaw=46, headPitch=4, L_arm=-36, R_arm=-36, L_roll=36, R_roll=36, L_grip=1, R_grip=1, lean=12), V("beam", **{"from": [-20, 62, -146], "to": [80, 40, -84]}, on=3, grow=4, **BEAM), V("flash", on=3, life=5, k=0.55, color="#ffd0c0")], (), [("promien", 2, 3)], params=OPEN)
 # 24. złapał gołą ręką, zgasił
 cu = c(24)
-S("zlapal", cu, "bleki", [], cam([-26, 34, -28], [6, 50, -108], [-22, 34, -36], [6, 51, -108], shake=RUMBLE(0.5)), [mount([20, 0, -112], 7.4, -52, L_arm=[(0, 60), (6, 90, "easeOutCubic")], L_elbow=6, L_grip=0.0, L_wristX=-70, R_arm=-14, R_elbow=70, lean=-6, stance=14, R_hip=-14, L_hip=14), V("beam", **{"from": [-90, 60, -90], "to": [-7, 50, -91]}, on=-20, **BEAM), V("debris", pos=[-7, 50, -91], n=40, power=1.0, size=1.2, on=2, spread=1, colors=["#ff8a5a", "#ffd0a0"], emissive="#ff5a2a")], (), [("promien", 0, 0), ("cios", 4, 0)], params=OPEN)
+S("zlapal", cu, "bleki", [], cam([-26, 34, -28], [6, 50, -108], [-22, 34, -36], [6, 51, -108], shake=RUMBLE(0.5)), [mount([20, 0, -112], 7.4, -52, L_arm=[(0, 60), (6, 90, "easeOutCubic")], L_elbow=6, L_grip=0.0, L_wristX=-70, R_arm=-14, R_elbow=70, lean=-6, stance=14, R_hip=-14, L_hip=14), V("beam", **{"from": [-90, 60, -90], "to": [1, 49, -78]}, on=-20, gain=0.42, **BEAM), V("debris", pos=[1, 49, -78], n=40, power=1.0, size=1.2, on=2, spread=1, colors=["#ff8a5a", "#ffd0a0"], emissive="#ff5a2a")], (), [("promien", 0, 0), ("cios", 4, 0)], params=OPEN)
 cu = c(24, 5); _g = max(5, L(c(24, 6), cu))
-S("zgasil", cu, "bleki", [], cam([-30, 50, -56], [2, 52, -104], [-24, 50, -62], [3, 53, -104]), [mount([20, 0, -112], 7.4, -52, L_arm=90, L_elbow=6, L_grip=[(0, 0.05), (_g + 3, 1, "easeOutCubic")], L_wristX=[(0, -70), (_g + 3, -10)], R_arm=-14, R_elbow=70, lean=-6), V("beam", **{"from": [-90, 60, -90], "to": [-7, 50, -91]}, on=-20, off=_g + 4, **BEAM), V("steam", pos=[-8, 50, -90], count=10, spread=5, rise=12, size=9, period=36, opacity=0.4, color="#9aa8c8")], (), [("gasnie", _g, 2), ("puls", _g + 4, 0)], params=OPEN)
+S("zgasil", cu, "bleki", [], cam([-36, 50, -40], [8, 51, -92], [-31, 50, -46], [8, 51, -92]), [mount([20, 0, -112], 7.4, -52, L_arm=90, L_elbow=6, L_grip=[(0, 0.05), (_g + 3, 1, "easeOutCubic")], L_wristX=[(0, -70), (_g + 3, -10)], R_arm=-14, R_elbow=70, lean=-6), V("beam", **{"from": [-90, 60, -90], "to": [1, 49, -78]}, on=-20, off=_g + 4, gain=0.42, **BEAM), V("steam", pos=[0, 49, -77], count=10, spread=5, rise=12, size=9, period=36, opacity=0.4, color="#9aa8c8")], (), [("gasnie", _g, 2), ("puls", _g + 4, 0)], params=OPEN)
 # 25. oddał. raz.
 cu = c(25)
-S("zamach", cu, "bleki", [], cam([12, 34, -46], [0, 66, -120], [9, 36, -54], shake=RUMBLE(0.3)), [mount([0, 0, -122], 8, 12, R_arm=[(0, 10), (16, -58)], R_elbow=[(0, 30), (16, 110)], R_grip=1, twist=[(0, 0), (16, -36)], L_arm=50, L_elbow=60, jaw=10, glow=[(0, 1), (20, 2)], headPitch=8), {**aura(0, -122, "blue", 0, r=26, h=100), "front": 0.2}, V("rift", pos=[0, 230, -300], size=360, pal="blue")], (), [("ladowanie", 0, 0)], params=OPEN)
+S("zamach", cu, "bleki", [], cam([14, 44, -34], [0, 58, -120], [10, 45, -44], shake=RUMBLE(0.3)), [mount([0, 0, -122], 8, 12, R_arm=[(0, 10), (16, -58)], R_elbow=[(0, 30), (16, 110)], R_grip=1, twist=[(0, 0), (16, -36)], L_arm=12, L_elbow=40, jaw=10, glow=[(0, 1), (20, 2)], headPitch=8), {**aura(0, -122, "blue", 0, r=26, h=100), "front": 0.2}, V("rift", pos=[0, 230, -300], size=360, pal="blue")], (), [("ladowanie", 0, 0)], params=OPEN)
 cu = c(25, 2)
-S("raz", cu, "bleki", [], cam([0, 30, 0], [0, 48, -128], [0, 34, -20], [-6, 50, -128], shake=SH(2, 34, 2.4)), [king([-30, 0, -128], 6.6, 90, lean=[(0, 0), (4, -30, "easeOutCubic")], headPitch=[(0, 0), (4, -30, "easeOutCubic")], x=[(0, 0), (24, -16, "easeOutCubic")], tip=[(0, 0), (24, -16, "easeOutCubic")], jaw=40, L_arm=[(0, 20), (6, 110)], R_arm=[(0, 20), (6, 110)], L_grip=0, R_grip=0), mount([30, 0, -128], 7.4, -90, x=[(0, 10), (3, -10, "easeInCubic")], R_arm=[(0, 40), (3, 88, "easeInCubic")], R_elbow=4, R_grip=1, twist=[(0, -20), (3, 20, "easeInCubic")], lean=14, L_arm=-20, L_elbow=80, L_grip=1, R_hip=-20, L_hip=26, glow=1.8),
-  V("flash", on=2, life=8, k=0.78, color="#e8f6ff"), V("shockwave", pos=[-14, 50, -120], size=62, on=2, life=26, pal="blue", tilt=[1.571, 0, 0]), V("bolts", a=[-14, 50, -118], b=[-30, 90, -118], n=9, w=1.0, spread=70, on=2, off=24), V("speedlines", at=[0.4, 0.45], k=0.4, color="#d8f0ff", off=12)], (), [("cios", 2, 7), ("grzmot", 4, 1)], params={**OPEN, "clear": [[-60, -110, 60, -50]]})
+S("raz", cu, "bleki", [], cam([0, 40, 14], [0, 46, -128], [0, 41, 0], [-3, 47, -128], fov=58, shake=SH(2, 34, 2.4)), [king([-21, 0, -128], 6.6, 90, lean=[(0, 0), (4, -30, "easeOutCubic")], headPitch=[(0, 0), (4, -30, "easeOutCubic")], x=[(0, 0), (24, -16, "easeOutCubic")], tip=[(0, 0), (24, -16, "easeOutCubic")], jaw=40, L_arm=[(0, 20), (6, 110)], R_arm=[(0, 20), (6, 110)], L_grip=0, R_grip=0), mount([31, 0, -128], 7.4, -90, x=[(0, 10), (3, -10, "easeInCubic")], R_arm=[(0, 40), (3, 88, "easeInCubic")], R_elbow=4, R_grip=1, twist=[(0, -20), (3, 20, "easeInCubic")], lean=14, L_arm=-20, L_elbow=80, L_grip=1, R_hip=-20, L_hip=26, glow=1.8),
+  V("flash", on=2, life=5, k=0.7, color="#e8f6ff"), V("shockwave", pos=[-14, 50, -120], size=62, on=2, life=26, pal="blue", tilt=[1.571, 0, 0]), V("bolts", a=[-14, 50, -118], b=[-30, 90, -118], n=9, w=0.5, spread=70, on=2, off=18), V("speedlines", at=[0.4, 0.45], k=0.4, color="#d8f0ff", off=12)], (), [("cios", 2, 7), ("grzmot", 4, 1)], params={**OPEN, "clear": [[-60, -110, 60, -50]]})
 # 26. pył i róg
 cu = c(26)
-S("pyl", cu, "bleki", [A("zeroMoc", 0, 0, 180, "cool")], cam([1.4, 3.4, 9], [0, 22, -50], [1.2, 3.4, 8]), [king([-6, 0, -84], 6, 4, burst=[(2, 0), (46, 0.95, "easeOutCubic")], glow=[(0, 1), (40, 0.3)], jaw=44, L_arm=60, R_arm=60, headPitch=-20), V("steam", pos=[-6, 20, -80], count=18, spread=34, rise=20, size=26, period=70, opacity=0.35, color="#6a5a70")], [crowd([-18, -28, 18, -16], 10, "shock", 13)], [("gruz", 0, 0), ("wiatr", 0, -3)], params={"hall": False})
+S("pyl", cu, "bleki", [A("zeroMoc", 0, 0, 180, "cool")], cam([1.4, 3.4, 9], [0, 22, -50], [1.2, 3.4, 8]), [king([-6, 0, -84], 6, 4, burst=[(0, 0.02), (L(c(26, 5), cu), 0.72, "linear")], glow=1.2, jaw=44, L_arm=60, R_arm=60, headPitch=-20), V("steam", pos=[-6, 20, -80], count=18, spread=34, rise=20, size=26, period=70, opacity=0.35, color="#6a5a70")], [crowd([-18, -28, 18, -16], 10, "shock", 13)], [("gruz", 0, 0), ("wiatr", 0, -3)], params={"hall": False})
 cu = c(26, 5)
 def HORN(x, z, y0=0, f1=6):
     it = []
     for i in range(7):
-        w = 0.95 - i * 0.12; it.append({"shape": "box", "pos": [x + 0.05 * i * i, 0.4 + i * 0.85, z], "size": [w, 1.0, w], "color": ["#cdbb96", "#a8926a"][i % 2]})
+        w = 1.15 - i * 0.15; it.append({"shape": "box", "pos": [x + 0.03 * i * i, 0.4 + i * 0.85, z], "size": [w, 1.0, w], "color": ["#cdbb96", "#a8926a"][i % 2]})
     return V("props", items=it)
 S("rog", cu, "bleki", [A("kasjan", 2.6, -5.5, -20, "hollowShock", wind=1)], cam([-1.0, 3.4, 6.8], [0.6, 3.6, -4], [-0.8, 3.4, 6.0], shake=SH(0, 12, 1.0)), [HORN(-1.6, -3), V("shockwave", pos=[-1.6, 0, -3], size=7, on=0, life=14, pal="blue", dome=False), V("debris", pos=[-1.6, 0, -3], n=24, power=0.3, size=0.5, on=0, area=1.5), V("embers", count=40, area=[-8, -12, 8, 2])], (), [("cios", 0, -2), ("bim", 1, -8)])
 # 27-28. kim ty jesteś, zero
 cu = c(27)
 S("kimTy", cu, "bleki", [A("kasjan", 0, 0, 0, "nervous", clips=[("kneelBoth", -20)], talk=[cu, c(27, 2)], wind=0.6, faces=[(c(27, 3), "worried")])], cam([0.9, 4.8, 7.8], [0, 3.8, 0], [0.7, 4.6, 7.0]), (), BACK(6, "scared", 14), [])
 cu = c(28)
-S("zero", cu, "bleki", [A("zero", 0, 0, 0, "cool", talk=[cu, cu], faces=[(c(28, 1), "coolSmirk")])], cam([1.0, 4.5, 8.2], [0, 4.8, 0], [0.7, 4.5, 6.8], [0, 4.85, 0]), [mount([0, 0, -80], 7, 0, headPitch=16)], (), [("puls", 0, 1)], params={"hall": False})
+S("zero", cu, "bleki", [A("zero", 0, 0, 0, "cool", faces=[(c(28, 1), "coolSmirk")])], cam([1.0, 4.5, 8.2], [0, 4.8, 0], [0.7, 4.5, 6.8], [0, 4.85, 0]), [mount([0, 0, -80], 7, 0, headPitch=16)], (), [("puls", 0, 1)], params={"hall": False})
 cu = c(28, 2)
 S("doDomu", cu, "swit", [A("zero", 0, -4, 0, "cool", clips=["walk"], to=[0, 4])], cam([1.8, 3.0, 13], [0, 8.4, -6], [1.8, 3.0, 15.5], [0, 8.4, 0]), [mount([0, 0, -82], 6.5, 0, headPitch=14), HORN(-5.5, -8)], [crowd([-20, -25, -8, -12], 6, "shock", 15), crowd([8, -25, 20, -12], 6, "shock", 16)], [("kroki", 0, -4)], params={"hall": False})
 # 29. góry już nie ma
