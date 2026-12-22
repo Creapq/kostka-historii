@@ -1,27 +1,27 @@
 {
   "ok": true,
-  "run_id": "51130145584",
+  "run_id": "51142536711",
   "project": "potrzasanie",
   "errors": [],
   "warnings": [],
   "metrics": {
     "fps_want": 30.0,
     "size_want": "720x1280",
-    "frames_want": 2406,
+    "frames_want": 2471,
     "speech_end": 78.851,
     "size": "720x1280",
     "fps": 30.0,
-    "duration": 80.199989,
-    "frames": 2406,
-    "min_frame_std": 30.81,
+    "duration": 82.366656,
+    "frames": 2471,
+    "min_frame_std": 30.8,
     "longest_still_s": 0.03,
-    "audio_s": 80.19,
-    "last_sound_s": 78.9,
+    "audio_s": 82.35,
+    "last_sound_s": 82.3,
     "longest_silence_s": 0.0,
-    "peak_db": 0.68,
-    "clip_frac": 1.922469406757116e-05,
-    "clip_runs": 3,
+    "peak_db": 0.88,
+    "clip_frac": 1.2396777849740932e-05,
+    "clip_runs": 0,
     "sheet_tiles": 50
   },
-  "video_sha256": "54ffab8f47bd55086ff6b06d90e863e7f1926099220eba4f6259c531d979db03"
+  "video_sha256": "9893962a9e0362a125690b526a018de01e68f48dce4f12d16e786bb7e72c4679"
 }
