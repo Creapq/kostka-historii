@@ -142,5 +142,26 @@
    }
   },
   "scale": 3
+ },
+ "stasBez": {
+  "skin": "#f6d6bc",
+  "hair": {
+   "style": "messy",
+   "color": "#ecd27a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#3fae4a"
+   },
+   "sleeves": {
+    "color": "#3fae4a"
+   },
+   "legs": {
+    "color": "#2a4a8a",
+    "shoes": "#d8303a"
+   }
+  },
+  "scale": 0.56
  }
 }

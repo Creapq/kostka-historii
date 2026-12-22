@@ -1,0 +1,502 @@
+[
+ {
+  "n": 1,
+  "id": "01_rule",
+  "t": 0,
+  "dur": 1.47,
+  "line": "W naszym wesołym miasteczku",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, whip-in, push-in 5 %"
+ },
+ {
+  "n": 2,
+  "id": "02_takes",
+  "t": 1.47,
+  "dur": 2.93,
+  "line": "potwór zabiera każdego, kto potrząśnie prezentem.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 3,
+  "id": "03_rattle",
+  "t": 4.4,
+  "dur": 2.23,
+  "line": "Jeden grzechot, czerwony wykrzyknik nad głową,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 5 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_chaps",
+  "t": 6.63,
+  "dur": 0.7,
+  "line": "chaps i",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, whip-in, push-in 19 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05_onlyCap",
+  "t": 7.33,
+  "dur": 1.3,
+  "line": "zostaje sama czapka.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up"
+ },
+ {
+  "n": 6,
+  "id": "06_hatRow",
+  "t": 8.63,
+  "dur": 2,
+  "line": "Przy karuzeli leży rząd czapek jak na wyprzedaży,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, pull-back x1.7, pan/whip"
+ },
+ {
+  "n": 7,
+  "id": "07_eggs",
+  "t": 10.63,
+  "dur": 1.87,
+  "line": "więc ludzie noszą prezenty jak jajka.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 8,
+  "id": "08_guard",
+  "t": 12.5,
+  "dur": 1.03,
+  "line": "Potwór niby pilnuje, ale",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 9,
+  "id": "09_tap",
+  "t": 13.53,
+  "dur": 1.43,
+  "line": "stopa sama mu wystukuje nutkę",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium"
+ },
+ {
+  "n": 10,
+  "id": "10_booth",
+  "t": 14.97,
+  "dur": 1.03,
+  "line": "z budki z frytkami.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 11,
+  "id": "11_ola",
+  "t": 16,
+  "dur": 1.47,
+  "line": "A ja miałam dziś jedno zadanie:",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 12,
+  "id": "12_delivery",
+  "t": 17.47,
+  "dur": 2.57,
+  "line": "dostarczyć Stasia na Wigilię w komplecie.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 13,
+  "id": "13_stas",
+  "t": 20.03,
+  "dur": 1,
+  "line": "Staś ma sześć lat i",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, whip-in, push-in 4 %"
+ },
+ {
+  "n": 14,
+  "id": "14_noTouch",
+  "t": 21.03,
+  "dur": 2,
+  "line": "musi sprawdzić wszystko, czego nie wolno.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 15,
+  "id": "15_giftBabci",
+  "t": 23.03,
+  "dur": 1.23,
+  "line": "Od rana nosił prezent od babci,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up"
+ },
+ {
+  "n": 16,
+  "id": "16_dontShake",
+  "t": 24.27,
+  "dur": 2.2,
+  "line": "więc powiedziałam: „Tylko nie potrząsaj”.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 17,
+  "id": "17_nod",
+  "t": 26.47,
+  "dur": 1.43,
+  "line": "Kiwnął głową tak grzecznie,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 18,
+  "id": "18_knew",
+  "t": 27.9,
+  "dur": 1.07,
+  "line": "że od razu wiedziałam.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 19,
+  "id": "19_ear",
+  "t": 28.97,
+  "dur": 2.1,
+  "line": "A potem przyłożył pudełko do ucha i…",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up"
+ },
+ {
+  "n": 20,
+  "id": "20_rattles",
+  "t": 31.07,
+  "dur": 1.5,
+  "line": "„Ola, tam coś grzechocze!”",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, whip-in, push-in 8 %"
+ },
+ {
+  "n": 21,
+  "id": "21_paw",
+  "t": 32.57,
+  "dur": 1.63,
+  "line": "Czerwony wykrzyknik, fioletowa łapa",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 22,
+  "id": "22_gone",
+  "t": 34.2,
+  "dur": 1,
+  "line": "i nie ma Stasia.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 8 %, shake"
+ },
+ {
+  "n": 23,
+  "id": "23_redCap",
+  "t": 35.2,
+  "dur": 1.9,
+  "line": "Została tylko jego czerwona czapka.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up"
+ },
+ {
+  "n": 24,
+  "id": "24_over",
+  "t": 37.1,
+  "dur": 1.03,
+  "line": "Stałam nad nią i myślałam",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 25,
+  "id": "25_mama",
+  "t": 38.13,
+  "dur": 2.2,
+  "line": "tylko: co ja powiem mamie?",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 26,
+  "id": "26_stare",
+  "t": 40.33,
+  "dur": 1.2,
+  "line": "A potwór gapił się na mnie,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 27,
+  "id": "27_seconds",
+  "t": 41.53,
+  "dur": 1.27,
+  "line": "jakby liczył na dokładkę.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 28,
+  "id": "28_behindBooth",
+  "t": 42.8,
+  "dur": 1.43,
+  "line": "I wtedy zza budki z frytkami",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 29,
+  "id": "29_rises",
+  "t": 44.23,
+  "dur": 1.53,
+  "line": "wstał Papafritas.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, pull-back x1.6, pan/whip"
+ },
+ {
+  "n": 30,
+  "id": "30_potato",
+  "t": 45.77,
+  "dur": 1.93,
+  "line": "Wielki ziemniak, którego nikt nie zauważa,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 5 %"
+ },
+ {
+  "n": 31,
+  "id": "31_fries",
+  "t": 47.7,
+  "dur": 1.37,
+  "line": "bo wszyscy patrzą na frytki.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 5 %"
+ },
+ {
+  "n": 32,
+  "id": "32_wink",
+  "t": 49.07,
+  "dur": 0.7,
+  "line": "Puścił mi oko",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, whip-in, push-in 5 %"
+ },
+ {
+  "n": 33,
+  "id": "33_dance",
+  "t": 49.77,
+  "dur": 0.77,
+  "line": "i zaczął tańczyć,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 3 %"
+ },
+ {
+  "n": 34,
+  "id": "34_shoes",
+  "t": 50.53,
+  "dur": 1.57,
+  "line": "tup, tup, wielkimi butami.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 35,
+  "id": "35_monTap",
+  "t": 52.1,
+  "dur": 1.4,
+  "line": "A stopa potwora stuknęła",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 36,
+  "id": "36_monSurprise",
+  "t": 53.5,
+  "dur": 1.67,
+  "line": "raz, drugi, trzeci.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 37,
+  "id": "37_stern",
+  "t": 55.17,
+  "dur": 1.97,
+  "line": "Próbował stać groźnie, naprawdę, ale",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 38,
+  "id": "38_hips",
+  "t": 57.13,
+  "dur": 1.27,
+  "line": "biodra miały inne zdanie.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 5 %"
+ },
+ {
+  "n": 39,
+  "id": "39_jump1",
+  "t": 58.4,
+  "dur": 1.1,
+  "line": "Przy każdym jego podskoku",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 4 %"
+ },
+ {
+  "n": 40,
+  "id": "40_jump2",
+  "t": 59.5,
+  "dur": 1.23,
+  "line": "ktoś wylatywał mu z brzucha,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 5 %"
+ },
+ {
+  "n": 41,
+  "id": "41_bum",
+  "t": 60.73,
+  "dur": 0.97,
+  "line": "bum!",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "wide, push-in 5 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_stasOut",
+  "t": 61.7,
+  "dur": 1.07,
+  "line": "Staś wyleciał ostatni",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 43,
+  "id": "43_capOn",
+  "t": 62.77,
+  "dur": 1.7,
+  "line": "i od razu wcisnął czapkę na głowę.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 44,
+  "id": "44_never",
+  "t": 64.47,
+  "dur": 1.6,
+  "line": "Potwór chyba nigdy nie dostał prezentu,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 45,
+  "id": "45_gives",
+  "t": 66.07,
+  "dur": 1.17,
+  "line": "więc Staś dał mu swój:",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 46,
+  "id": "46_dontShake2",
+  "t": 67.23,
+  "dur": 1.47,
+  "line": "„Tylko nie potrząsaj”.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 47,
+  "id": "47_monNod",
+  "t": 68.7,
+  "dur": 0.9,
+  "line": "Potwór kiwnął głową,",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 48,
+  "id": "48_olaSus",
+  "t": 69.6,
+  "dur": 1.5,
+  "line": "tak samo grzecznie jak Staś.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 49,
+  "id": "49_sneaky",
+  "t": 71.1,
+  "dur": 1.6,
+  "line": "A zasada mówi jasno:",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 50,
+  "id": "50_everyone",
+  "t": 72.7,
+  "dur": 2,
+  "line": "każdego.",
+  "look": "SUNNY_TOY",
+  "set": "funfair",
+  "camera": "medium, push-in 7 %"
+ }
+]
