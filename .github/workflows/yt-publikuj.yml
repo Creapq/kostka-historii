@@ -19,6 +19,10 @@ on:
         description: "Opcjonalnie przy zaplanuj: konkretny dzień RRRR-MM-DD (17:00 czasu polskiego)"
         required: false
         default: ""
+      godzina:
+        description: "Opcjonalnie razem z dzien: dokładna godzina GG:MM czasu polskiego (np. 15:00)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -43,6 +47,7 @@ jobs:
           PROJECT: ${{ inputs.project }}
           PRIVACY: ${{ inputs.privacy }}
           DZIEN: ${{ inputs.dzien }}
+          GODZINA: ${{ inputs.godzina }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -57,6 +62,11 @@ jobs:
             if [ -n "$DZIEN" ]; then
               [[ "$DZIEN" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Zła data (RRRR-MM-DD)"; exit 1; }
               args+=(--day "$DZIEN")
+            fi
+            if [ -n "$GODZINA" ]; then
+              [[ "$GODZINA" =~ ^([01][0-9]|2[0-3]):[0-5][0-9]$ ]] || { echo "::error::Zła godzina (GG:MM)"; exit 1; }
+              [ -n "$DZIEN" ] || { echo "::error::Godzina wymaga podania dnia"; exit 1; }
+              args+=(--hour "$GODZINA")
             fi
             out=$(python -m kostka.upload "${args[@]}"); echo "$out"
             when=$(echo "$out" | sed -n 's/^SCHEDULED=//p')

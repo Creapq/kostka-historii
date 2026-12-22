@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "run_id": "50898908838",
+  "run_id": "50907323253",
   "project": "pokretlo",
   "errors": [],
   "warnings": [],
@@ -13,7 +13,7 @@
     "fps": 30.0,
     "duration": 118.766678,
     "frames": 3563,
-    "min_frame_std": 21.16,
+    "min_frame_std": 21.17,
     "longest_still_s": 0.03,
     "audio_s": 118.76,
     "last_sound_s": 117.5,
@@ -23,5 +23,5 @@
     "clip_runs": 0,
     "sheet_tiles": 68
   },
-  "video_sha256": "3a4087718decec8f59c4551fdc23cdca8d69a9ea1cf2331a864cd69433d86477"
+  "video_sha256": "1d544b11a91fca95ddc65a1d0b1cfcd4a87524d136d36ee7275e88812a1721c2"
 }
