@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "run_id": "51151570843",
+  "run_id": "51160301554",
   "project": "zero",
   "errors": [],
   "warnings": [],
@@ -18,10 +18,10 @@
     "audio_s": 87.42,
     "last_sound_s": 87.3,
     "longest_silence_s": 0.2,
-    "peak_db": 1.12,
-    "clip_frac": 3.0979288677403612e-06,
+    "peak_db": -0.71,
+    "clip_frac": 0.0,
     "clip_runs": 0,
     "sheet_tiles": 59
   },
-  "video_sha256": "1ec735d1c1761cc3b200d48c09b253ee6ff310815545e4cadb162289e1baa416"
+  "video_sha256": "1e066a14ba912035e5f8f40a13ad747513aa23ca0b902319cb7848122fa1f7b8"
 }
