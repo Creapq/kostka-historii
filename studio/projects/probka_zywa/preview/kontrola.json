@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "51098993579",
+  "project": "probka_zywa",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 1273,
+    "speech_end": 41.088,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 42.433322,
+    "frames": 1273,
+    "min_frame_std": 23.55,
+    "longest_still_s": 0.03,
+    "audio_s": 42.43,
+    "last_sound_s": 41.1,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.3,
+    "clip_frac": 5.400798139768728e-06,
+    "clip_runs": 1,
+    "sheet_tiles": 54
+  },
+  "video_sha256": "504464200b44c2c8902ee69847d92d954a756281890d9d1709454b59f996d10d"
+}
