@@ -65,11 +65,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -82,9 +82,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -633,11 +633,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -650,9 +650,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -1140,11 +1140,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -1157,9 +1157,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -1564,7 +1564,7 @@
       6.4,
       -4.0
      ],
-     "at": 36,
+     "at": 38,
      "size": 1.5
     }
    ],
@@ -1632,7 +1632,7 @@
     },
     {
      "type": "dzyn",
-     "at": 36,
+     "at": 38,
      "gain": -6
     }
    ],
@@ -1686,11 +1686,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -1703,9 +1703,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -2274,11 +2274,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -2291,9 +2291,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -2375,6 +2375,12 @@
        -4.0
       ],
       "ease": "linear"
+     }
+    ],
+    "punch": [
+     {
+      "f": 0,
+      "z": 1
      }
     ]
    },
@@ -2828,11 +2834,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -2845,9 +2851,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -3494,11 +3500,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -3511,9 +3517,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -3583,7 +3589,7 @@
        ]
       },
       {
-       "f": 56,
+       "f": 55,
        "pos": [
         -1.0,
         -5.6
@@ -4024,11 +4030,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -4041,9 +4047,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -4531,11 +4537,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -4548,9 +4554,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -5039,11 +5045,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -5056,9 +5062,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -5102,6 +5108,10 @@
       {
        "f": 0,
        "v": "happyArcs"
+      },
+      {
+       "word": 46,
+       "v": "dotSmile"
       }
      ],
      "clips": [
@@ -5548,11 +5558,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -5565,9 +5575,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -6055,11 +6065,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -6072,9 +6082,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -6587,11 +6597,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -6604,9 +6614,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -7116,11 +7126,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -7133,9 +7143,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -7685,11 +7695,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -7702,9 +7712,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -8195,11 +8205,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -8212,9 +8222,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -8705,11 +8715,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -8722,9 +8732,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -9220,11 +9230,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -9237,9 +9247,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -9727,11 +9737,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -9744,9 +9754,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -10241,11 +10251,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -10258,9 +10268,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -10679,7 +10689,7 @@
       3.4,
       -4.0
      ],
-     "at": 23,
+     "at": 25,
      "size": 1.1
     }
    ],
@@ -10752,7 +10762,7 @@
     },
     {
      "type": "dzyn",
-     "at": 23,
+     "at": 25,
      "gain": -6
     }
    ],
@@ -10806,11 +10816,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -10823,9 +10833,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -10903,7 +10913,7 @@
      "clips": [
       {
        "clip": "reachBoth",
-       "word": 25
+       "word": 27
       }
      ]
     }
@@ -11350,11 +11360,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -11367,9 +11377,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -11966,11 +11976,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -11983,9 +11993,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -12674,11 +12684,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -12691,9 +12701,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -12737,10 +12747,6 @@
       {
        "f": 0,
        "v": "worried"
-      },
-      {
-       "word": 117,
-       "v": "nervous"
       }
      ],
      "look": [
@@ -13241,11 +13247,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -13258,9 +13264,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -13748,11 +13754,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -13765,9 +13771,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -14255,11 +14261,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -14272,9 +14278,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -14776,11 +14782,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -14793,9 +14799,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -14831,10 +14837,10 @@
     {
      "character": "potwor",
      "pos": [
-      4.4,
-      -9.4
+      1.0,
+      -12.0
      ],
-     "yaw": -40,
+     "yaw": 60,
      "faces": [
       {
        "f": 0,
@@ -15283,11 +15289,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -15300,9 +15306,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -15809,11 +15815,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -15826,9 +15832,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -16312,11 +16318,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -16329,9 +16335,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -16805,11 +16811,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -16822,9 +16828,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -17327,11 +17333,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -17344,9 +17350,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -17851,11 +17857,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -17868,9 +17874,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -18360,11 +18366,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -18377,9 +18383,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -18869,11 +18875,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -18886,9 +18892,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -19382,11 +19388,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -19399,9 +19405,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -19892,11 +19898,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffe2b8",
-      "intensity": 2.8,
+      "color": "#fff0da",
+      "intensity": 2.2,
       "from": [
        0.55,
        0.42,
@@ -19909,9 +19915,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -20420,11 +20426,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -20437,9 +20443,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -20500,8 +20506,8 @@
     {
      "character": "pan",
      "pos": [
-      5.6,
-      -7.4
+      3.6,
+      -4.4
      ],
      "yaw": 0,
      "faces": [
@@ -20518,22 +20524,22 @@
       {
        "f": 0,
        "pos": [
-        6.2,
-        -9.0
+        2.8,
+        -6.0
        ]
       },
       {
        "f": 0,
        "pos": [
-        6.2,
-        -9.0
+        2.8,
+        -6.0
        ]
       },
       {
        "f": 5,
        "pos": [
-        5.6,
-        -7.4
+        3.6,
+        -4.4
        ]
       }
      ]
@@ -20545,29 +20551,35 @@
      {
       "u": 0,
       "pos": [
-       0.6,
-       4.4,
-       8.0
+       0.8,
+       4.6,
+       11.0
       ],
       "target": [
-       2.4,
-       5.2,
-       -9.0
+       1.4,
+       5.4,
+       -7.0
       ]
      },
      {
       "u": 1,
       "pos": [
-       -0.013599999999999945,
-       4.438400000000001,
-       7.184
+       0.12880000000000014,
+       4.6384,
+       10.136
       ],
       "target": [
-       2.4,
-       5.2,
-       -9.0
+       1.4,
+       5.4,
+       -7.0
       ],
       "ease": "linear"
+     }
+    ],
+    "punch": [
+     {
+      "f": 0,
+      "z": 1
      }
     ]
    },
@@ -20880,14 +20892,14 @@
     {
      "type": "steam",
      "pos": [
-      4.6,
       3.0,
-      -8.4
+      3.0,
+      -6.0
      ],
      "count": 10,
      "spread": 2.0,
      "rise": 3.0,
-     "size": 3.0,
+     "size": 2.2,
      "period": 40,
      "opacity": 0.55,
      "color": "#f4eef8"
@@ -20991,11 +21003,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -21008,9 +21020,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -21071,8 +21083,8 @@
     {
      "character": "pan",
      "pos": [
-      5.6,
-      -7.4
+      3.6,
+      -4.4
      ],
      "yaw": -10,
      "faces": [
@@ -21096,8 +21108,8 @@
     {
      "character": "babcia",
      "pos": [
-      -3.6,
-      -7.2
+      -1.7,
+      -4.4
      ],
      "yaw": 0,
      "faces": [
@@ -21114,22 +21126,22 @@
       {
        "f": 0,
        "pos": [
-        -3.6,
-        -9.0
+        -0.8,
+        -6.0
        ]
       },
       {
        "f": 0,
        "pos": [
-        -3.6,
-        -9.0
+        -0.8,
+        -6.0
        ]
       },
       {
        "f": 5,
        "pos": [
-        -3.6,
-        -7.2
+        -1.7,
+        -4.4
        ]
       }
      ]
@@ -21141,29 +21153,35 @@
      {
       "u": 0,
       "pos": [
-       0.2,
-       4.4,
-       9.4
+       0.6,
+       4.6,
+       12.0
       ],
       "target": [
        1.0,
-       4.8,
-       -8.6
+       5.4,
+       -7.0
       ]
      },
      {
       "u": 1,
       "pos": [
-       0.9383999999999999,
-       4.4192,
-       8.536
+       1.3192,
+       4.6384,
+       11.088
       ],
       "target": [
        1.0,
-       4.8,
-       -8.6
+       5.4,
+       -7.0
       ],
       "ease": "linear"
+     }
+    ],
+    "punch": [
+     {
+      "f": 0,
+      "z": 1
      }
     ]
    },
@@ -21476,14 +21494,14 @@
     {
      "type": "steam",
      "pos": [
-      -2.6,
+      -1.0,
       3.0,
-      -8.4
+      -6.0
      ],
      "count": 10,
      "spread": 2.0,
      "rise": 3.0,
-     "size": 3.0,
+     "size": 2.2,
      "period": 40,
      "opacity": 0.55,
      "color": "#f4eef8"
@@ -21582,11 +21600,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -21599,9 +21617,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -21658,8 +21676,8 @@
     {
      "character": "pan",
      "pos": [
-      5.6,
-      -7.2
+      3.6,
+      -4.4
      ],
      "yaw": -10,
      "faces": [
@@ -21679,8 +21697,8 @@
     {
      "character": "babcia",
      "pos": [
-      -3.6,
-      -7.2
+      -1.7,
+      -4.4
      ],
      "yaw": 10,
      "faces": [
@@ -21725,26 +21743,26 @@
      {
       "u": 0,
       "pos": [
-       -0.4,
-       4.6,
-       10.0
+       0.4,
+       4.2,
+       14.0
       ],
       "target": [
-       1.0,
-       7.0,
+       1.8,
+       8.6,
        -12.0
       ]
      },
      {
       "u": 1,
       "pos": [
-       -1.0328,
-       4.715199999999999,
-       8.943999999999999
+       -0.23279999999999995,
+       4.4112,
+       12.752
       ],
       "target": [
-       1.0,
-       7.0,
+       1.8,
+       8.6,
        -12.0
       ],
       "ease": "linear"
@@ -21760,6 +21778,12 @@
       ],
       "mode": "alt",
       "decay": 0.75
+     }
+    ],
+    "punch": [
+     {
+      "f": 0,
+      "z": 1
      }
     ]
    },
@@ -22073,13 +22097,13 @@
      "type": "steam",
      "pos": [
       1.0,
-      4.0,
-      -7.0
+      2.0,
+      -6.4
      ],
      "count": 10,
      "spread": 2.0,
      "rise": 3.0,
-     "size": 4.0,
+     "size": 2.4,
      "period": 40,
      "opacity": 0.55,
      "color": "#f4eef8"
@@ -22152,11 +22176,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -22169,9 +22193,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -22277,29 +22301,35 @@
      {
       "u": 0,
       "pos": [
-       -1.0,
-       3.6,
-       3.6
+       -0.8,
+       4.0,
+       9.0
       ],
       "target": [
-       0.2,
-       3.6,
-       -6.8
+       0.7,
+       4.6,
+       -7.0
       ]
      },
      {
       "u": 1,
       "pos": [
-       -0.2280000000000001,
-       3.6,
-       2.976
+       -0.01000000000000012,
+       4.036,
+       8.04
       ],
       "target": [
-       0.2,
-       3.6,
-       -6.8
+       0.7,
+       4.6,
+       -7.0
       ],
       "ease": "linear"
+     }
+    ],
+    "punch": [
+     {
+      "f": 0,
+      "z": 1
      }
     ]
    },
@@ -22785,11 +22815,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -22802,9 +22832,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -23345,11 +23375,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -23362,9 +23392,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -23852,11 +23882,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -23869,9 +23899,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -23955,28 +23985,34 @@
       "u": 0,
       "pos": [
        -0.6,
-       3.6,
-       5.6
+       4.4,
+       10.5
       ],
       "target": [
-       0.4,
-       3.6,
-       -6.8
+       0.9,
+       4.8,
+       -7.0
       ]
      },
      {
       "u": 1,
       "pos": [
-       -1.24,
-       3.6,
-       4.856
+       -1.21,
+       4.424,
+       9.45
       ],
       "target": [
-       0.4,
-       3.6,
-       -6.8
+       0.9,
+       4.8,
+       -7.0
       ],
       "ease": "linear"
+     }
+    ],
+    "punch": [
+     {
+      "f": 0,
+      "z": 1
      }
     ]
    },
@@ -24380,11 +24416,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -24397,9 +24433,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -24890,11 +24926,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -24907,9 +24943,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -25405,11 +25441,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -25422,9 +25458,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -25912,11 +25948,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -25929,9 +25965,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -26001,12 +26037,12 @@
      {
       "u": 0,
       "pos": [
-       4.2,
+       3.0999999999999996,
        7.0,
-       6.6
+       8.6
       ],
       "target": [
-       2.6,
+       1.9,
        7.6,
        -9.4
       ]
@@ -26014,16 +26050,22 @@
      {
       "u": 1,
       "pos": [
-       4.804,
+       3.7279999999999998,
        7.036,
-       5.64
+       7.52
       ],
       "target": [
-       2.6,
+       1.9,
        7.6,
        -9.4
       ],
       "ease": "linear"
+     }
+    ],
+    "punch": [
+     {
+      "f": 0,
+      "z": 1
      }
     ]
    },
@@ -26420,11 +26462,11 @@
      "hemi": {
       "sky": "#e2ecff",
       "ground": "#d8cfc4",
-      "intensity": 1.05
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc488",
-      "intensity": 2.6,
+      "color": "#ffcf9c",
+      "intensity": 2.0,
       "from": [
        0.6,
        0.26,
@@ -26437,9 +26479,9 @@
      "toneMapping": "none",
      "exposure": 1,
      "bloom": {
-      "strength": 0.3,
-      "radius": 0.7,
-      "threshold": 0.9
+      "strength": 0.1,
+      "radius": 0.6,
+      "threshold": 1.0
      },
      "ao": {
       "radius": 1.2,
@@ -26504,29 +26546,35 @@
      {
       "u": 0,
       "pos": [
-       2.2,
-       7.6,
-       7.6
+       2.4,
+       7.2,
+       9.6
       ],
       "target": [
-       2.6,
-       8.4,
+       2.0,
+       7.8,
        -9.4
       ]
      },
      {
       "u": 1,
       "pos": [
-       2.9288,
-       7.6575999999999995,
-       6.3759999999999994
+       1.6616000000000002,
+       7.2576,
+       7.776
       ],
       "target": [
-       2.6,
-       8.4,
+       2.0,
+       7.8,
        -9.4
       ],
       "ease": "linear"
+     }
+    ],
+    "punch": [
+     {
+      "f": 0,
+      "z": 1
      }
     ]
    },
@@ -26839,12 +26887,12 @@
     {
      "type": "bang",
      "pos": [
-      5.6,
-      10.6,
+      2.6,
+      11.3,
       -9.0
      ],
      "at": 4,
-     "size": 2.2
+     "size": 2.8
     }
    ],
    "crowds": [

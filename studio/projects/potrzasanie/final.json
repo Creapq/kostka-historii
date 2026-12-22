@@ -6,7 +6,7 @@
   "shots": [
    {
     "id": "01_rule",
-    "frames": 43,
+    "frames": 44,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -51,7 +51,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 79,
+        "f": 82,
         "v": "scream"
        }
       ],
@@ -75,7 +75,7 @@
         "v": "smug"
        },
        {
-        "f": 13,
+        "f": 11,
         "v": "happyArcs"
        }
       ],
@@ -113,7 +113,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 42,
+       "f": 43,
        "pos": [
         -1.24,
         4.888,
@@ -133,11 +133,11 @@
        "z": 1
       },
       {
-       "f": 24,
+       "f": 23,
        "z": 1
       },
       {
-       "f": 28,
+       "f": 27,
        "z": 1.24,
        "ease": "backOut"
       }
@@ -525,11 +525,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -542,9 +542,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -572,7 +572,7 @@
    },
    {
     "id": "02_takes",
-    "frames": 93,
+    "frames": 95,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -638,7 +638,7 @@
        ]
       },
       {
-       "f": 92,
+       "f": 94,
        "pos": [
         4.0152,
         7.0576,
@@ -1055,11 +1055,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -1072,9 +1072,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -1102,7 +1102,7 @@
    },
    {
     "id": "03_rattle",
-    "frames": 67,
+    "frames": 73,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -1147,7 +1147,7 @@
         "v": "dotSmile"
        },
        {
-        "f": 36,
+        "f": 38,
         "v": "hollowShock"
        }
       ],
@@ -1172,7 +1172,7 @@
        ]
       },
       {
-       "f": 66,
+       "f": 72,
        "pos": [
         1.388,
         4.986,
@@ -1188,8 +1188,8 @@
      ],
      "shake": [
       {
-       "f0": 36,
-       "f1": 45,
+       "f0": 38,
+       "f1": 47,
        "ampDeg": [
         0.5,
         0.5
@@ -1209,11 +1209,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 35,
+       "f": 37,
        "z": 1
       },
       {
-       "f": 39,
+       "f": 41,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -1540,7 +1540,7 @@
        6.4,
        -4
       ],
-      "at": 36,
+      "at": 38,
       "size": 1.5
      }
     ],
@@ -1601,11 +1601,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -1618,9 +1618,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -1684,7 +1684,7 @@
       "clips": [
        {
         "clip": "reachBoth",
-        "at": -201
+        "at": -211
        }
       ],
       "faces": [
@@ -2188,11 +2188,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -2205,9 +2205,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -2235,7 +2235,7 @@
    },
    {
     "id": "05_onlyCap",
-    "frames": 37,
+    "frames": 40,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -2274,7 +2274,7 @@
         "v": "happyArcs"
        },
        {
-        "f": 20,
+        "f": 21,
         "v": "dotSmile"
        }
       ],
@@ -2298,7 +2298,7 @@
        ]
       },
       {
-       "f": 36,
+       "f": 39,
        "pos": [
         1.23,
         1.93,
@@ -2314,22 +2314,8 @@
      ],
      "punch": [
       {
-       "f": -1,
-       "z": 1.09
-      },
-      {
-       "f": 5,
-       "z": 1,
-       "ease": "easeOutCubic"
-      },
-      {
-       "f": 19,
+       "f": 0,
        "z": 1
-      },
-      {
-       "f": 23,
-       "z": 1.17,
-       "ease": "backOut"
       }
      ]
     },
@@ -2762,11 +2748,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -2779,9 +2765,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -2809,7 +2795,7 @@
    },
    {
     "id": "06_hatRow",
-    "frames": 62,
+    "frames": 71,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -2880,7 +2866,7 @@
        ]
       },
       {
-       "f": 61,
+       "f": 70,
        "pos": [
         1.648,
         2.304,
@@ -3448,11 +3434,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -3465,9 +3451,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -3495,7 +3481,7 @@
    },
    {
     "id": "07_eggs",
-    "frames": 56,
+    "frames": 55,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -3543,7 +3529,7 @@
         "v": "nervous"
        },
        {
-        "f": 35,
+        "f": 31,
         "v": "worried"
        }
       ],
@@ -3556,7 +3542,7 @@
         ]
        },
        {
-        "f": 56,
+        "f": 55,
         "pos": [
          -1,
          -5.6
@@ -3584,7 +3570,7 @@
        ]
       },
       {
-       "f": 55,
+       "f": 54,
        "pos": [
         -2.0839999999999996,
         4.584,
@@ -3982,11 +3968,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -3999,9 +3985,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -4029,7 +4015,7 @@
    },
    {
     "id": "08_guard",
-    "frames": 41,
+    "frames": 42,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -4068,7 +4054,7 @@
         "v": "grittedAngry"
        },
        {
-        "f": 18,
+        "f": 15,
         "v": "angryFrown"
        }
       ],
@@ -4095,7 +4081,7 @@
        ]
       },
       {
-       "f": 40,
+       "f": 41,
        "pos": [
         2.0600000000000005,
         4.744,
@@ -4120,11 +4106,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 17,
+       "f": 14,
        "z": 1
       },
       {
-       "f": 21,
+       "f": 18,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -4502,11 +4488,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -4519,9 +4505,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -4549,7 +4535,7 @@
    },
    {
     "id": "09_tap",
-    "frames": 44,
+    "frames": 46,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -4585,7 +4571,7 @@
       "clips": [
        {
         "clip": "footTap",
-        "at": -419
+        "at": -441
        }
       ],
       "faces": [
@@ -4594,7 +4580,7 @@
         "v": "grittedAngry"
        },
        {
-        "f": 22,
+        "f": 25,
         "v": "angryTalk"
        }
       ]
@@ -4617,7 +4603,7 @@
        ]
       },
       {
-       "f": 43,
+       "f": 45,
        "pos": [
         0.28720000000000034,
         3.5424,
@@ -5010,11 +4996,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -5027,9 +5013,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -5057,7 +5043,7 @@
    },
    {
     "id": "10_booth",
-    "frames": 32,
+    "frames": 36,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -5093,13 +5079,17 @@
       "clips": [
        {
         "clip": "hipSway",
-        "at": -463
+        "at": -487
        }
       ],
       "faces": [
        {
         "f": 0,
         "v": "happyArcs"
+       },
+       {
+        "f": 9,
+        "v": "dotSmile"
        }
       ],
       "life": 0.6
@@ -5122,7 +5112,7 @@
        ]
       },
       {
-       "f": 31,
+       "f": 35,
        "pos": [
         -1.4440000000000002,
         4.836,
@@ -5147,11 +5137,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 11,
+       "f": 8,
        "z": 1
       },
       {
-       "f": 15,
+       "f": 12,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -5539,11 +5529,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -5556,9 +5546,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -5586,7 +5576,7 @@
    },
    {
     "id": "11_ola",
-    "frames": 48,
+    "frames": 51,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -5625,7 +5615,7 @@
         "v": "smug"
        },
        {
-        "f": 21,
+        "f": 22,
         "v": "dotSmile"
        }
       ],
@@ -5652,7 +5642,7 @@
        ]
       },
       {
-       "f": 47,
+       "f": 50,
        "pos": [
         -4.402,
         3.879,
@@ -5677,11 +5667,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 20,
+       "f": 21,
        "z": 1
       },
       {
-       "f": 24,
+       "f": 25,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -6059,11 +6049,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -6076,9 +6066,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -6106,7 +6096,7 @@
    },
    {
     "id": "12_delivery",
-    "frames": 78,
+    "frames": 84,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -6197,7 +6187,7 @@
        ]
       },
       {
-       "f": 77,
+       "f": 83,
        "pos": [
         -1.3672,
         3.5328,
@@ -6614,11 +6604,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -6631,9 +6621,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -6661,7 +6651,7 @@
    },
    {
     "id": "13_stas",
-    "frames": 31,
+    "frames": 30,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -6706,7 +6696,7 @@
         "v": "bigHappy"
        },
        {
-        "f": 21,
+        "f": 19,
         "v": "laugh"
        }
       ],
@@ -6744,7 +6734,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 30,
+       "f": 29,
        "pos": [
         0.6299999999999999,
         2.779,
@@ -6764,11 +6754,11 @@
        "z": 1
       },
       {
-       "f": 11,
+       "f": 10,
        "z": 1
       },
       {
-       "f": 15,
+       "f": 14,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -7146,11 +7136,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -7163,9 +7153,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -7193,7 +7183,7 @@
    },
    {
     "id": "14_noTouch",
-    "frames": 65,
+    "frames": 63,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -7229,7 +7219,7 @@
       "clips": [
        {
         "clip": "pointUp",
-        "at": -641
+        "at": -678
        }
       ],
       "faces": [
@@ -7238,7 +7228,7 @@
         "v": "happyArcs"
        },
        {
-        "f": 34,
+        "f": 33,
         "v": "bigHappy"
        }
       ],
@@ -7257,7 +7247,7 @@
         "v": "worried"
        },
        {
-        "f": 42,
+        "f": 39,
         "v": "nervous"
        }
       ]
@@ -7280,7 +7270,7 @@
        ]
       },
       {
-       "f": 64,
+       "f": 62,
        "pos": [
         -2.032,
         3.352,
@@ -7305,11 +7295,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 33,
+       "f": 32,
        "z": 1
       },
       {
-       "f": 37,
+       "f": 36,
        "z": 1.24,
        "ease": "backOut"
       }
@@ -7723,11 +7713,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -7740,9 +7730,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -7770,7 +7760,7 @@
    },
    {
     "id": "15_giftBabci",
-    "frames": 40,
+    "frames": 43,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -7815,7 +7805,7 @@
         "v": "dotSmile"
        },
        {
-        "f": 27,
+        "f": 26,
         "v": "happyArcs"
        }
       ],
@@ -7839,7 +7829,7 @@
        ]
       },
       {
-       "f": 39,
+       "f": 42,
        "pos": [
         -2.216,
         2.579,
@@ -7864,11 +7854,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 26,
+       "f": 25,
        "z": 1
       },
       {
-       "f": 30,
+       "f": 29,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -8246,11 +8236,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -8263,9 +8253,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -8293,7 +8283,7 @@
    },
    {
     "id": "16_dontShake",
-    "frames": 67,
+    "frames": 72,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -8329,7 +8319,7 @@
       "clips": [
        {
         "clip": "pointUp",
-        "at": -466
+        "at": -490
        }
       ],
       "faces": [
@@ -8338,30 +8328,30 @@
         "v": "angryFrown"
        },
        {
-        "f": 35,
+        "f": 38,
         "v": "angryTalk"
        }
       ],
       "talk": [
        [
         0,
-        5
+        4
        ],
        [
-        6,
-        24
+        7,
+        25
        ],
        [
         25,
-        33
+        34
        ],
        [
-        35,
-        38
+        38,
+        41
        ],
        [
-        39,
-        64
+        42,
+        69
        ]
       ]
      }
@@ -8383,7 +8373,7 @@
        ]
       },
       {
-       "f": 66,
+       "f": 71,
        "pos": [
         -1.2119999999999997,
         3.879,
@@ -8408,11 +8398,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 34,
+       "f": 37,
        "z": 1
       },
       {
-       "f": 38,
+       "f": 41,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -8790,11 +8780,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -8807,9 +8797,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -8837,7 +8827,7 @@
    },
    {
     "id": "17_nod",
-    "frames": 41,
+    "frames": 45,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -8877,7 +8867,7 @@
        },
        {
         "clip": "nod",
-        "at": -824
+        "at": -866
        }
       ],
       "faces": [
@@ -8886,7 +8876,7 @@
         "v": "dotSmile"
        },
        {
-        "f": 26,
+        "f": 24,
         "v": "happyArcs"
        }
       ],
@@ -8911,7 +8901,7 @@
        ]
       },
       {
-       "f": 40,
+       "f": 44,
        "pos": [
         0.8440000000000001,
         2.779,
@@ -8936,11 +8926,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 25,
+       "f": 23,
        "z": 1
       },
       {
-       "f": 29,
+       "f": 27,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -9318,11 +9308,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -9335,9 +9325,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -9365,7 +9355,7 @@
    },
    {
     "id": "18_knew",
-    "frames": 36,
+    "frames": 35,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -9404,7 +9394,7 @@
         "v": "deadpan"
        },
        {
-        "f": 15,
+        "f": 12,
         "v": "blank"
        }
       ],
@@ -9431,7 +9421,7 @@
        ]
       },
       {
-       "f": 35,
+       "f": 34,
        "pos": [
         -2.4300000000000006,
         3.879,
@@ -9456,11 +9446,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 14,
+       "f": 11,
        "z": 1
       },
       {
-       "f": 18,
+       "f": 15,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -9838,11 +9828,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -9855,9 +9845,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -9885,7 +9875,7 @@
    },
    {
     "id": "19_ear",
-    "frames": 66,
+    "frames": 68,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -9921,7 +9911,7 @@
       "clips": [
        {
         "clip": "giftEar",
-        "at": -890
+        "at": -936
        }
       ],
       "faces": [
@@ -9930,7 +9920,7 @@
         "v": "mouthSmall"
        },
        {
-        "f": 35,
+        "f": 38,
         "v": "happyArcs"
        }
       ],
@@ -9958,7 +9948,7 @@
        ]
       },
       {
-       "f": 65,
+       "f": 67,
        "pos": [
         1.402,
         2.6,
@@ -9983,11 +9973,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 34,
+       "f": 37,
        "z": 1
       },
       {
-       "f": 38,
+       "f": 41,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -10365,11 +10355,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -10382,9 +10372,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -10412,7 +10402,7 @@
    },
    {
     "id": "20_rattles",
-    "frames": 48,
+    "frames": 52,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -10448,7 +10438,7 @@
       "clips": [
        {
         "clip": "giftShake",
-        "at": -967
+        "at": -1014
        }
       ],
       "faces": [
@@ -10457,26 +10447,26 @@
         "v": "bigHappy"
        },
        {
-        "f": 23,
+        "f": 25,
         "v": "laugh"
        }
       ],
       "talk": [
        [
         0,
-        12
+        14
        ],
        [
-        13,
-        16
+        16,
+        19
        ],
        [
-        17,
-        22
+        20,
+        24
        ],
        [
-        23,
-        46
+        25,
+        51
        ]
       ],
       "prop": "gift"
@@ -10513,7 +10503,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 47,
+       "f": 51,
        "pos": [
         -0.8300000000000001,
         2.8,
@@ -10533,11 +10523,11 @@
        "z": 1
       },
       {
-       "f": 22,
+       "f": 24,
        "z": 1
       },
       {
-       "f": 26,
+       "f": 28,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -10864,7 +10854,7 @@
        3.4,
        -4
       ],
-      "at": 23,
+      "at": 25,
       "size": 1.1
      }
     ],
@@ -10925,11 +10915,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -10942,9 +10932,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -10972,7 +10962,7 @@
    },
    {
     "id": "21_paw",
-    "frames": 55,
+    "frames": 58,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -11017,7 +11007,7 @@
         "v": "laugh"
        },
        {
-        "f": 25,
+        "f": 27,
         "v": "bigHappy"
        }
       ],
@@ -11033,7 +11023,7 @@
       "clips": [
        {
         "clip": "reachBoth",
-        "at": -724
+        "at": -749
        }
       ],
       "faces": [
@@ -11042,7 +11032,7 @@
         "v": "scream"
        },
        {
-        "f": 25,
+        "f": 27,
         "v": "hollowShock"
        }
       ]
@@ -11065,7 +11055,7 @@
        ]
       },
       {
-       "f": 54,
+       "f": 57,
        "pos": [
         -3.5544000000000002,
         5.0144,
@@ -11090,11 +11080,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 24,
+       "f": 26,
        "z": 1
       },
       {
-       "f": 28,
+       "f": 30,
        "z": 1.24,
        "ease": "backOut"
       }
@@ -11482,11 +11472,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -11499,9 +11489,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -11529,7 +11519,7 @@
    },
    {
     "id": "22_gone",
-    "frames": 31,
+    "frames": 30,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -11605,7 +11595,7 @@
        ]
       },
       {
-       "f": 30,
+       "f": 29,
        "pos": [
         -1.8020000000000003,
         3.772,
@@ -12106,11 +12096,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -12123,9 +12113,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -12153,7 +12143,7 @@
    },
    {
     "id": "23_redCap",
-    "frames": 61,
+    "frames": 56,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -12196,7 +12186,7 @@
        ]
       },
       {
-       "f": 60,
+       "f": 55,
        "pos": [
         1.416,
         1.8219999999999998,
@@ -12814,11 +12804,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -12831,9 +12821,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -12861,7 +12851,7 @@
    },
    {
     "id": "24_over",
-    "frames": 34,
+    "frames": 31,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -12898,10 +12888,6 @@
        {
         "f": 0,
         "v": "worried"
-       },
-       {
-        "f": 20,
-        "v": "nervous"
        }
       ],
       "look": [
@@ -12927,7 +12913,7 @@
        ]
       },
       {
-       "f": 33,
+       "f": 30,
        "pos": [
         -0.23199999999999998,
         4.4559999999999995,
@@ -12952,11 +12938,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 19,
+       "f": 15,
        "z": 1
       },
       {
-       "f": 23,
+       "f": 19,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -13401,11 +13387,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -13418,9 +13404,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -13448,7 +13434,7 @@
    },
    {
     "id": "25_mama",
-    "frames": 68,
+    "frames": 66,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -13487,7 +13473,7 @@
         "v": "nervous"
        },
        {
-        "f": 45,
+        "f": 47,
         "v": "worried"
        }
       ],
@@ -13514,7 +13500,7 @@
        ]
       },
       {
-       "f": 67,
+       "f": 65,
        "pos": [
         -0.956,
         3.879,
@@ -13539,11 +13525,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 44,
+       "f": 46,
        "z": 1
       },
       {
-       "f": 48,
+       "f": 50,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -13921,11 +13907,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -13938,9 +13924,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -13968,7 +13954,7 @@
    },
    {
     "id": "26_stare",
-    "frames": 35,
+    "frames": 43,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -14007,7 +13993,7 @@
         "v": "smug"
        },
        {
-        "f": 22,
+        "f": 23,
         "v": "happyArcs"
        }
       ],
@@ -14034,7 +14020,7 @@
        ]
       },
       {
-       "f": 34,
+       "f": 42,
        "pos": [
         2.8440000000000003,
         6.096,
@@ -14059,11 +14045,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 21,
+       "f": 22,
        "z": 1
       },
       {
-       "f": 25,
+       "f": 26,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -14441,11 +14427,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -14458,9 +14444,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -14488,7 +14474,7 @@
    },
    {
     "id": "27_seconds",
-    "frames": 42,
+    "frames": 38,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -14545,7 +14531,7 @@
         "v": "bigHappy"
        },
        {
-        "f": 15,
+        "f": 14,
         "v": "laugh"
        }
       ]
@@ -14568,7 +14554,7 @@
        ]
       },
       {
-       "f": 41,
+       "f": 37,
        "pos": [
         -4.0696,
         4.0144,
@@ -14593,11 +14579,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 17,
+       "f": 16,
        "z": 1
       },
       {
-       "f": 21,
+       "f": 20,
        "z": 1.24,
        "ease": "backOut"
       }
@@ -14975,11 +14961,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -14992,9 +14978,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -15022,7 +15008,7 @@
    },
    {
     "id": "28_behindBooth",
-    "frames": 46,
+    "frames": 43,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -15051,17 +15037,17 @@
      {
       "character": "potwor",
       "pos": [
-       4.4,
-       -9.4
+       1,
+       -12
       ],
-      "yaw": -40,
+      "yaw": 60,
       "faces": [
        {
         "f": 0,
         "v": "worried"
        },
        {
-        "f": 24,
+        "f": 22,
         "v": "nervous"
        }
       ],
@@ -15089,7 +15075,7 @@
        ]
       },
       {
-       "f": 45,
+       "f": 42,
        "pos": [
         8.096,
         5.94,
@@ -15482,11 +15468,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -15499,9 +15485,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -15529,7 +15515,7 @@
    },
    {
     "id": "29_rises",
-    "frames": 47,
+    "frames": 50,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -15609,7 +15595,7 @@
        ]
       },
       {
-       "f": 46,
+       "f": 49,
        "pos": [
         -0.3847999999999999,
         2.6336,
@@ -16016,11 +16002,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -16033,9 +16019,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -16063,7 +16049,7 @@
    },
    {
     "id": "30_potato",
-    "frames": 63,
+    "frames": 68,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -16125,7 +16111,7 @@
        ]
       },
       {
-       "f": 62,
+       "f": 67,
        "pos": [
         5.748,
         13.267199999999999,
@@ -16532,11 +16518,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -16549,9 +16535,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -16579,7 +16565,7 @@
    },
    {
     "id": "31_fries",
-    "frames": 47,
+    "frames": 43,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -16618,7 +16604,7 @@
         "v": "happyArcs"
        },
        {
-        "f": 23,
+        "f": 22,
         "v": "dotSmile"
        }
       ],
@@ -16642,7 +16628,7 @@
        ]
       },
       {
-       "f": 46,
+       "f": 42,
        "pos": [
         -1.9280000000000002,
         2.708,
@@ -16667,11 +16653,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 22,
+       "f": 21,
        "z": 1
       },
       {
-       "f": 26,
+       "f": 25,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -17045,11 +17031,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -17062,9 +17048,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -17092,7 +17078,7 @@
    },
    {
     "id": "32_wink",
-    "frames": 20,
+    "frames": 19,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -17168,7 +17154,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 19,
+       "f": 18,
        "pos": [
         6.252,
         12.6672,
@@ -17561,11 +17547,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -17578,9 +17564,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -17644,7 +17630,7 @@
       "clips": [
        {
         "clip": "frytki",
-        "at": -1564
+        "at": -1611
        }
       ],
       "faces": [
@@ -17668,7 +17654,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 12,
+        "f": 10,
         "v": "bigHappy"
        }
       ]
@@ -18089,11 +18075,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -18106,9 +18092,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -18136,7 +18122,7 @@
    },
    {
     "id": "34_shoes",
-    "frames": 48,
+    "frames": 46,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -18172,7 +18158,7 @@
       "clips": [
        {
         "clip": "frytki",
-        "at": -1589
+        "at": -1636
        }
       ],
       "faces": [
@@ -18181,7 +18167,7 @@
         "v": "bigHappy"
        },
        {
-        "f": 14,
+        "f": 15,
         "v": "laugh"
        }
       ],
@@ -18205,7 +18191,7 @@
        ]
       },
       {
-       "f": 47,
+       "f": 45,
        "pos": [
         1.94,
         2.5712,
@@ -18598,11 +18584,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -18615,9 +18601,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -18645,7 +18631,7 @@
    },
    {
     "id": "35_monTap",
-    "frames": 44,
+    "frames": 47,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -18681,7 +18667,7 @@
       "clips": [
        {
         "clip": "footTap",
-        "at": -1637
+        "at": -1682
        }
       ],
       "faces": [
@@ -18690,7 +18676,7 @@
         "v": "grittedAngry"
        },
        {
-        "f": 11,
+        "f": 13,
         "v": "angryTalk"
        }
       ],
@@ -18714,7 +18700,7 @@
        ]
       },
       {
-       "f": 43,
+       "f": 46,
        "pos": [
         6.066400000000001,
         3.5424,
@@ -19107,11 +19093,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -19124,9 +19110,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -19154,7 +19140,7 @@
    },
    {
     "id": "36_monSurprise",
-    "frames": 56,
+    "frames": 55,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -19190,7 +19176,7 @@
       "clips": [
        {
         "clip": "footTap",
-        "at": -1681
+        "at": -1729
        }
       ],
       "faces": [
@@ -19199,7 +19185,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 35,
+        "f": 34,
         "v": "nervous"
        }
       ],
@@ -19226,7 +19212,7 @@
        ]
       },
       {
-       "f": 55,
+       "f": 54,
        "pos": [
         4.15,
         7.03,
@@ -19251,11 +19237,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 34,
+       "f": 33,
        "z": 1
       },
       {
-       "f": 38,
+       "f": 37,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -19633,11 +19619,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -19650,9 +19636,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -19680,7 +19666,7 @@
    },
    {
     "id": "37_stern",
-    "frames": 61,
+    "frames": 64,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -19716,7 +19702,7 @@
       "clips": [
        {
         "clip": "hipSway",
-        "at": -1737
+        "at": -1784
        }
       ],
       "faces": [
@@ -19725,7 +19711,7 @@
         "v": "grittedAngry"
        },
        {
-        "f": 32,
+        "f": 38,
         "v": "angryFrown"
        }
       ],
@@ -19749,7 +19735,7 @@
        ]
       },
       {
-       "f": 60,
+       "f": 63,
        "pos": [
         2.1800000000000006,
         4.84,
@@ -19774,11 +19760,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 31,
+       "f": 37,
        "z": 1
       },
       {
-       "f": 35,
+       "f": 41,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -20156,11 +20142,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -20173,9 +20159,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -20203,7 +20189,7 @@
    },
    {
     "id": "38_hips",
-    "frames": 42,
+    "frames": 41,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -20239,7 +20225,7 @@
       "clips": [
        {
         "clip": "frytki",
-        "at": -1798
+        "at": -1848
        }
       ],
       "faces": [
@@ -20248,7 +20234,7 @@
         "v": "laugh"
        },
        {
-        "f": 17,
+        "f": 18,
         "v": "bigHappy"
        }
       ],
@@ -20264,7 +20250,7 @@
       "clips": [
        {
         "clip": "frytki",
-        "at": -1798
+        "at": -1848
        }
       ],
       "faces": [
@@ -20273,7 +20259,7 @@
         "v": "bigHappy"
        },
        {
-        "f": 17,
+        "f": 18,
         "v": "laugh"
        }
       ],
@@ -20297,7 +20283,7 @@
        ]
       },
       {
-       "f": 41,
+       "f": 40,
        "pos": [
         0.2344,
         4.3344000000000005,
@@ -20322,11 +20308,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 16,
+       "f": 17,
        "z": 1
       },
       {
-       "f": 20,
+       "f": 21,
        "z": 1.24,
        "ease": "backOut"
       }
@@ -20704,11 +20690,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffe2b8",
-       "intensity": 2.8,
+       "color": "#fff0da",
+       "intensity": 2.2,
        "from": [
         0.55,
         0.42,
@@ -20721,9 +20707,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -20751,7 +20737,7 @@
    },
    {
     "id": "39_jump1",
-    "frames": 35,
+    "frames": 37,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -20787,7 +20773,7 @@
       "clips": [
        {
         "clip": "frytkiSkok",
-        "at": -1840
+        "at": -1889
        }
       ],
       "faces": [
@@ -20796,7 +20782,7 @@
         "v": "laugh"
        },
        {
-        "f": 14,
+        "f": 16,
         "v": "bigHappy"
        }
       ],
@@ -20805,8 +20791,8 @@
      {
       "character": "pan",
       "pos": [
-       5.6,
-       -7.4
+       3.6,
+       -4.4
       ],
       "yaw": 0,
       "faces": [
@@ -20815,7 +20801,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 35,
+        "f": 37,
         "v": "laugh"
        }
       ],
@@ -20823,22 +20809,22 @@
        {
         "f": 0,
         "pos": [
-         6.2,
-         -9
+         2.8,
+         -6
         ]
        },
        {
         "f": 0,
         "pos": [
-         6.2,
-         -9
+         2.8,
+         -6
         ]
        },
        {
         "f": 5,
         "pos": [
-         5.6,
-         -7.4
+         3.6,
+         -4.4
         ]
        }
       ]
@@ -20850,49 +20836,35 @@
       {
        "f": 0,
        "pos": [
-        0.6,
-        4.4,
-        8
+        0.8,
+        4.6,
+        11
        ],
        "target": [
-        2.4,
-        5.2,
-        -9
+        1.4,
+        5.4,
+        -7
        ]
       },
       {
-       "f": 34,
+       "f": 36,
        "pos": [
-        -0.013599999999999945,
-        4.438400000000001,
-        7.184
+        0.12880000000000014,
+        4.6384,
+        10.136
        ],
        "target": [
-        2.4,
-        5.2,
-        -9
+        1.4,
+        5.4,
+        -7
        ],
        "ease": "linear"
       }
      ],
      "punch": [
       {
-       "f": -1,
-       "z": 1.09
-      },
-      {
-       "f": 5,
-       "z": 1,
-       "ease": "easeOutCubic"
-      },
-      {
-       "f": 13,
+       "f": 0,
        "z": 1
-      },
-      {
-       "f": 17,
-       "z": 1.24,
-       "ease": "backOut"
       }
      ]
     },
@@ -21213,14 +21185,14 @@
      {
       "type": "steam",
       "pos": [
-       4.6,
        3,
-       -8.4
+       3,
+       -6
       ],
       "count": 10,
       "spread": 2,
       "rise": 3,
-      "size": 3,
+      "size": 2.2,
       "period": 40,
       "opacity": 0.55,
       "color": "#f4eef8"
@@ -21283,11 +21255,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -21300,9 +21272,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -21366,7 +21338,7 @@
       "clips": [
        {
         "clip": "frytkiSkok",
-        "at": -1875
+        "at": -1926
        }
       ],
       "faces": [
@@ -21375,7 +21347,7 @@
         "v": "bigHappy"
        },
        {
-        "f": 21,
+        "f": 22,
         "v": "laugh"
        }
       ],
@@ -21384,14 +21356,14 @@
      {
       "character": "pan",
       "pos": [
-       5.6,
-       -7.4
+       3.6,
+       -4.4
       ],
       "yaw": -10,
       "clips": [
        {
         "clip": "frytkiSkok",
-        "at": -1875
+        "at": -1926
        }
       ],
       "faces": [
@@ -21400,7 +21372,7 @@
         "v": "laugh"
        },
        {
-        "f": 21,
+        "f": 22,
         "v": "bigHappy"
        }
       ],
@@ -21409,8 +21381,8 @@
      {
       "character": "babcia",
       "pos": [
-       -3.6,
-       -7.2
+       -1.7,
+       -4.4
       ],
       "yaw": 0,
       "faces": [
@@ -21419,7 +21391,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 24,
+        "f": 25,
         "v": "bigHappy"
        }
       ],
@@ -21427,22 +21399,22 @@
        {
         "f": 0,
         "pos": [
-         -3.6,
-         -9
+         -0.8,
+         -6
         ]
        },
        {
         "f": 0,
         "pos": [
-         -3.6,
-         -9
+         -0.8,
+         -6
         ]
        },
        {
         "f": 5,
         "pos": [
-         -3.6,
-         -7.2
+         -1.7,
+         -4.4
         ]
        }
       ]
@@ -21454,49 +21426,35 @@
       {
        "f": 0,
        "pos": [
-        0.2,
-        4.4,
-        9.4
+        0.6,
+        4.6,
+        12
        ],
        "target": [
         1,
-        4.8,
-        -8.6
+        5.4,
+        -7
        ]
       },
       {
        "f": 37,
        "pos": [
-        0.9383999999999999,
-        4.4192,
-        8.536
+        1.3192,
+        4.6384,
+        11.088
        ],
        "target": [
         1,
-        4.8,
-        -8.6
+        5.4,
+        -7
        ],
        "ease": "linear"
       }
      ],
      "punch": [
       {
-       "f": -1,
-       "z": 1.09
-      },
-      {
-       "f": 5,
-       "z": 1,
-       "ease": "easeOutCubic"
-      },
-      {
-       "f": 20,
+       "f": 0,
        "z": 1
-      },
-      {
-       "f": 24,
-       "z": 1.24,
-       "ease": "backOut"
       }
      ]
     },
@@ -21817,14 +21775,14 @@
      {
       "type": "steam",
       "pos": [
-       -2.6,
+       -1,
        3,
-       -8.4
+       -6
       ],
       "count": 10,
       "spread": 2,
       "rise": 3,
-      "size": 3,
+      "size": 2.2,
       "period": 40,
       "opacity": 0.55,
       "color": "#f4eef8"
@@ -21887,11 +21845,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -21904,9 +21862,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -21934,7 +21892,7 @@
    },
    {
     "id": "41_bum",
-    "frames": 33,
+    "frames": 27,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -21970,7 +21928,7 @@
       "clips": [
        {
         "clip": "frytkiSkok",
-        "at": -1913
+        "at": -1964
        }
       ],
       "faces": [
@@ -21984,14 +21942,14 @@
      {
       "character": "pan",
       "pos": [
-       5.6,
-       -7.2
+       3.6,
+       -4.4
       ],
       "yaw": -10,
       "clips": [
        {
         "clip": "frytkiSkok",
-        "at": -1913
+        "at": -1964
        }
       ],
       "faces": [
@@ -22005,14 +21963,14 @@
      {
       "character": "babcia",
       "pos": [
-       -3.6,
-       -7.2
+       -1.7,
+       -4.4
       ],
       "yaw": 10,
       "clips": [
        {
         "clip": "frytkiSkok",
-        "at": -1890
+        "at": -1941
        }
       ],
       "faces": [
@@ -22033,7 +21991,7 @@
       "clips": [
        {
         "clip": "frytki",
-        "at": -1913
+        "at": -1964
        }
       ],
       "faces": [
@@ -22051,26 +22009,26 @@
       {
        "f": 0,
        "pos": [
-        -0.4,
-        4.6,
-        10
+        0.4,
+        4.2,
+        14
        ],
        "target": [
-        1,
-        7,
+        1.8,
+        8.6,
         -12
        ]
       },
       {
-       "f": 32,
+       "f": 26,
        "pos": [
-        -1.0328,
-        4.715199999999999,
-        8.943999999999999
+        -0.23279999999999995,
+        4.4112,
+        12.752
        ],
        "target": [
-        1,
-        7,
+        1.8,
+        8.6,
         -12
        ],
        "ease": "linear"
@@ -22090,22 +22048,8 @@
      ],
      "punch": [
       {
-       "f": -1,
-       "z": 1.09
-      },
-      {
-       "f": 5,
-       "z": 1,
-       "ease": "easeOutCubic"
-      },
-      {
-       "f": 16,
+       "f": 0,
        "z": 1
-      },
-      {
-       "f": 20,
-       "z": 1.24,
-       "ease": "backOut"
       }
      ]
     },
@@ -22427,13 +22371,13 @@
       "type": "steam",
       "pos": [
        1,
-       4,
-       -7
+       2,
+       -6.4
       ],
       "count": 10,
       "spread": 2,
       "rise": 3,
-      "size": 4,
+      "size": 2.4,
       "period": 40,
       "opacity": 0.55,
       "color": "#f4eef8"
@@ -22477,11 +22421,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -22494,9 +22438,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -22524,7 +22468,7 @@
    },
    {
     "id": "42_stasOut",
-    "frames": 35,
+    "frames": 37,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -22560,7 +22504,7 @@
       "clips": [
        {
         "clip": "frytkiSkok",
-        "at": -1946
+        "at": -1991
        }
       ],
       "faces": [
@@ -22569,7 +22513,7 @@
         "v": "bigHappy"
        },
        {
-        "f": 22,
+        "f": 17,
         "v": "laugh"
        }
       ],
@@ -22588,7 +22532,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 22,
+        "f": 17,
         "v": "laugh"
        }
       ],
@@ -22623,49 +22567,35 @@
       {
        "f": 0,
        "pos": [
-        -1,
-        3.6,
-        3.6
+        -0.8,
+        4,
+        9
        ],
        "target": [
-        0.2,
-        3.6,
-        -6.8
+        0.7,
+        4.6,
+        -7
        ]
       },
       {
-       "f": 34,
+       "f": 36,
        "pos": [
-        -0.2280000000000001,
-        3.6,
-        2.976
+        -0.01000000000000012,
+        4.036,
+        8.04
        ],
        "target": [
-        0.2,
-        3.6,
-        -6.8
+        0.7,
+        4.6,
+        -7
        ],
        "ease": "linear"
       }
      ],
      "punch": [
       {
-       "f": -1,
-       "z": 1.09
-      },
-      {
-       "f": 5,
-       "z": 1,
-       "ease": "easeOutCubic"
-      },
-      {
-       "f": 21,
+       "f": 0,
        "z": 1
-      },
-      {
-       "f": 25,
-       "z": 1.24,
-       "ease": "backOut"
       }
      ]
     },
@@ -23123,11 +23053,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -23140,9 +23070,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -23206,7 +23136,7 @@
       "clips": [
        {
         "clip": "armsUp",
-        "at": -1970
+        "at": -2018
        }
       ],
       "faces": [
@@ -23215,7 +23145,7 @@
         "v": "laugh"
        },
        {
-        "f": 25,
+        "f": 24,
         "v": "bigHappy"
        }
       ]
@@ -23233,7 +23163,7 @@
         "v": "bigHappy"
        },
        {
-        "f": 25,
+        "f": 24,
         "v": "laugh"
        }
       ]
@@ -23281,11 +23211,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 24,
+       "f": 23,
        "z": 1
       },
       {
-       "f": 28,
+       "f": 27,
        "z": 1.24,
        "ease": "backOut"
       }
@@ -23696,11 +23626,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -23713,9 +23643,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -23743,7 +23673,7 @@
    },
    {
     "id": "44_never",
-    "frames": 50,
+    "frames": 53,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -23782,7 +23712,7 @@
         "v": "worried"
        },
        {
-        "f": 27,
+        "f": 26,
         "v": "nervous"
        }
       ],
@@ -23809,7 +23739,7 @@
        ]
       },
       {
-       "f": 49,
+       "f": 52,
        "pos": [
         1.796,
         7.036,
@@ -23834,11 +23764,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 26,
+       "f": 25,
        "z": 1
       },
       {
-       "f": 30,
+       "f": 29,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -24216,11 +24146,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -24233,9 +24163,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -24263,7 +24193,7 @@
    },
    {
     "id": "45_gives",
-    "frames": 42,
+    "frames": 41,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -24299,7 +24229,7 @@
       "clips": [
        {
         "clip": "showHand",
-        "at": -2084
+        "at": -2134
        }
       ],
       "faces": [
@@ -24308,7 +24238,7 @@
         "v": "dotSmile"
        },
        {
-        "f": 21,
+        "f": 19,
         "v": "happyArcs"
        }
       ],
@@ -24327,7 +24257,7 @@
         "v": "nervous"
        },
        {
-        "f": 16,
+        "f": 14,
         "v": "bigHappy"
        }
       ]
@@ -24340,48 +24270,34 @@
        "f": 0,
        "pos": [
         -0.6,
-        3.6,
-        5.6
+        4.4,
+        10.5
        ],
        "target": [
-        0.4,
-        3.6,
-        -6.8
+        0.9,
+        4.8,
+        -7
        ]
       },
       {
-       "f": 41,
+       "f": 40,
        "pos": [
-        -1.24,
-        3.6,
-        4.856
+        -1.21,
+        4.424,
+        9.45
        ],
        "target": [
-        0.4,
-        3.6,
-        -6.8
+        0.9,
+        4.8,
+        -7
        ],
        "ease": "linear"
       }
      ],
      "punch": [
       {
-       "f": -1,
-       "z": 1.09
-      },
-      {
-       "f": 5,
-       "z": 1,
-       "ease": "easeOutCubic"
-      },
-      {
-       "f": 20,
+       "f": 0,
        "z": 1
-      },
-      {
-       "f": 24,
-       "z": 1.24,
-       "ease": "backOut"
       }
      ]
     },
@@ -24757,11 +24673,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -24774,9 +24690,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -24840,7 +24756,7 @@
       "clips": [
        {
         "clip": "pointUp",
-        "at": -2115
+        "at": -2165
        }
       ],
       "faces": [
@@ -24849,21 +24765,21 @@
         "v": "angryFrown"
        },
        {
-        "f": 10,
+        "f": 9,
         "v": "angryTalk"
        }
       ],
       "talk": [
        [
         0,
-        8
+        7
        ],
        [
-        10,
-        13
+        9,
+        12
        ],
        [
-        14,
+        12,
         37
        ]
       ]
@@ -24911,11 +24827,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 9,
+       "f": 8,
        "z": 1
       },
       {
-       "f": 13,
+       "f": 12,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -25293,11 +25209,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -25310,9 +25226,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -25340,7 +25256,7 @@
    },
    {
     "id": "47_monNod",
-    "frames": 29,
+    "frames": 34,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -25380,7 +25296,7 @@
        },
        {
         "clip": "nod",
-        "at": -2168
+        "at": -2217
        }
       ],
       "faces": [
@@ -25389,7 +25305,7 @@
         "v": "dotSmile"
        },
        {
-        "f": 29,
+        "f": 34,
         "v": "happyArcs"
        }
       ],
@@ -25414,7 +25330,7 @@
        ]
       },
       {
-       "f": 28,
+       "f": 33,
        "pos": [
         0.9600000000000002,
         7.036,
@@ -25821,11 +25737,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -25838,9 +25754,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -25868,7 +25784,7 @@
    },
    {
     "id": "48_olaSus",
-    "frames": 48,
+    "frames": 44,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -25907,7 +25823,7 @@
         "v": "deadpan"
        },
        {
-        "f": 25,
+        "f": 23,
         "v": "blank"
        }
       ],
@@ -25934,7 +25850,7 @@
        ]
       },
       {
-       "f": 47,
+       "f": 43,
        "pos": [
         -2.4300000000000006,
         3.879,
@@ -25959,11 +25875,11 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 24,
+       "f": 22,
        "z": 1
       },
       {
-       "f": 28,
+       "f": 26,
        "z": 1.17,
        "ease": "backOut"
       }
@@ -26341,11 +26257,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -26358,9 +26274,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -26388,7 +26304,7 @@
    },
    {
     "id": "49_sneaky",
-    "frames": 45,
+    "frames": 46,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -26424,7 +26340,7 @@
       "clips": [
        {
         "clip": "giftEar",
-        "at": -2234
+        "at": -2285
        }
       ],
       "faces": [
@@ -26433,7 +26349,7 @@
         "v": "smug"
        },
        {
-        "f": 19,
+        "f": 16,
         "v": "happyArcs"
        }
       ],
@@ -26451,25 +26367,25 @@
       {
        "f": 0,
        "pos": [
-        4.2,
+        3.0999999999999996,
         7,
-        6.6
+        8.6
        ],
        "target": [
-        2.6,
+        1.9,
         7.6,
         -9.4
        ]
       },
       {
-       "f": 44,
+       "f": 45,
        "pos": [
-        4.804,
+        3.7279999999999998,
         7.036,
-        5.64
+        7.52
        ],
        "target": [
-        2.6,
+        1.9,
         7.6,
         -9.4
        ],
@@ -26478,22 +26394,8 @@
      ],
      "punch": [
       {
-       "f": -1,
-       "z": 1.09
-      },
-      {
-       "f": 5,
-       "z": 1,
-       "ease": "easeOutCubic"
-      },
-      {
-       "f": 18,
+       "f": 0,
        "z": 1
-      },
-      {
-       "f": 22,
-       "z": 1.17,
-       "ease": "backOut"
       }
      ]
     },
@@ -26869,11 +26771,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -26886,9 +26788,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -26916,7 +26818,7 @@
    },
    {
     "id": "50_everyone",
-    "frames": 66,
+    "frames": 64,
     "set": "funfair",
     "setParams": {
      "clear": [
@@ -26952,7 +26854,7 @@
       "clips": [
        {
         "clip": "giftShake",
-        "at": -2290
+        "at": -2341
        }
       ],
       "faces": [
@@ -26974,26 +26876,26 @@
       {
        "f": 0,
        "pos": [
-        2.2,
-        7.6,
-        7.6
+        2.4,
+        7.2,
+        9.6
        ],
        "target": [
-        2.6,
-        8.4,
+        2,
+        7.8,
         -9.4
        ]
       },
       {
-       "f": 65,
+       "f": 63,
        "pos": [
-        2.9288,
-        7.6575999999999995,
-        6.3759999999999994
+        1.6616000000000002,
+        7.2576,
+        7.776
        ],
        "target": [
-        2.6,
-        8.4,
+        2,
+        7.8,
         -9.4
        ],
        "ease": "linear"
@@ -27001,22 +26903,8 @@
      ],
      "punch": [
       {
-       "f": -1,
-       "z": 1.09
-      },
-      {
-       "f": 5,
-       "z": 1,
-       "ease": "easeOutCubic"
-      },
-      {
-       "f": 32,
+       "f": 0,
        "z": 1
-      },
-      {
-       "f": 36,
-       "z": 1.17,
-       "ease": "backOut"
       }
      ]
     },
@@ -27337,12 +27225,12 @@
      {
       "type": "bang",
       "pos": [
-       5.6,
-       10.6,
+       2.6,
+       11.3,
        -9
       ],
       "at": 4,
-      "size": 2.2
+      "size": 2.8
      }
     ],
     "crowds": [
@@ -27402,11 +27290,11 @@
       "hemi": {
        "sky": "#e2ecff",
        "ground": "#d8cfc4",
-       "intensity": 1.05
+       "intensity": 0.85
       },
       "key": {
-       "color": "#ffc488",
-       "intensity": 2.6,
+       "color": "#ffcf9c",
+       "intensity": 2,
        "from": [
         0.6,
         0.26,
@@ -27419,9 +27307,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.3,
-       "radius": 0.7,
-       "threshold": 0.9
+       "strength": 0.1,
+       "radius": 0.6,
+       "threshold": 1
       },
       "ao": {
        "radius": 1.2,
@@ -27619,7 +27507,7 @@
  "captions": [
   {
    "w": "w",
-   "f": 2
+   "f": 1
   },
   {
    "w": "naszym",
@@ -27627,919 +27515,919 @@
   },
   {
    "w": "wesołym",
-   "f": 13
+   "f": 11
   },
   {
    "w": "miasteczku",
-   "f": 25
+   "f": 24
   },
   {
    "w": "potwór",
-   "f": 43
+   "f": 44
   },
   {
    "w": "zabiera",
-   "f": 54
+   "f": 55
   },
   {
    "w": "każdego",
-   "f": 64,
+   "f": 65,
    "e": true
   },
   {
    "w": "kto",
-   "f": 79
+   "f": 82
   },
   {
    "w": "potrząśnie",
-   "f": 85
+   "f": 89
   },
   {
    "w": "prezentem",
-   "f": 110
+   "f": 113
   },
   {
    "w": "jeden",
-   "f": 136
+   "f": 139
   },
   {
    "w": "grzechot",
-   "f": 144
+   "f": 148
   },
   {
    "w": "czerwony",
-   "f": 160
+   "f": 164
   },
   {
    "w": "wykrzyknik",
-   "f": 172
+   "f": 177
   },
   {
    "w": "nad",
-   "f": 185
+   "f": 191
   },
   {
    "w": "głową",
-   "f": 189
+   "f": 194
   },
   {
    "w": "CHAPS",
-   "f": 203,
+   "f": 212,
    "e": true
   },
   {
    "w": "i",
-   "f": 222
+   "f": 232
   },
   {
    "w": "zostaje",
-   "f": 225
+   "f": 234
   },
   {
    "w": "sama",
-   "f": 238
+   "f": 248
   },
   {
    "w": "czapka",
-   "f": 245
+   "f": 255
   },
   {
    "w": "przy",
-   "f": 262
+   "f": 274
   },
   {
    "w": "karuzeli",
-   "f": 267
+   "f": 278
   },
   {
    "w": "leży",
-   "f": 280
+   "f": 292
   },
   {
    "w": "rząd",
-   "f": 286
+   "f": 297
   },
   {
    "w": "czapek",
-   "f": 293
+   "f": 305
   },
   {
    "w": "jak",
-   "f": 303
+   "f": 315
   },
   {
    "w": "na",
-   "f": 306
+   "f": 318
   },
   {
    "w": "wyprzedaży",
-   "f": 308,
+   "f": 322,
    "e": true
   },
   {
    "w": "więc",
-   "f": 324
+   "f": 345
   },
   {
    "w": "ludzie",
-   "f": 332
+   "f": 351
   },
   {
    "w": "noszą",
-   "f": 339
-  },
-  {
-   "w": "prezenty",
-   "f": 347
-  },
-  {
-   "w": "jak",
    "f": 359
   },
   {
+   "w": "prezenty",
+   "f": 366
+  },
+  {
+   "w": "jak",
+   "f": 376
+  },
+  {
    "w": "jajka",
-   "f": 363
+   "f": 379
   },
   {
    "w": "potwór",
-   "f": 380
+   "f": 400
   },
   {
    "w": "niby",
-   "f": 391
+   "f": 407
   },
   {
    "w": "pilnuje",
-   "f": 398
-  },
-  {
-   "w": "ale",
    "f": 415
   },
   {
+   "w": "ale",
+   "f": 437
+  },
+  {
    "w": "stopa",
-   "f": 421
+   "f": 442
   },
   {
    "w": "sama",
-   "f": 432,
+   "f": 453,
    "e": true
   },
   {
    "w": "mu",
-   "f": 440
+   "f": 463
   },
   {
    "w": "wystukuje",
-   "f": 443
+   "f": 467
   },
   {
    "w": "nutkę",
-   "f": 457
+   "f": 480
   },
   {
    "w": "z",
-   "f": 465
+   "f": 488
   },
   {
    "w": "budki",
-   "f": 469
+   "f": 491
   },
   {
    "w": "z",
-   "f": 475
-  },
-  {
-   "w": "frytkami",
-   "f": 477
-  },
-  {
-   "w": "a",
    "f": 497
   },
   {
-   "w": "ja",
+   "w": "frytkami",
    "f": 499
   },
   {
-   "w": "miałam",
-   "f": 505
+   "w": "a",
+   "f": 524
   },
   {
-   "w": "dziś",
-   "f": 513
-  },
-  {
-   "w": "jedno",
-   "f": 518
-  },
-  {
-   "w": "zadanie",
+   "w": "ja",
    "f": 526
   },
   {
+   "w": "miałam",
+   "f": 530
+  },
+  {
+   "w": "dziś",
+   "f": 539
+  },
+  {
+   "w": "jedno",
+   "f": 546
+  },
+  {
+   "w": "zadanie",
+   "f": 554
+  },
+  {
    "w": "dostarczyć",
-   "f": 545
+   "f": 575
   },
   {
    "w": "Stasia",
-   "f": 561
+   "f": 589
   },
   {
    "w": "na",
-   "f": 568
+   "f": 598
   },
   {
    "w": "Wigilię",
-   "f": 571
+   "f": 601
   },
   {
    "w": "w",
-   "f": 585
+   "f": 611
   },
   {
    "w": "komplecie",
-   "f": 587,
+   "f": 616,
    "e": true
   },
   {
    "w": "Staś",
-   "f": 623
+   "f": 659
   },
   {
    "w": "ma",
-   "f": 631
+   "f": 666
   },
   {
    "w": "sześć",
-   "f": 635
+   "f": 670
   },
   {
    "w": "lat",
-   "f": 644
+   "f": 678
   },
   {
    "w": "i",
-   "f": 652
+   "f": 686
   },
   {
    "w": "musi",
-   "f": 654
+   "f": 689
   },
   {
    "w": "sprawdzić",
-   "f": 661
+   "f": 695
   },
   {
    "w": "wszystko",
-   "f": 675,
+   "f": 708,
    "e": true
   },
   {
    "w": "czego",
-   "f": 688
+   "f": 722
   },
   {
    "w": "nie",
-   "f": 696
+   "f": 728
   },
   {
    "w": "wolno",
-   "f": 699
+   "f": 731
   },
   {
    "w": "od",
-   "f": 719
+   "f": 752
   },
   {
    "w": "rana",
-   "f": 723
+   "f": 754
   },
   {
    "w": "nosił",
-   "f": 729
+   "f": 760
   },
   {
    "w": "prezent",
-   "f": 738
+   "f": 770
   },
   {
    "w": "od",
-   "f": 746
+   "f": 778
   },
   {
    "w": "babci",
-   "f": 750
+   "f": 782
   },
   {
    "w": "więc",
-   "f": 759
+   "f": 795
   },
   {
    "w": "powiedziałam",
-   "f": 765
+   "f": 802
   },
   {
    "w": "tylko",
-   "f": 784
+   "f": 820
   },
   {
    "w": "nie",
-   "f": 794,
+   "f": 833,
    "e": true
   },
   {
    "w": "potrząsaj",
-   "f": 798
+   "f": 837
   },
   {
    "w": "kiwnął",
-   "f": 826
+   "f": 867
   },
   {
    "w": "głową",
-   "f": 833
+   "f": 875
   },
   {
    "w": "tak",
-   "f": 844
+   "f": 885
   },
   {
    "w": "grzecznie",
-   "f": 852,
+   "f": 891,
    "e": true
   },
   {
    "w": "że",
-   "f": 867
+   "f": 912
   },
   {
    "w": "od",
-   "f": 871
+   "f": 916
   },
   {
    "w": "razu",
-   "f": 876
+   "f": 920
   },
   {
    "w": "wiedziałam",
-   "f": 882
+   "f": 924
   },
   {
    "w": "a",
-   "f": 903
+   "f": 947
   },
   {
    "w": "potem",
-   "f": 908
+   "f": 950
   },
   {
    "w": "przyłożył",
-   "f": 915
+   "f": 959
   },
   {
    "w": "pudełko",
-   "f": 927
+   "f": 973
   },
   {
    "w": "do",
-   "f": 938
+   "f": 985
   },
   {
    "w": "ucha",
-   "f": 944
+   "f": 992
   },
   {
    "w": "i",
-   "f": 957
+   "f": 998
   },
   {
    "w": "Ola",
-   "f": 969
+   "f": 1015
   },
   {
    "w": "tam",
-   "f": 982
+   "f": 1031
   },
   {
    "w": "coś",
-   "f": 986
+   "f": 1035
   },
   {
    "w": "grzechocze",
-   "f": 992,
+   "f": 1040,
    "e": true
   },
   {
    "w": "czerwony",
-   "f": 1017
+   "f": 1067
   },
   {
    "w": "wykrzyknik",
-   "f": 1026
+   "f": 1077
   },
   {
    "w": "fioletowa",
-   "f": 1042
+   "f": 1094
   },
   {
    "w": "łapa",
-   "f": 1054
+   "f": 1107
   },
   {
    "w": "i",
-   "f": 1072
+   "f": 1125
   },
   {
    "w": "nie",
-   "f": 1074
+   "f": 1127
   },
   {
    "w": "ma",
-   "f": 1078
-  },
-  {
-   "w": "Stasia",
-   "f": 1082
-  },
-  {
-   "w": "została",
-   "f": 1103
-  },
-  {
-   "w": "tylko",
-   "f": 1116
-  },
-  {
-   "w": "jego",
-   "f": 1124
-  },
-  {
-   "w": "czerwona",
    "f": 1131
   },
   {
-   "w": "czapka",
-   "f": 1142
+   "w": "Stasia",
+   "f": 1135
   },
   {
-   "w": "stałam",
-   "f": 1164
-  },
-  {
-   "w": "nad",
-   "f": 1174
-  },
-  {
-   "w": "nią",
-   "f": 1178
-  },
-  {
-   "w": "i",
-   "f": 1184
-  },
-  {
-   "w": "myślałam",
-   "f": 1186
+   "w": "została",
+   "f": 1155
   },
   {
    "w": "tylko",
-   "f": 1198
+   "f": 1166
+  },
+  {
+   "w": "jego",
+   "f": 1174
+  },
+  {
+   "w": "czerwona",
+   "f": 1180
+  },
+  {
+   "w": "czapka",
+   "f": 1190
+  },
+  {
+   "w": "stałam",
+   "f": 1211
+  },
+  {
+   "w": "nad",
+   "f": 1219
+  },
+  {
+   "w": "nią",
+   "f": 1224
+  },
+  {
+   "w": "i",
+   "f": 1227
+  },
+  {
+   "w": "myślałam",
+   "f": 1230
+  },
+  {
+   "w": "tylko",
+   "f": 1242
   },
   {
    "w": "co",
-   "f": 1216
+   "f": 1261
   },
   {
    "w": "ja",
-   "f": 1220
+   "f": 1266
   },
   {
    "w": "powiem",
-   "f": 1226
+   "f": 1271
   },
   {
    "w": "mamie",
-   "f": 1243,
+   "f": 1289,
    "e": true
   },
   {
    "w": "a",
-   "f": 1266
-  },
-  {
-   "w": "potwór",
-   "f": 1268
-  },
-  {
-   "w": "gapił",
-   "f": 1280
-  },
-  {
-   "w": "się",
-   "f": 1288
-  },
-  {
-   "w": "na",
-   "f": 1292
-  },
-  {
-   "w": "mnie",
-   "f": 1295
-  },
-  {
-   "w": "jakby",
-   "f": 1301
-  },
-  {
-   "w": "liczył",
    "f": 1308
   },
   {
+   "w": "potwór",
+   "f": 1311
+  },
+  {
+   "w": "gapił",
+   "f": 1321
+  },
+  {
+   "w": "się",
+   "f": 1331
+  },
+  {
    "w": "na",
-   "f": 1316
+   "f": 1336
+  },
+  {
+   "w": "mnie",
+   "f": 1339
+  },
+  {
+   "w": "jakby",
+   "f": 1351
+  },
+  {
+   "w": "liczył",
+   "f": 1358
+  },
+  {
+   "w": "na",
+   "f": 1365
   },
   {
    "w": "dokładkę",
-   "f": 1319,
+   "f": 1368,
    "e": true
   },
   {
    "w": "i",
-   "f": 1343
-  },
-  {
-   "w": "wtedy",
-   "f": 1348
-  },
-  {
-   "w": "zza",
-   "f": 1361
-  },
-  {
-   "w": "budki",
-   "f": 1367
-  },
-  {
-   "w": "z",
-   "f": 1374
-  },
-  {
-   "w": "frytkami",
-   "f": 1376
-  },
-  {
-   "w": "wstał",
    "f": 1389
   },
   {
+   "w": "wtedy",
+   "f": 1391
+  },
+  {
+   "w": "zza",
+   "f": 1403
+  },
+  {
+   "w": "budki",
+   "f": 1411
+  },
+  {
+   "w": "z",
+   "f": 1417
+  },
+  {
+   "w": "frytkami",
+   "f": 1419
+  },
+  {
+   "w": "wstał",
+   "f": 1432
+  },
+  {
    "w": "Papafritas",
-   "f": 1406,
+   "f": 1449,
    "e": true
   },
   {
    "w": "wielki",
-   "f": 1436
+   "f": 1482
   },
   {
    "w": "ziemniak",
-   "f": 1447
+   "f": 1495
   },
   {
    "w": "którego",
-   "f": 1460
+   "f": 1508
   },
   {
    "w": "nikt",
-   "f": 1474,
+   "f": 1520,
    "e": true
   },
   {
    "w": "nie",
-   "f": 1479
+   "f": 1527
   },
   {
    "w": "zauważa",
-   "f": 1483
+   "f": 1530
   },
   {
    "w": "bo",
-   "f": 1499
+   "f": 1550
   },
   {
    "w": "wszyscy",
-   "f": 1502
+   "f": 1553
   },
   {
    "w": "patrzą",
-   "f": 1514
+   "f": 1564
   },
   {
    "w": "na",
-   "f": 1522
+   "f": 1572
   },
   {
    "w": "frytki",
-   "f": 1525,
+   "f": 1574,
    "e": true
   },
   {
    "w": "puścił",
-   "f": 1546
+   "f": 1593
   },
   {
    "w": "mi",
-   "f": 1554
+   "f": 1599
   },
   {
    "w": "oko",
-   "f": 1560
+   "f": 1607
   },
   {
    "w": "i",
-   "f": 1566
+   "f": 1612
   },
   {
    "w": "zaczął",
-   "f": 1570
+   "f": 1615
   },
   {
    "w": "tańczyć",
-   "f": 1578
+   "f": 1622
   },
   {
    "w": "tup",
-   "f": 1591,
+   "f": 1637,
    "e": true
   },
   {
    "w": "tup",
-   "f": 1598,
+   "f": 1643,
    "e": true
   },
   {
    "w": "wielkimi",
-   "f": 1605
+   "f": 1652
   },
   {
    "w": "butami",
-   "f": 1620
+   "f": 1665
   },
   {
    "w": "a",
-   "f": 1639
-  },
-  {
-   "w": "stopa",
-   "f": 1643
-  },
-  {
-   "w": "potwora",
-   "f": 1650
-  },
-  {
-   "w": "stuknęła",
-   "f": 1662
-  },
-  {
-   "w": "raz",
    "f": 1683
   },
   {
+   "w": "stopa",
+   "f": 1685
+  },
+  {
+   "w": "potwora",
+   "f": 1696
+  },
+  {
+   "w": "stuknęła",
+   "f": 1706
+  },
+  {
+   "w": "raz",
+   "f": 1730
+  },
+  {
    "w": "drugi",
-   "f": 1701
+   "f": 1747
   },
   {
    "w": "trzeci",
-   "f": 1718,
+   "f": 1764,
    "e": true
   },
   {
    "w": "próbował",
-   "f": 1739
+   "f": 1785
   },
   {
    "w": "stać",
-   "f": 1752
+   "f": 1798
   },
   {
    "w": "groźnie",
-   "f": 1762
+   "f": 1805
   },
   {
    "w": "naprawdę",
-   "f": 1771
+   "f": 1823
   },
   {
    "w": "ale",
-   "f": 1794
+   "f": 1844
   },
   {
    "w": "biodra",
-   "f": 1800
+   "f": 1849
   },
   {
    "w": "miały",
-   "f": 1810
+   "f": 1859
   },
   {
    "w": "inne",
-   "f": 1817,
+   "f": 1867,
    "e": true
   },
   {
    "w": "zdanie",
-   "f": 1825
+   "f": 1874
   },
   {
    "w": "przy",
-   "f": 1842
+   "f": 1890
   },
   {
    "w": "każdym",
-   "f": 1848
+   "f": 1896
   },
   {
    "w": "jego",
-   "f": 1856
+   "f": 1906
   },
   {
    "w": "podskoku",
-   "f": 1861
+   "f": 1912
   },
   {
    "w": "ktoś",
-   "f": 1877
+   "f": 1927
   },
   {
    "w": "wylatywał",
-   "f": 1883
+   "f": 1935
   },
   {
    "w": "mu",
-   "f": 1895
+   "f": 1946
   },
   {
    "w": "z",
-   "f": 1898
+   "f": 1949
   },
   {
    "w": "brzucha",
-   "f": 1901
+   "f": 1952
   },
   {
    "w": "BUM",
-   "f": 1915,
+   "f": 1965,
    "e": true
   },
   {
    "w": "Staś",
-   "f": 1948
+   "f": 1992
   },
   {
    "w": "wyleciał",
-   "f": 1956
+   "f": 2000
   },
   {
    "w": "ostatni",
-   "f": 1970
+   "f": 2009
   },
   {
    "w": "i",
-   "f": 1983
+   "f": 2029
   },
   {
    "w": "od",
-   "f": 1986
+   "f": 2033
   },
   {
    "w": "razu",
-   "f": 1993
-  },
-  {
-   "w": "wcisnął",
-   "f": 1998
-  },
-  {
-   "w": "czapkę",
-   "f": 2008
-  },
-  {
-   "w": "na",
-   "f": 2017
-  },
-  {
-   "w": "głowę",
-   "f": 2023
-  },
-  {
-   "w": "potwór",
    "f": 2036
   },
   {
-   "w": "chyba",
-   "f": 2046
+   "w": "wcisnął",
+   "f": 2044
   },
   {
-   "w": "nigdy",
-   "f": 2052
+   "w": "czapkę",
+   "f": 2053
   },
   {
-   "w": "nie",
+   "w": "na",
    "f": 2060
   },
   {
-   "w": "dostał",
+   "w": "głowę",
    "f": 2063
   },
   {
-   "w": "prezentu",
-   "f": 2073
+   "w": "potwór",
+   "f": 2082
   },
   {
-   "w": "więc",
-   "f": 2086
+   "w": "chyba",
+   "f": 2089
   },
   {
-   "w": "Staś",
-   "f": 2094
-  },
-  {
-   "w": "dał",
-   "f": 2102
-  },
-  {
-   "w": "mu",
-   "f": 2107
-  },
-  {
-   "w": "swój",
-   "f": 2111
-  },
-  {
-   "w": "tylko",
-   "f": 2128
+   "w": "nigdy",
+   "f": 2096
   },
   {
    "w": "nie",
-   "f": 2138
+   "f": 2104
   },
   {
-   "w": "potrząsaj",
-   "f": 2142
+   "w": "dostał",
+   "f": 2108
   },
   {
-   "w": "potwór",
-   "f": 2170
+   "w": "prezentu",
+   "f": 2115
   },
   {
-   "w": "kiwnął",
+   "w": "więc",
+   "f": 2135
+  },
+  {
+   "w": "Staś",
+   "f": 2140
+  },
+  {
+   "w": "dał",
+   "f": 2149
+  },
+  {
+   "w": "mu",
+   "f": 2154
+  },
+  {
+   "w": "swój",
+   "f": 2158
+  },
+  {
+   "w": "tylko",
    "f": 2176
   },
   {
+   "w": "nie",
+   "f": 2185
+  },
+  {
+   "w": "potrząsaj",
+   "f": 2188
+  },
+  {
+   "w": "potwór",
+   "f": 2218
+  },
+  {
+   "w": "kiwnął",
+   "f": 2225
+  },
+  {
    "w": "głową",
-   "f": 2186
+   "f": 2234
   },
   {
    "w": "tak",
-   "f": 2199
+   "f": 2252
   },
   {
    "w": "samo",
-   "f": 2205
+   "f": 2257
   },
   {
    "w": "grzecznie",
-   "f": 2213,
+   "f": 2264,
    "e": true
   },
   {
    "w": "jak",
-   "f": 2224
+   "f": 2275
   },
   {
    "w": "Staś",
-   "f": 2228
+   "f": 2279
   },
   {
    "w": "a",
-   "f": 2247
+   "f": 2296
   },
   {
    "w": "zasada",
-   "f": 2253
+   "f": 2298
   },
   {
    "w": "mówi",
-   "f": 2266
+   "f": 2312
   },
   {
    "w": "jasno",
-   "f": 2270
+   "f": 2319
   },
   {
    "w": "każdego",
-   "f": 2292,
+   "f": 2342,
    "e": true
   }
  ],
