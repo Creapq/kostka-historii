@@ -1,34 +1,32 @@
-[dramatic] W tym mieście twoja AURA budzi POTWORA… który stoi za tobą do końca życia.
-[intense] Im silniejsza aura, tym WIĘKSZA bestia.
-[bitter] Ja w dniu próby dostałem równe… ZERO.
-[flat] Kryształ nawet nie drgnął.
-[quietly] Stałem tam sam, tylko ja… i czarna GÓRA za miastem.
-[ominous] Po mnie wszedł KASJAN.
-[excited] Jego CZERWONA aura ROZERWAŁA niebo.
-[awestruck] A za jego plecami wstał ROGATY KRÓL, demon większy od ratusza.
-[menacing] „Na KOLANA, Zero”, [calm] powiedział.
-[quietly] Uklękli wszyscy…
-[cold] Ja NIE.
-[intense] Król uderzył RAZ.
-[breathless] Przeleciałem przez cały plac i ROZBIŁEM mur.
-[cold] WSTAŁEM.
-[intense] Uderzył DRUGI raz, a ziemia PĘKŁA mi pod nogami.
-[cold] Znowu… WSTAŁEM.
-[suspenseful] Wtedy kryształ zaczął PĘKAĆ.
-Stary strażnik zbladł.
-[whispers] „To nie jest zero”, wyszeptał. „To SKALA się skończyła”…
-[ominous] I wtedy czarna góra za miastem… otworzyła OCZY.
-[whispers] To NIGDY nie była góra…
-[proud] To był MÓJ potwór.
-[intense] Siedemnaście lat czekał, aż WSTANĘ.
-[excited] Król RYKNĄŁ i rzucił się na niego!
-[shouts] PIĘŚĆ trafiła w PIĘŚĆ, a fala zerwała DACHY z połowy miasta!
-[breathless] Król zebrał całą CZERWIEŃ w jeden promień… i STRZELIŁ!
-[cold] Mój potwór złapał go GOŁĄ ręką.
-[smug] I zgasił… jak świeczkę.
-[cold] JEDEN cios.
-[intense] Rogaty Król rozpadł się w PYŁ.
-[quietly] Kasjan padł na kolana. [scared] „Kim ty JESTEŚ?”
-[calm] Nawet się nie odwróciłem… [cold] „ZERO”.
-[quietly] Góry za miastem już nie ma…
-[ominous] Teraz stoi za MNĄ.
+[dramatic] W tym mieście twoja AURA budzi POTWORA… który chodzi za tobą do końca życia.
+[amused] Masz słabą, to dostajesz coś wielkości KOTA.
+[ominous] A jak masz ZERO, do rana WYLATUJESZ z miasta.
+[suspenseful] Dotknąłem kryształu i pokazał mi… DWA ZERA.
+[bitter] Cały plac RYKNĄŁ śmiechem.
+[quietly] Nie śmiała się tylko… czarna GÓRA za miastem.
+[ominous] Po mnie podszedł KASJAN i wykręcił DZIEWIĘĆDZIESIĄT SIEDEM.
+[excited] Jego aura ROZDARŁA niebo, a zza ratusza wstał… ROGATY KRÓL!
+[menacing] „Na KOLANA, Zero”, [calm] rzucił Kasjan.
+[whispers] Uklękli WSZYSCY, nawet burmistrz…
+[deadpan] Ja NIE, bo miałem nowe SPODNIE.
+[intense] Król machnął RĘKĄ i przeleciałem przez CAŁY plac, prosto w MUR!
+[deadpan] WSTAŁEM… i otrzepałem spodnie.
+[intense] Wtedy uderzył tak, że PĘKŁA pode mną ZIEMIA!
+[cold] Też… WSTAŁEM.
+[suspenseful] I nagle kryształ zaczął PĘKAĆ, a stary strażnik zbladł.
+[whispers] „On NIE MA zera”, wyszeptał. „Licznik się PRZEKRĘCIŁ”…
+[ominous] Za miastem czarna góra… otworzyła OCZY.
+[proud] Bo to NIGDY nie była góra, tylko MÓJ POTWÓR.
+[cold] Spał tam siedemnaście lat, aż ktoś mnie wreszcie… WKURZYŁ.
+[excited] Król RZUCIŁ się na niego z RYKIEM!
+[shouts] PIĘŚĆ trafiła w PIĘŚĆ i zerwało DACHY z połowy miasta!
+[breathless] Więc Król zebrał CAŁĄ swoją moc w jeden promień… i STRZELIŁ!
+[calm] Mój złapał go GOŁĄ RĘKĄ i zgasił… jak ŚWIECZKĘ.
+[cold] Potem ODDAŁ… RAZ.
+[amused] Z Rogatego Króla został PYŁ i jeden róg.
+[scared] „Kim ty JESTEŚ?”, wyjąkał Kasjan, już na kolanach.
+[cold] „ZERO”… [calm] powiedziałem i poszedłem do domu.
+[proud] Góry za miastem już NIE MA, bo teraz chodzi za MNĄ.
+[whispers] Tylko że w nocy kryształ ZNOWU pokazał… DWA ZERA.
+[ominous] A przy nim… NIKOGO nie było.
+[curious] Chcesz DRUGĄ część?
