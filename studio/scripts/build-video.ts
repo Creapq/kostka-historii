@@ -148,7 +148,7 @@ if (story.energy !== false) shots.forEach((s: any, i: number) => {
 });
 shots.forEach((s: any) => delete s.energy);
 // music mood per stretch of the film: story.music [{ cue, mood }] or worked out from the faces (at least 7 s per stretch)
-const MOODS = ["zwawa", "napiecie", "ciepla"];
+const MOODS = ["zwawa", "napiecie", "ciepla", "frytki"];
 let music: { t: number; mood: string }[];
 if (story.music) music = story.music.map((m: any) => { if (!MOODS.includes(m.mood)) throw new Error(`music mood "${m.mood}"? Known: ${MOODS.join(", ")}`); return { t: (m.cue ? frameOf(m.cue) : 0) / FPS, mood: m.mood }; });
 else {
