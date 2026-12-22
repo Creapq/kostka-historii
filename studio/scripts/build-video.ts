@@ -111,7 +111,7 @@ const shots = story.shots.map((s: any, i: number) => {
   };
 });
 // ---- energy pass (Michał 22.12.2026: "szybciej, bardziej dopaminowo, zbliżenia, efekty dźwiękowe") ----
-const AMBIENCE: Record<string, [string, number]> = { sunnyStreet: ["ulica", -8], tabletPlaza: ["ulica", -8], waterCourtyard: ["ulica", -8], kitchen: ["dom", -10] };
+const AMBIENCE: Record<string, [string, number]> = { sunnyStreet: ["ulica", -8], tabletPlaza: ["ulica", -8], waterCourtyard: ["ulica", -8], kitchen: ["dom", -10], funfair: ["lunapark", -8], beach: ["morze", -8], forest: ["las", -9], school: ["klasa", -11], shop: ["sklep", -11], winter: ["jarmark", -9] };
 const REACT: Record<string, [string, number]> = { shock: ["bum", -7], joy: ["dzyn", -11], laugh: ["boing", -12], worry: ["zjazd", -12], anger: ["lup", -9], smug: ["plum", -11] };
 const has = (type: string) => SOUNDS.includes(type) || fs.existsSync(path.join("sfx", `${type}.wav`));
 const put = (t: number, type: string, gain: number, room = 0.18, dur?: number) => { // quiet extra sound, unless another one already plays there
@@ -167,6 +167,12 @@ const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf
 const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
 fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio }, null, 1));
+// where the film takes place: scene_check.py compares it with the films before (every film happens somewhere else)
+const placeFile = path.join(dir, "miejsce.json"), screen: Record<string, number> = {};
+for (const s of shots) screen[s.set] = (screen[s.set] ?? 0) + s.frames;
+const placesUsed = Object.keys(screen).sort((a, b) => screen[b] - screen[a]);
+const since = fs.existsSync(placeFile) ? JSON.parse(fs.readFileSync(placeFile, "utf8")).data : new Date().toISOString();
+if (!/^(_|probka|example)/.test(path.basename(dir))) fs.writeFileSync(placeFile, JSON.stringify({ miejsce: placesUsed[0], miejsca: placesUsed, data: since }) + "\n");
 sounds.sort((a, b) => a.t - b.t);
 fs.writeFileSync(path.join(dir, "sounds.json"), JSON.stringify(sounds, null, 1));
 const lens = shots.map((s: any) => s.frames / FPS);

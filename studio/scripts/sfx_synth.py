@@ -182,7 +182,67 @@ def home():            # dom: cichy pokój: lodówka, zegar (8 s, do zapętlania
         a = int((k + 0.02) * SR); tt = T(0.03); y[a:a + len(tt)] += 0.16 * np.sin(2 * np.pi * (2100 if k % 2 else 1700) * tt) * np.exp(-tt / 0.006)
     return y
 
-SOUNDS = dict(boing=boing, dzyn=ding, bum=boom, zjazd=slide, plum=plink, swisz=swish, ulica=street, dom=home, blask=shine, gasnie=fadeout, fontanna=fountain, kroki=steps, oklaski=applause, ziew=yawn, dudnienie=rumble, nucenie=hum, bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
+# tła nowych miejsc (params/places.json), po 10-12 s, do zapętlania
+def _loop(y, x=0.4):
+    x = int(x * SR); y[:x] = y[:x] * np.linspace(0, 1, x) + y[-x:] * np.linspace(1, 0, x); return y[:-x]
+
+def _murmur(y, n, amp, lo=130, hi=330):                    # gwar: niewyraźne „sylaby”
+    for _ in range(n):
+        tt = T(rng.uniform(0.12, 0.3)); a = int(rng.uniform(0, len(y) / SR - 0.4) * SR); f = rng.uniform(lo, hi)
+        y[a:a + len(tt)] += amp * sum(np.sin(2 * np.pi * f * k * tt) / k for k in (1, 2, 3, 4)) * np.sin(np.pi * tt / tt[-1])
+
+def _birds(y, n, lo, hi, amp):
+    for _ in range(n):
+        s0 = rng.uniform(0.1, len(y) / SR - 1.0); f0 = rng.uniform(lo, hi)
+        for r in range(rng.integers(2, 6)):
+            a = int((s0 + r * 0.12) * SR); tt = T(0.085); y[a:a + len(tt)] += amp * np.sin(2 * np.pi * np.cumsum(f0 + 800 * np.sin(np.pi * tt / 0.085)) / SR) * np.sin(np.pi * tt / 0.085)
+
+def _air(d, k, g):
+    return np.convolve(rng.standard_normal(int(d * SR)), np.ones(k) / k, "same") * g
+
+def lunapark():        # wesołe miasteczko: katarynka (własny walczyk), gwar, piski radości
+    d = 12.4; y = _air(d, 140, 1.0); _murmur(y, 110, 0.06, 150, 420)
+    for i, m in enumerate([72, 76, 79, 76, 79, 84, 83, 79, 74, 77, 74, 71, 72, 79, 76, 74, 71, 67, 69, 72, 76, 74, 72, 72] * 2):
+        a = int((0.05 + i * 0.25) * SR); tt = T(0.3); f = 440 * 2 ** ((m - 69) / 12)
+        if a + len(tt) < len(y): y[a:a + len(tt)] += 0.075 * (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(4 * np.pi * f * tt) + 0.2 * np.sin(6 * np.pi * f * tt)) * np.minimum(1, tt / 0.01) * np.exp(-tt / 0.16)
+    for _ in range(4):
+        a = int(rng.uniform(0.5, 10.5) * SR); tt = T(0.7); y[a:a + len(tt)] += 0.05 * np.sin(2 * np.pi * np.cumsum(900 + 420 * np.sin(np.pi * tt / 0.7) + 25 * np.sin(2 * np.pi * 7 * tt)) / SR) * np.sin(np.pi * tt / 0.7)
+    return _loop(y)
+
+def seaside():         # morze: fale przychodzą i odchodzą, mewy
+    d = 12.4; t = T(d); w = rng.standard_normal(len(t)); s = np.maximum(0, np.sin(2 * np.pi * t / 6.0 - 1.2)) ** 1.6
+    y = np.convolve(w, np.ones(6) / 6, "same") * (0.1 + 0.9 * s) * 0.7 + np.convolve(w, np.ones(90) / 90, "same") * 2.2 * (0.4 + s)
+    for _ in range(7):
+        a = int(rng.uniform(0.3, 10.8) * SR); tt = T(0.34); y[a:a + len(tt)] += 0.13 * np.sin(2 * np.pi * np.cumsum(1500 - 1300 * (tt / 0.34 - 0.35) ** 2 * 2) / SR) * np.sin(np.pi * tt / 0.34)
+    return _loop(y)
+
+def woods():           # las: dużo ptaków, kukułka, liście
+    d = 12.4; t = T(d); y = _air(d, 30, 0.35) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 5.0)); _birds(y, 34, 2300, 5200, 0.1)
+    for s0 in (2.0, 3.1, 8.2, 9.3):
+        for f, o in ((660, 0.0), (523, 0.28)):
+            a = int((s0 + o) * SR); tt = T(0.24); y[a:a + len(tt)] += 0.09 * np.sin(2 * np.pi * f * tt) * np.sin(np.pi * tt / 0.24)
+    return _loop(y)
+
+def classroom():       # klasa: cichy gwar dzieci, zegar, skrzypienie krzesła
+    d = 10.4; y = _air(d, 180, 0.8); _murmur(y, 80, 0.06, 260, 520)
+    for k in range(10):
+        a = int((k + 0.05) * SR); tt = T(0.03); y[a:a + len(tt)] += 0.1 * np.sin(2 * np.pi * (2100 if k % 2 else 1700) * tt) * np.exp(-tt / 0.006)
+    return _loop(y)
+
+def market():          # sklep: szum lodówek, gwar, piknięcia kasy
+    d = 10.4; t = T(d); y = 0.05 * np.sin(2 * np.pi * 100 * t) + _air(d, 160, 1.0); _murmur(y, 60, 0.06)
+    for s0 in (1.2, 1.9, 4.6, 5.2, 5.9, 8.8):
+        a = int(s0 * SR); tt = T(0.09); y[a:a + len(tt)] += 0.12 * np.sin(2 * np.pi * 1760 * tt) * np.sin(np.pi * tt / 0.09)
+    return _loop(y)
+
+def fair():            # jarmark: zimowy wiatr, gwar, dzwoneczki sań
+    d = 12.4; t = T(d); y = _air(d, 70, 0.8) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 6.2)); _murmur(y, 80, 0.05)
+    for k in range(44):
+        a = int((0.1 + k * 0.27) * SR); tt = T(0.16); f = 3100 + 260 * (k % 3); amp = 0.09 * (1 if k % 4 == 0 else 0.5)
+        y[a:a + len(tt)] += amp * (np.sin(2 * np.pi * f * tt) + 0.6 * np.sin(2 * np.pi * f * 1.51 * tt)) * np.exp(-tt / 0.04)
+    return _loop(y)
+
+SOUNDS = dict(lunapark=lunapark, morze=seaside, las=woods, klasa=classroom, sklep=market, jarmark=fair, boing=boing, dzyn=ding, bum=boom, zjazd=slide, plum=plink, swisz=swish, ulica=street, dom=home, blask=shine, gasnie=fadeout, fontanna=fountain, kroki=steps, oklaski=applause, ziew=yawn, dudnienie=rumble, nucenie=hum, bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
 for name in (sys.argv[1:] or SOUNDS):
     y = SOUNDS[name](); y = y / max(1e-6, np.abs(y).max()) * 0.8
     with wave.open(f"sfx/{name}.wav", "wb") as w:

@@ -9,6 +9,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
+import { buildCreature, type Creature } from "./creature";
 import { buildHair } from "./hair";
 import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
 
@@ -53,6 +54,8 @@ export class Avatar {
   private headMat: THREE.MeshStandardMaterial;
   private expression = "";
   private gear = "";
+  private creature: Creature | null = null;
+  private limbs = { arms: { L: [] as THREE.Object3D[], R: [] as THREE.Object3D[] }, legs: { L: [] as THREE.Object3D[], R: [] as THREE.Object3D[] } };
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
@@ -85,6 +88,7 @@ export class Avatar {
       this.shoulder[s].add(this.elbow[s]);
       if (def.gear?.ink && s === "R") { const ink = new THREE.MeshStandardMaterial({ color: def.gear.ink, roughness: 0.6 }); const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.04), ink); b1.position.set(0, -0.28, 0.51); const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.45, 0.6), ink); b2.position.set(-0.51, -0.3, 0); fore.add(b1, b2); }
       this.shoulder[s].add(arm);
+      this.limbs.arms[s] = [arm, fore];
       this.upper.add(this.shoulder[s]);
       this.hip[s].position.set(sx * 0.5, 2, 0);
       const thigh = shadow(new THREE.Mesh(LEG_U, [legM, legM, legTop, legTop, legM, legM]));
@@ -93,6 +97,7 @@ export class Avatar {
       leg.position.y = -0.44;
       this.knee[s].position.y = -1;
       this.knee[s].add(leg);
+      this.limbs.legs[s] = [thigh, leg];
       if (def.gear?.laces) { // untied laces trailing in front of the shoe
         const lm = new THREE.MeshStandardMaterial({ color: def.gear.laces, roughness: 0.8 });
         for (const [dx, ry, ln] of [[-0.18, 0.35, 1.0], [0.2, -0.3, 0.75]] as const) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, ln), lm); l.position.set(dx, -0.52, 0.5 + ln / 2); l.rotation.y = ry; leg.add(l); }
@@ -135,6 +140,10 @@ export class Avatar {
       fl.position.set(0.12, 1.42, 0.05); fl.rotation.z = -0.25;
       this.head.add(fl);
     }
+    if (def.creature) {
+      this.creature = buildCreature(def.creature, skin, { upper: this.upper, waist: this.waist, ...this.limbs, knee: this.knee, torso });
+      this.head.clear(); this.head.add(this.creature.head);
+    }
     this.upper.add(this.head);
     this.setExpression(expression);
   }
@@ -151,6 +160,7 @@ export class Avatar {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
+    if (this.creature) return this.creature.set(name, opts0);
     this.headMat.map = this.headMat.emissiveMap = headTexture(this.def.skin, name, opts);
     this.headMat.needsUpdate = true;
   }
@@ -178,7 +188,7 @@ export class Avatar {
   /** world position of the middle of the face (for punch-ins and comic marks) */
   facePoint(out = new THREE.Vector3()) {
     this.root.updateWorldMatrix(true, true);
-    return this.head.localToWorld(out.set(0, 0.55, 0));
+    return this.head.localToWorld(out.set(0, this.creature?.faceY ?? 0.55, 0));
   }
 
   /** attachment point on the torso (moves with the lean), e.g. light leaking from a pocket */

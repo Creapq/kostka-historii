@@ -78,6 +78,20 @@ clips.add("walk", {
     rootY: osc(-0.07, 0.05, 10),
   },
 });
+// the Papafritas dance (22.12.2026): 135 beats a minute like the music mood "frytki", so one beat is 13.33 frames; the hips swing,
+// the knees bounce on every beat and the hands take turns tossing fries over the shoulder
+const BEAT = 1800 / 135, DANCE = 2 * BEAT, wave = (a: number, b: number, ph = 0) => osc(a, b, DANCE, ph), bounce = (a: number, b: number, ph = 0): Key[] => [...osc(a, b, BEAT, ph), ...osc(a, b, BEAT, ph).slice(1).map((k) => ({ ...k, f: k.f + BEAT }))];
+clips.add("frytki", { loop: true, period: DANCE, tracks: {
+  "L.shoulderPitch": wave(150, 48), "R.shoulderPitch": wave(48, 150), ...both("shoulderRoll", bounce(26, 14)),
+  "L.elbow": wave(38, 104, 2), "R.elbow": wave(104, 38, 2),
+  waistRoll: wave(13, -13), waistYaw: wave(-12, 12, 3), headRoll: wave(-11, 11, 1), headPitch: bounce(7, -5), headYaw: wave(8, -8),
+  "L.hipPitch": bounce(34, 2), "R.hipPitch": bounce(34, 2), ...both("knee", bounce(34, 2)), rootY: bounce(-0.16, 0.05),
+} });
+/** everybody joins in: both hands in the air, a jump on every beat */
+clips.add("frytkiSkok", { loop: true, period: DANCE, tracks: {
+  ...both("shoulderPitch", bounce(118, 168)), ...both("shoulderRoll", bounce(30, 16)), ...both("elbow", bounce(62, 14)),
+  waistRoll: wave(7, -7), headRoll: wave(-9, 9), headPitch: bounce(4, -10), ...both("hipPitch", bounce(28, 0)), ...both("knee", bounce(28, 0)), rootY: bounce(-0.1, 0.62),
+} });
 clips.add("runLeaning", {
   loop: true, period: 14,
   tracks: {

@@ -12,6 +12,10 @@ Sprawdza każde ujęcie (bryły z vfx "props", postacie z "actors", klucze kamer
 - GŁOWA W BRYLE: rekwizyt (także ruchomy, w punkcie startu i końca) przechodzi przez głowę postaci.
 - POSTACIE NACHODZĄ: dwie postacie stoją w sobie (tułowie się przenikają), albo tak blisko, że ręce/rzecz w ręce
   wchodzą w drugą postać (przytulas, kurtka w ręce obok kogoś). Silnik nie ma pozy przytulania: stań obok, 2.4+ odstępu.
+- POSTAĆ W MEBLACH SETU / W ŚCIANIE: bohater stoi albo idzie (cała ścieżka "path") przez drzewo, latarnię, ławkę, stragan,
+  szafki, lodówkę, stół albo ścianę domu; to samo sprawdzane jest dla dwóch postaci, które mijają się w ruchu.
+- MIEJSCE JUŻ BYŁO: każdy film dzieje się gdzie indziej (główne miejsce inne niż w 6 poprzednich filmach).
+- KAMERA W MEBLACH SETU: kamera stoi w drzewie, straganie albo regale.
 - ŚCIANA SETU: w secie kitchen bryła ma ścianę dokładnie na ścianie pokoju (tył z = -10.7, lewa x = -14.7) albo
   wchodzi w meble, które set stawia sam (szafki, lodówka, komoda; dressing "full"), a nie ma ich w setParams.clear.
 Bryły obrócone (rotX/Y/Z, mrot*) i ruchome (to, rot*1, wobble) liczone są tylko w ostatnim punkcie (ZA DUŻO BRYŁ).
@@ -19,6 +23,8 @@ Kod wyjścia 1, gdy jest jakikolwiek błąd (DO POPRAWY). --strict: ostrzeżenia
 """
 import json
 import math
+import collections
+import glob
 import os
 import sys
 
@@ -116,6 +122,57 @@ def street_furniture(sp):
     return out
 
 
+PLACES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "params", "places.json"), encoding="utf-8"))
+
+
+def place_furniture(name, sp):
+    """co stoi w miejscach z params/places.json (te same koła co footprint() w places.ts): (x, z), promień, wysokość, nazwa"""
+    out = []
+    for kind, x, z, yaw, scale in PLACES["places"][name]["items"]:
+        w, d, top, label = PLACES["kinds"][kind]
+        r, long, a = min(w, d) / 2 * scale, max(w, d) * scale, math.radians(yaw)
+        if not r:
+            continue
+        n, rounds = max(1, math.ceil(long / (2 * r))), []
+        for i in range(n):
+            t = 0 if n == 1 else -long / 2 + r + (long - 2 * r) * i / (n - 1)
+            lx, lz = (t, 0) if w >= d else (0, t)
+            rounds.append(((x + lx * math.cos(a) + lz * math.sin(a), z - lx * math.sin(a) + lz * math.cos(a)), r, top * scale, label))
+        if any(cx + r > min(q[0], q[2]) and cx - r < max(q[0], q[2]) and cz + r > min(q[1], q[3]) and cz - r < max(q[1], q[3]) for (cx, cz), *_ in rounds for q in sp.get("clear") or []):
+            continue
+        out += rounds
+    return out
+
+
+def set_furniture(sh):
+    sp = sh.get("setParams", {}) or {}
+    return street_furniture(sp) if sh.get("set") == "sunnyStreet" else place_furniture(sh["set"], sp) if sh.get("set") in PLACES["places"] else []
+
+
+def place_repeats(proj, shots):
+    """każdy film gdzie indziej (Michał 22.12.2026): główne miejsce inne niż w 6 poprzednich filmach, a miejsca z ostatniego filmu
+    najwyżej 30% czasu. Kolejność filmów: projects/<p>/miejsce.json, zapisuje je build-video.ts"""
+    here, films = os.path.abspath(proj), []
+    for f in glob.glob(os.path.join(os.path.dirname(here), "*", "miejsce.json")):
+        films.append((json.load(open(f, encoding="utf-8")), os.path.dirname(os.path.abspath(f))))
+    mine = next((m["data"] for m, d in films if d == here), "9999")
+    before = [m for m, d in sorted(films, key=lambda q: q[0]["data"]) if d != here and m["data"] < mine]
+    if not before:
+        return []
+    time = collections.Counter()
+    for s in shots:
+        time[s.get("set")] += s["frames"]
+    main, out, total = time.most_common(1)[0][0], [], sum(time.values()) or 1
+    last = [m["miejsce"] for m in before[-6:]]
+    free = [p for p in [*PLACES["places"], "sunnyStreet", "tabletPlaza", "waterCourtyard", "nightField", "volcano"] if p not in last]
+    if main in last:
+        out.append(f"film: MIEJSCE JUŻ BYŁO: główne miejsce {main} było w jednym z 6 ostatnich filmów; przenieś akcję, wolne są: {', '.join(free)}")
+    again = sum(v for k, v in time.items() if k in before[-1]["miejsca"])
+    if again / total > 0.3:
+        out.append(f"film: MIEJSCE JUŻ BYŁO: {100 * again / total:.0f}% czasu w miejscach z poprzedniego filmu ({', '.join(before[-1]['miejsca'])}), dozwolone 30%")
+    return out
+
+
 def fmt(v):
     return "[" + ", ".join(f"{x:g}" for x in v) + "]"
 
@@ -178,6 +235,66 @@ def actor_parts(a, cast):
     return torso, legs, head, sc
 
 
+def track(a, frames=None):
+    """punkty (klatka, x, z), w których jest postać: stała pozycja albo cała ścieżka co ok. 3 klatki"""
+    path = a.get("path") or []
+    if len(path) < 2:
+        return [(0, *a["pos"])]
+    out = []
+    for p, q in zip(path, path[1:]):
+        n = max(1, int((q["f"] - p["f"]) / 3))
+        out += [(p["f"] + (q["f"] - p["f"]) * k / n, *(p["pos"][i] + (q["pos"][i] - p["pos"][i]) * k / n for i in (0, 1))) for k in range(n)]
+    return out + [(path[-1]["f"], *path[-1]["pos"])]
+
+
+def pos_at(a, f):
+    path = a.get("path") or []
+    if len(path) < 2 or f <= path[0]["f"]:
+        return (path[0]["pos"] if len(path) > 1 else a["pos"])
+    for p, q in zip(path, path[1:]):
+        if f <= q["f"]:
+            u = (f - p["f"]) / ((q["f"] - p["f"]) or 1)
+            return [p["pos"][i] + (q["pos"][i] - p["pos"][i]) * u for i in (0, 1)]
+    return path[-1]["pos"]
+
+
+def in_set(sh, a, sc):
+    """nazwa mebla, drzewa albo ściany setu, w którą wchodzi postać (z całą ścieżką), albo None"""
+    sp, half = sh.get("setParams", {}) or {}, 0.75 * sc      # połowa tułowia bez rąk
+    if a.get("lift", 0) > 1.5:
+        return None
+    for _, x, z in track(a):
+        if sh.get("set") == "sunnyStreet":
+            p = {**STREET, **sp}
+            if p["z1"] < z < p["z0"] and abs(x) > p["road"] + p["pavement"] - half * 0.6 and not any(min(r[0], r[2]) - 1 <= x <= max(r[0], r[2]) + 1 and min(r[1], r[3]) - 1 <= z <= max(r[1], r[3]) + 1 for r in list(p.get("clear") or []) + list(p.get("plain") or [])):
+                return f"ścianę domu (x={x:.1f}, z={z:.1f})"
+            for pos, rad, _, name in street_furniture(sp):
+                rad = 0.4 if name == "drzewo" and 5.2 * sc < 3.6 else 1.4 if name == "drzewo" else rad * 0.85   # małe dziecko mieści się pod koroną
+                if math.hypot(x - pos[0], z - pos[1]) < rad + half:
+                    return f"{name} (x={pos[0]:g}, z={pos[1]:g})"
+        if sh.get("set") in PLACES["places"]:
+            for pos, rad, _, name in set_furniture(sh):
+                if math.hypot(x - pos[0], z - pos[1]) < rad * 0.9 + half * 0.9:
+                    return f"{name} (x={pos[0]:.1f}, z={pos[1]:.1f})"
+            room = PLACES["places"][sh["set"]].get("room")
+            if room and not (room["left"] + half < x < room["right"] - half and room["back"] + half < z < room["front"] - half):
+                return f"ścianę (x={x:.1f}, z={z:.1f})"
+        if sh.get("set") == "kitchen":
+            if z - half < KITCHEN_BACK or x - half < KITCHEN_LEFT:
+                return f"ścianę pokoju (x={x:.1f}, z={z:.1f})"
+            if sp.get("dressing", "full") != "none":
+                for x0, x1, _, dep, name in KITCHEN_FURNITURE:
+                    if not any(max(x0, min(c)) < min(x1, max(c)) for c in sp.get("clear", []) or []) and x + half > x0 + 0.1 and x - half < x1 - 0.1 and z - 0.4 * sc < KITCHEN_BACK + dep - 0.1:
+                        return f"{name} (x={x:.1f}, z={z:.1f})"
+            t = sp.get("table", {})
+            if t is not None:
+                t = {"x": -6.4, "z": -3.0, "yaw": 90, "length": 15, "width": 2.6, **t}
+                c, s, dx, dz = math.cos(math.radians(t["yaw"])), math.sin(math.radians(t["yaw"])), x - t["x"], z - t["z"]
+                if abs(dx * c - dz * s) < t["length"] / 2 + half * 0.6 and abs(dx * s + dz * c) < t["width"] / 2 + half * 0.6:
+                    return f"stół (x={t['x']:g}, z={t['z']:g})"
+    return None
+
+
 def in_view(cam, tgt, pt, fov_deg, aspect=720 / 1280):
     f = [tgt[i] - cam[i] for i in range(3)]
     v = [pt[i] - cam[i] for i in range(3)]
@@ -195,6 +312,20 @@ def check(proj):
         story = json.load(open(sp, encoding="utf-8"))
     else:  # sam final.json: {"shots": {"shots": [...]}}
         story = json.load(open(os.path.join(proj, "final.json"), encoding="utf-8")).get("shots", {})
+    fp = os.path.join(proj, "final.json")
+    if os.path.exists(fp) and os.path.exists(sp):   # długość ujęć i ścieżki w klatkach zna dopiero final.json
+        built = {s.get("id"): s for s in json.load(open(fp, encoding="utf-8")).get("shots", {}).get("shots", [])}
+        for sh in story.get("shots", []):
+            b = built.get(sh.get("id"), {})
+            sh["frames"] = b.get("frames", sh.get("frames", 30))
+            for a, q in zip(sh.get("actors", []) or [], b.get("actors", []) or []):
+                if q.get("path"):
+                    a["path"] = q["path"]
+    for sh in story.get("shots", []):
+        sh.setdefault("frames", 30)
+        for a in sh.get("actors", []) or []:
+            if any("f" not in q for q in a.get("path") or []):
+                a.pop("path")                       # ścieżka na słowach, jeszcze przed build-video.ts
     cast = {}
     cp = os.path.join(proj, "cast.json")
     if os.path.exists(cp):
@@ -270,6 +401,19 @@ def check(proj):
                     errs.append(f"{sid}: POSTACIE NACHODZĄ: {a['character']} i {b['character']} za blisko ({d:.1f} < {reach:.1f}) przy ruchu rąk albo rzeczy w ręce; ręka przejdzie przez drugą postać (silnik nie ma przytulania: stańcie obok)")
                 elif d < reach:
                     warns.append(f"{sid}: postacie {a['character']} i {b['character']} bardzo blisko ({d:.1f} < {reach:.1f}); ręce lub rzecz w ręce wejdą w drugą postać")
+        # 3c2. postacie w drzewach, meblach i ścianach setu oraz mijanie się w ruchu
+        for a, parts in acts:
+            hit = in_set(sh, a, parts[3]) if parts else None
+            if hit:
+                errs.append(f"{sid}: POSTAĆ W MEBLACH SETU: {a['character']} wchodzi w {hit}; przesuń postać albo ścieżkę, a gdy to jej drzwi lub ławka, dodaj setParams.clear")
+        for i in range(len(acts)):
+            for j in range(i + 1, len(acts)):
+                (a, pa), (b, pb) = acts[i], acts[j]
+                if not pa or not pb or not (a.get("path") or b.get("path")):
+                    continue
+                near = min(math.dist(pos_at(a, f), pos_at(b, f)) for f in sorted({q[0] for q in track(a) + track(b)}))
+                if near < 0.95 * (pa[3] + pb[3]) and math.dist(a["pos"], b["pos"]) >= near:
+                    errs.append(f"{sid}: POSTACIE NACHODZĄ: {a['character']} i {b['character']} przechodzą przez siebie w ruchu (odstęp {near:.1f}); poprowadź ścieżkę bokiem")
         # 3d. set kitchen: rekwizyty na licu ściany pokoju i w meblach setu
         if sh.get("set") == "kitchen":
             spar = sh.get("setParams", {}) or {}
@@ -288,16 +432,22 @@ def check(proj):
                         errs.append(f"{sid}: BRYŁA W MEBLACH SETU: {b[3]} wchodzi w {name} (set stawia je sam; usuń bryłę albo dodaj [{x0:g}, {x1:g}] do setParams.clear)")
                         break
         # 3e. set sunnyStreet: rekwizyty w drzewach i latarniach, które set stawia sam (sunnyStreet.ts)
-        if sh.get("set") == "sunnyStreet":
-            for pos, rad, top, name in street_furniture(sh.get("setParams", {}) or {}):
+        if sh.get("set") == "sunnyStreet" or sh.get("set") in PLACES["places"]:
+            for pos, rad, top, name in set_furniture(sh):
                 for b in bxs:
                     if b[0][1] > top or b[1][1] < 0.2 or (b[1][1] - b[0][1] < 0.15 and b[1][1] < 0.6):
                         continue  # nad drzewem albo płaska warstwa na ziemi (śnieg, chodnik)
                     dx = max(b[0][0] - pos[0], 0, pos[0] - b[1][0])
                     dz = max(b[0][2] - pos[1], 0, pos[1] - b[1][2])
                     if dx * dx + dz * dz < rad * rad:
-                        errs.append(f"{sid}: BRYŁA W MEBLACH SETU: {b[3]} wchodzi w {name} ulicy (x={pos[0]:g}, z={pos[1]:g}); dodaj ten kawałek do setParams.clear [x0, z0, x1, z1], nie wyłączaj trees/lamps/benches")
+                        errs.append(f"{sid}: BRYŁA W MEBLACH SETU: {b[3]} wchodzi w {name} (x={pos[0]:.1f}, z={pos[1]:.1f}); dodaj ten kawałek do setParams.clear [x0, z0, x1, z1], nie wyłączaj trees/lamps/benches")
                         break
+            # kamera w środku drzewa, straganu albo regału
+            for k in sh["camera"]["keys"]:
+                hit = next((n for pos, rad, top, n in set_furniture(sh) if k["pos"][1] < top and math.hypot(k["pos"][0] - pos[0], k["pos"][2] - pos[1]) < rad + 0.4), None)
+                if hit and sh.get("set") in PLACES["places"]:
+                    errs.append(f"{sid}: KAMERA W MEBLACH SETU: kamera {fmt(k['pos'])} stoi w: {hit}; odsuń ją albo dodaj setParams.clear")
+                    break
         # 4. migotanie (coplanarne ściany z tą samą normalną)
         seen = set()
         for i in range(len(bxs)):
@@ -325,6 +475,7 @@ def check(proj):
                             if key not in seen:
                                 seen.add(key)
                                 errs.append(f"{sid}: MIGOTANIE: {a[3]} i {b[3]} mają wspólną ścianę (oś {'xyz'[ax]}={pa:g}); przesuń jedną o 0.02 albo zmień grubość")
+    errs += place_repeats(proj, story.get("shots", []))
     return errs, warns
 
 

@@ -17,6 +17,7 @@ import { applyLook, contactShadow, looks } from "../looks";
 import { rimLight, vivify } from "../looks/vivid";
 import { sets } from "../sets";
 import { addLife } from "../anim/life";
+import { obstaclesOf } from "../sets/obstacles";
 import { buildEmotes } from "../avatar/emote";
 import { buildCrowd } from "../avatar/crowd";
 import type { Occupant } from "../avatar/crowdMotion";
@@ -67,7 +68,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball" || a.prop === "jar" || a.prop === "jarOpen" || a.prop === "bags") attachHeld(av, a.prop, a.propColor);
+    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball" || a.prop === "jar" || a.prop === "jarOpen" || a.prop === "bags" || a.prop === "fries") attachHeld(av, a.prop, a.propColor);
     const glow0 = a.glow ? attachGlow(av, a.glow) : null, dial = a.dial ? attachDial(av, a.dial) : null;
     const glow = glow0 || dial ? (f: number) => { glow0?.(f); dial?.(f); } : null;
     // speed trail: see-through copies of the figure that follow it a fraction of a frame later (no shadows, no depth writes)
@@ -112,15 +113,16 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   });
   // extras keep clear of the actors and of the crowds built before them, over the whole length of the shot
   const taken: Occupant[] = actors.map(({ at, path, a }) => ({ at: (f) => { const [x, z] = at(f); return [x, z]; }, moving: !!path, yaw: THREE.MathUtils.degToRad(a.yaw ?? 0) }));
+  const blocked = obstaclesOf(spec.set, spec.setParams ?? {});
   const crowds = (spec.crowds ?? []).map((c, k) => {
-    const built = buildCrowd({ ...c, seed: c.seed ?? seed + k }, spec.fullFrames ?? spec.frames, taken);
+    const built = buildCrowd({ ...c, seed: c.seed ?? seed + k }, spec.fullFrames ?? spec.frames, taken, blocked);
     taken.push(...built.members);
     scene.add(built.object);
     return built;
   });
   const face = new THREE.Vector3();
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path, glow, ghosts, life }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, glow, ghosts, life, size }, ai) => {
       glow?.(local);
       const [x, z, dist, heading] = at(local);
       av.root.position.set(x, a.lift ?? 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
@@ -141,10 +143,10 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
       // someone near enough to glance at
-      let other: number | undefined, best = 7;
-      actors.forEach((o, j) => { if (j === ai) return; const [ox, oz] = o.at(local), d = Math.hypot(ox - x, oz - z); if (d < best) { best = d; const r = Math.atan2(ox - x, oz - z) - heading; other = (Math.atan2(Math.sin(r), Math.cos(r)) * 180) / Math.PI; } });
+      let other: number | undefined, best = 7, room = 1;
+      actors.forEach((o, j) => { if (j === ai) return; const [ox, oz] = o.at(local), d = Math.hypot(ox - x, oz - z); room = Math.min(room, Math.max(0, (d / ((size + o.size) / 2) - 3.3) / 2.4)); if (d < best) { best = d; const r = Math.atan2(ox - x, oz - z) - heading; other = (Math.atan2(Math.sin(r), Math.cos(r)) * 180) / Math.PI; } });
       const [px, pz] = at(local - 1), moving = !!path && Math.hypot(x - px, z - pz) > 0.01;
-      const alive = addLife(pose, { f: local, seed: seed + ai * 97, faces: a.faces ?? [], talking: !!a.talk?.length && a.talk.some(([f0, f1]) => k >= f0 - 4 && k < f1 + 8), moving, handsFull: !!a.prop || (!!a.glow && a.glow.hand !== "pocket"), other, amount: life });
+      const alive = addLife(pose, { f: local, seed: seed + ai * 97, faces: a.faces ?? [], talking: !!a.talk?.length && a.talk.some(([f0, f1]) => k >= f0 - 4 && k < f1 + 8), moving, handsFull: !!a.prop || (!!a.glow && a.glow.hand !== "pocket"), other, room, amount: life });
       av.setPose(alive.pose);
       ghosts.forEach((gh, k) => {
         const gl = local - (k + 1) * (a.trailLag ?? 0.35), [gx, gz, gd, gyaw] = at(gl);

@@ -149,3 +149,12 @@ Michał: kolory jaśniejsze i wyraźniejsze, postacie bardziej ludzkie, więcej 
 - **Ruch** jest automatyczny: oddech, spojrzenia, gesty z emocji, zginane łokcie i kolana (`life` 0–1.5), znaczki emocji nad głową (`emote: false` wyłącza). Mina musi się zgadzać ze zdaniem, bo z niej biorą się gest, znaczek i dźwięk.
 - **Energia** dokłada się w `build-video.ts`: doskoki na twarz, dźwięki cięć i min, odgłosy miejsca, wstrząs przy szoku, nastroje muzyki. Wyłącza ją `energy: false`. Muzyka ręcznie: `story.music: [{ "cue": "…", "mood": "zwawa" | "napiecie" | "ciepla" | "frytki" }]` (`frytki` = taneczna muzyczka Papafritasa, 135 bpm, z okrzykami).
 - **Miks:** `python3 scripts/mix_audio.py … --sounds sounds.json` sam bierze nową muzykę i ścisza ją pod głosem.
+
+## 15. Każdy film gdzie indziej, każda postać inna (decyzja Michała 22.12.2026)
+Michał: „żeby każdy film dział się gdzie indziej, inna lokacja”, „postacie ludzkie, każda inaczej wyglądała i żeby nie wchodziły w tekstury”, „miejsca ładne i dopracowane”.
+- **Miejsca** (`set`): `funfair` (wesołe miasteczko), `beach` (plaża), `forest` (las z namiotami), `school` (klasa), `shop` (sklep), `winter` (zimowy jarmark) oraz starsze `sunnyStreet`, `tabletPlaza`, `waterCourtyard`, `nightField`, `volcano`, `kitchen` (dom, tylko jako miejsce poboczne). Główne miejsce musi być inne niż w 6 poprzednich filmach, a miejsca z ostatniego filmu mają najwyżej 30% czasu. Kolejność jest w `projects/*/miejsce.json` (zapisuje `build-video.ts`), pilnuje jej `scene_check.py` („MIEJSCE JUŻ BYŁO”) i wypisuje wolne miejsca.
+- Miejsce wybiera się przed scenariuszem i historia z niego korzysta (karuzela, fale, tablica, kasa, choinka), a nie tylko stoi na jego tle.
+- **Scena wolna od mebli:** x od -7 do 7, z od 4 do -14 (w klasie i sklepie do -10). Własne drzwi albo stragan: `setParams.clear [[x0, z0, x1, z1]]`. Look na zewnątrz `SUNNY_TOY`, w klasie i sklepie `INTERIOR_BRIGHT`. Co gdzie stoi: `params/places.json`.
+- **Każda postać inna:** fryzura, kolor ubrania, wzrost, dodatek (okulary, czapka, szalik, wąsy). `style_check.py` wypisuje pary zbyt podobne. Statyści różnią się sami.
+- **Nikt nie wchodzi w tekstury:** błędy „POSTAĆ W MEBLACH SETU”, „POSTACIE NACHODZĄ”, „KAMERA W MEBLACH SETU” blokują render; sprawdzana jest cała ścieżka, nie tylko start.
+- **Stwory** w cast.json: `"creature": "papafritas"` albo `"monster"` (gotowe wpisy: `nastepny_temat_pl.md`, a po starcie filmu `temat.md` projektu). Rekwizyt `fries`, klipy `frytki` i `frytkiSkok`.

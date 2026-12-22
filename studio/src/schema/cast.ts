@@ -20,8 +20,10 @@ export const characterDef = z.object({
   gear: z.object({ moustache: hex.optional(), glasses: hex.optional(), lashes: z.boolean().optional(), whistle: hex.optional(), laces: hex.optional(), ink: hex.optional(), scarf: hex.optional(), muffle: hex.optional(), flower: hex.optional(), stain: hex.optional() }).strict().optional(),
   /** body width multiplier (1 = normal, 1.3 = round) */
   width: z.number().min(0.8).max(1.6).optional(),
-  /** height of the whole figure (1 = adult; a child is about 0.55) */
-  scale: z.number().min(0.3).max(1.3).optional(),
+  /** not a person: its own head and body on the same rig (avatar/creature.ts); hair and gear are ignored */
+  creature: z.enum(["papafritas", "monster"]).optional(),
+  /** height of the whole figure (1 = adult; a child is about 0.55; a monster up to 3) */
+  scale: z.number().min(0.3).max(3).optional(),
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
   outfit: z.object({
     torso,
