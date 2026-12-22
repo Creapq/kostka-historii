@@ -19,6 +19,8 @@ type Place = { indoor: boolean; nazwa: string; room?: Room; items: Item[] };
 export type PlaceParams = {
   /** rectangles [x0, z0, x1, z1] where the story puts its own things: furniture touching one is left out */
   clear?: [number, number, number, number][];
+  /** where giants stand, as [x, z, r]: garlands that would cut through them or hang in front of them are not hung (reel.ts fills this in) */
+  giants?: [number, number, number][];
   /** other colours of stalls, huts, tents: any number */
   seed?: number;
 };
@@ -136,11 +138,11 @@ const picture = (n: number) => (g: CanvasRenderingContext2D, W: number, H: numbe
   else { g.strokeStyle = "#3fa648"; g.beginPath(); g.moveTo(W / 2, H * 0.9); g.lineTo(W / 2, H * 0.4); g.stroke(); g.fillStyle = c; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(W / 2 + Math.cos(i * 1.047) * H * 0.15, H * 0.36 + Math.sin(i * 1.047) * H * 0.15, H * 0.1, 0, 7); g.fill(); } g.fillStyle = "#ffd83a"; g.beginPath(); g.arc(W / 2, H * 0.36, H * 0.1, 0, 7); g.fill(); }
 };
 
-const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: number) => Move[]> = {
-  funfair: (scene, k, items, seed) => {
+const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: number, giants: [number, number, number][]) => Move[]> = {
+  funfair: (scene, k, items, seed, giants) => {
     const c = checker("#f6c9a0", "#f9dcb8", "#e0a878"); floor(scene, reliefMaterial(c, fieldFromCanvas(c), { repeat: [130, 130], strength: 0.6, cavity: 0.04, roughness: 0.7 }));
     k.place().surface("matte").box([6.4, 0.06, 90], "#e8586a", [0, 0.02, -24], undefined, 0.02).surface("gloss"); // a red carpet of paving down the middle
-    for (let z = -2.5, i = 0; z > -32; z -= 9, i++) { garland(k, 9.6, 13.4, z, i % 2 === 0, i); for (const x of [-9.6, 9.6]) { for (let j = 0; j < 7; j++) k.place().cyl(0.13, 0.13, 1.05, j % 2 ? "#ffffff" : "#e8485a", [x, 6.7 + j * 1.05, z]); k.ball(0.26, "#ffc928", [x, 13.9, z]); } }
+    for (let z = -2.5, i = 0; z > -32; z -= 9, i++) { if (giants.some(([, gz, r]) => gz - z < r)) continue; garland(k, 9.6, 13.4, z, i % 2 === 0, i); for (const x of [-9.6, 9.6]) { for (let j = 0; j < 7; j++) k.place().cyl(0.13, 0.13, 1.05, j % 2 ? "#ffffff" : "#e8485a", [x, 6.7 + j * 1.05, z]); k.ball(0.26, "#ffc928", [x, 13.9, z]); } }
     // the gate of the funfair, straight ahead
     k.place(0, -39).surface("gloss"); for (const x of [-8, 8]) k.cyl(0.9, 1.1, 10, "#8a6bff", [x, 5, 0]).striped(1.7, 2.4, ["#ffc928", "#ff4d5e"], [x, 11.2, 0], 12).ball(0.4, "#ffffff", [x, 12.5, 0]); k.box([16, 2.6, 0.7], "#ff4d5e", [0, 9.4, 0], undefined, 0.3).board(14.4, 2, [0, 9.4, 0.4], label("WESOŁE MIASTECZKO", "#ff4d5e", "#fff2a0")).surface("glow"); for (let i = 0; i < 34; i++) for (const y of [8.15, 10.65]) k.ball(0.15, "#fff0b0", [-7.6 + i * 0.46, y, 0.42]); k.surface("gloss");
     return [...items.filter((i) => i[0] === "ferris").map((i, n) => ferris(scene, i, seed + n)), ...items.filter((i) => i[0] === "carousel").map((i, n) => carousel(scene, i, seed + n)), gulls(scene, seed)];
@@ -191,11 +193,11 @@ const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: nu
     k.place(0, -14.2); for (let r = 0; r < 5; r++) for (let i = 0; i < 5 - r; i++) { const x = (i - (4 - r) / 2) * 0.86, y = 0.45 + r * 0.9; k.cyl(0.4, 0.4, 0.86, r % 2 ? "#ffc928" : "#ff4d5e", [x, y, 0], undefined, 22).cyl(0.405, 0.405, 0.36, "#fff6e4", [x, y, 0], undefined, 22).cyl(0.36, 0.36, 0.03, "#d8e0e8", [x, y + 0.44, 0], undefined, 22); }
     return [];
   },
-  winter: (scene, k, items, seed) => {
+  winter: (scene, k, items, seed, giants) => {
     floor(scene, relief("#cfdff2", "#f4f9ff", 70, 0.9)); hills(scene, items, ["#f4f9ff", "#e6f0fc", "#ffffff"]);
     k.place().surface("matte"); for (let i = 0; i < 150; i++) { const z = 14 - 50 * hash01(i, 21), x = -5.5 + 11 * hash01(i, 22); k.add(new THREE.CylinderGeometry(0.5 + 0.3 * hash01(i, 23), 0.7, 0.05, 9), ["#c8d2de", "#d8c8b8", "#bcc8d8"][i % 3], [x, 0.012 + i * 0.0001, z], [0, i, 0], [1.2, 1, 0.8]); } k.surface("gloss"); // trodden stones showing through
     for (let i = 0; i < 34; i++) { const s = i % 2 ? 1 : -1; k.place(s * (15.5 + 1.6 * hash01(i, 31)), 10 - i * 1.45, 0, 1).surface("matte").ball(1, "#fbfdff", [0, 0, 0], [1.6, 0.55 + 0.4 * hash01(i, 32), 1.3]); } k.surface("gloss");
-    for (let z = -5.5, i = 0; z > -30; z -= 9, i++) garland(k, 9.6, 8.6, z, true, i);
+    for (let z = -5.5, i = 0; z > -30; z -= 9, i++) if (!giants.some(([, gz, r]) => gz - z < r)) garland(k, 9.6, 8.6, z, true, i);
     return [snowfall(scene, seed)];
   },
 };
@@ -203,7 +205,7 @@ const MOVING = ["ferris", "carousel", "hill"];
 export const buildPlace = (name: string, scene: THREE.Scene, p: PlaceParams): Vfx[] => {
   const k = new Kit(), items = placeItems(name, p), sd = p.seed ?? 0;
   items.forEach((it, i) => { if (!MOVING.includes(it[0])) { k.place(it[1], it[2], it[3], it[4]).surface("gloss"); PROPS[it[0]](k, i + sd); } });
-  const moves = DRESS[name](scene, k, items, sd + 1); scene.add(k.bake());
+  const moves = DRESS[name](scene, k, items, sd + 1, p.giants ?? []); scene.add(k.bake());
   const update = (f: number, camera?: THREE.PerspectiveCamera) => moves.forEach((m) => m(f, camera)); update(0);
   return [{ object: new THREE.Group(), update }];
 };
