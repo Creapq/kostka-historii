@@ -157,4 +157,4 @@ Michał: „żeby każdy film dział się gdzie indziej, inna lokacja”, „pos
 - **Scena wolna od mebli:** x od -7 do 7, z od 4 do -14 (w klasie i sklepie do -10). Własne drzwi albo stragan: `setParams.clear [[x0, z0, x1, z1]]`. Look na zewnątrz `SUNNY_TOY`, w klasie i sklepie `INTERIOR_BRIGHT`. Co gdzie stoi: `params/places.json`.
 - **Każda postać inna:** fryzura, kolor ubrania, wzrost, dodatek (okulary, czapka, szalik, wąsy). `style_check.py` wypisuje pary zbyt podobne. Statyści różnią się sami.
 - **Nikt nie wchodzi w tekstury:** błędy „POSTAĆ W MEBLACH SETU”, „POSTACIE NACHODZĄ”, „KAMERA W MEBLACH SETU” blokują render; sprawdzana jest cała ścieżka, nie tylko start.
-- **Stwory** w cast.json: `"creature": "papafritas"` albo `"monster"` (gotowe wpisy: `nastepny_temat_pl.md`, a po starcie filmu `temat.md` projektu). Rekwizyt `fries`, klipy `frytki` i `frytkiSkok`.
+- **Stwory** w cast.json: `"creature": "papafritas"` albo `"monster"` (Papafritas = ogromny ziemniak, zawsze `scale` 3, na dworze i 12–20 jednostek za ludźmi; gotowe wpisy: `nastepny_temat_pl.md`, a po starcie filmu `temat.md` projektu). Rekwizyt `fries`, klipy `frytki` i `frytkiSkok`.

@@ -8,7 +8,7 @@ import { hash01 } from "../core/rng";
 import type { Vfx } from "../vfx";
 
 type Rect = [number, number, number, number];
-export type StreetLifeParams = { seed: number; road: number; pavement: number; z0: number; z1: number; benches: boolean; clear: Rect[]; plain?: Rect[] };
+export type StreetLifeParams = { seed: number; road: number; pavement: number; z0: number; z1: number; benches: boolean; clear: Rect[]; plain?: Rect[]; giants?: [number, number, number][] };
 const FLAGS = ["#ff4d5e", "#ffc928", "#2fb8ff", "#3fd07a", "#ff7ac0", "#8a6bff"];
 const glossy = (color: string, more: THREE.MeshPhysicalMaterialParameters = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.42, clearcoat: 0.4, ...more });
 const mesh = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, shadow = true) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = shadow; return o; };
@@ -93,7 +93,7 @@ export const buildStreetLife = (p: StreetLifeParams): Vfx => {
   }
   // strings of flags from house to house, hung in a slack curve; one instanced triangle per flag
   const lines: { z: number; y: number }[] = [];
-  for (let z = p.z0 - 17, k = 0; z > p.z1 + 20; z -= 19, k++) lines.push({ z, y: 10.6 + (k % 2) * 1.2 });
+  for (let z = p.z0 - 17, k = 0; z > p.z1 + 20; z -= 19, k++) if (!(p.giants ?? []).some(([, gz, r]) => gz - z < r)) lines.push({ z, y: 10.6 + (k % 2) * 1.2 });
   const tri = new THREE.BufferGeometry(); tri.setAttribute("position", new THREE.Float32BufferAttribute([-0.5, 0, 0, 0, -1.15, 0, 0.5, 0, 0], 3)); tri.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1], 3));
   const N = Math.floor((xf * 2) / 1.35), flags = new THREE.InstancedMesh(tri, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.7 }), Math.max(1, lines.length * N));
   flags.frustumCulled = false;

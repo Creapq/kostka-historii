@@ -39,9 +39,13 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const vivid = spec.vivid ?? 1;
   const look = vivify({ ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>, spec.look, vivid);
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
-  applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
+  // giants (monster, the enormous potato): garlands keep clear of them along their whole path, and the shadow box grows to hold them
+  const heads = spec.actors.map((a) => ({ a, size: a.scale ?? CAST[a.character]?.scale ?? 1 })).filter((q) => q.size > 1.2);
+  const giants = heads.flatMap(({ a, size }) => [a.pos, ...(a.path ?? []).map((q) => q.pos)].map(([x, z]) => [x, z, size * 2.4] as [number, number, number]));
+  const tallest = Math.max(1, ...heads.map((q) => q.size));
+  applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? Math.max(14, tallest * 9));
   rimLight(scene, new THREE.Vector3(...spec.camera.keys[spec.camera.keys.length - 1].pos), focus, spec.look, vivid);
-  const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
+  const setFx = sets.get(spec.set)(scene, giants.length ? { ...spec.setParams, giants } : spec.setParams ?? {}, index * 7919 + 13) ?? [];
   const actors = spec.actors.map((a, ai) => {
     const def = CAST[a.character];
     if (!def) throw new Error(`shot ${spec.id}: unknown character "${a.character}". Known: ${Object.keys(CAST).join(", ")}`);

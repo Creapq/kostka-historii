@@ -26,6 +26,8 @@ export type SunnyStreetParams = {
    *  touches one gets a plain ground and first floor (no painted windows, door, shop, awning or flower boxes), so the
    *  prop never sits on top of painted windows (21.12, „promise”: the green door cut the windows above it). */
   plain?: [number, number, number, number][];
+  /** giants in the shot [x, z, r]: no string of flags hangs through them */
+  giants?: [number, number, number][];
 };
 export const SUNNY_STREET: SunnyStreetParams = {
   seed: 5, road: 8, pavement: 4.5, z0: 14, z1: -150,

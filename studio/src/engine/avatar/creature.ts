@@ -1,11 +1,13 @@
 // Creatures on the avatar's rig: they walk, dance and act with the same clips and expressions as people, but bring their own
 // head and body. Cast: { "papafritas": { ..., "creature": "papafritas" }, "potwor": { ..., "creature": "monster" } }.
-//   papafritas: the potato-fries granny of the December 2026 meme as a toy: tall bald yellow head, huge dark eyes, pointed ears,
-//               thin arms, a grey knitted scarf, a pink dress with white dots, a clog on one foot and the other one bare.
+//   papafritas: an enormous potato (Michał 22.12.2026, with a picture): one smooth body, sprouts with green leaves on top, big
+//               brown eyes, pink cheeks, a grey scarf round the middle, white gloves, thin legs in green shoes. Give it scale 3.
 //   monster:    our own monster: a huge furry purple head on a round body, horns, three eyes, a mouth full of teeth. It can
 //               really swallow: the mouths "scream" and "bigD" open wide.
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { hash01 } from "../core/rng";
+import { noiseCanvas, toTexture } from "../tex/textures";
 import { EXPRESSIONS, type FaceOpts, type FaceSpec, type Mouth } from "./faces";
 
 export type CreatureKind = "papafritas" | "monster";
@@ -13,6 +15,9 @@ const phys = (color: string, o: THREE.MeshPhysicalMaterialParameters = {}) => ne
 const add = (g: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0, s: [number, number, number] = [1, 1, 1], r: [number, number, number] = [0, 0, 0]) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(...s); o.rotation.set(...r); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
 const ball = new THREE.SphereGeometry(1, 40, 28), knob = new THREE.SphereGeometry(1, 14, 10);
 
+/** fine speckles and shallow bumps of potato skin */
+let PEEL: THREE.CanvasTexture | null = null;
+const peelBump = () => (PEEL ??= toTexture(noiseCanvas({ size: 512, seed: 21, dark: "#8c8c8c", light: "#c8c8c8", baseCells: 9, octaves: 4, contrast: 1, grain: 0.15 }), [3, 2]));
 type Eye = { iris: THREE.Group; lid: THREE.Mesh; brow: THREE.Mesh; arc: THREE.Mesh; side: number; r: number; white: THREE.Mesh; browY: number };
 /** an eyeball in the face: white, iris that looks around, an eyelid that closes, a brow */
 const eye = (head: THREE.Object3D, x: number, y: number, z: number, r: number, side: number, skin: THREE.Material, iris: string, browColor: string, share: number): Eye => {
@@ -48,38 +53,53 @@ export const buildCreature = (kind: CreatureKind, skin: string, parts: { upper: 
   const mouthAt = new THREE.Group(); head.add(mouthAt);
   let faceY: number;
   if (!monster) {
-    faceY = 1.45;
-    // the head: a tall egg, wide at the brow and narrow at the chin
-    const pts = Array.from({ length: 40 }, (_, i) => { const t = i / 39, y = t * 2.25; return new THREE.Vector2(i === 39 ? 0 : 0.97 * Math.sin(Math.PI * Math.min(1, 0.09 + 0.91 * t ** 0.86)) ** 0.62 * (0.7 + 0.42 * t), y); });
-    add(head, new THREE.LatheGeometry(pts, 56), sm, 0, 0, 0, [0.96, 1, 0.94]);
-    for (const s of [-1, 1]) { const ear = new THREE.Group(); ear.position.set(s * 0.8, 1.05, -0.05); ear.rotation.set(0, s * 0.35, s * -0.5); head.add(ear); add(ear, new THREE.ConeGeometry(0.24, 0.85, 20), sm, 0, 0.28, 0, [1, 1, 0.42]); add(ear, new THREE.ConeGeometry(0.14, 0.55, 16), phys("#f0a58c"), 0, 0.24, 0.075, [1, 1, 0.3]); eyes.push(eye(head, s * 0.37, 1.27, 0.68, 0.33, s, sm, "#4a2a18", "#b98a4a", 0.78)); add(head, knob, phys("#ff9a86", { transparent: true, opacity: 0.55 }), s * 0.52, 0.8, 0.62, [0.17, 0.11, 0.1]); for (let i = 0; i < 2; i++) add(head, line([[s * 0.2, 1.84 + i * 0.13], [s * 0.02, 1.87 + i * 0.13], [-s * 0.0, 1.87 + i * 0.13]], 0.012, () => 0.8 - i * 0.12), deep); }
-    add(head, knob, sm, 0, 0.95, 0.9, [0.13, 0.17, 0.17]); // a small nose
-    head.position.y = 0.42;
-    mouthAt.position.set(0, 0.56, 0);
-    const z = (x: number) => 0.83 - 0.34 * x * x; // follows the narrow chin
-    for (const [n, w, d] of [["smile", 0.36, 0.24], ["frown", 0.28, -0.22], ["flat", 0.22, 0.02]] as const) mouths[n] = add(mouthAt, line(curve(w, d), 0.035, z), INK);
-    mouths.open = hollow(0.22, 0.14, 0.78, 2, false, deep); mouths.wide = hollow(0.35, 0.26, 0.75, 4, false, deep); mouths.round = hollow(0.15, 0.19, 0.79, 0, false, deep);
-    const gr = new THREE.Group(); add(gr, ball, INK, 0, 0, 0.77, [0.32, 0.13, 0.08]); for (let i = 0; i < 6; i++) add(gr, new THREE.BoxGeometry(0.075, 0.15, 0.04), phys("#fffbe8"), -0.225 + i * 0.09, 0, 0.835); mouths.grit = gr;
+    faceY = 1.05;
+    const peel = phys(skin, { roughness: 0.62, clearcoat: 0.18, bumpMap: peelBump(), bumpScale: 0.6 }), dent = phys("#" + new THREE.Color(skin).multiplyScalar(0.8).getHexString(), { roughness: 0.75, clearcoat: 0 });
+    // the potato in two halves that meet under the scarf: the dome turns with the head, the belly stays with the body
+    const dome = Array.from({ length: 40 }, (_, i) => { const u = i / 39; return new THREE.Vector2(1.5 * Math.cos((u * Math.PI) / 2) ** 0.62, -0.28 + 2.5 * Math.sin((u * Math.PI) / 2) ** 1.12); });
+    add(head, new THREE.LatheGeometry(dome, 72), peel, 0, 0, 0, [1, 1, 0.92]);
+    parts.torso.visible = false;
+    const belly = Array.from({ length: 40 }, (_, i) => { const u = i / 39; return new THREE.Vector2(1.5 * Math.sin((u * Math.PI) / 2) ** 0.6, 1.55 + 2.35 * (1 - Math.cos((u * Math.PI) / 2)) ** 0.95); });
+    add(parts.upper, new THREE.LatheGeometry(belly, 72), peel, 0, 0, 0, [1, 1, 0.92]);
+    // potato eyes: shallow dimples with a rim, one of them a belly button
+    const dimple = (to: THREE.Object3D, a: number, y: number, r: number, R: number) => { const g = new THREE.Group(); g.position.set(Math.sin(a) * R, y, Math.cos(a) * R * 0.92); g.rotation.y = a; to.add(g); add(g, ball, dent, 0, 0, 0, [r, r * 0.8, 0.045]); add(g, new THREE.TorusGeometry(r, r * 0.16, 10, 28), peel, 0, 0, 0.01, [1, 0.8, 0.6]); };
+    dimple(parts.upper, 0.12, 2.45, 0.25, 1.21); dimple(parts.upper, -1.15, 2.9, 0.16, 1.39); dimple(parts.upper, 2.5, 2.7, 0.24, 1.33); dimple(parts.upper, 3.7, 3.1, 0.17, 1.44); dimple(head, 1.45, 0.75, 0.15, 1.41); dimple(head, 2.8, 0.9, 0.22, 1.37); dimple(head, 3.9, 0.45, 0.16, 1.47);
+    // three sprouts with round green leaves
+    const stem = phys("#fbf3d6", { roughness: 0.5 }), leaf = phys("#7ed83a", { roughness: 0.4, clearcoat: 0.6 });
+    for (const [x, h, r] of [[-0.3, 0.62, 0.3], [0.02, 0.78, 0.02], [0.33, 0.58, -0.38]] as const) { const g = new THREE.Group(); g.position.set(x, 2.12 - Math.abs(x) * 0.18, 0); g.rotation.z = r; head.add(g); add(g, new THREE.CylinderGeometry(0.065, 0.1, h, 14), stem, 0, h / 2, 0); add(g, ball, leaf, 0, h + 0.04, 0, [0.29, 0.12, 0.21], [0.15, 0, r * 0.4]); add(g, new THREE.CapsuleGeometry(0.012, 0.3, 4, 8), phys("#4ea81e"), 0, h + 0.16, 0.02, [1, 1, 1], [0, 0, Math.PI / 2]); }
+    for (const s of [-1, 1]) {
+      eyes.push(eye(head, s * 0.47, 1.3, 1.07, 0.36, s * 1.6, peel, "#7a3416", "#8a4a1c", 0.6));
+      const e = eyes[eyes.length - 1]; e.browY = e.r * 1.12; e.brow.position.set(-s * 0.03, e.browY, e.r * 0.42); e.brow.rotation.y = s * 0.3; // the brows lie on the curved forehead
+      add(head, ball, phys("#ffa48c", { roughness: 0.8, clearcoat: 0 }), s * 0.95, 0.72, 0.99, [0.25, 0.19, 0.07], [0, s * 0.74, 0]);
+    }
+    mouthAt.position.set(0, 0.62, 0);
+    const z = (x: number) => 0.92 * Math.sqrt(Math.max(0.1, 1.42 ** 2 - x * x)) + 0.03, lips = phys("#8a1f16", { roughness: 0.4, clearcoat: 0.6 });
+    for (const [n, w, d] of [["smile", 0.46, 0.27], ["frown", 0.36, -0.24], ["flat", 0.32, 0.03]] as const) { mouths[n] = add(mouthAt, line(curve(w, d), 0.075, z), lips); for (const x of [-w, w]) add(mouths[n]!, ball, lips, x, d / 2, z(x), [0.075, 0.075, 0.075]); }
+    mouths.open = hollow(0.32, 0.17, 1.24, 2, false, lips); mouths.wide = hollow(0.52, 0.34, 1.2, 4, false, lips); mouths.round = hollow(0.2, 0.25, 1.26, 0, false, lips);
+    const gr = new THREE.Group(); add(gr, ball, lips, 0, 0, 1.24, [0.46, 0.18, 0.1]); for (let i = 0; i < 7; i++) add(gr, new RoundedBoxGeometry(0.105, 0.2, 0.05, 2, 0.02), phys("#fffbe8"), -0.33 + i * 0.11, 0, 1.335 - 0.05 * (i / 3 - 1) ** 2); mouths.grit = gr;
 
-    // the grey knitted scarf: three thick rolls with ribs, a knot and two ends
-    const wool = phys("#9298a4", { roughness: 0.95, clearcoat: 0 }), wool2 = phys("#7d838f", { roughness: 0.95, clearcoat: 0 });
-    for (const [i, [r, y, t]] of ([[0.9, 3.93, 0.27], [0.82, 4.2, 0.25], [0.66, 4.42, 0.2]] as const).entries()) { add(parts.upper, new THREE.TorusGeometry(r, t, 14, 48), i % 2 ? wool2 : wool, 0, y, 0.03, [1.06, 0.92, 1], [Math.PI / 2 + 0.05 * i, 0, 0]); for (let k = 0; k < 30; k++) { const a = (k / 30) * Math.PI * 2; add(parts.upper, new THREE.TorusGeometry(t * 1.01, 0.022, 5, 14), i % 2 ? wool : wool2, Math.cos(a) * r * 1.06, y, 0.03 + Math.sin(a) * r * 0.92, [1, 1, 1], [0, -a, 0]); } }
-    add(parts.upper, ball, wool, 0.28, 3.95, 0.96, [0.32, 0.29, 0.25]);
-    for (const [x, l, rz] of [[0.14, 1.5, -0.08], [0.5, 1.15, 0.12]] as const) { const e = new THREE.Group(); e.position.set(x, 3.85, 0.93); e.rotation.z = rz; parts.upper.add(e); add(e, new THREE.CapsuleGeometry(0.21, l, 6, 14), wool, 0, -l / 2 - 0.05, 0, [1, 1, 0.5]); for (let k = 0; k < 7; k++) add(e, new THREE.BoxGeometry(0.43, 0.035, 0.24), wool2, 0, -0.15 - (k * l) / 7, 0); for (let k = 0; k < 5; k++) add(e, new THREE.CylinderGeometry(0.025, 0.025, 0.24, 5), wool2, -0.15 + k * 0.075, -l - 0.32, 0); }
-    // the dress: a flared skirt from the chest to the knees, white dots all over it
-    const pink = phys("#ff86b4", { roughness: 0.7, clearcoat: 0.1, side: THREE.DoubleSide }), dot = phys("#ffffff", { roughness: 0.7, clearcoat: 0.1 }); parts.torso.scale.set(0.74, 1, 0.98);
-    const prof: [number, number][] = [[0.95, 0], [0.98, -0.6], [1.02, -1.1], [1.22, -1.75], [1.52, -2.45], [1.62, -2.72], [1.55, -2.72]];
-    add(parts.upper, new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)).reverse(), 48), pink, 0, 3.88, 0, [1, 1, 0.8]);
-    const radius = (y: number) => { for (let i = 1; i < 6; i++) if (y >= prof[i][1]) { const [r0, y0] = prof[i - 1], [r1, y1] = prof[i]; return r0 + ((r1 - r0) * (y0 - y)) / (y0 - y1); } return 1.6; };
-    for (let j = 0; j < 6; j++) for (let k = 0; k < 11; k++) { const y = -0.35 - j * 0.44, a = ((k + (j % 2) / 2) / 11) * Math.PI * 2, r = radius(y) + 0.004, nx = Math.sin(a), nz = Math.cos(a); const d = add(parts.upper, new THREE.CircleGeometry(0.115, 18), dot, nx * (r + 0.012), 3.88 + y, nz * (r * 0.8 + 0.012)); d.lookAt(d.position.clone().add(new THREE.Vector3(nx * 0.8, 0.22 * (j > 2 ? 1 : 0), nz))); d.castShadow = false; }
-    add(parts.upper, new THREE.TorusGeometry(1.6, 0.06, 8, 48), dot, 0, 1.17, 0, [1, 0.8, 1], [Math.PI / 2, 0, 0]);
-    // thin limbs; a clog on the left foot, toes on the bare right one
-    for (const s of ["L", "R"] as const) { parts.arms[s].forEach((m) => m.scale.set(0.5, 1, 0.52)); parts.legs[s].forEach((m) => m.scale.set(0.5, 1, 0.55)); }
-    for (const s of ["L", "R"] as const) { const o = parts.arms[s][parts.arms[s].length - 1].parent!; add(o, ball, sm, 0, -0.98, 0, [0.29, 0.31, 0.29]); add(o, knob, sm, s === "L" ? -0.2 : 0.2, -0.93, 0.2, [0.1, 0.17, 0.1]); }
-    const croc = phys("#6fcf5a", { roughness: 0.6 }), hole = new THREE.MeshStandardMaterial({ color: "#2f7a2c" });
-    add(parts.knee.L, ball, croc, 0, -0.86, 0.24, [0.42, 0.3, 0.68]); add(parts.knee.L, new THREE.BoxGeometry(0.78, 0.12, 1.22), croc, 0, -0.95, 0.16); add(parts.knee.L, new THREE.TorusGeometry(0.38, 0.06, 8, 20, Math.PI), croc, 0, -0.68, -0.05, [1, 1, 1], [-Math.PI / 2 - 0.2, 0, Math.PI]);
-    for (let i = 0; i < 6; i++) add(parts.knee.L, knob, hole, -0.16 + (i % 3) * 0.16, -0.62 - 0.03 * Math.floor(i / 3) - 0.02 * ((i % 3) - 1) ** 2, 0.34 + Math.floor(i / 3) * 0.19, [0.045, 0.03, 0.045]);
-    add(parts.knee.R, ball, sm, 0, -0.88, 0.2, [0.3, 0.17, 0.56]); for (let i = 0; i < 5; i++) add(parts.knee.R, knob, sm, -0.22 + i * 0.1, -0.92, 0.72 - 0.035 * Math.abs(i - 3), [i === 3 ? 0.09 : 0.065, 0.08, 0.1]);
+    // the grey scarf: a soft roll all the way round, knitted ribs, a knot at the side and one long end
+    const wool = phys("#aab2c0", { roughness: 0.95, clearcoat: 0 }), wool2 = phys("#8f97a6", { roughness: 0.95, clearcoat: 0 });
+    add(parts.upper, new THREE.TorusGeometry(1.52, 0.25, 18, 72), wool, 0, 3.86, 0, [1, 0.92, 1], [Math.PI / 2, 0, 0]);
+    for (let k = 0; k < 64; k++) { const a = (k / 64) * Math.PI * 2; add(parts.upper, new THREE.TorusGeometry(0.252, 0.017, 5, 16), wool2, Math.cos(a) * 1.52, 3.86, Math.sin(a) * 1.4, [1, 1, 1], [0, -a, 0]); }
+    add(parts.upper, ball, wool, 1.02, 3.84, 1.2, [0.33, 0.32, 0.28]);
+    const end = new THREE.Group(); end.position.set(1.06, 3.7, 1.27); end.rotation.set(0.05, 0.7, 0.07); parts.upper.add(end);
+    add(end, new RoundedBoxGeometry(0.52, 1.5, 0.15, 3, 0.07), wool, 0, -0.72, 0); for (let k = 0; k < 8; k++) add(end, new THREE.BoxGeometry(0.53, 0.03, 0.17), wool2, 0, -0.2 - k * 0.16, 0); for (let k = 0; k < 6; k++) add(end, new THREE.CylinderGeometry(0.028, 0.028, 0.2, 6), wool2, -0.2 + k * 0.08, -1.54, 0);
+
+    // round limbs instead of the boxes: orange arms with big white gloves, thin legs with green shoes
+    const glove = phys("#ffffff", { roughness: 0.55, clearcoat: 0.3 }), shoe = phys("#5fd02c", { roughness: 0.28, clearcoat: 0.9 }), sole = phys("#f6fbef", { roughness: 0.6 });
+    for (const s of ["L", "R"] as const) {
+      const sx = s === "L" ? 1 : -1, fore = parts.arms[s][1].parent!, shoulder = parts.arms[s][0].parent!, thigh = parts.legs[s][0].parent!;
+      for (const o of [...parts.arms[s], ...parts.legs[s]]) o.visible = false;
+      shoulder.position.set(sx * 1.13, 3.72, 0);
+      add(shoulder, new THREE.CapsuleGeometry(0.19, 0.95, 8, 18), peel, sx * 0.42, -0.5, 0, [1, 1, 1], [0, 0, sx * 0.16]);
+      add(fore, new THREE.CapsuleGeometry(0.185, 0.5, 8, 18), peel, 0, -0.27, 0);
+      add(fore, new THREE.TorusGeometry(0.23, 0.1, 10, 24), glove, 0, -0.58, 0, [1, 1, 1], [Math.PI / 2, 0, 0]); add(fore, ball, glove, 0, -0.9, 0, [0.35, 0.36, 0.28]);
+      for (let i = 0; i < 3; i++) add(fore, new THREE.CapsuleGeometry(0.115, 0.2, 6, 12), glove, 0, -1.24 + 0.03 * Math.abs(i - 1), -0.19 + i * 0.19, [1, 1, 1], [0.12 * (1 - i), 0, sx * -0.12]);
+      add(fore, new THREE.CapsuleGeometry(0.11, 0.17, 6, 12), glove, -sx * 0.1, -0.88, 0.32, [1, 1, 1], [-0.7, 0, 0]);
+      add(thigh, new THREE.CapsuleGeometry(0.25, 0.85, 8, 20), peel, 0, -0.42, 0, [1, 1, 1]); add(parts.knee[s], new THREE.CapsuleGeometry(0.21, 0.65, 8, 20), peel, 0, -0.36, 0);
+      add(parts.knee[s], ball, shoe, sx * 0.03, -0.77, 0.24, [0.45, 0.3, 0.68]); add(parts.knee[s], new THREE.CylinderGeometry(0.44, 0.46, 0.12, 30), sole, sx * 0.03, -0.94, 0.24, [1, 1, 1.5]);
+    }
   } else {
     faceY = 1.2;
     const horn = phys("#ffe2a0", { roughness: 0.35, clearcoat: 0.6 }), spot = phys("#33d6c4"), belly = phys("#c9a4ff", { roughness: 0.7 });
@@ -119,7 +139,7 @@ export const buildCreature = (kind: CreatureKind, skin: string, parts: { upper: 
       e.iris.position.set(lx * 3.2 * e.r, -ly * 3.2 * e.r, 0);
       // the lid turns down over the eyeball: 0 = tucked away, 1 = shut
       const close = happy || shut ? 1 : f.eyes === "halfLid" ? 0.5 : angry ? 0.36 : 0.12; e.lid.rotation.x = -1.1 + close * 2.1; if (close === 1) e.lid.rotation.x = 1.45;
-      e.brow.position.y = e.browY + (f.brows === "raised" ? 0.22 * e.r : angry ? -0.36 * e.r : 0); e.brow.rotation.z = Math.PI / 2 + (e.side || 0) * (angry ? 0.45 : sad ? -0.4 : -0.08);
+      e.brow.position.y = e.browY + (f.brows === "raised" ? 0.22 * e.r : angry ? -0.36 * e.r : 0); e.brow.rotation.z = Math.PI / 2 + Math.sign(e.side) * (angry ? 0.45 : sad ? -0.4 : -0.08);
       e.brow.visible = e.side !== 0;
     }
   };
