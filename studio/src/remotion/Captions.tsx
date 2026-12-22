@@ -6,12 +6,12 @@
 import React, { useEffect, useState } from "react";
 import { continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
-export type Caption = { w: string; f: number }; // text as displayed, first frame
+export type Caption = { w: string; f: number; e?: boolean }; // text as displayed, first frame
 
 const FONT = "CaptionFont";
 // Poppins metrics (units per em 1000): ascender 1050, x-height 548
 const EM_PER_XHEIGHT = 1 / 0.548, ASCENT = 1.05;
-export const CAPTION_TUNE = { xHeight: 36, baseline: 682, outline: 4, shadow: 2 }; // at 960 px frame height
+export const CAPTION_TUNE = { xHeight: 41, baseline: 682, outline: 4, shadow: 2 }; // at 960 px frame height
 
 export const useCaptionFont = () => {
   const [ready, setReady] = useState(false);
@@ -31,20 +31,26 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const frame = useCurrentFrame();
   const { height, width } = useVideoConfig();
   const ready = useCaptionFont();
-  let word: string | null = null;
-  for (const c of captions) if (c.f <= frame) word = c.w; else break;
-  if (!ready || word === null) return null;
-  const k = height / 960, size = CAPTION_TUNE.xHeight * EM_PER_XHEIGHT * k;
+  let cur: Caption | null = null;
+  for (const c of captions) if (c.f <= frame) cur = c; else break;
+  if (!ready || cur === null) return null;
+  const word = cur.w, age = frame - cur.f;
+  const k = height / 960, hot = !!cur.e;
+  // 22.12.2026: every word pops in (3 frames), a stressed word (capitals in lektor.txt) is yellow, bigger and tilted
+  const pop = [0.82, 1.09, 1.03][age] ?? 1;
+  const fit = Math.min(1, 13 / Math.max(1, word.length)); // long words shrink to stay inside the frame
+  const size = CAPTION_TUNE.xHeight * EM_PER_XHEIGHT * k * (hot ? 1.18 : 1) * fit;
   const base: React.CSSProperties = {
     position: "absolute", left: 0, width, textAlign: "center", whiteSpace: "nowrap",
     top: CAPTION_TUNE.baseline * k - ASCENT * size, fontFamily: FONT, fontSize: size, lineHeight: 1.4, fontWeight: 700,
-    WebkitTextStroke: `${CAPTION_TUNE.outline * 2 * k}px #000`, paintOrder: "stroke fill", letterSpacing: 0,
+    WebkitTextStroke: `${CAPTION_TUNE.outline * 2 * k}px #000`, paintOrder: "stroke fill", letterSpacing: 0, transformOrigin: "50% 60%",
   };
   const s = CAPTION_TUNE.shadow * k;
+  const move = `scale(${pop}) rotate(${hot ? -3 : 0}deg)`;
   return (
     <>
-      <div style={{ ...base, color: "#000", transform: `translate(${s}px, ${s}px)` }}>{word}</div>
-      <div style={{ ...base, color: "#FCFCFC" }}>{word}</div>
+      <div style={{ ...base, color: "#000", transform: `translate(${s}px, ${s}px) ${move}` }}>{word}</div>
+      <div style={{ ...base, color: hot ? "#FFD91F" : "#FCFCFC", transform: move }}>{word}</div>
     </>
   );
 };

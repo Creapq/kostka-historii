@@ -137,7 +137,52 @@ def steps():           # kroki: kilka miękkich kroków po bruku (2 s, do zapęt
         y += m * (np.sin(2 * np.pi * 95 * tt) * np.exp(-tt / 0.03) + rng.standard_normal(len(t)) * np.exp(-tt / 0.012) * 0.5) * (1 if k % 2 else 0.8)
     return y
 
-SOUNDS = dict(blask=shine, gasnie=fadeout, fontanna=fountain, kroki=steps, oklaski=applause, ziew=yawn, dudnienie=rumble, nucenie=hum, bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
+# ---- zestaw „żywiej” (22.12.2026): ciche dźwięki, które build-video.ts sam dokłada do cięć, min i miejsc ----
+def boing():           # sprężyna: śmieszna mina, podskok
+    t = T(0.45); f = 210 + 160 * np.exp(-t / 0.12) * np.sin(2 * np.pi * 13 * t) + 160 * t
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16) * np.minimum(1, t / 0.004)
+
+def ding():            # dzyn: radość, dwa jasne dzwoneczki w górę
+    t = T(0.7); y = np.zeros_like(t)
+    for s0, f in ((0, 1318.5), (0.075, 1975.5)):
+        m = t >= s0; tt = np.where(m, t - s0, 0); y += m * (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.76 * tt)) * np.exp(-tt / 0.16)
+    return y
+
+def boom():            # bum: szok, niskie uderzenie z krótkim ogonem
+    t = T(0.8); y = np.sin(2 * np.pi * np.cumsum(48 + 110 * np.exp(-t / 0.045)) / SR) * np.exp(-t / 0.2)
+    return y + np.convolve(rng.standard_normal(len(t)), np.ones(30) / 30, "same") * np.exp(-t / 0.05) * 1.2
+
+def slide():           # zjazd: „ojoj”, gwizdek opadający
+    t = T(0.42); f = 980 * np.exp(-t / 0.42) + 60 * np.sin(2 * np.pi * 9 * t)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.42) ** 0.7
+
+def plink():           # plum: zadowolona mina, kropla z marimby
+    t = T(0.35); return (np.sin(2 * np.pi * 523 * t * (1 + 0.05 * np.exp(-t / 0.02))) + 0.4 * np.sin(2 * np.pi * 2093 * t) * np.exp(-t / 0.03)) * np.exp(-t / 0.09)
+
+def swish():           # swisz: miękkie cięcie
+    t = T(0.26); n = rng.standard_normal(len(t)); k = np.sin(np.pi * t / 0.26) ** 2
+    return (np.convolve(n, np.ones(5) / 5, "same") * k + np.convolve(n, np.ones(40) / 40, "same") * 3 * (1 - k)) * k
+
+def street():          # ulica: tło miasta w słoneczny dzień: szum, ptaki, daleki gwar (12 s, do zapętlania)
+    d = 12.0; t = T(d); n = rng.standard_normal(len(t))
+    y = np.convolve(n, np.ones(120) / 120, "same") * 1.6
+    for _ in range(26):
+        s0 = rng.uniform(0.1, d - 0.8); f0 = rng.uniform(2600, 4600); reps = rng.integers(2, 6); amp = rng.uniform(0.05, 0.2)
+        for r in range(reps):
+            a = int((s0 + r * 0.11) * SR); tt = T(0.08); y[a:a + len(tt)] += amp * np.sin(2 * np.pi * np.cumsum(f0 + 900 * np.sin(np.pi * tt / 0.08)) / SR) * np.sin(np.pi * tt / 0.08)
+    for _ in range(60):                                    # gwar: niewyraźne „sylaby”
+        a = int(rng.uniform(0, d - 0.4) * SR); tt = T(rng.uniform(0.12, 0.3)); f = rng.uniform(130, 330)
+        y[a:a + len(tt)] += 0.05 * sum(np.sin(2 * np.pi * f * k * tt) / k for k in (1, 2, 3, 4)) * np.sin(np.pi * tt / tt[-1])
+    x = int(0.4 * SR); y[:x] = y[:x] * np.linspace(0, 1, x) + y[-x:] * np.linspace(1, 0, x)
+    return y[:-x]
+
+def home():            # dom: cichy pokój: lodówka, zegar (8 s, do zapętlania)
+    t = T(8.0); y = 0.05 * np.sin(2 * np.pi * 100 * t) + 0.03 * np.sin(2 * np.pi * 200 * t) + np.convolve(rng.standard_normal(len(t)), np.ones(200) / 200, "same") * 0.7
+    for k in range(8):
+        a = int((k + 0.02) * SR); tt = T(0.03); y[a:a + len(tt)] += 0.16 * np.sin(2 * np.pi * (2100 if k % 2 else 1700) * tt) * np.exp(-tt / 0.006)
+    return y
+
+SOUNDS = dict(boing=boing, dzyn=ding, bum=boom, zjazd=slide, plum=plink, swisz=swish, ulica=street, dom=home, blask=shine, gasnie=fadeout, fontanna=fountain, kroki=steps, oklaski=applause, ziew=yawn, dudnienie=rumble, nucenie=hum, bim=bell, klakson=horn, gwizdek=whistle, silnik=engine, klucze=keys, pisk=squeak, chrapanie=snore, szczek=chatter, zgrzyt=creak, lup=thump, pac=plop, trzask=slam, wiatr=wind)
 for name in (sys.argv[1:] or SOUNDS):
     y = SOUNDS[name](); y = y / max(1e-6, np.abs(y).max()) * 0.8
     with wave.open(f"sfx/{name}.wav", "wb") as w:

@@ -68,7 +68,7 @@ T = {
     "generic_h": ({"animacja", "historia", "historyjka", "bajka", "kreskówka", "dlaciebie"},
                   {"animation", "animated", "story", "storytime", "storytelling", "cartoon", "3danimation"}),
     "ai": (r"\bAI\b|sztuczn\w+ inteligencj", r"\bAI\b|artificial intelligence"),
-    "wpm": (144, 155),
+    "wpm": (175, 155),
 }
 TL = lambda k: T[k][1 if EN else 0]
 
@@ -88,7 +88,7 @@ if os.path.exists(script_path):
     else:
         row(pl_chars >= max(3, len(W) // 40), "tekst po polsku (są polskie litery)", pl_chars,
             "film ma być po polsku (jezyk.txt brak lub pl); jeśli to angielski film, wpisz en do jezyk.txt")
-    row(120 <= len(W) <= 340, "długość (120–340 słów)", len(W), "cel 60–150 s; tnij zdania, bez których nic się nie zmienia")
+    row(120 <= len(W) <= 250, "długość (120–250 słów)", len(W), "cel 170–230 słów, 60–85 s; tnij zdania, bez których nic się nie zmienia")
     row(L[0] <= 16, "pierwsze zdanie krótkie (≤ 16 słów)", f"{L[0]}: {S[0][:70]}")
     row(not re.match(TL("greet"), low), "bez powitania / „dawno temu” na starcie", S[0][:40])
     open3 = " ".join(S[:3]).lower()

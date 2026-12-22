@@ -17,6 +17,8 @@ export type SunnyStreetParams = {
   z0: number; z1: number;
   walls: string[]; roofs: string[]; awnings: string[];
   trees: boolean; lamps: boolean; benches: boolean;
+  /** flags over the road, café tables, stands, bicycles, balloons and birds (streetLife.ts); leave it on */
+  lively?: boolean;
   /** rectangles [x0, z0, x1, z1] kept free of trees, lamps and benches (a story's own door, bench, stall), so the
    *  street furniture stays on everywhere else. Never switch trees/lamps/benches off for that (21.12, „drzwi”). */
   clear: [number, number, number, number][];

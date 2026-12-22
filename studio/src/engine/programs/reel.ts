@@ -14,7 +14,10 @@ import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
 import { programs, type Engine, type Stage } from "../Engine";
 import { applyLook, contactShadow, looks } from "../looks";
+import { rimLight, vivify } from "../looks/vivid";
 import { sets } from "../sets";
+import { addLife } from "../anim/life";
+import { buildEmotes } from "../avatar/emote";
 import { buildCrowd } from "../avatar/crowd";
 import type { Occupant } from "../avatar/crowdMotion";
 import { vfx } from "../vfx";
@@ -32,11 +35,13 @@ type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: numb
 const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>): Built => {
   const scene = new THREE.Scene();
   const camera = e.makeCamera(spec.camera.fov ?? 47);
-  const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
+  const vivid = spec.vivid ?? 1;
+  const look = vivify({ ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>, spec.look, vivid);
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
+  rimLight(scene, new THREE.Vector3(...spec.camera.keys[spec.camera.keys.length - 1].pos), focus, spec.look, vivid);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
-  const actors = spec.actors.map((a) => {
+  const actors = spec.actors.map((a, ai) => {
     const def = CAST[a.character];
     if (!def) throw new Error(`shot ${spec.id}: unknown character "${a.character}". Known: ${Object.keys(CAST).join(", ")}`);
     for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
@@ -92,7 +97,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path, glow, ghosts };
+    const size = a.scale ?? def.scale ?? 1, upright = !a.pitch && size > 0.4;
+    const life = upright ? a.life ?? 1 : 0;
+    const emotes = buildEmotes(upright && a.emote !== false ? a.faces ?? [] : [], spec.fullFrames ?? spec.frames, index * 31 + ai);
+    scene.add(emotes.object);
+    return { av, a, at, blob, path, glow, ghosts, life, emotes, size };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -109,8 +118,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     scene.add(built.object);
     return built;
   });
+  const face = new THREE.Vector3();
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path, glow, ghosts }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, glow, ghosts, life }, ai) => {
       glow?.(local);
       const [x, z, dist, heading] = at(local);
       av.root.position.set(x, a.lift ?? 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
@@ -130,14 +140,21 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       if (word && k - word[0] < 3) pose.headPitch = (pose.headPitch ?? 0) + 4;   // a small nod on each word
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
-      av.setPose(pose);
+      // someone near enough to glance at
+      let other: number | undefined, best = 7;
+      actors.forEach((o, j) => { if (j === ai) return; const [ox, oz] = o.at(local), d = Math.hypot(ox - x, oz - z); if (d < best) { best = d; const r = Math.atan2(ox - x, oz - z) - heading; other = (Math.atan2(Math.sin(r), Math.cos(r)) * 180) / Math.PI; } });
+      const [px, pz] = at(local - 1), moving = !!path && Math.hypot(x - px, z - pz) > 0.01;
+      const alive = addLife(pose, { f: local, seed: seed + ai * 97, faces: a.faces ?? [], talking: !!a.talk?.length && a.talk.some(([f0, f1]) => k >= f0 - 4 && k < f1 + 8), moving, handsFull: !!a.prop || (!!a.glow && a.glow.hand !== "pocket"), other, amount: life });
+      av.setPose(alive.pose);
       ghosts.forEach((gh, k) => {
         const gl = local - (k + 1) * (a.trailLag ?? 0.35), [gx, gz, gd, gyaw] = at(gl);
         gh.root.position.set(gx, a.lift ?? 0, gz); gh.root.rotation.y = gyaw; gh.setPose(poseAt(gl, gd));   // a moment earlier: fast arms smear too
       });
-      av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
+      av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look || alive.look ? { mouth, blink, look: a.look ?? alive.look } : undefined);
     });
-    evalCamera(camera, spec.camera, local, seed);
+    // punch-ins close in on the first actor's face
+    evalCamera(camera, spec.camera, local, seed, spec.camera.punch?.length && actors[0] ? actors[0].av.facePoint(face) : undefined);
+    for (const o of actors) if (o.emotes.any) o.emotes.update(local, o.av.facePoint(face), camera, o.size);
     for (const c of crowds) c.update(local);
     for (const v of fx) {
       if (v.follow >= 0 && actors[v.follow]) {

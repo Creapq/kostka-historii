@@ -1,17 +1,21 @@
 """Voice + music bed + sound effects, mixed to one file that stops dead at the end of speech.
 
+(22.12.2026) Without --music the bed is a lively tune from music_bed.py: its moods come from music.json next to words.json
+(written by build-video.ts); it ducks under the voice. The old plain pad: --music pad.
+
 usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music.wav] [--sounds sounds.json] [--bed-db 7] [--sfx-dir sfx]
 
 - words.json comes from align.py (it holds the end of speech); sounds.json comes from build-video.ts.
-- Without --music, a plain pad (slow chords of sine partials) is synthesised as a stand-in.
+- With --music pad, a plain pad (slow chords of sine partials) is synthesised as a stand-in.
 - Sounds are synthesised here: "hit" = a short low thump (the reference has one on about a third of its cuts),
   "whoosh" = a filtered-noise sweep. Any other type is a recording: <sfx dir>/<type>.wav (see sfx_fetch.py).
   A sound with "dur" is a background layer (rain, fire): the file is looped for that long, in step with the
   video's clock so it runs on unbroken across cuts. "gain" is in dB (0 = default level for its kind).
 Measured on the reference: bed about 6-8 dB under the voice, no detectable tempo, effectively mono, hard stop."""
-import argparse, json, subprocess, wave
+import argparse, os, sys, json, subprocess, wave
 import numpy as np, imageio_ffmpeg
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
@@ -25,7 +29,11 @@ def load(path):
 end = json.load(open(a.words, encoding="utf-8"))["speech_end"]
 n = int(end * SR)
 voice = load(a.narration)[:n]; voice = np.pad(voice, (0, n - len(voice)))
-if a.music:
+mj = os.path.join(os.path.dirname(os.path.abspath(a.words)), "music.json")
+if not a.music:
+    from music_bed import bed as lively
+    bed = lively(n, json.load(open(mj, encoding="utf-8")) if os.path.exists(mj) else [{"t": 0, "mood": "zwawa"}], SR)
+elif a.music != "pad":
     bed = np.resize(load(a.music), n)
 else:
     t = np.arange(n) / SR; bed = np.zeros(n, np.float32)
@@ -39,6 +47,10 @@ rms = lambda x: float(np.sqrt((x[np.abs(x) > 1e-4] ** 2).mean() + 1e-12))
 voice *= 0.25 / rms(voice)                      # voice to about -12 dBFS RMS while speaking
 bed *= (0.25 / rms(bed)) * 10 ** (-a.bed_db / 20)
 bed[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))   # no click at the start; the END is a hard stop on purpose
+
+if not a.music:   # duck: the music steps back while the narrator speaks and comes forward in the gaps
+    k = SR // 20; lev = np.sqrt(np.convolve(voice ** 2, np.ones(k) / k, "same")); talk = np.clip(lev / 0.12, 0, 1)
+    talk = np.convolve(talk, np.ones(k * 3) / (k * 3), "same"); bed *= 10 ** ((2.5 - 5.0 * talk) / 20)
 
 def hit():
     d = int(0.45 * SR); t = np.arange(d) / SR
@@ -83,4 +95,4 @@ over = np.abs(mix) > 0.7                              # untouched below 0.7; onl
 mix[over] = np.sign(mix[over]) * (0.7 + 0.27 * np.tanh((np.abs(mix[over]) - 0.7) / 0.27))
 with wave.open(a.out, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
-print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'music file' if a.music else 'synthesised pad'}")
+print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'music: ' + (a.music or 'music_bed')}")

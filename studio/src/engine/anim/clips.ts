@@ -1,6 +1,7 @@
 // Animation clips as keyframe data (degrees, frames at 30 fps) and a seekable evaluator.
 // Conventions: shoulderPitch 0 = arm down, 90 = forward, 180 = up; shoulderRoll 0 = against body, 90 = straight out;
 // hipPitch + = leg forward; headYaw + = to the left of the character; headPitch + = down; torsoPitch + = lean forward.
+// elbow + = forearm forward/up, knee + = heel back; waistPitch/Yaw/Roll bend the upper body at the hips.
 // Timings measured on the reference (reconstruction report D, section 8); rig-space angles are estimates.
 import { evalTrack, Key } from "../core/ease";
 import { Registry } from "../core/registry";
@@ -28,12 +29,12 @@ clips.add("showHand", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v:
 // legs like jelly: the body sags and wobbles, arms hang a little out
 clips.add("jelly", { loop: true, period: 16, tracks: { rootY: [{ f: 0, v: -0.05 }, { f: 8, v: -0.3, ease: "sine" }, { f: 16, v: -0.05, ease: "sine" }], torsoPitch: [{ f: 0, v: 6 }, { f: 8, v: 12, ease: "sine" }, { f: 16, v: 6, ease: "sine" }], headRoll: [{ f: 0, v: -5 }, { f: 8, v: 5, ease: "sine" }, { f: 16, v: -5, ease: "sine" }], "L.hipPitch": [{ f: 0, v: 4 }, { f: 8, v: -6, ease: "sine" }, { f: 16, v: 4, ease: "sine" }], "R.hipPitch": [{ f: 0, v: -6 }, { f: 8, v: 4, ease: "sine" }, { f: 16, v: -6, ease: "sine" }] } });
 // pokretlo (21.12.2026): hands on the belt dial, clapping, a jar shaken so fast the arms blur, both arms reaching out
-clips.add("dialTwist", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 26, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "snap" }], headPitch: [{ f: 0, v: 0 }, { f: 4, v: 14, ease: "snap" }] } });
+clips.add("dialTwist", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 4, ease: "snap" }], "R.elbow": [{ f: 0, v: 0 }, { f: 4, v: 52, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -12, ease: "snap" }], headPitch: [{ f: 0, v: 0 }, { f: 4, v: 14, ease: "snap" }] } });
 clips.add("dialPull", { loop: true, period: 10, tracks: {
   ...both("shoulderPitch", [{ f: 0, v: 30 }, { f: 5, v: 40, ease: "sine" }, { f: 10, v: 30, ease: "sine" }]), ...both("shoulderRoll", [{ f: 0, v: -22 }]),
   torsoPitch: [{ f: 0, v: -4 }, { f: 5, v: -10, ease: "sine" }, { f: 10, v: -4, ease: "sine" }], headPitch: [{ f: 0, v: 10 }], headRoll: [{ f: 0, v: -4 }, { f: 5, v: 4, ease: "sine" }, { f: 10, v: -4, ease: "sine" }] } });
 clips.add("clap", { loop: true, period: 8, tracks: {
-  ...both("shoulderPitch", [{ f: 0, v: 72 }]), ...both("shoulderRoll", [{ f: 0, v: 6 }, { f: 4, v: -16, ease: "sine" }, { f: 8, v: 6, ease: "sine" }]) } });
+  ...both("shoulderPitch", [{ f: 0, v: 38 }]), ...both("elbow", [{ f: 0, v: 48 }]), rootY: [{ f: 0, v: 0 }, { f: 4, v: 0.12, ease: "sine" }, { f: 8, v: 0, ease: "sine" }], ...both("shoulderRoll", [{ f: 0, v: 6 }, { f: 4, v: -16, ease: "sine" }, { f: 8, v: 6, ease: "sine" }]) } });
 clips.add("jarShake", { loop: true, period: 3, tracks: {
   ...both("shoulderPitch", [{ f: 0, v: 50 }, { f: 1.5, v: 82, ease: "sine" }, { f: 3, v: 50, ease: "sine" }]), "R.shoulderRoll": [{ f: 0, v: -18 }, { f: 1.5, v: 4, ease: "sine" }, { f: 3, v: -18, ease: "sine" }],
   "L.shoulderRoll": [{ f: 0, v: 4 }, { f: 1.5, v: -18, ease: "sine" }, { f: 3, v: 4, ease: "sine" }], headPitch: [{ f: 0, v: 8 }] } });
@@ -63,21 +64,28 @@ clips.add("cheerLoop", {
     rootY: [{ f: 0, v: 0 }, { f: 3, v: 0.15, ease: "sine" }, { f: 6, v: 0, ease: "sine" }, { f: 9, v: 0.15, ease: "sine" }, { f: 12, v: 0, ease: "sine" }],
   },
 });
+// 22.12.2026: walking and running with elbows, knees, a bobbing body and counter-rotating shoulders
+const osc = (a: number, b: number, P: number, ph = 0): Key[] => // a at phase 0, b half a loop later; ph = shift in frames
+  Array.from({ length: 9 }, (_, i) => ({ f: (i * P) / 8, v: (a + b) / 2 + ((a - b) / 2) * Math.cos(2 * Math.PI * (i / 8 - ph / P)), ease: "linear" }));
 clips.add("walk", {
   loop: true, period: 20,
   tracks: {
-    "L.shoulderPitch": [{ f: 0, v: -30 }, { f: 10, v: 30, ease: "sine" }, { f: 20, v: -30, ease: "sine" }],
-    "R.shoulderPitch": [{ f: 0, v: 30 }, { f: 10, v: -30, ease: "sine" }, { f: 20, v: 30, ease: "sine" }],
-    "L.hipPitch": [{ f: 0, v: 35 }, { f: 10, v: -35, ease: "sine" }, { f: 20, v: 35, ease: "sine" }],
-    "R.hipPitch": [{ f: 0, v: -35 }, { f: 10, v: 35, ease: "sine" }, { f: 20, v: -35, ease: "sine" }],
+    "L.shoulderPitch": osc(-32, 34, 20), "R.shoulderPitch": osc(34, -32, 20), ...both("shoulderRoll", [{ f: 0, v: 5 }]),
+    "L.elbow": osc(12, 46, 20), "R.elbow": osc(46, 12, 20),
+    "L.hipPitch": osc(32, -30, 20), "R.hipPitch": osc(-30, 32, 20),
+    "L.knee": osc(2, 40, 20, 4), "R.knee": osc(40, 2, 20, 4),
+    waistYaw: osc(-7, 7, 20), waistRoll: osc(2.5, -2.5, 20, 5), torsoPitch: [{ f: 0, v: 3 }],
+    rootY: osc(-0.07, 0.05, 10),
   },
 });
 clips.add("runLeaning", {
   loop: true, period: 14,
   tracks: {
-    torsoPitch: [{ f: 0, v: 28 }], ...both("shoulderPitch", [{ f: 0, v: -40 }]), headPitch: [{ f: 0, v: -25 }],
-    "L.hipPitch": [{ f: 0, v: 55 }, { f: 7, v: -55, ease: "sine" }, { f: 14, v: 55, ease: "sine" }],
-    "R.hipPitch": [{ f: 0, v: -55 }, { f: 7, v: 55, ease: "sine" }, { f: 14, v: -55, ease: "sine" }],
+    torsoPitch: [{ f: 0, v: 14 }], headPitch: [{ f: 0, v: -14 }], waistPitch: [{ f: 0, v: 6 }],
+    "L.shoulderPitch": osc(-55, 60, 14), "R.shoulderPitch": osc(60, -55, 14), ...both("shoulderRoll", [{ f: 0, v: 8 }]), ...both("elbow", [{ f: 0, v: 82 }]),
+    "L.hipPitch": osc(58, -42, 14), "R.hipPitch": osc(-42, 58, 14),
+    "L.knee": osc(25, 88, 14, 3), "R.knee": osc(88, 25, 14, 3),
+    waistYaw: osc(-12, 12, 14), rootY: osc(-0.05, 0.22, 7),
   },
 });
 

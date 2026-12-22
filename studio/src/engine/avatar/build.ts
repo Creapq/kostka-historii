@@ -2,6 +2,8 @@
 // Units are studs. Feet at y = 0, facing +Z. "L" = the left of the character = +X.
 //   legs 1x2x1 (y 0..2), torso 2x2x1 (y 2..4), arms 1x2x1 hanging from the torso top corners,
 //   head = rounded cylinder r 0.6, 1.2 tall, sitting on the torso with no neck. Box edges are softly rounded.
+// Since 22.12.2026 (Michał: "postacie mają się zachowywać bardziej ludzko") arms bend at the elbow, legs at the knee and the
+// upper body at the waist: channels L/R.elbow, L/R.knee (degrees), waistPitch/Yaw/Roll, squash (1 = normal height).
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { CharacterDef } from "../../schema/cast";
@@ -23,8 +25,14 @@ export const headGeometry = () => {
 };
 // Rounded edges (Michał 15.12: "mniej kanciate"): same proportions, softly bevelled. RoundedBoxGeometry keeps the
 // per-face material groups and box-style UVs, so the outfit textures still map onto each face.
-const LIMB = new RoundedBoxGeometry(1, 2, 1, 4, 0.14);
-const LEG = new RoundedBoxGeometry(0.975, 2, 1, 4, 0.14); // the two legs touch; a hairline gap reads as the seam
+/** one half of a limb (upper or lower), its side UVs cut out of the full-length print */
+const half = (w: number, upper: boolean, d = 1) => {
+  const g = new RoundedBoxGeometry(w, 1.12, d, 4, 0.14), uv = g.getAttribute("uv"), lo = upper ? 0.44 : 0, hi = upper ? 1 : 0.56;
+  for (let i = 0; i < uv.count; i++) uv.setY(i, lo + uv.getY(i) * (hi - lo));
+  return g;
+};
+const ARM_U = half(1, true), ARM_L = half(0.97, false, 0.97);
+const LEG_U = half(0.975, true), LEG_L = half(0.955, false, 0.98); // the two legs touch; a hairline gap reads as the seam
 const TORSO = new RoundedBoxGeometry(2, 2, 1, 4, 0.16);
 // Glossy toy plastic (Michał 15.12, thumbnail style): low roughness plus a clear coat gives soft sky reflections and
 // bright specular highlights from the sun while the colour stays saturated.
@@ -35,6 +43,10 @@ const d2r = Math.PI / 180;
 export class Avatar {
   readonly root = new THREE.Group(); // place and yaw this
   private lean = new THREE.Group(); // torsoPitch + rootY
+  private waist = new THREE.Group(); // bends at the hips: everything above the legs
+  private upper = new THREE.Group(); // same axes as lean (y = 0 at the feet), carried by the waist
+  private elbow: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
+  private knee: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private head = new THREE.Group();
   private shoulder: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private hip: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
@@ -47,13 +59,15 @@ export class Avatar {
     const W = def.width ?? 1;
     this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : "", def.gear?.lashes ? "l1" : ""].filter(Boolean).join("|");
     this.root.add(this.lean);
+    this.waist.position.y = 2; this.waist.rotation.order = "YXZ"; this.upper.position.y = -2;
+    this.waist.add(this.upper); this.lean.add(this.waist);
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
 
     // torso material order: +x, -x, +y, -y, +z (front), -z
     const side = mat({ map: torsoSide(outfit.torso) }), top = mat({ color: outfit.torso.color });
     const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }), side]));
     torso.position.y = 3; torso.scale.x = W;
-    this.lean.add(torso);
+    this.upper.add(torso);
 
     const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = mat({ color: skin });
     const legM = mat({ map: legSide(outfit, skin) }), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
@@ -62,40 +76,50 @@ export class Avatar {
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
       this.shoulder[s].position.set(sx * W, 4, 0);
       this.shoulder[s].rotation.order = "ZXY";
-      const arm = shadow(new THREE.Mesh(LIMB, [armM, armM, armTop, hand, armM, armM]));
-      arm.position.set(sx * 0.5, -1, 0);
-      if (def.gear?.ink && s === "R") { const ink = new THREE.MeshStandardMaterial({ color: def.gear.ink, roughness: 0.6 }); const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.04), ink); b1.position.set(0, -0.72, 0.51); const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.45, 0.6), ink); b2.position.set(-0.51, -0.74, 0); arm.add(b1, b2); }
+      const arm = shadow(new THREE.Mesh(ARM_U, [armM, armM, armTop, armTop, armM, armM]));
+      arm.position.set(sx * 0.5, -0.56, 0);
+      const fore = shadow(new THREE.Mesh(ARM_L, [armM, armM, armTop, hand, armM, armM]));
+      fore.position.y = -0.44;
+      this.elbow[s].position.set(sx * 0.5, -1, 0);
+      this.elbow[s].add(fore);
+      this.shoulder[s].add(this.elbow[s]);
+      if (def.gear?.ink && s === "R") { const ink = new THREE.MeshStandardMaterial({ color: def.gear.ink, roughness: 0.6 }); const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.04), ink); b1.position.set(0, -0.28, 0.51); const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.45, 0.6), ink); b2.position.set(-0.51, -0.3, 0); fore.add(b1, b2); }
       this.shoulder[s].add(arm);
-      this.lean.add(this.shoulder[s]);
+      this.upper.add(this.shoulder[s]);
       this.hip[s].position.set(sx * 0.5, 2, 0);
-      const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
-      leg.position.y = -1;
+      const thigh = shadow(new THREE.Mesh(LEG_U, [legM, legM, legTop, legTop, legM, legM]));
+      thigh.position.y = -0.56;
+      const leg = shadow(new THREE.Mesh(LEG_L, [legM, legM, legTop, sole, legM, legM]));
+      leg.position.y = -0.44;
+      this.knee[s].position.y = -1;
+      this.knee[s].add(leg);
       if (def.gear?.laces) { // untied laces trailing in front of the shoe
         const lm = new THREE.MeshStandardMaterial({ color: def.gear.laces, roughness: 0.8 });
-        for (const [dx, ry, ln] of [[-0.18, 0.35, 1.0], [0.2, -0.3, 0.75]] as const) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, ln), lm); l.position.set(dx, -0.96, 0.5 + ln / 2); l.rotation.y = ry; leg.add(l); }
+        for (const [dx, ry, ln] of [[-0.18, 0.35, 1.0], [0.2, -0.3, 0.75]] as const) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, ln), lm); l.position.set(dx, -0.52, 0.5 + ln / 2); l.rotation.y = ry; leg.add(l); }
       }
-      this.hip[s].add(leg);
+      this.hip[s].add(thigh, this.knee[s]);
       this.lean.add(this.hip[s]);
     }
 
     if (def.gear?.whistle) { // a cord in a V from the shoulders and a small whistle on the chest
       const cm = new THREE.MeshStandardMaterial({ color: "#2a2a30", roughness: 0.8 });
-      for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.25, 0.05), cm); c.position.set(sx * 0.33, 3.45, 0.53); c.rotation.z = sx * 0.4; this.lean.add(c); }
-      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 12), mat({ color: def.gear.whistle })); w.position.set(0, 2.85, 0.6); w.rotation.z = Math.PI / 2; this.lean.add(w);
+      for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.25, 0.05), cm); c.position.set(sx * 0.33, 3.45, 0.53); c.rotation.z = sx * 0.4; this.upper.add(c); }
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 12), mat({ color: def.gear.whistle })); w.position.set(0, 2.85, 0.6); w.rotation.z = Math.PI / 2; this.upper.add(w);
     }
     if (def.gear?.stain) { // a splash of ketchup on the shirt front: a blob and two drips, a hair in front of the torso
       const sm = new THREE.MeshPhysicalMaterial({ color: def.gear.stain, roughness: 0.25, clearcoat: 0.8 });
       for (const [x, y, sx, sy] of [[0.32, 3.35, 0.62, 0.46], [0.1, 3.1, 0.22, 0.4], [0.5, 3.05, 0.18, 0.3], [-0.05, 3.55, 0.2, 0.18]] as const) {
-        const b = new THREE.Mesh(new THREE.CircleGeometry(0.5, 20), sm); b.scale.set(sx, sy, 1); b.position.set(x * W, y, 0.515); this.lean.add(b);
+        const b = new THREE.Mesh(new THREE.CircleGeometry(0.5, 20), sm); b.scale.set(sx, sy, 1); b.position.set(x * W, y, 0.515); this.upper.add(b);
       }
     }
     if (def.gear?.scarf) { // a knitted scarf: a thick ring round the neck and one long end down the chest
       const sm = mat({ color: def.gear.scarf, roughness: 0.85 });
-      const ring = shadow(new THREE.Mesh(new RoundedBoxGeometry(2.2 * W, 0.42, 1.2, 3, 0.12), sm)); ring.position.set(0, 4.02, 0); this.lean.add(ring);
-      const tail = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.55, 1.35, 0.14, 3, 0.05), sm)); tail.position.set(0.42 * W, 3.25, 0.6); tail.rotation.z = 0.06; this.lean.add(tail);
+      const ring = shadow(new THREE.Mesh(new RoundedBoxGeometry(2.2 * W, 0.42, 1.2, 3, 0.12), sm)); ring.position.set(0, 4.02, 0); this.upper.add(ring);
+      const tail = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.55, 1.35, 0.14, 3, 0.05), sm)); tail.position.set(0.42 * W, 3.25, 0.6); tail.rotation.z = 0.06; this.upper.add(tail);
     }
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 }); // skin: softer sheen so the face never blows out
+    this.headMat.emissive = new THREE.Color("#ffffff"); this.headMat.emissiveIntensity = 0.16; // eyes stay white and the mimika readable in shade
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
     if (def.gear?.muffle) { // a scarf wound up over mouth and nose: eyes and brows stay free (wulkan, hoarse grandfather)
       const mm = mat({ color: def.gear.muffle, roughness: 0.85 });
@@ -111,13 +135,14 @@ export class Avatar {
       fl.position.set(0.12, 1.42, 0.05); fl.rotation.z = -0.25;
       this.head.add(fl);
     }
-    this.lean.add(this.head);
+    this.upper.add(this.head);
     this.setExpression(expression);
   }
 
   /** hide everything but the head (used by the expression sheet) */
   showOnlyHead() {
-    for (const c of this.lean.children) c.visible = c === this.head;
+    for (const s of ["L", "R"] as const) this.hip[s].visible = false;
+    for (const c of this.upper.children) c.visible = c === this.head;
   }
 
   /** swap the whole face decal (instant, as in the reference) */
@@ -126,7 +151,7 @@ export class Avatar {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
-    this.headMat.map = headTexture(this.def.skin, name, opts);
+    this.headMat.map = this.headMat.emissiveMap = headTexture(this.def.skin, name, opts);
     this.headMat.needsUpdate = true;
   }
 
@@ -138,25 +163,36 @@ export class Avatar {
       const pitch = v(`${s}.shoulderPitch`), roll = v(`${s}.shoulderRoll`);
       // roll always opens the arm outward, whether it hangs down or points up
       this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
+      this.elbow[s].rotation.x = -v(`${s}.elbow`) * d2r;
       this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);
+      this.knee[s].rotation.x = v(`${s}.knee`) * d2r;
     }
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
     this.lean.rotation.x = v("torsoPitch") * d2r;
     this.lean.position.y = v("rootY");
+    this.waist.rotation.set(v("waistPitch") * d2r, v("waistYaw") * d2r, v("waistRoll") * d2r);
+    const q = p.squash ?? 1; // cartoon squash and stretch, volume kept
+    this.lean.scale.set(1 / Math.sqrt(q), q, 1 / Math.sqrt(q));
+  }
+
+  /** world position of the middle of the face (for punch-ins and comic marks) */
+  facePoint(out = new THREE.Vector3()) {
+    this.root.updateWorldMatrix(true, true);
+    return this.head.localToWorld(out.set(0, 0.55, 0));
   }
 
   /** attachment point on the torso (moves with the lean), e.g. light leaking from a pocket */
   torsoAnchor() {
     const a = new THREE.Object3D();
-    this.lean.add(a);
+    this.upper.add(a);
     return a;
   }
 
   /** attachment point at the end of an arm (for held props and hand VFX) */
   handAnchor(s: "L" | "R") {
     const a = new THREE.Object3D();
-    a.position.set((s === "L" ? 1 : -1) * 0.5, -2, 0);
-    this.shoulder[s].add(a);
+    a.position.set(0, -1, 0);
+    this.elbow[s].add(a);
     return a;
   }
 }

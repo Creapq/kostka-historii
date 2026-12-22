@@ -135,12 +135,17 @@ z opóźnieniem jak Niedziela, i dopisać wynik w `analiza-filmow.md`.
 - **Dźwięk**: każda akcja ma efekt, muzyka pod nastrój, głos zawsze najlepiej słyszalny.
 - **U nas**: „dzwonek” złamał prawie wszystko (6 wątków pobocznych, wnętrze autobusu z pudełek, szkoła w secie kuchni). Ograniczenia w lessons.md „PROSTA, CZYSTA ANIMACJA” i kontrola studio/scripts/scene_check.py (blokuje render).
 
-## 13. Filmy na przemian po angielsku i po polsku (decyzja Michała 21.12.2026)
-Widownia polska jest mała, więc nowe filmy idą na zmianę: angielski, polski, angielski… Pierwszy angielski = pierwszy film po 21.12.2026.
-- Stan: `studio/nastepny_jezyk.txt` (`en`/`pl`) = język NASTĘPNEGO filmu. PLANER w OpenBocie czyta go z repo i dopisuje do wyniku linię `JĘZYK: EN` albo `JĘZYK: PL`; ta linia idzie przez PROMPTERA, SCENARZYSTĘ i KATA do zgłoszenia.
-- Automat na początku filmu: `python studio/scripts/jezyk.py studio/projects/<nazwa> [en|pl]` (język z linii `JĘZYK:` w zgłoszeniu, a bez niej z pliku). Skrypt zapisuje `projects/<nazwa>/jezyk.txt` i przełącza `nastepny_jezyk.txt` na drugi język; oba pliki w jednym commicie.
-- Angielski film = po angielsku wszystko, co widz słyszy i czyta: lektor, napisy, dialogi, tytuł, opis, hashtagi, tagi, tablice i napisy w kadrze. `youtube.json` ma `"language": "en"` (YouTube dostaje z niego język filmu i lektora). Polski film: `"language": "pl"`.
-- Te same zasady co wyżej (haczyk, kształt, finał, anty-slop), tylko po angielsku: naturalny potoczny angielski (jak opowieść kumpla), bez kalk z polskiego, bez klisz typu „little did I know”, „everything changed”, „but that's not all”. Pierwsze zdanie wzorem „In my town…”, „In this town…”. Tylko proste apostrofy (`don't`, nie `don’t`).
-- Długość jak po polsku: 260–320 słów, zdanie ≤ 14 słów, finał ≤ 10 słów. Hashtagi z tematu po angielsku (np. `#door #winter #dad`), nigdy `#shorts`.
-- Lektor: `lektor.yml` z `voice=auto` sam bierze głos na zmianę osobno w każdym języku: PL Hubert/Karolina, EN rodzimi angielscy Liam/Brian (commit „Lektor … [en]”).
-- `shorts_check.py` sprawdza angielski film angielskimi listami (powitania, wezwania, morał, klisze, nawiązania) i pilnuje, żeby w tekście, tytule i opisie nie było polskich liter.
+## 13. Język: tylko polski (decyzja Michała 22.12.2026)
+Koniec filmów na zmianę po angielsku i po polsku. Lektor, napisy, tytuł, opis, hashtagi i napisy w kadrze są po polsku, `youtube.json` ma `"language": "pl"`.
+- Na początku filmu: `python studio/scripts/jezyk.py studio/projects/<nazwa>` (zapisuje `jezyk.txt`, niczego nie przełącza).
+- Angielski film powstaje tylko na wyraźną prośbę Michała (`jezyk.py … en`); lektor i `shorts_check.py` dalej to umieją.
+
+## 14. Szybciej, jaśniej, żywiej, pod trendy (decyzja Michała 22.12.2026)
+Michał: kolory jaśniejsze i wyraźniejsze, postacie bardziej ludzkie, więcej dobrego tła, historia szybsza, zbliżenia i efekty dźwiękowe, lektor ma intonować, tematy popularne w danym momencie.
+- **Trend.** Temat bierze się z tego, co jest popularne teraz (linia `TREND:` w zgłoszeniu: link i data albo „sezon”). Trend słychać w tytule i 1. zdaniu, widać w 1. kadrze. Bez nazw marek, gier i prawdziwych osób.
+- **Długość: 170–230 słów, 60–85 s** (zastępuje 260–320 słów i 2–2,5 min z §5 i §12). Co 5–8 s coś nowego. Pierwsze 3 s to najmocniejszy obraz, już w trakcie akcji.
+- **Lektor gra.** Obok `script.txt` powstaje `lektor.txt`: te same słowa w tej samej kolejności plus znaczniki `[excited]`, `[whispers]`, `[laughing]`, `[sad]`, `[sarcastic]`, `[suspenseful]`, WIELKIE LITERY na akcentowanym słowie i „…” na pauzę. Nowy ton co 1–3 zdania. Wzór: `projects/probka_zywa/lektor.txt`. Słowa WIELKIMI LITERAMI są na żółto w napisach.
+- **Obraz** jest jaśniejszy sam z siebie (`vivid` w ujęciu 0–1.5, domyślnie 1). Ulica dostaje kawiarnie, stragany, rowery, girlandy i balony; pustej ulicy nie robimy.
+- **Ruch** jest automatyczny: oddech, spojrzenia, gesty z emocji, zginane łokcie i kolana (`life` 0–1.5), znaczki emocji nad głową (`emote: false` wyłącza). Mina musi się zgadzać ze zdaniem, bo z niej biorą się gest, znaczek i dźwięk.
+- **Energia** dokłada się w `build-video.ts`: doskoki na twarz, dźwięki cięć i min, odgłosy miejsca, wstrząs przy szoku, nastroje muzyki. Wyłącza ją `energy: false`. Muzyka ręcznie: `story.music: [{ "cue": "…", "mood": "zwawa" | "napiecie" | "ciepla" | "frytki" }]` (`frytki` = taneczna muzyczka Papafritasa, 135 bpm, z okrzykami).
+- **Miks:** `python3 scripts/mix_audio.py … --sounds sounds.json` sam bierze nową muzykę i ścisza ją pod głosem.

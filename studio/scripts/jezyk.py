@@ -1,12 +1,12 @@
-"""Język filmu: na przemian angielski i polski (decyzja Michała 21.12.2026: mała widownia, więc raz EN, raz PL).
+"""Język filmu: od 22.12.2026 wszystkie filmy po polsku (decyzja Michała; wcześniej, 21.12, na zmianę EN/PL).
 
-Stan: studio/nastepny_jezyk.txt ("en" albo "pl") = język NASTĘPNEGO nowego filmu. OpenBot (PLANER) czyta go z repo,
-żeby wiedzieć, w jakim języku pisać. Projekt zapisuje swój język w studio/projects/<nazwa>/jezyk.txt.
+Stan: studio/nastepny_jezyk.txt ("pl") = język nowych filmów. Skrypt go NIE przełącza. Angielski film powstaje tylko
+wtedy, gdy ktoś wprost poda "en" (gdy Michał o to poprosi). Projekt zapisuje swój język w studio/projects/<nazwa>/jezyk.txt.
 
 użycie:
   python studio/scripts/jezyk.py studio/projects/<nazwa> [en|pl]
       Nadaje projektowi język (raz, na początku filmu): z argumentu (np. z linii „JĘZYK:” w zgłoszeniu)
-      albo z nastepny_jezyk.txt, zapisuje jezyk.txt w projekcie i przełącza nastepny_jezyk.txt na drugi język.
+      albo z nastepny_jezyk.txt i zapisuje jezyk.txt w projekcie.
       Jeśli istnieje studio/nastepny_temat_<język>.md (jednorazowy temat), przenosi go do projektu jako temat.md.
       Gdy projekt ma już jezyk.txt, niczego nie zmienia (bezpieczne przy ponownym uruchomieniu).
   python studio/scripts/jezyk.py studio/projects/<nazwa> --pokaz
@@ -75,13 +75,11 @@ def main(argv):
         sys.exit(f"Nieznany język {argv[1]!r} (en albo pl)")
     lang = asked or next_lang()
     (proj / "jezyk.txt").write_text(lang + "\n", encoding="utf-8")
-    other = "pl" if lang == "en" else "en"
-    NEXT_FILE.write_text(other + "\n", encoding="utf-8")
     topic = TOPIC_FILES[lang]
     if topic.exists():
         topic.replace(proj / "temat.md")
         print(f"{proj.name}: temat z {topic.name} przeniesiony do temat.md (zapisz też usunięcie pliku)", file=sys.stderr)
-    print(f"{proj.name}: język {lang}; następny film: {other} (zapisz oba pliki w tym samym commicie)", file=sys.stderr)
+    print(f"{proj.name}: język {lang}", file=sys.stderr)
     print(lang)
 
 

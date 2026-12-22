@@ -28,6 +28,10 @@ export const actorSpec = z.object({
   look: z.tuple([z.number(), z.number()]).optional(),
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
   blink: z.boolean().optional(),
+  /** strength of the life layer (anim/life.ts): breathing, glances, gestures; default 1, 0 = a statue */
+  life: z.number().min(0).max(1.5).optional(),
+  /** false = no comic marks (!, sweat, stars) beside this head */
+  emote: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear", "umbrella", "notebook", "blocks", "cookie", "keys", "jacket", "tray", "boot", "paper", "suitcase", "ball", "jar", "jarOpen", "bags"]).optional(),
@@ -57,7 +61,11 @@ export const shotSpec = z.object({
   setParams: z.record(z.unknown()).optional(),
   look: z.string(),
   actors: z.array(actorSpec),
-  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional() }).strict(),
+  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional(),
+    /** punch-ins: zoom keys over the camera keys (z 1 = as framed). build-video.ts writes them itself unless given */
+    punch: z.array(z.object({ f: z.number(), z: z.number().min(0.5).max(3), ease: z.string().optional() }).strict()).optional() }).strict(),
+  /** strength of the vivid colour pass (looks/vivid.ts), default 1; 0 = off */
+  vivid: z.number().min(0).max(1.5).optional(),
   /** where the sun's shadow box sits and how wide it is (studs). Default: around the first actor, 14 studs */
   shadow: z.object({ focus: v3, extent: z.number().positive() }).strict().optional(),
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */
