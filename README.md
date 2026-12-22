@@ -11,7 +11,7 @@ klockowa animacja 9:16 z napisami → upload na YouTube jako Short.
    - `publish`: napisy słowo po słowie i montaż (`kostka/compose.py`), upload na YouTube (domyślnie publiczny).
 3. ID filmu zapisuje się w `stories/<nazwa>/uploaded.json`.
 
-Lektor: ElevenLabs (sekret `ELEVENLABS_API_KEY`, pole `eleven`: `voice` nazwa lub ID, `model` domyślnie eleven_v3, `stability`, `style`, `speed`); bez klucza albo przy błędzie zapasowo Piper. `"tts": "piper"` wymusza Pipera. Próbki głosów: akcja „Próbki głosów”.
+Lektor: ElevenLabs (sekret `ELEVENLABS_API_KEY`, pole `eleven`: `voice` nazwa lub ID, `model` domyślnie eleven_v3, `stability`, `style`, `speed`); bez klucza albo przy błędzie zapasowo Piper. `"tts": "piper"` wymusza Pipera. Próbki głosów: akcja „Próbki głosów”. Szukanie głosu w bibliotece ElevenLabs po opisie (frazy, płeć, wiek) z próbkami: akcja „Szukaj głosu (ElevenLabs)” (`studio/scripts/szukaj_glosu.py`), wyniki w `probki-glosow/szukanie`; wybrane ID do `studio/nastepny_glos.txt` (jeden film).
 
 Język filmu (od 22.12.2026): wszystkie nowe filmy po polsku. `studio/nastepny_jezyk.txt` = `pl`; `python studio/scripts/jezyk.py studio/projects/<nazwa>` zapisuje w projekcie `jezyk.txt` (angielski tylko po wpisaniu `en`, gdy Michał o to poprosi). Z `jezyk.txt` korzystają lektor (`lektor.yml`, `voice=auto`: Hubert/Karolina na zmianę), `shorts_check.py` i wrzutka na YouTube (`defaultLanguage`). Jednorazowy temat następnego filmu: `studio/nastepny_temat_pl.md` (czyta go Planer OpenBota; `jezyk.py` przenosi go do projektu jako `temat.md`). Lektor z emocjami: `lektor.txt`, tempo i efekty: `studio/lab/zasady-shorts.md` §14.
 
