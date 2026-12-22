@@ -1,0 +1,59 @@
+name: Szukaj głosu (ElevenLabs)
+on:
+  workflow_dispatch:
+    inputs:
+      frazy:
+        description: "Frazy po średniku, najlepiej po angielsku i po polsku, np. deep mysterious;tajemniczy;narrator"
+        default: ""
+      plec:
+        description: "male / female / neutral / puste"
+        default: ""
+      wiek:
+        description: "young / middle_aged / old / puste"
+        default: ""
+      zastosowanie:
+        description: "np. narrative_story, characters_animation, social_media / puste"
+        default: ""
+      jezyk:
+        description: "pl albo en"
+        default: "pl"
+      id:
+        description: "ID głosów po przecinku: bez szukania, tylko próbki"
+        default: ""
+      probki:
+        description: "Ile najlepszych głosów nagrać (zużywa znaki ElevenLabs)"
+        default: "4"
+permissions:
+  contents: write
+concurrency:
+  group: szukaj-glosu
+  cancel-in-progress: false
+jobs:
+  szukaj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Szukaj i nagraj próbki
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FRAZY: ${{ inputs.frazy }}
+          PLEC: ${{ inputs.plec }}
+          WIEK: ${{ inputs.wiek }}
+          ZASTOSOWANIE: ${{ inputs.zastosowanie }}
+          JEZYK: ${{ inputs.jezyk }}
+          IDS: ${{ inputs.id }}
+          PROBKI: ${{ inputs.probki }}
+        run: |
+          python studio/scripts/szukaj_glosu.py --plec="$PLEC" --wiek="$WIEK" --zastosowanie="$ZASTOSOWANIE" \
+            --jezyk="$JEZYK" --id="$IDS" --probki="$PROBKI" --out=probki-glosow/szukanie -- "$FRAZY"
+      - name: Zapisz w repo
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -A probki-glosow/szukanie
+          git diff --cached --quiet && exit 0
+          git commit -m "Szukanie głosu [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
