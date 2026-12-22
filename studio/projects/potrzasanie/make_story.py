@@ -18,9 +18,9 @@ c = lambda n, k=0: _SENT[n - 1] + k
 # ---------------------------------------------------------------- światło
 DAY = {"sky": {"top": "#3f8ae8", "horizon": "#cfe6fa", "gradientHeight": 0.5, "haze": "#e4eefa", "hazeHeight": 0.05, "cloudLight": "#ffffff", "cloudDark": "#b8c8e0", "cloudCover": 0.35, "cloudScale": 1.2, "cloudSeed": 3},
        "fog": {"color": "#d8e6f6", "density": 0.004},
-       "lights": {"hemi": {"sky": "#e2ecff", "ground": "#d8cfc4", "intensity": 1.05}, "key": {"color": "#ffe2b8", "intensity": 2.8, "from": [0.55, 0.42, 0.65], "shadow": True}},
-       "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.7, "threshold": 0.9}, "ao": {"radius": 1.2, "intensity": 0.8}, "grade": {"saturation": 1.12, "contrast": 1.03, "lift": [0, 0, 0], "gain": [1.04, 1.0, 0.97], "gamma": 1, "vignette": 0.12}}}
-GOLD = json.loads(json.dumps(DAY)); GOLD["lights"]["key"].update(color="#ffc488", intensity=2.6, **{"from": [0.6, 0.26, 0.7]}); GOLD["sky"].update(horizon="#ffc89a", haze="#f8d8b8", cloudLight="#ffe0c8")
+       "lights": {"hemi": {"sky": "#e2ecff", "ground": "#d8cfc4", "intensity": 0.85}, "key": {"color": "#fff0da", "intensity": 2.2, "from": [0.55, 0.42, 0.65], "shadow": True}},
+       "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.1, "radius": 0.6, "threshold": 1.0}, "ao": {"radius": 1.2, "intensity": 0.8}, "grade": {"saturation": 1.12, "contrast": 1.03, "lift": [0, 0, 0], "gain": [1.04, 1.0, 0.97], "gamma": 1, "vignette": 0.12}}}
+GOLD = json.loads(json.dumps(DAY)); GOLD["lights"]["key"].update(color="#ffcf9c", intensity=2.0, **{"from": [0.6, 0.26, 0.7]}); GOLD["sky"].update(horizon="#ffc89a", haze="#f8d8b8", cloudLight="#ffe0c8")
 GOLD["fog"]["color"] = "#ecd4c4"; GOLD["post"]["grade"]["gain"] = [1.07, 1.0, 0.92]
 
 MX, MZ = 4.4, -9.4          # potwór przy budce
@@ -161,7 +161,7 @@ S("chaps", cu, "day", [MON(1.2, -9.0, "scream", yaw=0, clips=[("reachBoth", 0)])
 sfx(cu, "lup", 1, -2); sfx(cu, "bum", 2, -6)
 cu = c(2, 8)
 S("onlyCap", cu, "day", [MON(MX, -12.5, "happyArcs", yaw=-20, life=0.5)],
-  cam([-0.8, 0.6, -4.0], [0.6, 2.0, 1.6], push=0.05), vfx=SET(props(*CAP(-0.8, -4.0)), PUFF(-0.8, -4.0, y=1.2, size=2.0)), crowds=CROWD(5, n=4))
+  cam([-0.8, 0.6, -4.0], [0.6, 2.0, 1.6], push=0.05), vfx=SET(props(*CAP(-0.8, -4.0)), PUFF(-0.8, -4.0, y=1.2, size=2.0)), crowds=CROWD(5, n=4), still=True)
 sfx(cu, "pac", 0, -6)
 # ================================================================ 3. rząd czapek, prezenty jak jajka
 cu = c(3)
@@ -244,7 +244,7 @@ S("seconds", cu, "day", [OLA(-2.2, -3.4, "nervous", yaw=-10, faces=[(c(14, 7), "
   cam([-0.4, 4.2, -5.0], [-3.6, 4.0, 4.6], push=0.06), vfx=SET(), crowds=CROWD(28, n=3))
 # ================================================================ 15. zza budki wstał Papafritas
 cu = c(15)
-S("behindBooth", cu, "day", [MON(MX, MZ, "worried", yaw=-40, look=[0.04, 0.0], life=0.4)], cam([FBX, 5.0, FBZ], [9.0, 6.0, 2.0], push=0.05), vfx=SET(), crowds=CROWD(29, n=4), still=True)
+S("behindBooth", cu, "day", [MON(1.0, -12.0, "worried", yaw=60, look=[0.04, 0.0], life=0.4)], cam([FBX, 5.0, FBZ], [9.0, 6.0, 2.0], push=0.05), vfx=SET(), crowds=CROWD(29, n=4), still=True)
 cu = c(15, 6); sfx(cu, "dudnienie", 0, -6)
 S("rises", cu, "day", [PF(PFX, PFZ, "dotSmile", faces=[(c(15, 7), "bigHappy")]), OLA(-1.2, -3.6, "hollowShock", yaw=170)],
   cam([FBX - 0.6, 4.0, FBZ], [0.2, 2.6, 6.0], push=0.02, tto=[PFX, 14.0, PFZ]), vfx=SET(), crowds=CROWD(30, n=4, back=-14))
@@ -280,23 +280,23 @@ S("hips", cu, "day", [MON(1.2, -9.0, "laugh", yaw=0, clips=[("frytki", 0)], emot
 def LAND(ch, x0, z0, x1, z1, f, face="hollowShock", **k):
     return A(ch, x1, z1, k.pop("yaw", 0), face, path=[{"f": 0, "pos": [x0, z0]}, {"f": f, "pos": [x0, z0]}, {"f": f + 5, "pos": [x1, z1]}], **k)
 cu = c(20)
-S("jump1", cu, "gold", [MON(1.0, -9.0, "laugh", yaw=0, clips=[("frytkiSkok", 0)], emote=False), LAND("pan", 6.2, -9.0, 5.6, -7.4, 0, "hollowShock", faces=[(c(20, 4), "laugh")])],
-  cam([2.4, 5.2, -9.0], [0.6, 4.4, 8.0], push=0.04), vfx=SET(PUFF(4.6, -8.4, y=3.0, size=3.0)), crowds=CROWD(41, n=4, mood="happy"))
+S("jump1", cu, "gold", [MON(1.0, -9.0, "laugh", yaw=0, clips=[("frytkiSkok", 0)], emote=False), LAND("pan", 2.8, -6.0, 3.6, -4.4, 0, "hollowShock", faces=[(c(20, 4), "laugh")])],
+  cam([1.4, 5.4, -7.0], [0.8, 4.6, 11.0], push=0.04), vfx=SET(PUFF(3.0, -6.0, y=3.0, size=2.2)), crowds=CROWD(41, n=4, mood="happy"), still=True)
 sfx(cu, "bum", 2, -4)
 cu = c(20, 4)
-S("jump2", cu, "gold", [MON(1.0, -9.0, "bigHappy", yaw=0, clips=[("frytkiSkok", 0)], emote=False), A("pan", 5.6, -7.4, -10, "laugh", clips=[("frytkiSkok", 0)], emote=False),
-                        LAND("babcia", -3.6, -9.0, -3.6, -7.2, 0, "hollowShock", faces=[(c(20, 8), "bigHappy")])],
-  cam([1.0, 4.8, -8.6], [0.2, 4.4, 9.4], push=0.04), vfx=SET(PUFF(-2.6, -8.4, y=3.0, size=3.0)), crowds=CROWD(42, n=4, mood="happy"))
+S("jump2", cu, "gold", [MON(1.0, -9.0, "bigHappy", yaw=0, clips=[("frytkiSkok", 0)], emote=False), A("pan", 3.6, -4.4, -10, "laugh", clips=[("frytkiSkok", 0)], emote=False),
+                        LAND("babcia", -0.8, -6.0, -1.7, -4.4, 0, "hollowShock", faces=[(c(20, 8), "bigHappy")])],
+  cam([1.0, 5.4, -7.0], [0.6, 4.6, 12.0], push=0.04), vfx=SET(PUFF(-1.0, -6.0, y=3.0, size=2.2)), crowds=CROWD(42, n=4, mood="happy"), still=True)
 sfx(cu, "bum", 2, -4)
 cu = c(20, 9)
-S("bum", cu, "gold", [MON(1.0, -9.0, "laugh", yaw=0, clips=[("frytkiSkok", 0)], emote=False), A("pan", 5.6, -7.2, -10, "laugh", clips=[("frytkiSkok", 0)], emote=False),
-                       A("babcia", -3.6, -7.2, 10, "bigHappy", clips=[("frytkiSkok", 3)], emote=False), PF(PFX + 2.0, PFZ, "bigHappy", clips=[("frytki", 0)], emote=False)],
-  cam([1.0, 7.0, -12.0], [-0.4, 4.6, 10.0], push=0.04, shake=IMPACT(0)), vfx=SET(PUFF(1.0, -7.0, y=4.0, size=4.0)), crowds=[crowd([-6.8, -32, 6.8, -16], 10, "water", 0, 43, mood="happy", walk=0, cheer=1.0)])
+S("bum", cu, "gold", [MON(1.0, -9.0, "laugh", yaw=0, clips=[("frytkiSkok", 0)], emote=False), A("pan", 3.6, -4.4, -10, "laugh", clips=[("frytkiSkok", 0)], emote=False),
+                       A("babcia", -1.7, -4.4, 10, "bigHappy", clips=[("frytkiSkok", 3)], emote=False), PF(PFX + 2.0, PFZ, "bigHappy", clips=[("frytki", 0)], emote=False)],
+  cam([1.8, 8.6, -12.0], [0.4, 4.2, 14.0], push=0.04, shake=IMPACT(0)), vfx=SET(PUFF(1.0, -6.4, y=2.0, size=2.4)), crowds=[crowd([-6.8, -32, 6.8, -16], 10, "water", 0, 43, mood="happy", walk=0, cheer=1.0)], still=True)
 sfx(cu, "bum", 0, -2); sfx(cu, "okrzyk_hej", 4, -8)
 # ================================================================ 21. Staś wyleciał ostatni
 cu = c(21)
 S("stasOut", cu, "gold", [MON(2.4, -9.4, "bigHappy", yaw=-10, clips=[("frytkiSkok", 0)], emote=False), LAND("stasBez", 0.6, -8.4, -1.2, -5.0, 2, "hollowShock", faces=[(c(21, 2), "laugh")])],
-  cam([0.2, 3.6, -6.8], [-1.0, 3.6, 3.6], push=0.05), vfx=SET(PUFF(1.0, -7.6, y=2.6, size=2.6), props(*REDCAP(-0.6, -4.2), *GIFTB(0.6, -4.8))), crowds=CROWD(44, n=4, mood="happy"))
+  cam([0.7, 4.6, -7.0], [-0.8, 4.0, 9.0], push=0.05), vfx=SET(PUFF(1.0, -7.6, y=2.6, size=2.6), props(*REDCAP(-0.6, -4.2), *GIFTB(0.6, -4.8))), crowds=CROWD(44, n=4, mood="happy"), still=True)
 sfx(cu, "bum", 2, -3)
 cu = c(21, 3)
 S("capOn", cu, "gold", [STAS(-0.6, -4.0, "laugh", yaw=-5, clips=[("armsUp", 2)], faces=[(c(21, 7), "bigHappy")]), OLA(-3.4, -3.8, "bigHappy", yaw=30)],
@@ -307,7 +307,7 @@ cu = c(22)
 S("never", cu, "gold", [MON(2.6, -9.4, "worried", yaw=-25, faces=[(c(22, 4), "nervous")], look=[-0.03, 0.05])], monC(2.6, -9.4, side=-1.6, dist=16.0), vfx=SET(), crowds=CROWD(46, n=3, mood="happy"))
 cu = c(22, 6)
 S("gives", cu, "gold", [STAS(-1.6, -5.0, "dotSmile", yaw=60, prop="gift", clips=[("showHand", 0)]), MON(2.6, -8.6, "nervous", yaw=-60, faces=[(c(22, 8), "bigHappy")])],
-  cam([0.4, 3.6, -6.8], [-0.6, 3.6, 5.6], push=0.05), vfx=SET(), crowds=CROWD(47, n=3, mood="happy"))
+  cam([0.9, 4.8, -7.0], [-0.6, 4.4, 10.5], push=0.05), vfx=SET(), crowds=CROWD(47, n=3, mood="happy"), still=True)
 sfx(cu, "bell_pop", 6, -8)
 cu = c(22, 11)
 S("dontShake2", cu, "gold", [STAS(-1.6, -5.0, "angryFrown", yaw=40, talk=True, clips=[("pointUp", 2)], faces=[(c(22, 12), "angryTalk")])], stasC(-1.6, -5.0, side=1.4, dist=5.0), vfx=SET(), crowds=CROWD(48, n=3, mood="happy"))
@@ -318,10 +318,16 @@ cu = c(23, 3)
 S("olaSus", cu, "gold", [OLA(-2.2, -4.0, "deadpan", yaw=30, faces=[(c(23, 6), "blank")], look=[0.05, 0.02])], olaC(-2.2, -4.0, side=-1.0, dist=6.0), vfx=SET(), crowds=CROWD(50, n=3, mood="happy"))
 # ================================================================ 24. każdego
 cu = c(24)
-S("sneaky", cu, "gold", [MON(2.6, -9.4, "smug", yaw=-15, prop="gift", clips=[("giftEar", 2)], look=[-0.04, 0.0], emote=False)], monC(2.6, -9.4, side=1.6, dist=16.0), vfx=SET(), crowds=CROWD(51, n=3, mood="happy"))
+S("sneaky", cu, "gold", [MON(2.6, -9.4, "smug", yaw=-15, prop="gift", clips=[("giftEar", 2)], look=[-0.04, 0.0], emote=False)], monC(1.9, -9.4, side=1.2, dist=18.0), vfx=SET(), crowds=CROWD(51, n=3, mood="happy"), still=True)
 cu = c(24, 4)
-S("everyone", cu, "gold", [MON(2.6, -9.4, "bigHappy", yaw=-15, prop="gift", clips=[("giftShake", 0)], faces=[(c(24, 4), "hollowShock")])],
-  monC(2.6, -9.4, side=-0.4, dist=17.0, ty=8.4, h=7.6, push=0.06), vfx=SET(BANG(5.6, 10.6, -9.0, 4, size=2.2)), crowds=CROWD(52, n=3, mood="happy"))
+GONE = 62   # zasada działa: potwór znika w obłoku, zostają rogi i prezent, a za nim macha Papafritas
+END = [cone([1.5, 0.9, -10.6], 0.55, 1.8, "#f6b93a", rotZ=8), cone([3.6, 0.9, -10.6], 0.55, 1.8, "#f6b93a", rotZ=-8), *GIFTB(2.5, -9.6)]
+for it in END: it.update(to=it["pos"], pos=[it["pos"][0], it["pos"][1] - 40, it["pos"][2]], f0=GONE, f1=GONE + 1)
+S("everyone", cu, "gold", [MON(2.6, -9.4, "bigHappy", yaw=-15, prop="gift", clips=[("giftShake", 0)], faces=[(c(24, 4), "hollowShock")],
+                            path=[{"f": 0, "pos": [2.6, -9.4]}, {"f": GONE, "pos": [2.6, -9.4]}, {"f": GONE + 1, "pos": [2.6, 60.0]}]),
+                           PF(8.6, PFZ, "dotSmile", yaw=0, clips=[("wave", -1000 - (GONE + 12))], faces=[(c(24, 4), "bigHappy")], emote=False)],
+  monC(2.0, -9.4, side=0.4, dist=21.0, ty=7.2, h=7.6, push=0.03), vfx=SET({**BANG(2.6, 11.3, -9.0, 4, size=2.8), "off": GONE}, *END, {**PUFF(2.6, -6.5, y=3.0, size=6.0), "count": 16, "at": GONE - 5, "period": 26, "opacity": 0.95}), crowds=CROWD(52, n=3, mood="happy", back=-24), still=True)
+sfx(cu, "lup", GONE - 3, -1); sfx(cu, "bum", GONE - 2, -5); sfx(cu, "plum", GONE + 20, -5)
 
 # ================================================================ żywe twarze: druga mina w dłuższych ujęciach
 for i, s in enumerate(shots):
@@ -332,8 +338,8 @@ for i, s in enumerate(shots):
             a["faces"].append({"word": s["cue"] + (nxt - s["cue"] + 1) // 2, "v": PAIR[a["faces"][0]["v"]]})
 
 story = {"audio": "audio/potrzasanie.wav", "width": 720, "height": 1280, "names": ["Ola", "Staś", "Stasia", "Stasiu", "Wigilię", "Papafritas", "Ola,"], "sfx": ["CHAPS", "BUM"],
-         "endHoldFrames": 40, "shots": shots,
-         "music": [{"cue": 0, "mood": "zwawa"}, {"cue": c(9), "mood": "napiecie"}, {"cue": c(15, 6), "mood": "frytki"}]}
+         "soundWords": [{"afterWord": len(W) - 1, "text": "CHAPS", "delay": 1.2}], "endHoldFrames": 105, "shots": shots,
+         "music": [{"cue": 0, "mood": "zwawa"}, {"cue": c(9), "mood": "napiecie"}, {"cue": c(17), "mood": "frytki"}, {"cue": c(21), "mood": "ciepla"}]}
 json.dump(story, open(os.path.join(HERE, "story.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(f"{len(shots)} ujęć -> story.json; średnio {W[-1]['end'] / len(shots):.2f} s")
 for i, s in enumerate(shots):
