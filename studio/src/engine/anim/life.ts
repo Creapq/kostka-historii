@@ -51,6 +51,8 @@ export type LifeInput = {
   handsFull: boolean;
   /** direction (degrees, relative to where the body faces) of someone worth a glance, if any */
   other?: number;
+  /** elbow room: 1 = free, 0 = somebody stands right beside, so the arms stay close to the body */
+  room?: number;
   amount: number;
 };
 
@@ -67,7 +69,8 @@ export const addLife = (pose: Pose, q: LifeInput): { pose: Pose; look?: [number,
   const { f, seed, amount: A } = q;
   if (A <= 0) return { pose };
   const out: Pose = { ...pose }, free = (k: string) => pose[k] === undefined;
-  const add = (k: string, v: number) => { out[k] = (out[k] ?? 0) + v * A; };
+  const tight = q.room ?? 1;
+  const add = (k: string, v: number) => { out[k] = (out[k] ?? 0) + v * A * (/shoulder|elbow/.test(k) ? tight : 1); };
   const armFree = (s: "L" | "R") => free(`${s}.shoulderPitch`) && free(`${s}.shoulderRoll`) && !(s === "R" && q.handsFull);
 
   // the emotion on the face, and how long ago it changed

@@ -50,6 +50,16 @@ looks.add("SUNNY_TOY", {
   env: 0.6,
 });
 
+/** INTERIOR_BRIGHT (22.12.2026): a well-lit classroom or shop, as colourful as SUNNY_TOY outside: strong soft light from
+ *  above, a gentle key from the front so faces are never in shade. */
+looks.add("INTERIOR_BRIGHT", {
+  sky: { top: "#bfe2fb", horizon: "#e6f4ff", gradientHeight: 0.5, haze: "#f0f8ff", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#e6f4ff", cloudCover: 0, cloudScale: 1, cloudSeed: 2 },
+  fog: { color: "#e6f0f6", density: 0.0004 },
+  lights: { hemi: { sky: "#ffffff", ground: "#e8c8a8", intensity: 1.05 }, key: { color: "#fff3df", intensity: 1.45, from: [-0.4, 0.95, 0.75], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.1, radius: 0.6, threshold: 1.0 }, ao: { radius: 1.2, intensity: 0.9 }, grade: { saturation: 1.12, contrast: 1.04, lift: [0, 0, 0], gain: [1.02, 1.0, 0.98], gamma: 1, vignette: 0.08 } },
+  env: 0.4,
+});
+
 /** an equirectangular sky/ground gradient with a warm sun spot, used as scene.environment for glossy reflections */
 const envTexture = (look: LookPreset) => {
   const W = 256, H = 128, c = document.createElement("canvas");

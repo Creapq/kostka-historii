@@ -2,10 +2,17 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
-      if (prop === "umbrella") {
+      if (prop === "fries") { // a plain red carton of fries, no logo; tilted so it reads upright with the forearm raised
+        const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.45, clearcoat: 0.4, side: THREE.DoubleSide });
+        const s = new THREE.Shape(); s.moveTo(-0.5, 0); s.lineTo(0.5, 0); s.lineTo(0.72, 1.35); s.quadraticCurveTo(0, 0.95, -0.72, 1.35); s.closePath();
+        const carton = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 }), shiny(color0 ?? "#e8202c")); carton.position.z = -0.25; g.add(carton);
+        for (const x of [-0.42, -0.14, 0.14, 0.42]) { const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.98, 0.64), shiny("#fff6e4")); stripe.position.set(x * 1.08, 0.5, 0); stripe.rotation.z = -x * 0.32; g.add(stripe); }
+        for (let i = 0; i < 17; i++) { const h = 1.1 + 0.35 * Math.abs(Math.sin(i * 2.7)), f = new THREE.Mesh(new THREE.BoxGeometry(0.15, h, 0.15), shiny(i % 3 ? "#ffd04a" : "#f6b92e")); f.position.set(-0.52 + (i % 6) * 0.21, 1.1 + h * 0.25, -0.16 + Math.floor(i / 6) * 0.16); f.rotation.set(0.1 * Math.sin(i * 3), i, 0.13 * Math.sin(i * 1.9) - 0.12 * (0.52 - (i % 6) * 0.21)); g.add(f); }
+        g.position.set(0, -0.15, 0.35); g.rotation.x = 0.8;
+      } else if (prop === "umbrella") {
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 4.4, 8), std("#4a3a30")); pole.position.y = 0.0;
         const canopy = new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.0, 12), std(col)); canopy.position.y = 0.9; canopy.rotation.z = 0;
         const hook = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.07, 6, 10, Math.PI), std("#4a3a30")); hook.position.set(0.3, -2.2, 0); hook.rotation.z = Math.PI;

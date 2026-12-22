@@ -19,10 +19,10 @@ NIGHT = ("NIGHT", "DUSK", "RAIN", "INTERIOR")  # looks that a story may need ins
 OLD_TOWN = {"fireStreet", "waterStreet"}
 frames = sum(s["frames"] for s in shots) or 1
 day = [s for s in shots if not any(k in s.get("look", "") for k in NIGHT)]
-sunny = sum(s["frames"] for s in day if s.get("look") == "SUNNY_TOY")
+sunny = sum(s["frames"] for s in day if s.get("look") in ("SUNNY_TOY", "INTERIOR_BRIGHT"))
 dayf = sum(s["frames"] for s in day) or 1
 print(f"styl: {proj}  ({len(shots)} ujęć, {frames / 30:.0f} s)")
-row(sunny / dayf >= 0.8, "ujęcia dzienne w SUNNY_TOY (≥ 80%)", f"{100 * sunny / dayf:.0f}%", "dzień na zewnątrz = look SUNNY_TOY")
+row(sunny / dayf >= 0.8, "ujęcia dzienne w SUNNY_TOY / INTERIOR_BRIGHT (≥ 80%)", f"{100 * sunny / dayf:.0f}%", "dzień na zewnątrz = look SUNNY_TOY")
 old = [s["id"] for s in shots if s.get("set") in OLD_TOWN]
 row(not old, "ulica = sunnyStreet (nie fire/waterStreet)", old[:5] or "tak", "zamień set na sunnyStreet, chyba że historia wymaga innego miejsca")
 
@@ -55,10 +55,23 @@ dist = min((math.dist(cam, [a["pos"][0], 4.5, a["pos"][1]]) for a in acts), defa
 row(bool(acts) and dist <= 10, "pierwszy kadr: bohater blisko (≤ 10)", f"{dist:.1f}", "okładka jak miniaturka: bohater blisko, wyraźna mina")
 row(first.get("look") == "SUNNY_TOY" or any(k in first.get("look", "") for k in NIGHT), "pierwszy kadr: słońce (SUNNY_TOY)", first.get("look"))
 
-bald = [k for k, c in cast.items() if c.get("hair", {}).get("style") == "bald"]
+bald = [k for k, c in cast.items() if not c.get("creature") and c.get("hair", {}).get("style") == "bald"]
 row(len(bald) <= 1, "postacie z fryzurą lub czapką", bald or "wszystkie", "łysy najwyżej jeden, jeśli historia tego chce")
 cols = {c.get("outfit", {}).get("torso", {}).get("color", "").lower() for c in cast.values()}
 row(len(cols) >= min(len(cast), 3), "kolorowe, różne ubrania", f"{len(cols)} kolorów na {len(cast)} postaci", "każda postać inny, nasycony kolor")
+# każda postać inna (Michał 22.12.2026: „każda inaczej wyglądała”); wersje tej samej osoby mają wspólny początek nazwy (zosia, zosiaWild)
+def traits(c):
+    o, g = c.get("outfit", {}), c.get("gear", {}) or {}
+    return {"fryzura": c.get("hair", {}).get("style"), "kolor włosów": (c.get("hair", {}).get("color") or "").lower(), "ubranie": ((o.get("torso", {}).get("color") or "").lower()),
+            "krój": o.get("torso", {}).get("kind"), "spodnie": (o.get("legs", {}).get("color") or "").lower(), "skóra": (c.get("skin") or "").lower(),
+            "wzrost": round(c.get("scale", 1.0) * 5), "dodatki": tuple(sorted(k for k in g if k not in ("lashes", "stain")))}
+twins, names = [], list(cast)
+for i, a in enumerate(names):
+    for b in names[i + 1:]:
+        if a.lower().startswith(b.lower()) or b.lower().startswith(a.lower()): continue
+        ta, tb = traits(cast[a]), traits(cast[b]); same = [k for k in ta if ta[k] == tb[k]]
+        if ta["ubranie"] == tb["ubranie"] and ta["fryzura"] == tb["fryzura"] or len([k for k in ta if k not in ("dodatki", "krój") and ta[k] == tb[k]]) >= 4: twins.append(f"{a}/{b} ({', '.join(same)})")
+row(not twins, "każda postać wygląda inaczej", twins[:4] or "tak", "zmień fryzurę, kolor ubrania, wzrost albo daj okulary, czapkę, szalik")
 lash = [k for k, c in cast.items() if c.get("gear", {}).get("lashes")]
 print(f"  info        {'rzęsy (gear.lashes) mają':44s} {lash or 'nikt'}   <- daj je kobietom i dziewczynkom")
 print(f"\n{'WSZYSTKO OK' if not issues else str(len(issues)) + ' do poprawy'}; wzór: studio/lab/styl-wzor.png")

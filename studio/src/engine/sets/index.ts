@@ -11,6 +11,7 @@ import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams }
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildSunnyStreet, SUNNY_STREET, type SunnyStreetParams } from "./sunnyStreet";
+import { buildPlace, PLACES, type PlaceParams } from "./places";
 import { buildStreetLife } from "./streetLife";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
@@ -60,3 +61,4 @@ sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
+for (const name of Object.keys(PLACES)) sets.add(name, (scene, p) => buildPlace(name, scene, p as PlaceParams));

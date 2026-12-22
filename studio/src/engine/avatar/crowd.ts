@@ -7,7 +7,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
-import { idleLook, planCrowd, type Occupant } from "./crowdMotion";
+import { idleLook, planCrowd, type Blocked, type Occupant } from "./crowdMotion";
+import { buildHair, type HairStyle } from "./hair";
 import { ICON_NAMES, iconTexture } from "./icons";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { dialMesh } from "./dial";
@@ -18,6 +19,20 @@ export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: 
 };
 const SKINS = ["#e8c6a2", "#d7a07c", "#c98f66", "#8a5a3a", "#f0d2b4", "#4a2c22"];
 const HAIRS = ["#17120f", "#3a2418", "#7a3a22", "#c9a878", "#e3cf7a", "#c4201a", "#6a6e74"];
+/** clothes and hair for the extras of a small crowd, so no two next to each other look the same (Michał 22.12.2026: "każda inaczej wyglądała") */
+const CLOTHES = ["#ff5a5f", "#ffb52e", "#3f8efc", "#2fbf71", "#9b5de5", "#f15bb5", "#00a6a6", "#f7f3e8", "#ff8c42", "#5b7cfa", "#c0392b", "#7bc950"];
+const STYLES: HairStyle[] = ["sidePart", "bob", "curly", "ponytail", "messy", "bun", "spikyTop", "beanieHigh", "long", "capVisor", "tufts", "pigtails"];
+const VARIED = 90;     // bigger crowds keep the light hair cap
+const HAIR_GEO = new Map<HairStyle, THREE.BufferGeometry>();
+const hairGeometry = (style: HairStyle) => {
+  let g = HAIR_GEO.get(style);
+  if (!g) {
+    const parts: THREE.BufferGeometry[] = [], grp = buildHair(style, "#ffffff"); grp.updateMatrixWorld(true);
+    grp.traverse((o) => { const me = o as THREE.Mesh; if (!me.isMesh) return; const q = me.geometry.index ? me.geometry.toNonIndexed() : me.geometry.clone(); for (const k of Object.keys(q.attributes)) if (k !== "position" && k !== "normal") q.deleteAttribute(k); parts.push(q.applyMatrix4(me.matrixWorld)); });
+    HAIR_GEO.set(style, (g = mergeGeometries(parts)!));
+  }
+  return g;
+};
 /** the faces a crowd wears, by mood */
 export const MOODS: Record<string, string[]> = {
   calm: ["happyArcs", "neutralTalk", "dotSmile", "blank", "bigHappy"],
@@ -60,8 +75,8 @@ export type CrowdSpec = {
 };
 
 /** frames: length of the shot; others: actors and earlier crowds of the shot, whom the members keep clear of */
-export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] = []) => {
-  const members = planCrowd(spec, frames, others), n = members.length, seed = spec.seed ?? 1, r = rng(seed), pal = PALETTES[spec.palette];
+export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] = [], blocked?: Blocked) => {
+  const members = planCrowd(spec, frames, others, blocked), n = members.length, seed = spec.seed ?? 1, r = rng(seed), pal = PALETTES[spec.palette];
   const g = new THREE.Group();
   if (!n) return { object: g, update: () => {}, members };   // nobody fits
   const m = (roughness = 0.85) => new THREE.MeshStandardMaterial({ roughness });
@@ -76,7 +91,15 @@ export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] =
   const leg = () => rb(0.975, 2, 1, 0.14).translate(0, -1, 0); // pivot at the hip
   const legL = mk(leg()), legR = mk(leg()), torso = mk(rb(2, 2, 1, 0.16));
   const armL = mk(rb(1, 2, 1, 0.14).translate(0.5, -1, 0)), armR = mk(rb(1, 2, 1, 0.14).translate(-0.5, -1, 0));
-  const hair = mk(new THREE.SphereGeometry(0.67, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2 * 0.95).scale(1, 0.78, 1).rotateX(-0.18));
+  const varied = n <= VARIED;
+  const styleOf = (i: number) => STYLES[(i * 5 + seed * 3) % STYLES.length];   // 5 and 12 share no factor: twelve people, twelve haircuts
+  const hair = varied ? null : mk(new THREE.SphereGeometry(0.67, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2 * 0.95).scale(1, 0.78, 1).rotateX(-0.18));
+  const wigs = new Map<HairStyle, { im: THREE.InstancedMesh }>(), wigSlot: number[] = [];
+  if (varied) {
+    const count = new Map<HairStyle, number>();
+    for (let i = 0; i < n; i++) { const s = styleOf(i), k = count.get(s) ?? 0; wigSlot.push(k); count.set(s, k + 1); }
+    for (const [s, k] of count) { const im = mk(hairGeometry(s), k); (im.material as THREE.MeshStandardMaterial).roughness = 0.45; wigs.set(s, { im }); }
+  }
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const stride = spec.run ? 6.5 : 4.6;
   const who = members.map((m, i) => {
@@ -84,15 +107,19 @@ export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] =
     return {
       m, i, x: s0.x, z: s0.z, yaw: s0.yaw, walking: m.walking,
       cheer: !m.walking && !m.chat && r() < (spec.cheer ?? 0.15), spear: !m.chat && r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45,
+      // a crowd of different heights: some teenagers, some tall people
+      tall: varied ? 0.84 + 0.26 * hash01(i * 23 + 9, seed) : 1,
       skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, px: 0, pz: 0, pb: 0, pyaw: 0,
     };
   });
   const c = new THREE.Color();
   who.forEach((w, i) => {
-    const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
+    const pick = pal.shirts[Math.floor(r() * pal.shirts.length)], shirt = varied && i % 4 !== 3 ? CLOTHES[(i * 5 + seed * 7) % CLOTHES.length] : pick, legc = pal.legs[Math.floor(r() * pal.legs.length)];
     torso.setColorAt(i, c.set(shirt)); armL.setColorAt(i, c.set(shirt)); armR.setColorAt(i, c.set(shirt));
     legL.setColorAt(i, c.set(legc)); legR.setColorAt(i, c.set(legc));
-    hair.setColorAt(i, c.set(HAIRS[Math.floor(r() * HAIRS.length)]));
+    const hue = c.set(HAIRS[Math.floor(r() * HAIRS.length)]), s = styleOf(i);
+    if (varied && (s === "beanieHigh" || s === "capVisor")) hue.set(CLOTHES[(i * 5 + seed * 7 + 6) % CLOTHES.length]);
+    if (hair) hair.setColorAt(i, hue); else wigs.get(s)!.im.setColorAt(wigSlot[i], hue);
   });
   // heads: one instanced mesh per (skin, face), so every member has a drawn face and the group can blink
   const groups = new Map<string, { im: THREE.InstancedMesh; mat: THREE.MeshStandardMaterial; skin: string; face: string; k: number }>();
@@ -155,6 +182,7 @@ export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] =
     if (rx) local.multiply(rot.makeRotationX(rx));
     im.setMatrixAt(i, out.multiplyMatrices(base, local));
   };
+  const size = new THREE.Vector3();
   const update = (f: number) => {
     for (const w of who) {
       const st = w.m.state(f), { x, z, yaw, pace } = st, still = 1 - pace, chat = w.m.chat;
@@ -177,20 +205,22 @@ export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] =
       up += still * breath; upR += still * breath;
       if (glowSet.has(w.i) && !spec.run) upR = w.walking ? 0.55 : 0.75; // the glowing hand is held up a little, so it reads
       base.makeRotationY(yaw).setPosition(x, bob, z);
+      if (w.tall !== 1) base.scale(size.setScalar(w.tall));
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42 * pace)); // lean into the run
       put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
-      put(torso, w.i, 0, 3, 0); put(hair, w.i, 0, 4.72, 0, 0, look);
+      put(torso, w.i, 0, 3, 0);
+      if (hair) put(hair, w.i, 0, 4.72, 0, 0, look); else put(wigs.get(styleOf(w.i))!.im, wigSlot[w.i], 0, 3.96, 0, 0, look);
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
       put(grp.im, w.slot, 0, 3.96, 0, 0, look);
       w.px = x; w.pz = z; w.pb = bob; w.pyaw = yaw;
     }
-    for (const { w, grp } of dialers) { grp.matrix.makeRotationY(w.pyaw).setPosition(w.px, w.pb, w.pz); grp.matrixWorldNeedsUpdate = true; }
+    for (const { w, grp } of dialers) { grp.matrix.makeRotationY(w.pyaw).setPosition(w.px, w.pb, w.pz).scale(size.setScalar(w.tall)); grp.matrixWorldNeedsUpdate = true; }
     if (glowIm) {
       const M = new THREE.Matrix4(), T = new THREE.Matrix4();
       glowers.forEach((w, k) => {
         const up = w.walking ? 0.55 : 0.75;
-        M.makeRotationY(w.pyaw).setPosition(w.px, w.pb, w.pz);
+        M.makeRotationY(w.pyaw).setPosition(w.px, w.pb, w.pz).scale(size.setScalar(w.tall));
         // hand end of the right arm: shoulder (-1, 4, 0), arm 2 long, swung forward by `up`
         T.makeTranslation(0, 4 - 2.0 * Math.cos(up) + 0.28 * Math.cos(up), 2.0 * Math.sin(up) - 0.28 * Math.sin(up));
         T.multiply(new THREE.Matrix4().makeRotationX(-up));
@@ -204,7 +234,7 @@ export const buildCrowd = (spec: CrowdSpec, frames: number, others: Occupant[] =
       puffs.instanceMatrix.needsUpdate = true;
       for (const e of pics.values()) { e.members.forEach((w, k) => { const b = Math.sin(f * 0.06 + w.phase) * 0.12; M.makeTranslation(w.px ?? w.x, thoughtY + 0.35 + b + (w.pb ?? 0), (w.pz ?? w.z) + 0.85); e.im.setMatrixAt(k, M); }); e.im.instanceMatrix.needsUpdate = true; }
     }
-    for (const im of [legL, legR, torso, armL, armR, hair]) im.instanceMatrix.needsUpdate = true;
+    for (const im of [legL, legR, torso, armL, armR, ...(hair ? [hair] : [...wigs.values()].map((w) => w.im))]) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
     for (const grp of groups.values()) {
       grp.im.instanceMatrix.needsUpdate = true;

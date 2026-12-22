@@ -12,6 +12,8 @@ export type MotionSpec = {
   facing?: number; walk?: number; walkDir?: number; bothWays?: boolean; speed?: number; run?: boolean; cheer?: number;
   groups?: number; seed?: number;
 };
+/** things of the set nobody may stand in or walk through (sets/obstacles.ts) */
+export type Blocked = { rounds: { x: number; z: number; r: number }[]; maxX?: number; box?: [number, number, number, number] };
 /** somebody who takes up room in the shot: ground position at local frame f */
 export type Occupant = { at: (f: number) => [number, number]; moving: boolean; yaw?: number };
 export type MemberState = {
@@ -52,7 +54,7 @@ const walkTable = (vmax: number, frames: number, room: number, pause?: { from: n
   return { dist: (f: number) => read(dist, f), pace: (f: number) => read(pace, f), turn: (f: number) => read(turn, f), total: d };
 };
 
-export const planCrowd = (spec: MotionSpec, frames: number, others: Occupant[] = []): Member[] => {
+export const planCrowd = (spec: MotionSpec, frames: number, others: Occupant[] = [], blocked: Blocked = { rounds: [] }): Member[] => {
   const seed = spec.seed ?? 1, r = rng(seed * 31 + 17), [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const rad = Math.PI / 180, facing = (spec.facing ?? 0) * rad, walkYaw = (spec.walkDir ?? spec.facing ?? 0) * rad;
   const speed = spec.speed ?? (spec.run ? 0.42 : 0.2), walk = spec.walk ?? 0;
@@ -72,7 +74,17 @@ export const planCrowd = (spec: MotionSpec, frames: number, others: Occupant[] =
     }
     return false;
   };
-  const fits = (m: Occupant) => !placed.some((p) => clash(m, p));
+  // half a body with its arms is about 1.5 studs from the middle
+  const inSet = (m: Occupant) => {
+    for (let f = 0; f < (m.moving ? frames + STEP : 1); f += STEP) {
+      const [x, z] = m.at(Math.min(f, frames));
+      if (blocked.maxX !== undefined && Math.abs(x) > blocked.maxX) return true;
+      if (blocked.box && (x < blocked.box[0] || z < blocked.box[1] || x > blocked.box[2] || z > blocked.box[3])) return true;
+      if (blocked.rounds.some((b) => Math.hypot(b.x - x, b.z - z) < b.r + 1.5)) return true;
+    }
+    return false;
+  };
+  const fits = (m: Occupant) => !inSet(m) && !placed.some((p) => clash(m, p));
   const add = (...ms: Member[]) => { placed.push(...ms); out.push(...ms); };
   const stander = (x: number, z: number, yaw: number, chat?: Member["chat"]): Member => ({
     at: () => [x, z], moving: false, walking: false, yaw, chat, state: () => ({ x, z, yaw, dist: 0, pace: 0 }),
