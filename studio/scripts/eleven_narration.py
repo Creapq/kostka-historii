@@ -2,7 +2,7 @@
 usage: python eleven_narration.py projects/<name> [glos]
 Zapisuje projects/<name>/audio/narration.wav i projects/<name>/words.json
 (format jak align.py: {"speech_end": s, "words": [{"w", "t", "end"}]}, jedno słowo skryptu na wpis).
-Wymaga ELEVENLABS_API_KEY. Głos: nazwa z listy PREMADE (Hubert, Karolina, Liam, Brian, ...) albo ID.
+Wymaga ELEVENLABS_API_KEY. Głos: nazwa z listy PREMADE (Hubert, Karolina, Jakub, Mateusz, Vincent, Liam, ...) albo ID.
 
 ŻYWY LEKTOR (Michał 22.12.2026: „ma tonować to, co mówi, a nie jednym ciągiem”):
 - projects/<name>/lektor.txt = ten sam tekst co script.txt (te same słowa, te same linie) z reżyserią głosu dla
@@ -23,7 +23,9 @@ from jezyk import lang_of  # noqa: E402  (en/pl z projects/<nazwa>/jezyk.txt, do
 PREMADE = {"Liam": "TX3LPaxmHKxFdv7VOQHJ", "Brian": "nPczCjzI2devNBz1zQrb", "Adam": "pNInz6obpgDQGcFmaJgB",
            "Daniel": "onwK4e9ZLuTAKqWW03F9", "George": "JBFqnCBsd6RWkjm6tJpb",
            # Głosy z biblioteki (wybór Michała 21.12.2026), działają po ID bez dodawania do konta.
-           "Hubert": "KhfdX4niDeMJpuDrWRaF", "Karolina": "RroFlTO0oC59Gs3J9NAd"}
+           "Hubert": "KhfdX4niDeMJpuDrWRaF", "Karolina": "RroFlTO0oC59Gs3J9NAd",
+           # dołączone 22.12.2026 (kolejka: kolejka_glosow.py); Vincent to niemiecki lektor czytający po polsku
+           "Jakub": "P2244jTXPnenPJjaAnTC", "Mateusz": "MM9TwXLP67IpAXY0UOGg", "Vincent": "18X2yBovneA0q06wd8E9"}
 
 
 def call(vid, body):
