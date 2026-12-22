@@ -13,6 +13,7 @@ import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildSunnyStreet, SUNNY_STREET, type SunnyStreetParams } from "./sunnyStreet";
 import { buildPlace, PLACES, type PlaceParams } from "./places";
 import { buildStreetLife } from "./streetLife";
+import { ARENA_DEFAULTS, buildArena, type ArenaParams } from "./arena";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -61,4 +62,5 @@ sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
+sets.add("arena", (scene, p, seed) => buildArena(scene, { ...ARENA_DEFAULTS, ...(p as Partial<ArenaParams>) }, seed));
 for (const name of Object.keys(PLACES)) sets.add(name, (scene, p) => buildPlace(name, scene, p as PlaceParams));

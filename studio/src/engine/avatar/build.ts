@@ -55,12 +55,14 @@ export class Avatar {
   private expression = "";
   private gear = "";
   private creature: Creature | null = null;
+  private cape: THREE.Mesh | null = null;
+  private capeRest: Float32Array | null = null;
   private limbs = { arms: { L: [] as THREE.Object3D[], R: [] as THREE.Object3D[] }, legs: { L: [] as THREE.Object3D[], R: [] as THREE.Object3D[] } };
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
     const W = def.width ?? 1;
-    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : "", def.gear?.lashes ? "l1" : ""].filter(Boolean).join("|");
+    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : "", def.gear?.lashes ? "l1" : "", def.gear?.iris ? "i" + def.gear.iris : ""].filter(Boolean).join("|");
     this.root.add(this.lean);
     this.waist.position.y = 2; this.waist.rotation.order = "YXZ"; this.upper.position.y = -2;
     this.waist.add(this.upper); this.lean.add(this.waist);
@@ -144,8 +146,30 @@ export class Avatar {
       this.creature = buildCreature(def.creature, skin, { upper: this.upper, waist: this.waist, ...this.limbs, knee: this.knee, torso });
       this.head.clear(); this.head.add(this.creature.head);
     }
+    if (def.gear?.glowEyes) { // burning eyes: a slanted sliver of light on each eye and a halo
+      const col = new THREE.Color(def.gear.glowEyes), m = new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(2.2), side: THREE.DoubleSide, fog: false }), hot = new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.DoubleSide, fog: false });
+      for (const sx of [-1, 1]) for (const [k, mm, z] of [[1, m, 0], [0.5, hot, 0.012]] as const) {
+        const s = new THREE.Shape(); s.moveTo(-0.17 * k, -0.02 * k); s.lineTo(0.0, 0.05 * k); s.lineTo(0.18 * k, 0.1 * k); s.lineTo(0.12 * k, -0.05 * k); s.lineTo(-0.04 * k, -0.075 * k); s.closePath();
+        const e = new THREE.Mesh(new THREE.ShapeGeometry(s), mm); e.scale.x = sx; e.position.set(sx * 0.215, 0.665, 0.585 + z); e.rotation.y = sx * 0.36; this.head.add(e);
+      }
+    }
+    if (def.gear?.cape) {
+      const g = new THREE.PlaneGeometry(2.5 * W, 3.7, 10, 14).translate(0, -1.85, 0), cm = new THREE.MeshStandardMaterial({ color: def.gear.cape, roughness: 0.8, side: THREE.DoubleSide });
+      this.cape = shadow(new THREE.Mesh(g, cm)); this.cape.position.set(0, 3.98, -0.56); this.capeRest = Float32Array.from(g.getAttribute("position").array); this.upper.add(this.cape); this.tick(0);
+    }
     this.upper.add(this.head);
     this.setExpression(expression);
+  }
+
+  /** things that move by themselves (the cape) at local frame f; wind 1 = a breeze, 3 = a storm */
+  tick(f: number, wind = 1.4) {
+    if (!this.cape || !this.capeRest) return;
+    const pos = this.cape.geometry.getAttribute("position") as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = this.capeRest[i * 3], y = this.capeRest[i * 3 + 1], k = -y / 3.7, lift = k * k * wind;
+      pos.setXYZ(i, x * (1 + k * 0.3), y + lift * 0.34, -0.06 - lift * 0.62 - k * 0.12 - Math.sin(f * 0.21 - k * 4.2 + x * 1.1) * 0.24 * k * wind);
+    }
+    pos.needsUpdate = true; this.cape.geometry.computeVertexNormals();
   }
 
   /** hide everything but the head (used by the expression sheet) */

@@ -1,14 +1,14 @@
 // Flat hand-drawn face decals. Coordinates are (u, v) in the head's front bounding square (0..1, origin top-left),
 // measured on the reference: eye centres (0.33, 0.44) / (0.67, 0.44), eye radius 0.115, mouth centre (0.5, 0.85),
 // line width 0.022. A face is a combination of eyes + brows + mouth; expressions are named combinations.
-export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chevron" | "dots" | "lines";
+export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chevron" | "dots" | "lines" | "sharp";
 export type Brows = "none" | "soft" | "angry" | "worried" | "oneArch" | "raised";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy";
 export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
 export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number]; gear?: string };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
-const BLINKABLE: Eyes[] = ["open", "halfLid", "hollow", "dots"];
+const BLINKABLE: Eyes[] = ["open", "halfLid", "hollow", "dots", "sharp"];
 export const faceKey = (name: string, o?: FaceOpts) => name + (o?.mouth ?? "") + (o?.blink ? "b" : "") + (o?.look ? o.look.join(",") : "") + (o?.gear ?? "");
 
 export const EXPRESSIONS: Record<string, FaceSpec> = {
@@ -30,6 +30,9 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   dotSmile: { eyes: "dots", mouth: "wideU" }, // E16
   eyesClosedTalk: { eyes: "lines", mouth: "smallD" },
   mouthSmall: { eyes: "open", brows: "raised", mouth: "o" },
+  cool: { eyes: "sharp", brows: "angry", mouth: "dash" }, // calm and sure of himself (zero, 22.12)
+  coolSmirk: { eyes: "sharp", brows: "angry", mouth: "smirk" },
+  coolAngry: { eyes: "sharp", brows: "angry", mouth: "grit" },
   yawn: { eyes: "lines", brows: "soft", mouth: "scream" }, // wide sleepy yawn (wulkan)
 };
 
@@ -41,7 +44,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   if (opts.mouth && !LOCKED_MOUTHS.includes(spec.mouth)) spec.mouth = opts.mouth;
   if (opts.blink && BLINKABLE.includes(spec.eyes)) spec.eyes = "lines";
   if (opts.look) spec.look = opts.look;
-  const P = (u: number) => u * S;
+  const P = (u: number) => u * S, iris = (opts.gear ?? "").split("|").find((x) => x[0] === "i")?.slice(1);
   // soft depth under the drawing: blush on the cheeks and a small nose shadow (round 3: faces read flat without them)
   for (const cx of [0.2, 0.8]) { const bl = g.createRadialGradient(P(cx), P(0.68), 0, P(cx), P(0.68), P(0.12)); bl.addColorStop(0, "rgba(232,96,96,0.30)"); bl.addColorStop(1, "rgba(232,96,96,0)"); g.fillStyle = bl; g.fillRect(P(cx - 0.13), P(0.55), P(0.26), P(0.26)); }
   g.strokeStyle = "rgba(90,45,30,0.45)"; g.lineWidth = 0.02 * S; g.lineCap = "round"; g.beginPath(); g.moveTo(P(0.47), P(0.645)); g.quadraticCurveTo(P(0.5), P(0.67), P(0.53), P(0.645)); g.stroke();
@@ -59,12 +62,19 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         { // big glossy iris (thumbnail style): dark brown to black, two catch-lights
           const ix = P(cx + lx), iy = P(ey + ly), ir = P(0.079);
           const irg = g.createRadialGradient(ix, iy + ir * 0.3, ir * 0.1, ix, iy, ir);
-          irg.addColorStop(0, "#8a5430"); irg.addColorStop(0.45, "#4a2614"); irg.addColorStop(0.62, "#140a06"); irg.addColorStop(1, INK);
+          irg.addColorStop(0, iris ?? "#8a5430"); irg.addColorStop(0.45, iris ?? "#4a2614"); irg.addColorStop(0.62, "#140a06"); irg.addColorStop(1, INK);
           g.fillStyle = irg; g.beginPath(); g.arc(ix, iy, ir, 0, Math.PI * 2); g.fill();
           g.fillStyle = "#fff"; g.beginPath(); g.arc(ix - P(0.026), iy - P(0.028), P(0.026), 0, Math.PI * 2); g.fill();
           g.beginPath(); g.arc(ix + P(0.02), iy + P(0.022), P(0.009), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         }
         break;
+      case "sharp": { // narrowed, slanted: a heavy upper lid, a bright iris cut by it
+        const eye = () => { g.beginPath(); g.moveTo(P(cx - side * 0.125), P(ey + 0.025)); g.lineTo(P(cx + side * 0.13), P(ey - 0.065)); g.quadraticCurveTo(P(cx + side * 0.13), P(ey + 0.09), P(cx), P(ey + 0.095)); g.quadraticCurveTo(P(cx - side * 0.09), P(ey + 0.09), P(cx - side * 0.125), P(ey + 0.025)); g.closePath(); };
+        g.fillStyle = "#fff"; eye(); g.fill(); g.save(); g.clip();
+        g.fillStyle = iris ?? "#5a3420"; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.025 + ly), P(0.066), 0, Math.PI * 2); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.025 + ly), P(0.03), 0, Math.PI * 2); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + lx - 0.02), P(ey + 0.005 + ly), P(0.015), 0, Math.PI * 2); g.fill(); g.restore();
+        g.lineWidth = lw * 0.8; eye(); g.stroke(); g.lineWidth = lw * 1.7; line([[cx - side * 0.135, ey + 0.025], [cx + side * 0.145, ey - 0.072]]); g.lineWidth = lw; g.fillStyle = INK;
+        break;
+      }
       case "hollow":
         g.fillStyle = INK; g.beginPath(); g.arc(P(cx), P(ey), P(0.16), 0, Math.PI * 2); g.fill();
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + 0.02), P(ey - 0.02), P(0.025), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;

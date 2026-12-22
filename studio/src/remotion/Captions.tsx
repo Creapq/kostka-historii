@@ -6,7 +6,7 @@
 import React, { useEffect, useState } from "react";
 import { continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
-export type Caption = { w: string; f: number; e?: boolean }; // text as displayed, first frame
+export type Caption = { w: string; f: number; e?: boolean; c?: string }; // text as displayed, first frame
 
 const FONT = "CaptionFont";
 // Poppins metrics (units per em 1000): ascender 1050, x-height 548
@@ -38,7 +38,7 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const k = height / 960, hot = !!cur.e;
   // 22.12.2026: every word pops in (3 frames), a stressed word (capitals in lektor.txt) is yellow, bigger and tilted
   const pop = [0.82, 1.09, 1.03][age] ?? 1;
-  const fit = Math.min(1, 13 / Math.max(1, word.length)); // long words shrink to stay inside the frame
+  const fit = Math.min(1, (word === word.toUpperCase() ? 8.4 : 13) / Math.max(1, word.length)); // long words shrink to stay inside the frame
   const size = CAPTION_TUNE.xHeight * EM_PER_XHEIGHT * k * (hot ? 1.18 : 1) * fit;
   const base: React.CSSProperties = {
     position: "absolute", left: 0, width, textAlign: "center", whiteSpace: "nowrap",
@@ -50,7 +50,7 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   return (
     <>
       <div style={{ ...base, color: "#000", transform: `translate(${s}px, ${s}px) ${move}` }}>{word}</div>
-      <div style={{ ...base, color: hot ? "#FFD91F" : "#FCFCFC", transform: move }}>{word}</div>
+      <div style={{ ...base, color: cur.c ?? (hot ? "#FFD91F"  : "#FCFCFC"), transform: move }}>{word}</div>
     </>
   );
 };
