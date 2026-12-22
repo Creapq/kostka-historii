@@ -128,6 +128,7 @@ jobs:
           git config user.email "kostka-bot@users.noreply.github.com"
           git add -f studio/projects/${{ inputs.project }}/preview/kontrola.json
           git add -f studio/projects/${{ inputs.project }}/preview/kontrola.jpg 2>/dev/null || true
+          python studio/scripts/miejsca.py && git add studio/ostatnie_miejsca.md && git add -f studio/projects/${{ inputs.project }}/miejsce.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Kontrola filmu ${{ inputs.project }} (run ${{ github.run_id }}) [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
