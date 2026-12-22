@@ -1,9 +1,12 @@
-"""Voice + music bed + sound effects, mixed to one file that stops dead at the end of speech.
+"""Voice + music bed + sound effects, mixed to one file as long as the picture (final.json next to words.json).
+
+(22.12.2026, Michał: "końcówka jakby ucięta", "muzyka za głośna") The music no longer stops dead at the last word: it plays on
+under the silent last picture and fades out. The bed sits 13 dB under the voice (was 7).
 
 (22.12.2026) Without --music the bed is a lively tune from music_bed.py: its moods come from music.json next to words.json
 (written by build-video.ts); it ducks under the voice. The old plain pad: --music pad.
 
-usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music.wav] [--sounds sounds.json] [--bed-db 7] [--sfx-dir sfx]
+usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music.wav] [--sounds sounds.json] [--bed-db 13] [--sfx-dir sfx]
 
 - words.json comes from align.py (it holds the end of speech); sounds.json comes from build-video.ts.
 - With --music pad, a plain pad (slow chords of sine partials) is synthesised as a stand-in.
@@ -19,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
-ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
+ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=13.0); ap.add_argument("--sfx-dir", default="sfx")
 a = ap.parse_args()
 
 def load(path):
@@ -27,6 +30,9 @@ def load(path):
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
 
 end = json.load(open(a.words, encoding="utf-8"))["speech_end"]
+fj = os.path.join(os.path.dirname(os.path.abspath(a.words)), "final.json")
+if os.path.exists(fj):                          # the picture goes on after the last word: so does the sound
+    shots = json.load(open(fj, encoding="utf-8"))["shots"]; end = max(end, sum(s["frames"] for s in shots["shots"]) / shots.get("fps", 30))
 n = int(end * SR)
 voice = load(a.narration)[:n]; voice = np.pad(voice, (0, n - len(voice)))
 mj = os.path.join(os.path.dirname(os.path.abspath(a.words)), "music.json")
@@ -46,7 +52,8 @@ else:
 rms = lambda x: float(np.sqrt((x[np.abs(x) > 1e-4] ** 2).mean() + 1e-12))
 voice *= 0.25 / rms(voice)                      # voice to about -12 dBFS RMS while speaking
 bed *= (0.25 / rms(bed)) * 10 ** (-a.bed_db / 20)
-bed[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))   # no click at the start; the END is a hard stop on purpose
+bed[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))   # no click at the start
+fade = int(min(1.6, end / 4) * SR); bed[-fade:] *= np.linspace(1, 0, fade) ** 1.5
 
 if not a.music:   # duck: the music steps back while the narrator speaks and comes forward in the gaps
     k = SR // 20; lev = np.sqrt(np.convolve(voice ** 2, np.ones(k) / k, "same")); talk = np.clip(lev / 0.12, 0, 1)
@@ -80,7 +87,7 @@ if a.sounds:
     ONE_SHOT_PEAK, LAYER_RMS = 0.30, 0.25 * 10 ** (-16 / 20)        # one-shots peak a little under the voice; layers sit 16 dB under it
     for s in json.load(open(a.sounds, encoding="utf-8")):
         i0 = int(s["t"] * SR); g = 10 ** (s.get("gain", 0) / 20)
-        if i0 >= n: continue                                         # nothing sounds after the dead stop
+        if i0 >= n: continue                                         # nothing sounds after the picture ends
         if s["type"] in make: w = make[s["type"]]() * g
         elif s.get("dur"):                                           # background layer, looped in step with the clock
             c = clip(s["type"]); d = int(s["dur"] * SR); idx = (i0 + np.arange(d)) % len(c)
@@ -90,6 +97,7 @@ if a.sounds:
             c = clip(s["type"]); w = c * (ONE_SHOT_PEAK / max(1e-6, np.abs(c).max())) * g
         w = w[: n - i0]; fx[i0:i0 + len(w)] += w; count += 1
 fx = np.tanh(fx / 0.45) * 0.45                       # loud effects are squashed instead of pulling the whole mix down
+fx[-int(0.25 * SR):] *= np.linspace(1, 0, int(0.25 * SR))   # soft edge on the ambience
 mix = voice + bed + fx
 over = np.abs(mix) > 0.7                              # untouched below 0.7; only the rare peaks above it are rounded off, so the voice keeps its level
 mix[over] = np.sign(mix[over]) * (0.7 + 0.27 * np.tanh((np.abs(mix[over]) - 0.7) / 0.27))

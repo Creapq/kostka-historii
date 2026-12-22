@@ -320,8 +320,14 @@ S("olaSus", cu, "gold", [OLA(-2.2, -4.0, "deadpan", yaw=30, faces=[(c(23, 6), "b
 cu = c(24)
 S("sneaky", cu, "gold", [MON(2.6, -9.4, "smug", yaw=-15, prop="gift", clips=[("giftEar", 2)], look=[-0.04, 0.0], emote=False)], monC(1.9, -9.4, side=1.2, dist=18.0), vfx=SET(), crowds=CROWD(51, n=3, mood="happy"), still=True)
 cu = c(24, 4)
-S("everyone", cu, "gold", [MON(2.6, -9.4, "bigHappy", yaw=-15, prop="gift", clips=[("giftShake", 0)], faces=[(c(24, 4), "hollowShock")])],
-  monC(2.0, -9.4, side=0.4, dist=19.0, ty=7.8, h=7.2, push=0.08), vfx=SET(BANG(2.6, 11.3, -9.0, 4, size=2.8)), crowds=CROWD(52, n=3, mood="happy"), still=True)
+GONE = 62   # zasada działa: potwór znika w obłoku, zostają rogi i prezent, a za nim macha Papafritas
+END = [cone([1.5, 0.9, -10.6], 0.55, 1.8, "#f6b93a", rotZ=8), cone([3.6, 0.9, -10.6], 0.55, 1.8, "#f6b93a", rotZ=-8), *GIFTB(2.5, -9.6)]
+for it in END: it.update(to=it["pos"], pos=[it["pos"][0], it["pos"][1] - 40, it["pos"][2]], f0=GONE, f1=GONE + 1)
+S("everyone", cu, "gold", [MON(2.6, -9.4, "bigHappy", yaw=-15, prop="gift", clips=[("giftShake", 0)], faces=[(c(24, 4), "hollowShock")],
+                            path=[{"f": 0, "pos": [2.6, -9.4]}, {"f": GONE, "pos": [2.6, -9.4]}, {"f": GONE + 1, "pos": [2.6, 60.0]}]),
+                           PF(8.6, PFZ, "dotSmile", yaw=0, clips=[("wave", -1000 - (GONE + 12))], faces=[(c(24, 4), "bigHappy")], emote=False)],
+  monC(2.0, -9.4, side=0.4, dist=21.0, ty=7.2, h=7.6, push=0.03), vfx=SET({**BANG(2.6, 11.3, -9.0, 4, size=2.8), "off": GONE}, *END, {**PUFF(2.6, -6.5, y=3.0, size=6.0), "count": 16, "at": GONE - 5, "period": 26, "opacity": 0.95}), crowds=CROWD(52, n=3, mood="happy", back=-24), still=True)
+sfx(cu, "lup", GONE - 3, -1); sfx(cu, "bum", GONE - 2, -5); sfx(cu, "plum", GONE + 20, -5)
 
 # ================================================================ żywe twarze: druga mina w dłuższych ujęciach
 for i, s in enumerate(shots):
@@ -332,8 +338,8 @@ for i, s in enumerate(shots):
             a["faces"].append({"word": s["cue"] + (nxt - s["cue"] + 1) // 2, "v": PAIR[a["faces"][0]["v"]]})
 
 story = {"audio": "audio/potrzasanie.wav", "width": 720, "height": 1280, "names": ["Ola", "Staś", "Stasia", "Stasiu", "Wigilię", "Papafritas", "Ola,"], "sfx": ["CHAPS", "BUM"],
-         "endHoldFrames": 40, "shots": shots,
-         "music": [{"cue": 0, "mood": "zwawa"}, {"cue": c(9), "mood": "napiecie"}, {"cue": c(15, 6), "mood": "frytki"}]}
+         "soundWords": [{"afterWord": len(W) - 1, "text": "CHAPS", "delay": 1.2}], "endHoldFrames": 105, "shots": shots,
+         "music": [{"cue": 0, "mood": "zwawa"}, {"cue": c(9), "mood": "napiecie"}, {"cue": c(17), "mood": "frytki"}, {"cue": c(21), "mood": "ciepla"}]}
 json.dump(story, open(os.path.join(HERE, "story.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(f"{len(shots)} ujęć -> story.json; średnio {W[-1]['end'] / len(shots):.2f} s")
 for i, s in enumerate(shots):

@@ -140,7 +140,7 @@ HINTS = {
     "pacing": "Change where shots start: one per sentence, extra cuts on clause starts and punchline words; long shots only in the big event.",
     "camera": "Too many still frames = shots without a push-in: give every shot a creep-in. Too much motion = moves too fast or shake too long.",
     "captions": "Check Captions.tsx tuning (baseline, size) and that no frame after the first word is without a caption.",
-    "sound": "The mix must stop dead at the last word with about one second of silent picture (endHoldFrames 32).",
+    "sound": "The music must play on under the last picture and fade out with it; no dead stop at the last word.",
     "narration": "Ask the narrator for the target pace (about 188 words per minute) with short pauses.",
     "arc": "The target goes from bright and cool to dark and warm. Order the looks that way: day, then dusk, then night.",
 }

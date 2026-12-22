@@ -11,7 +11,7 @@
 // Timing rules measured on the reference:
 //   - a caption switches on the frame of its word's onset and holds until the next word;
 //   - a shot starts on the frame of its cue word's onset (cuts and caption switches share a frame);
-//   - the audio stops dead at the end of speech and the picture holds silently for about a second.
+//   - the picture holds for endHoldFrames after the last word; mix_audio.py lets the music play on under it and fade out.
 // In story.json a shot gives `cue` (index of its first word). Inside a shot, times may be written relative to it:
 //   camera key { "u": 0..1 }      -> fraction of the shot's length   (or "f": local frames, also negative for a whip-in)
 //   clip       { "word": index }  -> starts on that word            (or "at": local frames)
@@ -20,6 +20,7 @@
 //   shot  "sound": "hit" | "whoosh"                -> a sound on the shot's first frame
 //   story "soundWords": [{ "afterWord": i, "text": "WHOOSH", "sound": "whoosh" }]
 //         -> a caption that is shown but not spoken, placed in the pause after word i, with its sound.
+//            "delay" (seconds after that word ends) sets the moment by hand, also for the silent last picture.
 //            A shot may start on it with "cueSound": k (index into soundWords) instead of "cue".
 import fs from "node:fs";
 import path from "node:path";
@@ -51,11 +52,11 @@ if (captions.length && captions[0].f > 0) captions[0].f = Math.min(captions[0].f
 
 // caption-only sound words sit in the pause after a spoken word
 const sounds: { t: number; type: string; dur?: number; gain?: number }[] = [];
-const soundFrames: number[] = (story.soundWords ?? []).map((s: { afterWord: number; text: string; sound?: string }, k: number) => {
+const soundFrames: number[] = (story.soundWords ?? []).map((s: { afterWord: number; text: string; sound?: string; delay?: number }, k: number) => {
   checkWord(s.afterWord);
   const next = s.afterWord + 1 < words.length ? words[s.afterWord + 1].t : speech_end, gap = next - words[s.afterWord].end;
-  if (gap < 0.5) console.warn(`soundWords[${k}] "${s.text}": the pause after word ${s.afterWord} is only ${gap.toFixed(2)} s; the reference left about 1 s. Ask the narrator for a longer pause there.`);
-  const t = words[s.afterWord].end + Math.min(0.15, Math.max(0, gap * 0.25)), f = Math.round(t * FPS);
+  if (gap < 0.5 && s.delay === undefined) console.warn(`soundWords[${k}] "${s.text}": the pause after word ${s.afterWord} is only ${gap.toFixed(2)} s; the reference left about 1 s. Ask the narrator for a longer pause there.`);
+  const t = words[s.afterWord].end + (s.delay ?? Math.min(0.15, Math.max(0, gap * 0.25))), f = Math.round(t * FPS);
   captions.push({ w: s.text.toUpperCase(), f, e: true });
   if (s.sound) { if (!SOUNDS.includes(s.sound)) throw new Error(`soundWords[${k}]: unknown sound "${s.sound}". Known: ${SOUNDS.join(", ")}`); sounds.push({ t: f / FPS, type: s.sound }); }
   return f;
