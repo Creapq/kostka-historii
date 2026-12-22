@@ -7,7 +7,7 @@ Pusta fraza = same filtry. Filtry: --jezyk pl|en|..., --plec male|female|neutral
 --zastosowanie narrative_story|characters_animation|social_media|conversational|entertainment_tv|...
 --id ID1,ID2 = pomiń szukanie i nagraj próbki tych głosów.
 Zapisuje w --out: wyniki.json, README.md i próbki <nazwa>_<id>.mp3.
-Bez ELEVENLABS_API_KEY szuka dalej, ale API oddaje wtedy tylko 3 głosy na zapytanie i nie nagrywa próbek.
+Wymaga ELEVENLABS_API_KEY z uprawnieniem Voices: Read (voices_read); bez niego API odrzuca frazy i filtry (401).
 Wybrany głos: ID do studio/nastepny_glos.txt (jeden film) albo do PREMADE w eleven_narration.py (na stałe)."""
 import argparse, json, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
