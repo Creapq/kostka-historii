@@ -92,6 +92,14 @@ clips.add("frytkiSkok", { loop: true, period: DANCE, tracks: {
   ...both("shoulderPitch", bounce(118, 168)), ...both("shoulderRoll", bounce(30, 16)), ...both("elbow", bounce(62, 14)),
   waistRoll: wave(7, -7), headRoll: wave(-9, 9), headPitch: bounce(4, -10), ...both("hipPitch", bounce(28, 0)), ...both("knee", bounce(28, 0)), rootY: bounce(-0.1, 0.62),
 } });
+// potrzasanie (22.12.2026): a polite nod, a present held at the ear and shaken, hips that sway on their own, a foot tapping the beat
+clips.add("nod", { loop: true, period: 14, tracks: { headPitch: [{ f: 0, v: -2 }, { f: 7, v: 16, ease: "sine" }, { f: 14, v: -2, ease: "sine" }] } });
+clips.add("giftHold", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 42, ease: "snap" }], "R.elbow": [{ f: 0, v: 0 }, { f: 4, v: 58, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "snap" }] } });
+clips.add("giftEar", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 8, v: 112, ease: "smooth" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 8, v: 34, ease: "smooth" }], "R.elbow": [{ f: 0, v: 0 }, { f: 8, v: 70, ease: "smooth" }], headRoll: [{ f: 0, v: 0 }, { f: 8, v: 10, ease: "smooth" }] } });
+clips.add("giftShake", { loop: true, period: 4, tracks: {
+  "R.shoulderPitch": [{ f: 0, v: 104 }, { f: 2, v: 122, ease: "sine" }, { f: 4, v: 104, ease: "sine" }], "R.shoulderRoll": [{ f: 0, v: 30 }, { f: 2, v: 40, ease: "sine" }, { f: 4, v: 30, ease: "sine" }], "R.elbow": [{ f: 0, v: 70 }], headRoll: [{ f: 0, v: 10 }] } });
+clips.add("hipSway", { loop: true, period: DANCE, tracks: { waistRoll: wave(11, -11), waistYaw: wave(-8, 8, 3), rootY: bounce(-0.08, 0.02), ...both("shoulderPitch", [{ f: 0, v: 28 }]), ...both("elbow", [{ f: 0, v: 96 }]), ...both("shoulderRoll", [{ f: 0, v: -30 }]) } });
+clips.add("footTap", { loop: true, period: BEAT, tracks: { "R.hipPitch": [{ f: 0, v: 4 }, { f: BEAT / 2, v: 24, ease: "sine" }, { f: BEAT, v: 4, ease: "sine" }], "R.knee": [{ f: 0, v: 4 }, { f: BEAT / 2, v: 30, ease: "sine" }, { f: BEAT, v: 4, ease: "sine" }] } });
 clips.add("runLeaning", {
   loop: true, period: 14,
   tracks: {

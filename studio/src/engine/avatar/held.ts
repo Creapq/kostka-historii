@@ -2,10 +2,16 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
-      if (prop === "fries") { // a plain red carton of fries, no logo; tilted so it reads upright with the forearm raised
+      if (prop === "gift") { // potrzasanie (22.12.2026): a small wrapped present (green by default) with a gold ribbon and bow
+        const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.35, clearcoat: 0.6 });
+        const box = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.85, 0.85), shiny(color0 ?? "#2fae5a")); g.add(box);
+        for (const [sx, sz] of [[1.03, 0.2], [0.2, 0.88]] as const) { const r = new THREE.Mesh(new THREE.BoxGeometry(sx, 0.88, sz), shiny("#f2c230")); g.add(r); }
+        for (const s of [-1, 1]) { const loop = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.06, 8, 16), shiny("#f2c230")); loop.position.set(s * 0.15, 0.55, 0); loop.rotation.set(0, 0, s * 0.5); g.add(loop); }
+        g.position.set(0, -0.55, 0.45);
+      } else if (prop === "fries") { // a plain red carton of fries, no logo; tilted so it reads upright with the forearm raised
         const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.45, clearcoat: 0.4, side: THREE.DoubleSide });
         const s = new THREE.Shape(); s.moveTo(-0.5, 0); s.lineTo(0.5, 0); s.lineTo(0.72, 1.35); s.quadraticCurveTo(0, 0.95, -0.72, 1.35); s.closePath();
         const carton = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 }), shiny(color0 ?? "#e8202c")); carton.position.z = -0.25; g.add(carton);

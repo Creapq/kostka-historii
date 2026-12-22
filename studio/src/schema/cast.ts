@@ -24,7 +24,7 @@ export const characterDef = z.object({
   creature: z.enum(["papafritas", "monster"]).optional(),
   /** height of the whole figure (1 = adult; a child is about 0.55; a monster about 1.4, the giant potato 3) */
   scale: z.number().min(0.3).max(5).optional(),
-  hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
+  hair: z.object({ style: z.enum(HAIR_STYLES), color: hex, /** a knit hat with a pompom over this hairdo (it stays above the eyes) */ hat: hex.optional() }).strict(),
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),

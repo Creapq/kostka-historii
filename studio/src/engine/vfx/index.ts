@@ -589,3 +589,23 @@ vfx.add("stars", (p, seed) => {
   const pts = new THREE.Points(g, mat); pts.frustumCulled = false;
   return { object: pts, update: (f) => { mat.opacity = (p.opacity ?? 0.9) * (0.85 + 0.15 * Math.sin(f * 0.07)); } };
 });
+
+/** potrzasanie (22.12.2026): the world's rule made visible, a big red "!" that pops up over a head and stays.
+ *  pos [x, y, z] (just above the head), at (frame it pops), size (height in studs, default 1.6), off (frame it goes, optional) */
+vfx.add("bang", (p) => {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 256;
+  const g = c.getContext("2d")!; g.lineJoin = "round"; g.strokeStyle = "#ffffff"; g.lineWidth = 18; g.fillStyle = p.color ?? "#e8202c";
+  const bar = () => { g.beginPath(); g.moveTo(30, 18); g.lineTo(98, 18); g.lineTo(82, 170); g.lineTo(46, 170); g.closePath(); };
+  bar(); g.stroke(); g.fill(); g.beginPath(); g.arc(64, 214, 24, 0, 7); g.stroke(); g.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false }));
+  const at: [number, number, number] = p.pos ?? [0, 6, 0], H = p.size ?? 1.6, f0 = p.at ?? 0, off = p.off ?? 1e9;
+  return {
+    object: sp,
+    update: (f) => {
+      const u = (f - f0) / 5, k = u <= 0 ? 0 : u < 1 ? 1.35 * Math.sin(u * Math.PI * 0.62) / Math.sin(Math.PI * 0.62) : 1 + 0.12 * Math.max(0, 1 - (u - 1) / 2);
+      sp.visible = f >= f0 && f < off;
+      sp.position.set(at[0], at[1] + 0.06 * Math.sin(f * 0.25), at[2]); sp.scale.set(H * 0.5 * k, H * k, 1);
+    },
+  };
+});

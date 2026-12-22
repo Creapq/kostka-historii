@@ -32,7 +32,7 @@ const shell = (rIn: number, t: number, a0: number, a1: number, h: number, bevel 
 const capsule = (r: number, len: number) => new THREE.CapsuleGeometry(r, len, 8, 16);
 const ball = (r: number) => new THREE.SphereGeometry(r, 24, 16);
 
-export const buildHair = (style: HairStyle, color: string) => {
+export const buildHair = (style: HairStyle, color: string, hat?: string) => {
   const grp = new THREE.Group();
   if (style === "bald") return grp;
   const mat = new THREE.MeshPhysicalMaterial({ color, roughness: 0.4, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.2 }); // glossy plastic hair
@@ -181,6 +181,12 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(dome(0.66, 0.62, 1), mat, [0, 0.78, 0]);
       add(new THREE.TorusGeometry(0.67, 0.1, 14, 40), dark, [0, 0.84, 0], [Math.PI / 2, 0, 0]);
       break;
+  }
+  if (hat) { // potrzasanie (22.12.2026): a knit hat with a pompom over the hairdo, sitting above the brows
+    const hm = new THREE.MeshPhysicalMaterial({ color: hat, roughness: 0.75, clearcoat: 0.15 }), hd = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(hat).multiplyScalar(0.8), roughness: 0.8 });
+    add(dome(0.72, 0.6, 1), hm, [0, 1.06, -0.02]);
+    add(new THREE.TorusGeometry(0.72, 0.1, 14, 40), hd, [0, 1.1, -0.02], [Math.PI / 2, 0, 0]);
+    add(ball(0.2), hm, [0, 1.7, -0.02]);
   }
   return grp;
 };

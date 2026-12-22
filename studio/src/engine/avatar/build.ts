@@ -131,7 +131,7 @@ export class Avatar {
       const wrap = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.7, 0.6, 32), mm)); wrap.position.set(0, 0.26, 0); this.head.add(wrap);
       const fold = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.2, 0.36, 3, 0.08), mm)); fold.position.set(0, 0.55, 0.52); this.head.add(fold);
     }
-    this.head.add(buildHair(def.hair.style, def.hair.color));
+    this.head.add(buildHair(def.hair.style, def.hair.color, def.hair.hat));
     if (def.gear?.flower) { // a pansy stuck on top of the head (pokretlo: Mr Wiesio after landing in the flower bed)
       const fl = new THREE.Group(), pm = mat({ color: def.gear.flower, roughness: 0.6 }), cm = mat({ color: "#f6d02a", roughness: 0.5 });
       for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; const p = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), pm); p.scale.set(1, 0.35, 1); p.position.set(Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2); fl.add(p); }
