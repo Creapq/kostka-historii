@@ -5,6 +5,12 @@ new lessons at the top of "Open" (newest first). A lesson must name the thing to
 and the evidence. When a lesson has been built into the engine or a preset default, move it to "Built in".
 Remove a lesson that turned out to be wrong, and say so in the report.
 
+## ŻYWO I SZYBKO (Michał, 22.12.2026)
+Zasady i nazwy pól: `zasady-shorts.md` §14. Czego nauczyła próbka `projects/probka_zywa`:
+- Białe i żółte rzeczy szybko się przepalają w nowych kolorach: nie dodawaj im `emissive`, a w domu nie podnoś `vivid` powyżej 1.
+- Przechodzień tuż za głową bohatera z `life: 1` macha mu ręką przy uchu. Odsuń go albo daj mu `life: 0.3`.
+- `eleven_v4` gra znaczniki, ale mówi wolniej; `eleven_narration.py` sam przyspiesza nagranie do ok. 185 słów/min (najwyżej 1,25×). Nie przyspieszaj drugi raz.
+
 ## STYL KANAŁU (Michał zatwierdził 15.12.2026, obowiązuje w KAŻDYM filmie)
 
 Wzór: studio/lab/styl-wzor.png (Tola na słonecznej ulicy). Styl „pomiędzy LEGO a Robloxem”: nasze proporcje klocków, błyszczący plastik, zaokrąglone krawędzie, żywe twarze, kolorowe miasto, ciepłe słońce. Dobieraj szczegóły do historii (miejsce, pora, pogoda), ale wygląd zostaje ten sam.
