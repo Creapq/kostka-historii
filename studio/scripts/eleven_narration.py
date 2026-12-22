@@ -11,8 +11,10 @@ Wymaga ELEVENLABS_API_KEY. Głos: nazwa z listy PREMADE (Hubert, Karolina, Liam,
   Bez tego pliku skrypt sam dodaje proste znaczniki (auto_direct), ale ręczna reżyseria brzmi lepiej.
 - modele po kolei: eleven_v4, eleven_v3, eleven_multilingual_v2 (ten ostatni nie zna znaczników, więc je wycinamy).
 - po nagraniu pauzy są skracane do rytmu: ~0.10 s w zdaniu, ~0.24 s między zdaniami, ~0.55 s po „…”.
-voice.json (opcjonalny): model, stability, style, speed, tighten (false = nie skracaj pauz)."""
-import base64, json, os, re, subprocess, sys, urllib.request, urllib.error, wave
+- tempo: gdy lektor mówi wolniej niż ~185 słów/min, nagranie jest przyspieszane (ffmpeg atempo, bez zmiany wysokości
+  głosu, najwyżej 1.25x). Eleven v4 z emocjami sam z siebie mówi ok. 145 słów/min, a pole speed prawie nie działa.
+voice.json (opcjonalny): model, stability, style, speed, tighten (false = nie skracaj pauz), wpm (cel tempa, 0 = bez zmian)."""
+import base64, json, os, re, subprocess, sys, urllib.request, urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -134,6 +136,18 @@ def tighten(pcm, words, directed, sr=24000):
     return np.concatenate(out).astype(np.int16).tobytes(), [(w, shift(x), shift(y)) for w, x, y in words], sum(c1 - c0 for c0, c1 in cuts) / sr
 
 
+def faster(wav, words, target):
+    """przyspiesza gotowy narration.wav do tempa target (słów/min), najwyżej 1.25x; zwraca słowa z nowymi czasami i mnożnik"""
+    wpm = len(words) / max(0.1, words[-1][2] - words[0][1]) * 60
+    k = min(1.25, target / wpm) if target else 1.0
+    if k < 1.03:
+        return words, 1.0
+    tmp = wav.with_suffix(".tempo.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"atempo={k:.4f}", "-ar", "48000", str(tmp)], check=True)
+    os.replace(tmp, wav)
+    return [(w, a / k, b / k) for w, a, b in words], k
+
+
 def main(proj, voice="Brian"):
     proj = Path(proj)
     script = (proj / "script.txt").read_text(encoding="utf-8").strip()
@@ -174,6 +188,7 @@ def main(proj, voice="Brian"):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(raw),
                     "-ar", "48000", str(proj / "audio" / "narration.wav")], check=True)
     raw.unlink()
+    words, tempo = faster(proj / "audio" / "narration.wav", words, cfg.get("wpm", 185))
     # słowa pisane WIELKIMI LITERAMI w lektor.txt = słowa z naciskiem (napisy pokazują je na żółto)
     dw = strip_tags(directed).split()
     out = [{"w": sw, "t": round(w[1], 3), "end": round(w[2], 3), **({"emph": True} if len(norm(d)) > 1 and d.upper() == d and any(ch.isalpha() for ch in d) else {})}
@@ -181,7 +196,7 @@ def main(proj, voice="Brian"):
     speech_end = out[-1]["end"] if out else 0
     (proj / "words.json").write_text(json.dumps({"speech_end": round(speech_end, 3), "model": model, "words": out}, ensure_ascii=False, indent=1),
                                      encoding="utf-8")
-    print(f"lektor {voice} ({model}, {lang_of(proj)}): {len(out)} słów, {speech_end:.1f} s, {len(out) / max(speech_end, 1) * 60:.0f} słów/min, wycięte pauzy {cut:.1f} s")
+    print(f"lektor {voice} ({model}, {lang_of(proj)}): {len(out)} słów, {speech_end:.1f} s, {len(out) / max(speech_end, 1) * 60:.0f} słów/min, wycięte pauzy {cut:.1f} s, przyspieszenie {tempo:.2f}x")
 
 
 if __name__ == "__main__":

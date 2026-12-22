@@ -2,20 +2,22 @@
 // (so arcs keep their radius and a linear ease on distance gives the constant %-per-frame creep measured on the
 // reference), plus additive shake. Pure function of the (possibly fractional) local frame.
 import * as THREE from "three";
-import { ease } from "../core/ease";
+import { ease, evalTrack } from "../core/ease";
 import { hash01 } from "../core/rng";
 
 export type V3 = [number, number, number];
 export type CamKey = { f: number; pos: V3; target: V3; ease?: string };
 /** alt = sign flips every frame (15 Hz, as measured); random = redrawn every frame from a hash */
 export type Shake = { f0: number; f1: number; ampDeg: [number, number]; mode?: "alt" | "random"; decay?: number; bursts?: number };
-export type CameraSpec = { fov?: number; keys: CamKey[]; shake?: Shake[]; roll?: number };
+export type CameraSpec = { fov?: number; keys: CamKey[]; shake?: Shake[]; roll?: number; punch?: PunchKey[] };
+/** zoom track laid over the camera keys: z 1 = as framed, 1.25 = a quarter closer; the frame also slides toward the face */
+export type PunchKey = { f: number; z: number; ease?: string };
 
 const d2r = Math.PI / 180;
 const va = new THREE.Vector3(), vb = new THREE.Vector3(), tgt = new THREE.Vector3();
 const sa = new THREE.Spherical(), sb = new THREE.Spherical(), s = new THREE.Spherical();
 
-export const evalCamera = (cam: THREE.PerspectiveCamera, spec: CameraSpec, f: number, seed = 0) => {
+export const evalCamera = (cam: THREE.PerspectiveCamera, spec: CameraSpec, f: number, seed = 0, aim?: THREE.Vector3) => {
   const k = spec.keys;
   let i = 1;
   while (i < k.length - 1 && f > k[i].f) i++;
@@ -29,7 +31,11 @@ export const evalCamera = (cam: THREE.PerspectiveCamera, spec: CameraSpec, f: nu
   s.set(sa.radius * Math.pow(sb.radius / sa.radius, e), sa.phi + (sb.phi - sa.phi) * e, sa.theta + dTheta * e);
   cam.position.setFromSpherical(s).add(tgt);
   cam.up.set(0, 1, 0);
+  const z = spec.punch?.length ? evalTrack(spec.punch.map((p) => ({ f: p.f, v: p.z, ease: p.ease ?? "backOut" })), f) : 1;
+  if (aim && z > 1) tgt.lerp(aim, Math.min(0.6, (z - 1) * 2.4));
   cam.lookAt(tgt);
+  const fov = (2 * Math.atan(Math.tan(((spec.fov ?? 47) * d2r) / 2) / z)) / d2r;
+  if (Math.abs(cam.fov - fov) > 1e-4) { cam.fov = fov; cam.updateProjectionMatrix(); }
 
   // shake: an offset drawn for every whole frame; sub-frame samples slide between consecutive offsets, so shaken
   // frames smear (the reference shows motion blur along the shake direction)

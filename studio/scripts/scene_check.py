@@ -97,6 +97,22 @@ def street_furniture(sp):
                     out.append(((sx * (xs + 1.6), z - 4), 1.4, 1.6, "ławkę"))
         z -= 11
         k += 1
+    # stoliki, stragany, rowery i donice z streetLife.ts (ta sama pętla co decorSpots)
+    if p.get("lively", True):
+        xd, rects = p["road"] + p["pavement"] - 1.15, list(clear) + list(p.get("plain") or [])
+        z, k = p["z0"] - 11.5, 0
+        while z > p["z1"]:
+            for sx in (-1, 1):
+                odd = (k + (1 if sx > 0 else 0)) % 2 == 0
+                if p["benches"] and not odd and k % 3 == 1:
+                    continue
+                x = sx * xd
+                if any(x + 1.6 > min(a, c) and x - 1.6 < max(a, c) and z + 1.8 > min(b, d) and z - 1.8 < max(b, d) for a, b, c, d in rects):
+                    continue
+                kind = (k * 2 + (3 if sx > 0 else 0)) % 5
+                out.append(((x, z), [1.5, 0.8, 1.2, 1.4, 0.8][kind], [5.1, 1.7, 2.2, 3.6, 2.0][kind], ["stolik z parasolem", "donicę", "rower", "stragan", "tablicę"][kind]))
+            z -= 11
+            k += 1
     return out
 
 

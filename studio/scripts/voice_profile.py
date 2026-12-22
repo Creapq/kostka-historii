@@ -15,7 +15,7 @@ for w in words:
     t0, t1 = key(w, "t", "start"), key(w, "end", "e")
     if t0 is None or t1 is None: continue
     vals = []
-    for s in range(int(t0 * sr), int(t1 * sr) - win, hop):
+    for s in range(int(t0 * sr), min(int(t1 * sr), len(a)) - win, hop):
         x = a[s:s + win] * np.hanning(win); x = x - x.mean()
         if np.sqrt((x ** 2).mean()) < 0.02: continue
         ac = np.correlate(x, x, "full")[win - 1:]; ac /= ac[0] + 1e-9

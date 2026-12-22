@@ -5,6 +5,8 @@
 //         projects/<name>/cast.json   (the characters; optional)
 // Writes  projects/<name>/final.json  { shots, captions, audio }   -> render input
 //         projects/<name>/sounds.json [{ t, type }]                 -> for scripts/mix_audio.py --sounds
+//   shots 28+ frames long without their own camera.punch get punch-ins, every cut and every change of face gets a quiet sound,
+//   every place gets an ambience. "energy": false (story or shot) switches this off.
 //
 // Timing rules measured on the reference:
 //   - a caption switches on the frame of its word's onset and holds until the next word;
@@ -22,27 +24,29 @@
 import fs from "node:fs";
 import path from "node:path";
 import { shotsFile } from "../src/schema/shots";
+import { EMOTION } from "../src/engine/anim/life";
 
 const dir = process.argv[2];
 if (!dir) { console.error("usage: npx tsx scripts/build-video.ts projects/<name>"); process.exit(1); }
 const story = JSON.parse(fs.readFileSync(path.join(dir, "story.json"), "utf8"));
-const { words, speech_end } = JSON.parse(fs.readFileSync(path.join(dir, "words.json"), "utf8")) as { speech_end: number; words: { w: string; t: number; end: number }[] };
+const { words, speech_end } = JSON.parse(fs.readFileSync(path.join(dir, "words.json"), "utf8")) as { speech_end: number; words: { w: string; t: number; end: number; emph?: boolean }[] };
 const FPS = 30, HOLD = story.endHoldFrames ?? 32; // 1.08 s of silent picture, as on the reference
 const SOUNDS = ["hit", "whoosh"];
 const checkWord = (i: number) => { if (!Number.isInteger(i) || i < 0 || i >= words.length) throw new Error(`word index ${i} out of range (0..${words.length - 1})`); };
 const frameOf = (i: number) => { checkWord(i); return Math.round(words[i].t * FPS); };
 const total = Math.round(speech_end * FPS) + HOLD;
 
+const langFile = path.join(dir, "jezyk.txt"), polish = !fs.existsSync(langFile) || !/^en/i.test(fs.readFileSync(langFile, "utf8").trim()); // Polish "i" stays small
 const names: string[] = story.names ?? [], caps: string[] = story.sfx ?? [];
 const captionText = (spoken: string) => {
   const bare = spoken.replace(/[^\p{L}\p{N}'’-]/gu, "").replace(/’/g, "'"), low = bare.toLowerCase();
   if (caps.some((x) => x.toLowerCase() === low)) return bare.toUpperCase();
   const name = names.find((x) => x.toLowerCase() === low);
   if (name) return name;
-  if (low === "i" || low.startsWith("i'")) return "I" + low.slice(1);
+  if (!polish && (low === "i" || low.startsWith("i'"))) return "I" + low.slice(1);
   return low;
 };
-const captions = words.map((w, i) => ({ w: captionText(w.w), f: frameOf(i) })).filter((c) => c.w);
+const captions = words.map((w, i) => ({ w: captionText(w.w), f: frameOf(i), ...(w.emph ? { e: true } : {}) })).filter((c) => c.w);
 if (captions.length && captions[0].f > 0) captions[0].f = Math.min(captions[0].f, 2); // nothing blank at the start
 
 // caption-only sound words sit in the pause after a spoken word
@@ -52,7 +56,7 @@ const soundFrames: number[] = (story.soundWords ?? []).map((s: { afterWord: numb
   const next = s.afterWord + 1 < words.length ? words[s.afterWord + 1].t : speech_end, gap = next - words[s.afterWord].end;
   if (gap < 0.5) console.warn(`soundWords[${k}] "${s.text}": the pause after word ${s.afterWord} is only ${gap.toFixed(2)} s; the reference left about 1 s. Ask the narrator for a longer pause there.`);
   const t = words[s.afterWord].end + Math.min(0.15, Math.max(0, gap * 0.25)), f = Math.round(t * FPS);
-  captions.push({ w: s.text.toUpperCase(), f });
+  captions.push({ w: s.text.toUpperCase(), f, e: true });
   if (s.sound) { if (!SOUNDS.includes(s.sound)) throw new Error(`soundWords[${k}]: unknown sound "${s.sound}". Known: ${SOUNDS.join(", ")}`); sounds.push({ t: f / FPS, type: s.sound }); }
   return f;
 });
@@ -106,6 +110,58 @@ const shots = story.shots.map((s: any, i: number) => {
     camera: { ...s.camera, keys: s.camera.keys.map((k: any) => { const { u, ...r } = k; return u !== undefined ? { ...r, f: Math.round(u * (frames - 1)) } : k; }) },
   };
 });
+// ---- energy pass (Michał 22.12.2026: "szybciej, bardziej dopaminowo, zbliżenia, efekty dźwiękowe") ----
+const AMBIENCE: Record<string, [string, number]> = { sunnyStreet: ["ulica", -8], tabletPlaza: ["ulica", -8], waterCourtyard: ["ulica", -8], kitchen: ["dom", -10] };
+const REACT: Record<string, [string, number]> = { shock: ["bum", -7], joy: ["dzyn", -11], laugh: ["boing", -12], worry: ["zjazd", -12], anger: ["lup", -9], smug: ["plum", -11] };
+const has = (type: string) => SOUNDS.includes(type) || fs.existsSync(path.join("sfx", `${type}.wav`));
+const put = (t: number, type: string, gain: number, room = 0.18, dur?: number) => { // quiet extra sound, unless another one already plays there
+  if (!has(type) || (!dur && sounds.some((x) => !x.dur && Math.abs(x.t - t) < room))) return;
+  sounds.push({ t: Math.max(0, t), type, gain, ...(dur ? { dur } : {}) });
+};
+if (story.energy !== false) shots.forEach((s: any, i: number) => {
+  if (story.shots[i].energy === false) return;
+  const n = s.frames, t0 = starts[i] / FPS, faces = s.actors[0]?.faces ?? [], cam = s.camera;
+  const whip = cam.keys.some((k: any) => k.f < 0 && cam.keys.length > 2), moves = !!s.actors[0]?.path;
+  const change = faces.find((f: any) => f.f >= 9 && f.f <= n - 12)?.f as number | undefined;
+  if (!cam.punch && s.actors.length) {
+    const punch: { f: number; z: number; ease?: string }[] = whip ? [{ f: 0, z: 1 }] : [{ f: -1, z: 1.09 }, { f: 5, z: 1, ease: "easeOutCubic" }]; // every cut lands with a small settle
+    if (n >= 28 && !moves) {
+      // jump closer on the change of face, else on the stressed word nearest the middle, else in the middle
+      const inShot = words.map((w, k) => ({ f: frameOf(k) - starts[i], e: w.emph })).filter((w) => w.f >= 9 && w.f <= n - 12);
+      const near = (l: { f: number }[]) => [...l].sort((a, b) => Math.abs(a.f - n / 2) - Math.abs(b.f - n / 2))[0]?.f;
+      const at = change ?? near(inShot.filter((w) => w.e)) ?? near(inShot) ?? Math.round(n / 2);
+      const z = s.actors.length > 1 ? 1.24 : 1.17;
+      punch.push({ f: at - 1, z: 1 }, { f: at + 3, z, ease: "backOut" });
+      if (n - at > 48) punch.push({ f: at + 32, z: z + 0.03, ease: "linear" }, { f: at + 36, z: 1.02, ease: "easeOutCubic" });
+      put(t0 + at / FPS, "whoosh_quick", -9);
+    }
+    cam.punch = punch;
+  }
+  if (i) put(t0, i % 2 ? "swisz" : "whoosh_quick", -12);
+  for (const a of s.actors.slice(0, 2)) (a.faces ?? []).forEach((f: any, k: number) => {
+    const r = REACT[EMOTION[f.v] ?? ""];
+    if (r && (k > 0 || i % 3 === 0)) put(t0 + (f.f + 2) / FPS, r[0], r[1], 0.3);
+  });
+  if ((EMOTION[faces.find((f: any) => f.f === change)?.v ?? ""] === "shock") && !cam.shake) cam.shake = [{ f0: change, f1: change! + 9, ampDeg: [0.5, 0.5], mode: "alt", decay: 0.72 }];
+  const amb = AMBIENCE[s.set];
+  if (amb && !/NIGHT|RAIN/.test(s.look)) put(t0, amb[0], amb[1], 0, n / FPS);
+});
+shots.forEach((s: any) => delete s.energy);
+// music mood per stretch of the film: story.music [{ cue, mood }] or worked out from the faces (at least 7 s per stretch)
+const MOODS = ["zwawa", "napiecie", "ciepla"];
+let music: { t: number; mood: string }[];
+if (story.music) music = story.music.map((m: any) => { if (!MOODS.includes(m.mood)) throw new Error(`music mood "${m.mood}"? Known: ${MOODS.join(", ")}`); return { t: (m.cue ? frameOf(m.cue) : 0) / FPS, mood: m.mood }; });
+else {
+  const tense = shots.map((s: any) => s.actors.some((a: any) => (a.faces ?? []).some((f: any) => ["scream", "hollowShock", "grittedAngry"].includes(f.v))) ? 1 : 0);
+  music = [{ t: 0, mood: "zwawa" }];
+  shots.forEach((_: any, i: number) => {
+    const w = tense.slice(Math.max(0, i - 2), i + 3), mood = i > 2 && w.reduce((a: number, b: number) => a + b, 0) >= 3 ? "napiecie" : "zwawa", last = music[music.length - 1], t = starts[i] / FPS;
+    if (mood !== last.mood && t - last.t >= 7 && speech_end - t > 10) music.push({ t, mood });
+  });
+  if (speech_end > 40) { const k = starts.findIndex((f) => f / FPS > speech_end - 9); if (k > 0 && starts[k] / FPS - music[music.length - 1].t > 5) music.push({ t: starts[k] / FPS, mood: "ciepla" }); }
+}
+fs.writeFileSync(path.join(dir, "music.json"), JSON.stringify(music, null, 1));
+
 const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
 const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast });

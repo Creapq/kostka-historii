@@ -24,6 +24,10 @@ export interface PostParams {
     gain: [number, number, number];
     gamma: number;
     vignette: number;
+    /** lifts weak colours more than strong ones (0..1), so skin and clothes never clip; 0 = off */
+    vibrance?: number;
+    /** unsharp mask over the neighbouring pixels (0..1); 0 = off */
+    sharpen?: number;
   };
 }
 
@@ -45,22 +49,33 @@ const GradeShader = {
     uGain: { value: new THREE.Vector3(1, 1, 1) },
     uGamma: { value: 1 },
     uVignette: { value: 0 },
+    uVibrance: { value: 0 },
+    uSharpen: { value: 0 },
+    uTexel: { value: new THREE.Vector2() },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
     void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse;
-    uniform float uSaturation, uContrast, uGamma, uVignette;
+    uniform float uSaturation, uContrast, uGamma, uVignette, uVibrance, uSharpen;
+    uniform vec2 uTexel;
     uniform vec3 uLift, uGain;
     varying vec2 vUv;
     void main() {
       vec3 c = texture2D(tDiffuse, vUv).rgb;
+      if (uSharpen > 0.0) {
+        vec3 n = texture2D(tDiffuse, vUv + vec2(uTexel.x, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(uTexel.x, 0.0)).rgb
+               + texture2D(tDiffuse, vUv + vec2(0.0, uTexel.y)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, uTexel.y)).rgb;
+        c += clamp((c - n * 0.25) * uSharpen, -0.08, 0.08);
+      }
       c = c * uGain + uLift * (1.0 - c);
       c = pow(max(c, 0.0), vec3(1.0 / uGamma));
       c = (c - 0.5) * uContrast + 0.5;
       float y = dot(c, vec3(0.2126, 0.7152, 0.0722));
       c = mix(vec3(y), c, uSaturation);
+      float hi = max(c.r, max(c.g, c.b)), sat = hi - min(c.r, min(c.g, c.b));
+      c = mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 1.0 + uVibrance * (1.0 - clamp(sat * 1.3, 0.0, 1.0)));
       vec2 d = vUv - 0.5;
       c *= 1.0 - uVignette * dot(d, d) * 2.0;
       gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
@@ -139,6 +154,9 @@ export function makePipeline(
   grade.uniforms.uGain.value.set(...post.grade.gain);
   grade.uniforms.uGamma.value = post.grade.gamma;
   grade.uniforms.uVignette.value = post.grade.vignette;
+  grade.uniforms.uVibrance.value = post.grade.vibrance ?? 0;
+  grade.uniforms.uSharpen.value = post.grade.sharpen ?? 0;
+  grade.uniforms.uTexel.value.set(2 / width, 2 / height); // the frame is supersampled 2x: reach one output pixel
   composer.addPass(grade);
   return composer;
 }
