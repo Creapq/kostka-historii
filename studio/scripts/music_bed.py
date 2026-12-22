@@ -117,7 +117,14 @@ def bed(n, sections, SR=48000):
     for k, s in enumerate(sections):                      # taniec Papafritasa ma własne tempo i zaczyna się równo ze słowem
         if s["mood"] != "frytki": continue
         a = int(s["t"] * SR); b = min(n, int(sections[k + 1]["t"] * SR)) if k + 1 < len(sections) else n
-        if b > a: y[a:b] = frytki(b - a, SR)
+        if b > a:                                         # wchodzi od razu, wychodzi krótkim wyciszeniem zamiast ucięcia
+            d = frytki(b - a, SR); f = min(len(d) // 3, int(0.5 * SR))
+            if b < n: d[-f:] *= np.linspace(1, 0, f)
+            y[a:b] = d
+    # każdy nastrój tak samo głośny; taniec tylko odrobinę głośniej (był wyraźnie głośniejszy od reszty)
+    for k, s in enumerate(sections):
+        a = int(s["t"] * SR); b = min(n, int(sections[k + 1]["t"] * SR)) if k + 1 < len(sections) else n
+        if b > a: y[a:b] *= (0.2 if s["mood"] == "frytki" else 0.17) / max(1e-4, float(np.sqrt((y[a:b] ** 2).mean())))
     return y
 
 

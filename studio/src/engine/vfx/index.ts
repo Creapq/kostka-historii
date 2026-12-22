@@ -320,7 +320,8 @@ vfx.add("steam", (p, seed) => {
     object: g,
     update: (f) => {
       for (const q of puffs) {
-        const u = (((f / period) * q.k + q.ph) % 1 + 1) % 1;
+        // "at": one burst at that frame instead of an endless cloud
+        const u = p.at !== undefined ? Math.min(1, Math.max(0, ((f - p.at) / period) * q.k)) : (((f / period) * q.k + q.ph) % 1 + 1) % 1;
         q.s.position.set(at[0] + q.x * (1 + u), at[1] + u * rise, at[2] + q.z * (1 + u));
         q.s.scale.setScalar(size * (0.5 + u));
         q.s.material.opacity = (p.opacity ?? 0.3) * Math.sin(Math.PI * u);
