@@ -183,3 +183,14 @@ Michał: „żeby każdy film dział się gdzie indziej, inna lokacja”, „pos
   - „Średni procent obejrzenia” ocenia resztę filmu. U niego wszystkie 5 filmów z wynikiem od 79 % wzwyż ruszyło, a z 11 słabszych tylko 2 przekroczyły 3 tys. Cel: co najmniej 79 %.
   - Słaba pierwsza liczba: popraw klatkę 0 i 1. zdanie. Słaba druga: wytnij zdania, przy których wykres spada.
 - Kontrola w `shorts_check.py`: „1.–2. zdanie mówi do widza”, „koniec bez pytania do widza”. Filmy z nagranym już lektorem (`words.json`) dostają przy tym tylko „info”.
+
+## 18. Sekundy 5–10 i widownia rodzinna (dane z YouTube Studio, 23.12.2026)
+Pierwsze prawdziwe dane z Analytics (wcześniej były tylko publiczne wyświetlenia). Tabela i wykresy zdanie po zdaniu: `analiza-filmow.md`, wpis „Stan 23.12.2026”. To 8 filmów i jeden duży hit, więc wnioski są mocną wskazówką, a nie dowodem.
+- **O wyniku decydują sekundy 5–10.** Do 5. sekundy pięć porównanych filmów wygląda prawie tak samo (96–107 %). W 10. sekundzie „drzwi” mają 98 %, a pozostałe 68–78 %. Po 15. sekundzie „drzwi” też tracą powoli.
+- **Zdania 2–4 pokazują zasadę na konkretnej osobie i kończą się zdarzeniem z dźwiękiem, przed 11. sekundą.** Wzór („drzwi”): skutek zasady → „U sąsiadów ostatni jest zawsze Olek” → „Trzask. To Olek wrócił.” Tuż po tym strata bohatera („tata pracował na morzu”, 13. s).
+- **Czego nie ma w sekundach 5–10**, bo tam widzowie uciekali: opisu zwyczaju („Śpiewa codziennie na placu, całe miasto mu dziękuje…”: 99 → 70 %), scenerii („Szkoła była pusta…”: 96 → 75 %), tłumaczenia zasady („Sekretów tu nie ma, bo każdy je widzi”: 102 → 85 %).
+- **Ostatnie zdanie to finał, nie epilog.** „Drzwi” tracą 9 punktów w ostatnich 10 s, już po rozwiązaniu; „wulkan” i „echo” podobnie. Po zwrocie najwyżej 2 krótkie zdania.
+- **Oglądają nas głównie dorośli, często w domu przed telewizorem.** 25–44 lata to 63 % wyświetleń, telewizor to 36 % czasu oglądania (przy „drzwiach” 41 %), średnio 1,55 osoby przed ekranem. Pewnie rodzice z dziećmi (wniosek, nie pomiar). Najbezpieczniejszy temat: dom, rodzina, tęsknota, ktoś wraca, dziecko kontra dziwna zasada. Motyw od Michała ma pierwszeństwo, a serię „aura” oceniamy osobno, po jej własnych liczbach.
+- **Cel z §16 potwierdza się u nas:** „drzwi” 79,1 % kontynuowało i 71 % średniego obejrzenia = 43 tys. wyświetleń; reszta 51–72 % i 30–68 % = 0,4–1,7 tys.
+- **Pauza z lajkiem (§17, wchodzi razem z filmem „nikt”):** po pierwszym filmie z pauzą sprawdź na wykresie, ile punktów spada dokładnie w tym miejscu, i pokaż to Michałowi.
+- **Podobny film** (§7): przy „drzwiach” pole było puste (23.12). Przy każdym nowym filmie ustaw je od razu po publikacji.
