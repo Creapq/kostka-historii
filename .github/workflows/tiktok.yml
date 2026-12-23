@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       project:
-        description: "Opcjonalnie: tylko ten film (ponawia też po błędzie)"
+        description: "Opcjonalnie: tylko ten film, także prywatny na YouTube (ponawia też po błędzie)"
         required: false
         default: ""
       dry_run:
