@@ -21,7 +21,8 @@
 //   story "soundWords": [{ "afterWord": i, "text": "WHOOSH", "sound": "whoosh" }]
 //         -> a caption that is shown but not spoken, placed in the pause after word i, with its sound.
 //            "delay" (seconds after that word ends) sets the moment by hand, also for the silent last picture.
-//            A shot may start on it with "cueSound": k (index into soundWords) instead of "cue".
+//            A shot may start on it with "cueSound": k (index into soundWords) instead of "cue",
+//            or at a moment of its own, "cueTime": seconds (a fight without words, projects/nikt).
 import fs from "node:fs";
 import path from "node:path";
 import { shotsFile } from "../src/schema/shots";
@@ -63,9 +64,10 @@ const soundFrames: number[] = (story.soundWords ?? []).map((s: { afterWord: numb
 });
 captions.sort((a, b) => a.f - b.f);
 
-const starts: number[] = story.shots.map((s: { id: string; cue?: number; cueSound?: number }, i: number) => {
+const starts: number[] = story.shots.map((s: { id: string; cue?: number; cueSound?: number; cueTime?: number }, i: number) => {
   if (i === 0) return 0;
   if (s.cueSound !== undefined) { if (soundFrames[s.cueSound] === undefined) throw new Error(`shot ${s.id}: cueSound ${s.cueSound} is not in soundWords`); return soundFrames[s.cueSound]; }
+  if (s.cueTime !== undefined) return Math.round(s.cueTime * FPS);
   if (s.cue === undefined) throw new Error(`shot ${s.id}: needs "cue" (a word index) or "cueSound"`);
   return frameOf(s.cue);
 });
@@ -75,7 +77,7 @@ const shots = story.shots.map((s: any, i: number) => {
   const start = starts[i], frames = (i + 1 < starts.length ? starts[i + 1] : total) - start;
   if (frames < 3) throw new Error(`shot ${s.id}: only ${frames} frames long`);
   const local = (w: number) => frameOf(w) - start;
-  const { cue, cueSound, sound, ...rest } = s;
+  const { cue, cueSound, cueTime, sound, ...rest } = s;
   if (sound) { if (!SOUNDS.includes(sound)) throw new Error(`shot ${s.id}: unknown sound "${sound}". Known: ${SOUNDS.join(", ")}`); sounds.push({ t: start / FPS, type: sound }); }
   // recorded sounds: "sfx": [{ type, word | at (local frames), dur: seconds | "shot" (a looped background layer), gain: dB, lead: seconds }]
   // lead = start that many seconds BEFORE the named frame (a riser as long as its lead ends exactly on the cut)

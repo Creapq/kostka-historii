@@ -6,7 +6,8 @@
 //              grow (times the scale), turn (0..1 the light changes from `glow` to `glow2`), burst (0..1 falls to dust), L./R. arm (0 hangs, 90 forward, 180 up) roll elbow grip (0 open, 1 fist) hip knee.
 //   aura:      a burning energy shell round a figure; beam, shockwave, rift (torn sky), bolts, debris, crystal, counter, and the
 //              camera-bound flash and speedlines; drain (sparks sucked from one place to another), skystars (stars that go out),
-//              groundeye (an eye that opens in the ground).
+//              groundeye (an eye that opens in the ground), blast (a billowing explosion), slash (the arc of a blow), flare (a lens streak),
+//              invert (a frame or two in negative, on the hardest hits).
 // Everything is a pure function of the frame, like the rest of the library.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -76,7 +77,7 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
   /** a horn: a chain of narrowing blocks along a bend */
   const horn = (p: Part, from: V3, a0: number, bend: number, len: number, w: number, n: number, side: number, tilt = 0): V3[] => {
     let [x, y, z] = from, a = a0; const at: V3[] = [];
-    for (let i = 0; i < n; i++) { const k = 1 - i / n, seg = len / n; x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; z += tilt * seg; box(p, x, y, z, w * k + 0.05, seg * 1.22, w * k + 0.05, { l: "bone", c: i % 2 ? "#a8926a" : B, rot: [0, 0, -a * side], top: [0.82, 0.82] }); x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; at.push([x, y, z]); a += bend / n; }
+    for (let i = 0; i < n; i++) { const k = 1 - i / n, seg = len / n; x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; z += tilt * seg; box(p, x, y, z, w * k + 0.05, seg * 1.22, w * k + 0.05, { l: nikt ? "rock" : "bone", c: nikt ? (i % 2 ? M : L) : i % 2 ? "#a8926a" : B, rot: [0, 0, -a * side], top: [0.82, 0.82] }); x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; at.push([x, y, z]); a += bend / n; }
     return at;
   };
 
@@ -135,15 +136,23 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     box(jaw, 0, -0.14, 0.22, 1.25, 0.32, 1.0, { l: "bone", c: "#8d7c62", top: [1.1, 1.05] }); box(jaw, 0, -0.3, 0.6, 0.5, 0.42, 0.35, { l: "bone", c: "#a8926a", rot: [Math.PI, 0, 0], top: [0.4, 0.5] });
     box(head, 0, 0.36, 0.2, 1.0, 0.3, 0.8, { l: "glow", c: "#ffffff" });                                                                // fire in the throat
   } else if (nikt) {
-    box(head, 0, 1.15, -0.15, 1.45, 2.0, 1.4, { c: D, top: [0.75, 0.7] }); box(head, 0, 1.62, 0.55, 1.62, 1.5, 0.5, { l: "bone", c: B, top: [0.62, 0.6], rot: [-0.1, 0, 0] });      // the mask
+    box(head, 0, 1.15, -0.2, 1.3, 2.0, 1.3, { c: D, top: [0.75, 0.7] });
+    // a long cracked mask with a frown, narrow at the bottom; the jaws are far too big for it
+    box(head, 0, 2.02, 0.5, 1.5, 0.9, 0.5, { l: "bone", c: B, top: [0.42, 0.5], rot: [-0.2, 0, 0] }); box(head, 0, 1.08, 0.72, 0.3, 1.2, 0.44, { l: "bone", c: B, top: [1.3, 0.9] }); box(head, 0, 0.62, 0.95, 0.2, 0.34, 0.1, { c: "#05030a", top: [0.2, 1] });
     both((s) => {
-      box(head, s * 0.44, 0.72, 0.62, 0.66, 0.75, 0.46, { l: "bone", c: "#c4b8dd", rot: [0.04, s * 0.2, s * 0.1], top: [1.15, 1] }); box(head, s * 0.42, 1.24, 0.82, 0.74, 0.5, 0.12, { c: "#05030a", rot: [0, 0, s * 0.42] }); eye(s * 0.42, 1.24, 0.92, 0.72, 0.36, s * 0.42);
-      box(head, s * 0.3, 1.94, 0.76, 0.34, 0.24, 0.1, { c: "#05030a", rot: [0, 0, s * 0.6] }); eye(s * 0.3, 1.94, 0.84, 0.32, 0.17, s * 0.6);                                       // a second, smaller pair
-      for (let i = 0; i < 4; i++) { box(head, s * (0.11 + i * 0.19), 0.24, 0.78 - i * 0.06, 0.12, 0.5 - i * 0.06, 0.12, { l: "bone", c: "#f4efff", top: [1, 1], rot: [Math.PI, 0, 0], sh: [0, 0] }); box(jaw, s * (0.11 + i * 0.18), 0.02, 0.66 - i * 0.06, 0.11, 0.46 - i * 0.06, 0.11, { l: "bone", c: "#f4efff", top: [0.15, 0.15] }); }
-      box(head, s * 0.98, 1.3, -0.1, 0.4, 2.7, 0.9, { c: M, top: [0.3, 0.4], sh: [s * 0.25, -0.3] });                                                                        // the hood
+      box(head, s * 0.42, 1.52, 0.86, 0.95, 0.34, 0.5, { l: "bone", c: "#efe8ff", rot: [0.15, 0, s * 0.5], top: [1, 0.5] }); box(head, s * 0.44, 1.16, 0.7, 0.78, 0.62, 0.14, { c: "#040208" }); eye(s * 0.42, 1.14, 0.82, 0.58, 0.22, s * 0.5);
+      box(head, s * 0.52, 0.66, 0.6, 0.5, 0.75, 0.42, { l: "bone", c: "#a99cc9", rot: [0, s * 0.3, -s * 0.32], top: [1.5, 1] });
+      box(head, s * 0.26, 2.05, 0.77, 0.3, 0.18, 0.1, { c: "#040208", rot: [0, 0, s * 0.7] }); eye(s * 0.26, 2.05, 0.83, 0.24, 0.1, s * 0.7);                                    // a second, smaller pair
+      for (let i = 0; i < 6; i++) { const x = 0.1 + i * 0.17, z = 0.86 - i * i * 0.028; box(head, s * x, 0.34 - [0.42, 0.26, 0.36, 0.2, 0.3, 0.16][i] - 0.02 + i * 0.03, z, 0.15, [0.84, 0.52, 0.72, 0.4, 0.6, 0.32][i], 0.15, { l: "bone", c: "#f4efff", top: [0.06, 0.06], rot: [Math.PI, 0, s * i * 0.03] });
+        box(jaw, s * x, 0.04 + i * 0.05, z - 0.12, 0.14, [0.5, 0.78, 0.44, 0.66, 0.38, 0.3][i], 0.14, { l: "bone", c: "#e2d8f8", top: [0.06, 0.06] }); }
+      box(jaw, s * 0.62, 0.0, 0.05, 0.55, 0.5, 1.5, { c: M, rot: [0, -s * 0.22, 0] }); box(jaw, s * 0.95, 0.5, -0.25, 0.24, 1.3, 0.6, { l: "bone", c: "#a99cc9", top: [0.4, 0.5], rot: [0, 0, -s * 0.15] });
+      box(jaw, s * 0.4, -0.75, 0.55, 0.12, 1.3, 0.12, { c: D, rot: [Math.PI, 0, 0], top: [0.1, 0.1] }); box(jaw, s * 0.72, -0.6, 0.3, 0.1, 0.9, 0.1, { c: D, rot: [Math.PI, 0, 0], top: [0.1, 0.1] });                       // black slime hanging off the chin
+      box(head, s * 0.98, 1.5, -0.2, 0.42, 3.1, 0.9, { c: M, top: [0.2, 0.4], sh: [s * 0.35, -0.3] });                                                                        // the hood
     });
-    box(head, 0.2, 1.75, 0.83, 0.07, 1.1, 0.06, { l: "glow", c: "#fff", rot: [-0.1, 0, 0.35] }); box(head, 0, 0.4, 0.1, 1.05, 0.36, 0.9, { l: "glow", c: "#ffffff" });
-    box(jaw, 0, -0.2, 0.2, 1.2, 0.3, 1.05, { c: D }); box(jaw, 0, -0.26, 0.6, 0.95, 0.4, 0.3, { l: "bone", c: "#c4b8dd", rot: [Math.PI, 0, 0], top: [0.45, 0.7] });
+    box(jaw, 0, -0.3, 0.55, 1.1, 0.4, 0.7, { c: M, top: [1.2, 1.1] }); box(head, 0, -0.05, 0.25, 1.15, 1.3, 0.5, { l: "glow", c: "#ffffff" });
+    box(head, 0.34, 1.95, 0.8, 0.05, 0.9, 0.06, { l: "glow", c: "#fff", rot: [-0.2, 0, 0.5] }); box(head, -0.12, 0.98, 0.95, 0.04, 0.6, 0.05, { l: "glow", c: "#fff", rot: [0, 0, -0.35] });
+    // six long limbs like a spider's, growing out of the back
+    both((s) => { for (const [y, a0, bend, len, z] of [[2.9, 0.5, 1.9, 8.4, 0.03], [2.2, 1.0, 1.7, 7.6, 0.07], [1.4, 1.5, 1.5, 6.6, 0.11]] as const) horn(chest, [s * 0.9, y, -1.1], a0, bend, len, 0.5, 9, s, z); });
     // the broken halo: shards hanging in a ring behind the head, two of them missing
     for (let i = 0; i < 13; i++) { if (i === 4 || i === 9) continue; const a = (i / 13) * 6.283 + 0.2, k = 0.95 + (i * 5 % 4) * 0.3; box(head, Math.sin(a) * 2.35, 1.5 + Math.cos(a) * 2.35, -0.95, 0.42, k, 0.22, { l: "bone", c: i % 2 ? B : "#a89cc8", top: [0.12, 0.6], rot: [0, 0, -a] }); box(head, Math.sin(a) * 1.72, 1.5 + Math.cos(a) * 1.72, -0.95, 0.5, 0.09, 0.09, { l: "glow", c: "#fff", rot: [0, 0, -a] }); }
   } else {
@@ -220,7 +229,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : p.kind === "nikt" ? "#b03cff" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
     const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : 23, gain), at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
     t.root.scale.setScalar(scale);
-    const lamp = new THREE.PointLight(glow, 0, scale * 9, 1.4); lamp.position.set(0, 6.5, 2.6); t.root.add(lamp);
+    const lamp = new THREE.PointLight(glow, 0, scale * 9, 1.4); lamp.position.set(0, p.kind === "nikt" ? 5 : 6.5, p.kind === "nikt" ? 5 : 2.6); t.root.add(lamp);
     const eyeC = t.glowM.color.clone(), hotC = t.hotM.color.clone(), litC = t.light.color.clone();
     const other = p.glow2 ? new THREE.Color(p.glow2) : null, first = new THREE.Color(glow), white = new THREE.Color("#ffffff"), now = new THREE.Color();
     return { object: t.root, update: (f) => {
@@ -239,7 +248,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
       const open = v("eyes", 1), lit = v("glow", 1), fl = 0.92 + 0.08 * Math.sin(f * 0.9 + seed);
       for (const e of t.eyes) { e.scale.set(1, Math.max(0.001, open), 1); e.visible = open > 0.01; }
       t.glowM.color.copy(eyeC).multiplyScalar(0.35 + 0.65 * open); t.hotM.color.copy(hotC);
-      t.light.color.copy(litC).multiplyScalar(lit * fl + 0.02); t.rock.emissiveIntensity = lit * fl * (p.cracks ?? 1.5); lamp.intensity = lit * (p.lamp ?? scale * 60);
+      t.light.color.copy(litC).multiplyScalar(lit * fl + 0.02); t.rock.emissiveIntensity = lit * fl * (p.cracks ?? 1.5); lamp.intensity = lit * (p.lamp ?? scale * (p.kind === "nikt" ? 26 : 60));
       t.burst.value = v("burst"); lamp.visible = t.burst.value < 0.6; for (const e of t.eyes) e.visible &&= t.burst.value < 0.05;
     } };
   });
@@ -304,7 +313,8 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   });
 
   // ---------------------------------------------------------------- beam
-  /** a ray of energy from `from` to `to`: r, pal, on (frame it fires), grow (frames to arrive), off (frame it dies), hit = burst at the end */
+  /** a ray of energy from `from` to `to`: r, pal, on (frame it fires), grow (frames to arrive), off (frame it dies), hit = burst at the end,
+   *  reach [{f,v}] = how much of the way it gets (two beams pushing against each other) */
   vfx.add("beam", (p, seed) => {
     const [c0, c1, c2] = PAL[p.pal ?? "red"], A = new THREE.Vector3(...(p.from as V3)), B = new THREE.Vector3(...(p.to as V3)), L = A.distanceTo(B), R = p.r ?? 2, on = p.on ?? 0, grow = p.grow ?? 5, off = p.off ?? 1e9, g = new THREE.Group();
     const mk = (r: number, gn: number, order: number) => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side: THREE.FrontSide, uniforms: { uT: { value: 0 }, uG: { value: gn }, uC: { value: hdr(c0, 1.7) }, uM: { value: hdr(c1, 1.4) }, uE: { value: hdr(c2, 1) }, uL: { value: L / R } },
@@ -315,7 +325,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     for (const t of tubes) { t.o.position.copy(A); t.o.quaternion.copy(q); }
     const s0 = glowSprite(c1, 1.1 * (p.gain ?? 1), R * 6), s1 = glowSprite(c0, 1.2 * (p.gain ?? 1), R * 8), lamp = new THREE.PointLight(c1, 0, R * 40, 1.3); s0.position.copy(A); g.add(s0, s1, lamp);
     return { object: g, update: (f) => {
-      const u = Math.max(0, Math.min(1, (f - on) / grow)), d = Math.max(0, Math.min(1, (off - f) / 6)); g.visible = u > 0 && d > 0; if (!g.visible) return;
+      const u = Math.max(0, Math.min(1, (f - on) / grow)) * (p.reach ? evalTrack(p.reach, f) : 1), d = Math.max(0, Math.min(1, (off - f) / 6)); g.visible = u > 0 && d > 0; if (!g.visible) return;
       const w = d * (0.88 + 0.24 * hash01(Math.floor(f), seed)); for (const t of tubes) { t.o.scale.set(w, L * u, w); t.m.uniforms.uT.value = f / 30; t.m.uniforms.uG.value = t.gn * (p.gain ?? 1); }
       s1.position.lerpVectors(A, B, u); lamp.position.copy(s1.position); s1.scale.setScalar(R * (p.hit === false ? 3 : 8) * w); s0.scale.setScalar(R * 6 * w); lamp.intensity = (p.lamp ?? R * 160) * w;
     } };
@@ -367,8 +377,8 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     const g = new THREE.Group(), n = 11, H = p.h ?? 6, R = p.r ?? 0.8, bone = ["#d6c49e", "#b09a70"].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 })); g.position.set(...((p.pos ?? [0, 0, 0]) as V3)); g.rotation.y = (p.yaw ?? 0) * d2r;
     let x = 0, y = -0.3, a = (p.lean ?? -22) * d2r; const seg = H / n;
     for (let i = 0; i < n; i++) { const k = 1 - i / n, w = R * 2 * (k * 0.92 + 0.06); x += Math.sin(a) * seg * 0.5; y += Math.cos(a) * seg * 0.5; const o = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.42, w * 0.52, seg * 1.25, 8), bone[i % 2]); o.position.set(x, y, 0); o.rotation.z = -a; o.castShadow = o.receiveShadow = true; g.add(o); x += Math.sin(a) * seg * 0.5; y += Math.cos(a) * seg * 0.5; a += 0.13; }
-    const hot = glowSprite(p.glow ?? "#ff3a12", 0.7, R * 5); hot.position.set(0, 0.3, 0.6); g.add(hot);
-    return { object: g, update: () => {} };
+    const hot = glowSprite(p.glow ?? "#ff3a12", 0.7, R * 5); hot.position.set(0, 0.3, 0.6); g.add(hot); const outer = new THREE.Group(); outer.add(g);   // outer: "follow" moves it with an actor
+    return { object: outer, update: () => {} };
   });
 
   // ---------------------------------------------------------------- the crystal that measures auras, and its number
@@ -422,11 +432,42 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     return { object: g, update: (f) => { const u = Math.max(0, Math.min(1, (f - on) / grow)), e = u < 1 ? 1 - (1 - u) ** 3 : 1; m.uniforms.uO.value = e; m.uniforms.uT.value = f / 30; m.uniforms.uL.value = p.look ? evalTrack(p.look, f) : 0; lamp.intensity = e * (p.lamp ?? W * 22); g.visible = u > 0; } };
   });
 
+  /** a billowing explosion: pos, size, pal, on, life; the fire cools into smoke */
+  vfx.add("blast", (p, seed) => {
+    const [c0, c1, c2] = PAL[p.pal ?? "gold"], R = p.size ?? 20, on = p.on ?? 0, life = p.life ?? 34, g = new THREE.Group(); g.position.set(...((p.pos ?? [0, 0, 0]) as V3));
+    const geo = new THREE.IcosahedronGeometry(1, 5), ms: { m: THREE.ShaderMaterial; o: THREE.Mesh; d: THREE.Vector3; k: number; t: number }[] = [];
+    for (let i = 0; i < (p.n ?? 9); i++) { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { uK: { value: 0 }, uS: { value: i * 3.7 + (seed % 17) }, uA: { value: hdr(c0, 1.9) }, uB: { value: hdr(c1, 1.5) }, uC: { value: hdr(c2, 0.7) }, uD: { value: new THREE.Color(p.smoke ?? "#17131f") } },
+      vertexShader: `uniform float uK, uS; varying float vN, vF; float h3(vec3 p) { p = fract(p * 0.3183 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); } float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+        void main() { vec3 q = position * 2.2 + uS + vec3(0.0, -uK * 1.6, 0.0); vN = n3(q) * 0.6 + n3(q * 2.3) * 0.28 + n3(q * 5.0) * 0.12; vec4 mv = modelViewMatrix * vec4(position * (0.7 + vN * 0.75), 1.0); vF = abs(dot(normalize(normalMatrix * normal), normalize(mv.xyz))); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform float uK; uniform vec3 uA, uB, uC, uD; varying float vN, vF; void main() { float t = vN * 1.15 + 0.35 - uK * 1.35; vec3 c = mix(uD, uC, smoothstep(0.0, 0.25, t)); c = mix(c, uB, smoothstep(0.2, 0.5, t)); c = mix(c, uA, smoothstep(0.5, 0.85, t)); gl_FragColor = vec4(c, smoothstep(0.05, 0.45, vF) * (1.0 - smoothstep(0.55, 1.0, uK))); }` });
+      const o = new THREE.Mesh(geo, m), a = hash01(i, seed) * 6.283, e = hash01(i, seed + 1) * 1.6 - 0.5; o.renderOrder = 4; g.add(o); ms.push({ m, o, d: i ? new THREE.Vector3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)) : new THREE.Vector3(), k: i ? 0.35 + hash01(i, seed + 2) * 0.35 : 0.7, t: i ? hash01(i, seed + 3) * 0.12 : 0 }); }
+    const lamp = new THREE.PointLight(c1, 0, R * 9, 1.3); g.add(lamp);
+    return { object: g, update: (f) => { const u = (f - on) / life; g.visible = u >= 0 && u < 1.15; if (!g.visible) return; for (const q of ms) { const k = Math.max(0, Math.min(1, u - q.t)), e = 1 - (1 - k) ** 4; q.m.uniforms.uK.value = k; q.o.position.copy(q.d).multiplyScalar(R * 0.75 * e); q.o.position.y += R * 0.25 * k; q.o.scale.setScalar(Math.max(0.001, R * q.k * (0.15 + 0.85 * e))); q.o.visible = k > 0 && k < 1; } lamp.intensity = (p.lamp ?? R * 60) * Math.max(0, 1 - u) ** 2; } };
+  });
+  /** the glowing arc a blow leaves in the air: pos, r, a0/a1 (degrees it sweeps from and to), rot [x,y,z] degrees, pal, on, sweep (frames), life, w (width) */
+  vfx.add("slash", (p) => {
+    const [c0, c1] = PAL[p.pal ?? "blue"], R = p.r ?? 20, a0 = (p.a0 ?? -60) * d2r, a1 = (p.a1 ?? 120) * d2r, on = p.on ?? 0, sw = p.sweep ?? 5, life = p.life ?? 12, w = p.w ?? 0.35, N = 60, geo = new THREE.BufferGeometry(), pos: number[] = [], uv: number[] = [], idx: number[] = [];
+    for (let i = 0; i <= N; i++) { const a = a0 + ((a1 - a0) * i) / N, t = Math.sin(Math.PI * Math.min(1, (i / N) * 1.0)) ** 0.7; pos.push(Math.cos(a) * R, Math.sin(a) * R, 0, Math.cos(a) * R * (1 - w * t), Math.sin(a) * R * (1 - w * t), 0); uv.push(i / N, 1, i / N, 0); if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3); }
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side: THREE.DoubleSide, uniforms: { uH: { value: 0 }, uD: { value: 0 }, uA: { value: hdr(c0, 1.8) }, uB: { value: hdr(c1, 1.4) } }, vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec2 vUv; uniform float uH, uD; uniform vec3 uA, uB; ${NOISE} void main() { float s = n(vec2(vUv.y * 16.0, vUv.x * 5.0)); float k = step(vUv.x, uH) * smoothstep(uH - 0.95, uH, vUv.x) * (0.35 + 0.65 * s) * smoothstep(0.0, 0.5, vUv.y); gl_FragColor = vec4(mix(uB, uA, smoothstep(0.7, 1.0, vUv.y)) * k * (1.0 - uD) * 1.5, 1.0); }` });
+    const o = new THREE.Mesh(geo, m); o.position.set(...((p.pos ?? [0, 0, 0]) as V3)); const q = (p.rot ?? [0, 0, 0]) as V3; o.rotation.set(q[0] * d2r, q[1] * d2r, q[2] * d2r); o.renderOrder = 7; o.frustumCulled = false;
+    return { object: o, update: (f) => { const t = f - on; o.visible = t >= 0 && t < sw + life; m.uniforms.uH.value = Math.min(1, (t + 1) / sw); m.uniforms.uD.value = Math.max(0, (t - sw) / life); } };
+  });
+  /** a horizontal lens streak on a bright point: pos, size, color, k keys via `lit` [{f,v}] */
+  vfx.add("flare", (p) => {
+    const g = new THREE.Group(), S = p.size ?? 60, mk = (w: number, hh: number, k: number) => { const s = glowSprite(p.color ?? "#9fd0ff", k, 1); s.scale.set(w, hh, 1); s.material.depthTest = false; s.renderOrder = 9; g.add(s); return { s, w, hh }; }; g.position.set(...((p.pos ?? [0, 0, 0]) as V3));
+    const l = [mk(S * 2.6, S * 0.05, 1.6), mk(S * 1.3, S * 0.12, 0.8), mk(S * 0.5, S * 0.5, 0.7), mk(S * 0.06, S * 0.9, 0.7)];
+    return { object: g, update: (f) => { const v = p.lit ? evalTrack(p.lit, f) : 1; g.visible = v > 0.01; for (const q of l) q.s.scale.set(q.w * v, q.hh * (0.5 + 0.5 * v), 1); } };
+  });
+
   // ---------------------------------------------------------------- bound to the camera
   const screen = (frag: string, uniforms: Record<string, { value: unknown }>, additive = true) => {
     const m = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, fog: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms, vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`, fragmentShader: frag });
     const o = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); o.frustumCulled = false; o.renderOrder = 50; return { o, m };
   };
+  /** the picture in negative for a frame or two, on the hardest hits: at = list of frames */
+  vfx.add("invert", (p) => { const { o, m } = screen(`uniform float uK; void main() { gl_FragColor = vec4(vec3(uK), 1.0); }`, { uK: { value: 1 } }); m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.OneMinusDstColorFactor; m.blendDst = THREE.ZeroFactor; o.renderOrder = 60; const at = (p.at ?? [0]) as number[]; return { object: o, update: (f) => { o.visible = at.includes(Math.ceil(f)); } }; });
   /** a full-frame flash: on (frame), life (frames to fade), color, k (strength, keep it under 0.8) */
   vfx.add("flash", (p) => { const { o, m } = screen(`uniform vec3 uC; uniform float uA; void main() { gl_FragColor = vec4(uC, uA); }`, { uC: { value: new THREE.Color(p.color ?? "#ffffff") }, uA: { value: 0 } }, true); const on = p.on ?? 0, life = p.life ?? 6, k = p.k ?? 0.7; return { object: o, update: (f) => { const u = (f - on) / life; o.visible = u >= 0 && u < 1; m.uniforms.uA.value = k * (1 - u) ** 1.6; } }; });
   /** rays that rush toward a point of the frame: at [x, y] (0..1), color, k, on, off */
