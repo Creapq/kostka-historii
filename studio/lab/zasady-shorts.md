@@ -57,6 +57,16 @@ się psuje → 2 nieudane próby, stawka rośnie → zwrot → krótki finał.
   najwyżej 1–2 ogólne (#animacja, #historyjka). Pierwsze 3 hashtagi YouTube pokazuje nad tytułem, więc najmocniejsze
   tematyczne idą pierwsze. Hashtagów nie ma w tytule. upload.py i tak wycina #shorts z tytułu, opisu i tagów.
 - Tagi: 5–10 trafnych, z tematu (bez „shorts”), bez upychania.
+- **Tytuł zostawia otwartą sprawę do finału (23.12.2026).** Zasada świata plus coś niedokończonego, np. „Twoja aura budzi potwora.
+  Ja miałem zero”: widz zostaje, żeby poznać wynik. Finał musi to domknąć, a tytuł nie zdradza wyniku. Puste „zobacz, co na końcu”
+  odpada. Gdy brakuje miejsca, ważniejsza jest konkretna zasada (§11).
+- **Miniaturka pracuje poza feedem Shorts (23.12.2026).** W feedzie jej nie widać, ale widać ją na stronie głównej, w wyszukiwarce
+  i na kanale, skąd wyświetlenia mogą przychodzić jeszcze długo po publikacji. YouTube przycina tam górę i dół, więc napis, twarz
+  i najważniejszy przedmiot mieszczą się między 300. a 1620. pikselem wysokości (obraz 1080×1920). Miniaturkę robi Dizajner.
+  Źródła tych dwóch rad: Money Guy „The RIGHT Way to Upload Shorts in 2026” (a-yeaMDQN8w, wskazał Michał; liczby autora
+  niesprawdzone), pole bezpieczne: Creator Insider 27.11.2026 (środek 2:3) i vidIQ (ok. 380 px od góry i dołu); 300 px to nasz wybór.
+- Z tego samego filmu NIE bierzemy: „nie klikaj w dźwięk” (sztuczne klikanie), „tylko z telefonu” (miniaturkę ustawia
+  `yt-miniatura.yml`), „nigdy prywatny, bo YouTube nie sprawdzi praw” (pomoc YouTube tego nie potwierdza, a film z terminem jest prywatny).
 - Po publikacji dodaj „powiązany film” (inny nasz Short) w YouTube Studio.
 - Oznaczenie „treści syntetyczne” nie jest wymagane dla kreskówek, ale u nas i tak jest ustawiane (upload.py).
 

@@ -15,6 +15,7 @@ Dane: wyświetlenia/polubienia publiczne, a jeśli są, z YouTube Studio „Obej
 - Pierwsza klatka: (co już idzie źle w sekundzie 0?)
 - Obejrzane vs przesunięte: (cel ≥ 75 %; słabe = klatka 0 i 1. zdanie)
 - Średni procent obejrzenia: (cel ≥ 79 %; słabe = gdzie spada wykres i przy którym zdaniu?)
+- Źródła wyświetleń: (feed Shorts / strona główna / wyszukiwarka w %; strona główna bliska 0 = sprawdź miniaturkę)
 - Najbardziej prawdopodobna przyczyna (JEDNA):
 - Co zmieniamy w następnym filmie (JEDNA rzecz):
 ```
