@@ -255,7 +255,7 @@ def publish(buf, proj, due, name, handle):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--project", default="", help="tylko ten film; ponawia też po błędzie")
+    ap.add_argument("--project", default="", help="tylko ten film, także prywatny na YouTube; ponawia też po błędzie")
     ap.add_argument("--dry-run", action="store_true", help="pokaż wybór i opisy, nic nie wrzucaj")
     a = ap.parse_args()
     key = os.environ.get("BUFFER_API_KEY", "").strip()
@@ -287,7 +287,11 @@ def main():
         for v in yt.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute().get("items", []):
             videos.append((todo[v["id"]], v["status"], v["snippet"]["publishedAt"]))
     now = datetime.now(timezone.utc)
-    chosen = choose(videos, now)
+    if a.project:  # wprost wskazany film leci nawet wtedy, gdy na YouTube jest prywatny (ale nie przed swoim terminem)
+        early = [p for p, st, _ in videos if st.get("publishAt") and parse(st["publishAt"]) > now]
+        chosen = choose(videos, now) if early else [(p, None) for p, _, _ in videos]
+    else:
+        chosen = choose(videos, now)
     print("Czekają:", [(p, s["privacyStatus"], s.get("publishAt")) for p, s, _ in videos], "| teraz:", [p for p, _ in chosen])
     if a.dry_run:
         for proj, _, _ in videos:
