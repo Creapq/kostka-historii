@@ -166,10 +166,19 @@ S("kolana", cu, "ciemno", [], cam([-36, 18, 22], [0, 40, -80], [-30, 12, 14], [0
 cu = at(15, 5); n = at(16) - cu
 S("oczyGasna", cu, "ciemno", [], cam([-12, 40, -12], [4, 38, -66], [-10, 39, -18], [4, 37, -66]), [mount([0, -12.5, -80], 7.4, 12, lean=24, headPitch=14, eyes=[(0, 0.9), (n - 14, 0.35), (n - 6, 0)], glow=[(0, 0.5), (n - 4, 0)], L_knee=90, R_knee=90, L_hip=4, R_hip=4)], (), [("gasnie", 4, 3), ("puls", n - 8, 2)], params=FIGHT)
 # ================================================================ 16. łapa
-cu = at(16); n = at(17) - cu
+cu = at(16); n = at(16, 5) - 6 - cu
 S("lapa", cu, "fiolet", [A("zero", 0, 2, 180, "cool")], cam([0.4, 2.6, 10.4], [0, 14, -20], [0.3, 2.2, 9.2], [0, 16, -20], fov=58, shake=RUMBLE(0.45)), [nikt((25, -62, -84), 12, R_arm=[(0, 122), (n, 92, "easeInOutSine")], R_elbow=[(0, 30), (n, 4)], R_roll=2, R_grip=[(0, 0.6), (14, 0.0), (n, 0.3)], lean=[(0, 0), (n, 6)], jaw=[(0, 14), (n, 44)], headPitch=-10, headYaw=-14), VRIFT()], (), [("dudnienie", 0, 4), ("zgrzyt", 6, 0), ("wiatr", 0, 2)], params=FIGHT)
 # ================================================================ 17-19. Kasjan
 HORN = lambda x, z, **k: V("horn", pos=[x, 2.2, z], h=3.6, r=0.42, lean=-10, **k)
+# ---------------------------------------------------------------- pauza (Michał 23.12: w połowie prośba o lajka): świat staje i szarzeje, Zero mówi do widza
+SZARY = {**VIO, "post": {**VIO["post"], "grade": {**VIO["post"]["grade"], "saturation": 0.1}}}
+STOI = lambda **k: nikt((25, -62, -84), 12, R_arm=92, R_elbow=4, R_roll=2, R_grip=0.3, lean=6, jaw=44, headPitch=-10, headYaw=-14, **k)
+cu = at(16, 5) - 6; n = at(16, 7) - cu
+S("pauza", cu, SZARY, [A("zero", 0, 2, 180, "cool")], cam([0.3, 2.2, 9.2], [0, 16, -20], [0.3, 2.2, 9.2], [0, 16, -20], fov=58), [STOI(), V("counter", pos=[0, 9.6, 0], size=4.2, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 4, "t": "pauza"}])], (), [("click", 3, 6)], params=FIGHT)
+cu = at(16, 7); n = at(16, 13) - cu; h = at(16, 11) - cu
+S("lajk", cu, SZARY, [A("zero", 0, 2, 0, "cool", faces=[(c(16, 9), "coolSmirk")], talk=[c(16, 7) + q for q in range(6)], clips=["calm", ("holdUp", max(0, h - 4))])], cam([0.5, 4.9, 12.2], [0, 5.0, 0], [0.3, 4.9, 10.6], [0, 4.8, 0], ease="easeInOutSine"), [STOI(), V("counter", pos=[0, 8.3, 0], size=1.9, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 0, "t": "pauza"}, {"f": h, "t": "lajk"}])], (), [("dzyn", h, 2)], params=FIGHT)
+cu = at(16, 13); n = at(17) - cu
+S("graj", cu, SZARY, [A("zero", 0, 2, 180, "cool")], cam([0.3, 2.2, 9.2], [0, 16, -20], [0.3, 2.3, 8.6], [0, 16, -20], fov=58), [STOI(), V("counter", pos=[0, 9.6, 0], size=4.2, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 0, "t": "graj"}])], (), [("click", 0, 6), ("whoosh_air", max(0, n - 10), 6)], params=FIGHT)
 cu = at(17); n = at(17, 4) - cu
 S("kasjanBiegnie", cu, "czerw", [A("kasjan", -3.6, -2.4, face="grittedAngry", clips=["runLeaning"], to=[2.2, 1.5], wind=4), A("zero", 4.6, -5, -60, "cool")], cam([1.4, 3.4, 11.5], [-1.0, 4.0, 0], [2.0, 3.6, 10.0], [1.4, 4.2, 0], shake=RUMBLE(0.35)), [V("horn", pos=[-2.0, 2.6, -1.0], h=3.6, r=0.42, lean=-10, follow=0)], BACK(6, "scared", 14), [("kroki", 0, 0), ("whoosh_air", 2, 0)])
 cu = at(17, 4); n = at(18) - cu

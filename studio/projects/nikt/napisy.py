@@ -5,7 +5,7 @@ P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "final.json")
 F = json.load(open(P, encoding="utf-8")); W = json.load(open(P.replace("final", "words"), encoding="utf-8"))["words"]
 BLUE, RED, VIO, GOLD, ORA = "#4FC3FF", "#FF3B30", "#C06BFF", "#FFD91F", "#FF9A2E"
 COL = {BLUE: "zero zera aura aurę aury kryształ krysztale licznik góry niebieskie mój", RED: "kasjan kasjanem król króla rogatego kolana pięść cios sekundy rogiem",
-       VIO: "nikt nikogo potwora potwór potwory zjada zjadł urósł pożera najadał łapę", GOLD: "kota spodnie wystarczyły dziesięć dziewięć osiem oczy odliczać prawdziwego", ORA: "szyby gwiazdy ugrzęzła wypluł spadał siedemdziesiąt czterdzieści"}
+       VIO: "nikt nikogo potwora potwór potwory zjada zjadł urósł pożera najadał łapę", GOLD: "kota spodnie wystarczyły dziesięć dziewięć osiem lajka pauza oczy odliczać prawdziwego", ORA: "szyby gwiazdy ugrzęzła wypluł spadał siedemdziesiąt czterdzieści"}
 OF = {w: c for c, ws in COL.items() for w in ws.split()}
 bare = lambda s: re.sub(r"[^\w'-]", "", s)
 fr = lambda i: max(0, round(W[i]["t"] * 30))

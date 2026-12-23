@@ -116,7 +116,9 @@ put(riser(sh("strzelaja") - sh("laduje")), sh("laduje"), 0.45, 0, 0.3); part(sh(
 put(braam(), sh("strzelaja"), 0.7, 0, 0.6); part(sh("strzelaja"), at(12), 1.05, 1.1, 1.1, 1.05, 1.15)
 part(at(12), at(14), 0.7, 0.4, 1.0, 0.9, 0.3)
 part(at(14), at(15), 0.4, 0, 1.0, 0.7)
-put(braam(), at(15) + 1.2, 0.5, 0, 0.7); part(at(15), at(17), 0, 0, 0.9, 0.4)
+put(braam(), at(15) + 1.2, 0.5, 0, 0.7); part(at(15), at(16, 5), 0, 0, 0.9, 0.4)
+pz = sh("pauza"); part(pz + 0.35, at(16, 13), 0.4, 0.45, 0, 0.5)     # pauza: świat staje, zostaje sam lekki phonk
+put(riser(at(17) - at(16, 13)), at(16, 13), 0.4, 0, 0.3)
 part(at(17), at(19), 0.9, 0.9, 0.6, 1.0)                       # Kasjan biegnie
 part(at(19), at(20), 0.3, 0, 0.6, 0.5); put(riser(hk - at(19)), at(19), 0.35, 0, 0.3)
 part(at(20), hk, 0.8, 0, 1.0, 0.9, 0.8)
@@ -138,6 +140,8 @@ def reverb(x, d, seed):
     n = int(d * SR); r = np.random.default_rng(seed); ir = r.standard_normal(n) * np.exp(-np.arange(n) / SR / (d / 5.5)); ir = lp(hp(ir, 180), 5500); ir /= np.sqrt((ir ** 2).sum()); L = 1 << int(np.ceil(np.log2(len(x) + n))); return np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(ir, L), L)[: len(x)]
 mus = np.stack([dry[c] + 0.7 * reverb(wet[c], 2.4, 21 + c) for c in (0, 1)])[:, :N]
 i0, i1 = int(stop * SR), int(at(25) * SR); g = np.ones(N); g[i0:i1] = 0; k = int(0.03 * SR); g[i0 - k:i0] = np.linspace(1, 0, k); mus *= g   # twarde cięcie w ciszę, bez ogona pogłosu
+a0, n0 = int((pz - 0.1) * SR), int(0.45 * SR); u = np.arange(n0) / n0; src = a0 + n0 * (u - u ** 2 / 2)   # muzyka staje jak zatrzymana taśma
+for c in (0, 1): mus[c, a0:a0 + n0] = np.interp(src, np.arange(a0, a0 + n0), mus[c, a0:a0 + n0]) * (1 - u ** 4)
 mus /= 1.6; mus = np.tanh(mus * 1.15) / np.tanh(1.15)
 # ---------------------------------------------------------------- lektor i głośność muzyki
 v = load(os.path.join(HERE, "audio", "narration.wav")); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v *= 0.22 / rms(v)
@@ -153,7 +157,9 @@ fx = np.zeros(N + PAD); space = np.zeros(N + PAD); duck = np.ones(N); files = {}
 def add(bus, y, t, g): i = int(t * SR); y = y[: max(0, len(bus) - i)]; bus[i:i + len(y)] += y * g
 for s in SOUNDS:
     if s["type"] not in files: files[s["type"]] = norm(load(os.path.join(ST, "sfx", s["type"] + ".wav")))
-    y = files[s["type"]]; g = 0.22 * 10 ** (s.get("gain", 0) / 20); add(fx, y, s["t"], g)
+    y = files[s["type"]]
+    if s["t"] < pz < s["t"] + len(y) / SR: y = y[: int((pz - s["t"]) * SR)].copy(); z = min(len(y), int(0.12 * SR)); y[-z:] *= np.linspace(1, 0, z)   # na pauzie efekty też się urywają
+    g = 0.22 * 10 ** (s.get("gain", 0) / 20); add(fx, y, s["t"], g)
     if s["type"] in ("cios", "ryk_nikt", "ryk_gora", "ryk_krol", "promien", "grzmot", "trzask", "lup"): add(space, y, s["t"], g * 0.5)
 for s in hits:                                                # każdy cios olbrzyma: bas, trzask, chwila ugięcia muzyki
     k = 10 ** ((s["gain"] - 9) / 20); add(fx, boom(), s["t"], 0.62 * k); add(fx, crash()[: SR], s["t"], 0.10 * k)

@@ -13,7 +13,7 @@
 [whispers] On się tymi ciosami… NAJADAŁ.
 [breathless] Licznik mojej aury SPADAŁ: siedemdziesiąt, CZTERDZIEŚCI, DZIESIĘĆ!
 [sad] Mój potwór padł na KOLANA… i zamknął oczy.
-[suspenseful] Nikt wyciągnął po mnie ŁAPĘ.
+[suspenseful] Nikt wyciągnął po mnie ŁAPĘ. [calm] STOP… pauza. [playful] Chcecie SZYBCIEJ część TRZECIĄ? [whispers] Zostawcie LAJKA. [confident] Dobra… lecimy dalej!
 [excited] Wtedy wybiegł KASJAN z ROGIEM, ostatnim kawałkiem swojego Króla!
 [shouts] „Na KOLANA, Zero!”, [calm] rzucił.
 [deadpan] Ukląkłem… trudno, SPODNIE się wypierze.

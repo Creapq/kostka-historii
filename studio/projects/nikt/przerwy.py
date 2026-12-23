@@ -9,6 +9,13 @@ if __name__ == "__main__":
     if not os.path.exists(P("words_surowe.json")): shutil.copy(P("words.json"), P("words_surowe.json")); shutil.copy(P("audio/narration.wav"), P("audio/lektor_surowy.wav"))
     D = json.load(open(P("words_surowe.json"), encoding="utf-8")); W = D["words"]
     with wave.open(P("audio/lektor_surowy.wav")) as w: sr = w.getframerate(); par = w.getparams(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    # dogrywka (projects/nikt_pauza): apostrofa do widza na końcu zdania 16, wycięta z ciszy z obu stron
+    D2 = json.load(open(P("../nikt_pauza/words.json"), encoding="utf-8")); X = D2["words"]
+    with wave.open(P("../nikt_pauza/audio/narration.wav")) as w: assert w.getframerate() == sr; b = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    j = sum(len(l.split()) for l in open(P("script.txt"), encoding="utf-8").read().strip().split("\n")[:16]) - len(X); cut = int((W[j - 1]["end"] * 0.4 + W[j]["t"] * 0.6) * sr); lead = 0.55; tail = 0.35
+    s0 = max(0, X[0]["t"] - 0.05); s1 = X[-1]["end"] + 0.2; ins = b[int(s0 * sr): int(s1 * sr)].astype(float); rm = lambda q: np.sqrt((q[np.abs(q) > 300].astype(float) ** 2).mean()); ins = np.clip(ins * rm(a) / rm(ins), -32000, 32000).astype(np.int16)
+    gap = lead + (s1 - s0) + tail; base = cut / sr + lead - s0; a = np.concatenate([a[:cut], np.zeros(int(lead * sr), np.int16), ins, np.zeros(int(tail * sr), np.int16), a[cut:]])
+    W[j:] = [{**q, "t": q["t"] + base, "end": q["end"] + base} for q in X] + [{**q, "t": q["t"] + gap, "end": q["end"] + gap} for q in W[j:]]; D["speech_end"] += gap
     ends, i = [], 0
     for l in open(P("script.txt"), encoding="utf-8").read().strip().split("\n"): i += len(l.split()); ends.append(i)
     out, prev, shift, moved = [], 0, 0.0, [0.0] * len(W)
