@@ -1,10 +1,12 @@
 // Titans and aura fights (22.12.2026, film "zero"; Michał: monsters that look awesome, a fight, auras).
 //   titan:     a colossus 10 units tall (times `scale`), kind "krol" (the horned king: black armour, bone horns, red cracks) or
-//              "gora" (the mountain: slate, snowy peaks, pines on the shoulders). Joints are driven by `keys`:
+//              "gora" (the mountain: slate, snowy peaks, pines on the shoulders) or "nikt" (nobody's monster, 23.12.2026: a gaunt
+//              black body with a hole where the heart should be, a cracked bone mask, a broken halo). Joints are driven by `keys`:
 //              { channel: [{ f, v, ease }] }; angles in degrees. Channels: x y z yaw lean twist headPitch headYaw jaw eyes glow
-//              burst (0..1 falls to dust), L./R. arm (0 hangs, 90 forward, 180 up) roll elbow grip (0 open, 1 fist) hip knee.
+//              grow (times the scale), turn (0..1 the light changes from `glow` to `glow2`), burst (0..1 falls to dust), L./R. arm (0 hangs, 90 forward, 180 up) roll elbow grip (0 open, 1 fist) hip knee.
 //   aura:      a burning energy shell round a figure; beam, shockwave, rift (torn sky), bolts, debris, crystal, counter, and the
-//              camera-bound flash and speedlines.
+//              camera-bound flash and speedlines; drain (sparks sucked from one place to another), skystars (stars that go out),
+//              groundeye (an eye that opens in the ground).
 // Everything is a pure function of the frame, like the rest of the library.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -49,7 +51,7 @@ type Part = { group: THREE.Group; geos: Record<Layer, THREE.BufferGeometry[]> };
 type BoxOpts = { l?: Layer; c: string; rot?: V3; top?: [number, number]; sh?: [number, number] };
 
 const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) => {
-  const r = rng(seed + 77), king = kind === "krol";
+  const r = rng(seed + 77), king = kind === "krol", nikt = kind === "nikt";
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const parts: Part[] = [];
   const part = (parent: THREE.Object3D, x: number, y: number, z: number): Part => { const group = new THREE.Group(); group.position.set(x, y, z); parent.add(group); const p: Part = { group, geos: { rock: [], bone: [], glow: [] } }; parts.push(p); return p; };
@@ -70,7 +72,7 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     p.geos[o.l ?? "rock"].push(g);
   };
   const both = (fn: (s: number) => void) => { fn(1); fn(-1); };
-  const D = king ? "#1b1218" : "#2b3142", M = king ? "#3a141c" : "#414a60", L = king ? "#6e1c22" : "#5d6985", B = king ? "#cdbb96" : "#dfe9f6", GOLD = "#b8862e";
+  const D = king ? "#1b1218" : nikt ? "#0e0a1a" : "#2b3142", M = king ? "#3a141c" : nikt ? "#1c1433" : "#414a60", L = king ? "#6e1c22" : nikt ? "#33255c" : "#5d6985", B = king ? "#cdbb96" : nikt ? "#d9cfee" : "#dfe9f6", GOLD = "#b8862e";
   /** a horn: a chain of narrowing blocks along a bend */
   const horn = (p: Part, from: V3, a0: number, bend: number, len: number, w: number, n: number, side: number, tilt = 0): V3[] => {
     let [x, y, z] = from, a = a0; const at: V3[] = [];
@@ -81,8 +83,15 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
   // hips and belly
   const hips = part(body, 0, 3.6, 0);
   box(hips, 0, 0, 0, 2.3, 0.9, 1.5, { c: D }); box(hips, 0, -0.45, 0.72, 0.9, 1.3, 0.3, { c: L, top: [1.35, 1] });
+  if (nikt) for (let i = 0; i < 13; i++) { const a = (i / 13) * 6.283, q = 2.3 + (i * 7 % 5) * 0.34; box(hips, Math.sin(a) * 1.15, -0.2 - q / 2, Math.cos(a) * 0.85, 0.62, q, 0.16, { c: i % 3 ? D : M, top: [1.3, 1], rot: [-Math.cos(a) * 0.2, a, 0] }); } // the torn robe
   both((s) => { box(hips, s * 1.05, -0.3, 0.45, 0.85, 1.2, 0.9, { c: M, top: [1.15, 1.1], rot: [0, 0, s * 0.18] }); if (king) box(hips, s * 0.75, 0.32, 0.8, 0.7, 0.24, 0.16, { l: "bone", c: GOLD }); });
   const chest = part(hips.group, 0, 0.4, 0);
+  if (nikt) {
+    // ribs round a hole: there is nobody inside
+    box(chest, 0, 0.3, 0, 1.15, 1.1, 0.9, { c: D }); box(chest, 0, 1.9, -0.75, 2.9, 2.5, 0.5, { c: "#07050d", top: [1.15, 1] }); box(chest, 0, 3.05, -0.1, 3.7, 0.7, 1.5, { c: D, top: [0.7, 0.8] });
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283 + 0.26, x = Math.sin(a), y = Math.cos(a); box(chest, x * 1.32, 1.86 + y * 1.18, 0.35, 0.66, 0.8 + (i % 3) * 0.14, 1.5 - (i % 2) * 0.35, { c: i % 3 === 0 ? L : i % 2 ? M : D, top: [1.35, 0.8], rot: [0, 0, -a] }); box(chest, x * 0.9, 1.86 + y * 0.8, 0.62, 0.42, 0.07, 0.5, { l: "glow", c: "#ffffff", rot: [0, 0, -a] }); }
+    both((s) => { for (let i = 0; i < 3; i++) box(chest, s * (1.5 + i * 0.14), 1.0 + i * 0.75, 0.75, 0.9, 0.2, 0.5, { l: "bone", c: B, rot: [0, -s * 0.5, s * 0.5], top: [0.8, 0.7] }); });
+  } else {
   box(chest, 0, 0.45, 0, 1.75, 1.1, 1.2, { c: D }); for (let i = 0; i < 3; i++) both((s) => box(chest, s * 0.48, 0.1 + i * 0.36, 0.62, 0.8, 0.27, 0.3, { c: i % 2 ? M : L, rot: [0, 0, s * 0.12] }));
   box(chest, 0, 2.0, -0.05, 3.5, 2.2, 1.9, { c: D, top: [1.16, 0.95] });
   both((s) => {
@@ -94,8 +103,9 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
   // the heart: a lozenge of light in a dark setting, veins running from it
   box(chest, 0, 1.82, 1.2, 0.72, 0.72, 0.3, { c: "#0a080c", rot: [0, 0, Math.PI / 4] }); box(chest, 0, 1.82, 1.36, 0.44, 0.44, 0.2, { l: "glow", c: "#ffffff", rot: [0, 0, Math.PI / 4] });
   both((s) => { box(chest, s * 0.62, 2.12, 1.27, 0.62, 0.07, 0.1, { l: "glow", c: "#ffffff", rot: [0, 0, s * 0.45] }); box(chest, s * 0.5, 1.4, 1.22, 0.5, 0.07, 0.1, { l: "glow", c: "#ffffff", rot: [0, 0, -s * 0.6] }); });
+  }
   // spine spikes, seen on the silhouette
-  for (let i = 0; i < 5; i++) box(chest, 0, 0.6 + i * 0.62, -1.15 - 0.1 * i, 0.34, 1.0 + i * 0.12, 0.5, { l: king ? "bone" : "rock", c: king ? B : M, top: [0.1, 0.1], rot: [-0.9, 0, 0] });
+  for (let i = 0; i < 5; i++) box(chest, 0, 0.6 + i * 0.62, -1.15 - 0.1 * i, 0.34, 1.0 + i * 0.12, 0.5, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [0.1, 0.1], rot: [-0.9, 0, 0] });
 
   // head
   const head = part(chest.group, 0, 3.15, 0.55), jaw = part(head.group, 0, 0.32, 0.15), eyes: THREE.Group[] = [];
@@ -124,6 +134,18 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     for (let i = -2; i <= 2; i++) box(head, i * 0.34, 2.05 - Math.abs(i) * 0.1, 0.1, 0.24, 0.95 - Math.abs(i) * 0.2, 0.24, { l: "bone", c: GOLD, top: [0.1, 0.1], rot: [0, 0, -i * 0.14] });
     box(jaw, 0, -0.14, 0.22, 1.25, 0.32, 1.0, { l: "bone", c: "#8d7c62", top: [1.1, 1.05] }); box(jaw, 0, -0.3, 0.6, 0.5, 0.42, 0.35, { l: "bone", c: "#a8926a", rot: [Math.PI, 0, 0], top: [0.4, 0.5] });
     box(head, 0, 0.36, 0.2, 1.0, 0.3, 0.8, { l: "glow", c: "#ffffff" });                                                                // fire in the throat
+  } else if (nikt) {
+    box(head, 0, 1.15, -0.15, 1.45, 2.0, 1.4, { c: D, top: [0.75, 0.7] }); box(head, 0, 1.62, 0.55, 1.62, 1.5, 0.5, { l: "bone", c: B, top: [0.62, 0.6], rot: [-0.1, 0, 0] });      // the mask
+    both((s) => {
+      box(head, s * 0.44, 0.72, 0.62, 0.66, 0.75, 0.46, { l: "bone", c: "#c4b8dd", rot: [0.04, s * 0.2, s * 0.1], top: [1.15, 1] }); box(head, s * 0.42, 1.24, 0.82, 0.74, 0.5, 0.12, { c: "#05030a", rot: [0, 0, s * 0.42] }); eye(s * 0.42, 1.24, 0.92, 0.72, 0.36, s * 0.42);
+      box(head, s * 0.3, 1.94, 0.76, 0.34, 0.24, 0.1, { c: "#05030a", rot: [0, 0, s * 0.6] }); eye(s * 0.3, 1.94, 0.84, 0.32, 0.17, s * 0.6);                                       // a second, smaller pair
+      for (let i = 0; i < 4; i++) { box(head, s * (0.11 + i * 0.19), 0.24, 0.78 - i * 0.06, 0.12, 0.5 - i * 0.06, 0.12, { l: "bone", c: "#f4efff", top: [1, 1], rot: [Math.PI, 0, 0], sh: [0, 0] }); box(jaw, s * (0.11 + i * 0.18), 0.02, 0.66 - i * 0.06, 0.11, 0.46 - i * 0.06, 0.11, { l: "bone", c: "#f4efff", top: [0.15, 0.15] }); }
+      box(head, s * 0.98, 1.3, -0.1, 0.4, 2.7, 0.9, { c: M, top: [0.3, 0.4], sh: [s * 0.25, -0.3] });                                                                        // the hood
+    });
+    box(head, 0.2, 1.75, 0.83, 0.07, 1.1, 0.06, { l: "glow", c: "#fff", rot: [-0.1, 0, 0.35] }); box(head, 0, 0.4, 0.1, 1.05, 0.36, 0.9, { l: "glow", c: "#ffffff" });
+    box(jaw, 0, -0.2, 0.2, 1.2, 0.3, 1.05, { c: D }); box(jaw, 0, -0.26, 0.6, 0.95, 0.4, 0.3, { l: "bone", c: "#c4b8dd", rot: [Math.PI, 0, 0], top: [0.45, 0.7] });
+    // the broken halo: shards hanging in a ring behind the head, two of them missing
+    for (let i = 0; i < 13; i++) { if (i === 4 || i === 9) continue; const a = (i / 13) * 6.283 + 0.2, k = 0.95 + (i * 5 % 4) * 0.3; box(head, Math.sin(a) * 2.35, 1.5 + Math.cos(a) * 2.35, -0.95, 0.42, k, 0.22, { l: "bone", c: i % 2 ? B : "#a89cc8", top: [0.12, 0.6], rot: [0, 0, -a] }); box(head, Math.sin(a) * 1.72, 1.5 + Math.cos(a) * 1.72, -0.95, 0.5, 0.09, 0.09, { l: "glow", c: "#fff", rot: [0, 0, -a] }); }
   } else {
     box(head, 0, 0.95, 0, 1.75, 1.35, 1.6, { c: D, top: [0.8, 0.8] }); box(head, 0, 1.38, 0.42, 1.62, 0.5, 0.95, { c: M, top: [0.7, 0.55] });
     both((s) => {
@@ -151,21 +173,24 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     if (king) {
       box(up, s * 0.4, 0.35, 0, 1.75, 0.85, 1.75, { c: L, top: [0.7, 0.75], rot: [0, 0, -s * 0.22] }); box(up, s * 0.62, -0.06, 0, 1.75, 0.5, 1.6, { c: M, rot: [0, 0, -s * 0.34] }); box(up, s * 0.42, 0.05, 0.86, 1.5, 0.14, 0.1, { l: "bone", c: GOLD, rot: [0, 0, -s * 0.24] });
       for (const [x, z, k] of [[0.1, 0.1, 1.5], [0.75, 0.2, 1.75], [0.5, -0.5, 1.3]] as const) box(up, s * x, 0.7 + k / 2, z, 0.4, k, 0.4, { l: "bone", c: B, top: [0.08, 0.08], rot: [0, 0, -s * (0.25 + x * 0.5)] });
+    } else if (nikt) {
+      box(up, s * 0.3, 0.3, 0, 1.3, 0.7, 1.3, { c: L, top: [0.6, 0.7], rot: [0, 0, -s * 0.3] }); for (const [x, z, k] of [[0.2, 0, 2.3], [0.7, 0.15, 1.7], [0.95, -0.3, 1.1]] as const) box(up, s * x, 0.5 + k / 2, z - 0.2, 0.36, k, 0.36, { l: "bone", c: B, top: [0.06, 0.06], sh: [s * 0.35, -0.3], rot: [0, 0, -s * (0.2 + x * 0.6)] });
     } else {
       for (const [x, y, z, w, k] of [[0.1, 0.5, 0, 1.6, 2.2], [0.85, 0.2, 0.15, 1.3, 1.5], [0.45, 0.35, -0.6, 1.3, 1.8], [0.4, 0.15, 0.62, 1.1, 1.2]] as const) { box(up, s * x, y + k * 0.3, z, w, k, w, { c: k > 2 ? L : M, top: [0.2, 0.2], rot: [0, k, -s * 0.12] }); if (k > 1.4) box(up, s * (x + 0.06 * k), y + k * 0.66, z, w * 0.42, k * 0.36, w * 0.42, { l: "bone", c: B, top: [0.12, 0.12], rot: [0, k, -s * 0.12] }); }
       for (let i = 0; i < 7; i++) { const a = i * 2.4, x = s * (0.4 + Math.cos(a) * 0.72), z = Math.sin(a) * 0.72, y = 0.42 + (i % 3) * 0.08; for (let q = 0; q < 2; q++) box(up, x, y + q * 0.16, z, 0.26 - q * 0.08, 0.28, 0.26 - q * 0.08, { l: "bone", c: "#1f5a44", top: [0.1, 0.1] }); }
     }
     const el = part(up.group, s * 0.38, -1.75, 0);
     box(el, 0, -0.95, 0.03, 1.05, 1.9, 1.05, { c: D, top: [0.9, 0.9] }); box(el, s * 0.16, -0.95, 0.12, 1.1, 1.5, 1.15, { c: L, top: [1.2, 1.15] }); box(el, 0, -0.05, -0.25, 0.8, 0.8, 0.9, { c: M });
-    for (let i = 0; i < 3; i++) box(el, s * (0.72 + 0.03 * i), -0.4 - i * 0.5, 0, 0.3, 0.85 - i * 0.14, 0.42, { l: king ? "bone" : "rock", c: king ? B : M, top: [0.1, 0.1], rot: [0, 0, -s * 1.1] });
+    for (let i = 0; i < 3; i++) box(el, s * (0.72 + 0.03 * i), -0.4 - i * 0.5, 0, 0.3, 0.85 - i * 0.14, 0.42, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [0.1, 0.1], rot: [0, 0, -s * 1.1] });
     box(el, s * 0.1, -0.95, 0.72, 0.12, 1.1, 0.08, { l: "glow", c: "#fff" });
     const hand = part(el.group, 0, -2.0, 0.02), fingers: THREE.Group[] = [];
     box(hand, 0, -0.35, 0, 1.0, 0.8, 0.95, { c: M }); box(hand, s * 0.22, -0.3, 0, 0.75, 0.66, 1.02, { c: L });
     for (let i = 0; i < 4; i++) { // along z, curling toward the body
       const k1 = part(hand.group, s * 0.1, -0.72, -0.36 + i * 0.25); box(k1, 0, -0.24, 0, 0.3, 0.56, 0.22, { c: D }); box(k1, s * 0.1, -0.2, 0, 0.2, 0.4, 0.23, { c: L });
-      const k2 = part(k1.group, 0, -0.5, 0); box(k2, 0, -0.26, 0, 0.26, 0.6, 0.2, { l: king ? "bone" : "rock", c: king ? B : M, top: [1, 1], rot: [0, 0, 0] }); fingers.push(k1.group, k2.group);
+      const k2 = part(k1.group, 0, -0.5, 0); box(k2, 0, -0.26, 0, 0.26, 0.6, 0.2, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [1, 1], rot: nikt ? [0, 0, Math.PI] : [0, 0, 0] }); if (nikt) box(k2, 0, -0.75, 0, 0.24, 0.7, 0.18, { l: "bone", c: B, rot: [Math.PI, 0, 0], top: [0.1, 0.1] }); fingers.push(k1.group, k2.group);
     }
     const th = part(hand.group, -s * 0.3, -0.35, 0.5); box(th, 0, -0.22, 0.05, 0.3, 0.66, 0.28, { c: M }); fingers.push(th.group);
+    if (nikt) { up.group.scale.set(0.86, 1.14, 0.86); hand.group.scale.setScalar(1.22); }   // long thin arms, big claws
     arms[S] = { sh: up.group, el: el.group, fingers, hand: hand.group };
     const hip = part(body, s * 0.85, 3.4, 0); box(hip, 0, -0.75, 0, 1.15, 1.9, 1.2, { c: D }); box(hip, s * 0.12, -0.7, 0.28, 1.15, 1.35, 1.0, { c: M, top: [1.15, 1.1] });
     const kn = part(hip.group, 0, -1.65, 0); box(kn, 0, -0.8, 0, 1.15, 1.75, 1.2, { c: D, top: [0.85, 0.85] }); box(kn, 0, -0.75, 0.32, 1.1, 1.35, 0.85, { c: L, top: [1.0, 1.0] }); box(kn, 0, 0.1, 0.55, 0.8, 0.85, 0.5, { l: king ? "bone" : "rock", c: king ? B : L, top: [0.4, 0.4] }); box(kn, 0, -1.55, 0.35, 1.5, 0.45, 2.0, { c: M, top: [0.8, 0.7] });
@@ -187,19 +212,21 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
   const light = canBurst(glowM.clone()) as THREE.MeshBasicMaterial; light.fog = false;
   const mats: Record<Layer, THREE.Material> = { rock, bone, glow: light };
   for (const p of parts) for (const l of ["rock", "bone", "glow"] as Layer[]) if (p.geos[l].length) { const m = new THREE.Mesh(mergeGeometries(p.geos[l]), mats[l]); m.castShadow = m.receiveShadow = l !== "glow"; m.frustumCulled = false; p.group.add(m); }
-  return { root, body, hips: hips.group, chest: chest.group, head: head.group, jaw: jaw.group, eyes, arms, legs, rock, light, glowM, hotM, burst };
+  return { root, body, hips: hips.group, chest: chest.group, head: head.group, jaw: jaw.group, eyes, arms, legs, rock, light, glowM, hotM, burst, halos: eyes.map((e) => (e.children[2] as THREE.Sprite).material) };
 };
 
 export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   vfx.add("titan", (p, seed) => {
-    const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
-    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : 23, gain), at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
+    const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : p.kind === "nikt" ? "#b03cff" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
+    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : 23, gain), at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
     t.root.scale.setScalar(scale);
     const lamp = new THREE.PointLight(glow, 0, scale * 9, 1.4); lamp.position.set(0, 6.5, 2.6); t.root.add(lamp);
     const eyeC = t.glowM.color.clone(), hotC = t.hotM.color.clone(), litC = t.light.color.clone();
+    const other = p.glow2 ? new THREE.Color(p.glow2) : null, first = new THREE.Color(glow), white = new THREE.Color("#ffffff"), now = new THREE.Color();
     return { object: t.root, update: (f) => {
       const v = (n: string, r = 0) => track(k, n, f, r), br = Math.sin(f * 0.07 + seed) * (p.breath ?? 1);
-      t.root.position.set(at[0] + v("x"), at[1] + v("y"), at[2] + v("z")); t.root.rotation.y = (yaw0 + v("yaw")) * d2r;
+      t.root.position.set(at[0] + v("x"), at[1] + v("y"), at[2] + v("z")); t.root.rotation.y = (yaw0 + v("yaw")) * d2r; t.root.scale.setScalar(scale * v("grow", 1));
+      if (other) { now.lerpColors(first, other, v("turn")); eyeC.copy(now).multiplyScalar(gain); litC.copy(eyeC); hotC.copy(now).lerp(white, 0.7).multiplyScalar(gain * 1.1); t.rock.emissive.copy(now); lamp.color.copy(now); for (const h of t.halos) h.color.copy(now).multiplyScalar(0.42); }
       t.body.rotation.x = v("tip") * d2r;
       t.hips.rotation.set(v("lean") * 0.35 * d2r, v("twist") * 0.4 * d2r, 0); t.chest.rotation.set((v("lean") * 0.65 + br * 0.8) * d2r, v("twist") * 0.6 * d2r, v("side") * d2r);
       t.head.rotation.set((v("headPitch") + br) * d2r, v("headYaw") * d2r, v("headRoll") * d2r); t.jaw.rotation.x = v("jaw") * d2r;
@@ -364,6 +391,35 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     keys.forEach((k) => draw(k.t));
     const m = new THREE.SpriteMaterial({ map: draw(keys[0].t), color: hdr(col, p.gain ?? 1.5), transparent: true, depthWrite: false, depthTest: false, fog: false, blending: THREE.AdditiveBlending }), s = new THREE.Sprite(m), size = p.size ?? 3; s.renderOrder = 8; const at = (p.pos ?? [0, 9, 0]) as V3;
     return { object: s, update: (f) => { let k = keys[0]; for (const q of keys) if (q.f <= f) k = q; m.map = draw(k.t); s.visible = f >= keys[0].f; const pop = 1 + 0.5 * Math.max(0, 1 - (f - k.f) / 4), j = p.glitch ? (hash01(Math.floor(f), seed) - 0.5) * size * 0.16 : 0; s.position.set(at[0] + j, at[1], at[2]); s.scale.set(size * 2 * pop, size * pop, 1); } };
+  });
+
+  // ---------------------------------------------------------------- drain: sparks sucked out of one place into another
+  /** from, to, n, pal (or color), size, area (how wide they start), swirl, speed, on/off */
+  vfx.add("drain", (p, seed) => {
+    const n = p.n ?? 90, A = new THREE.Vector3(...(p.from as V3)), B = new THREE.Vector3(...(p.to as V3)), len = A.distanceTo(B), area = p.area ?? len * 0.15, sw = p.swirl ?? len * 0.08, on = p.on ?? -999, off = p.off ?? 1e9, sz = p.size ?? len * 0.012;
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: hdr(p.color ?? PAL[p.pal ?? "blue"][1], p.gain ?? 1.8), fog: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), n); m.frustumCulled = false;
+    const dir = B.clone().sub(A).normalize(), u = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), w = dir.clone().cross(u), at = (i: number, k: number, out: THREE.Vector3) => { const a = hash01(i, seed) * 6.283 + k * 4, r = area * hash01(i, seed + 1) * (1 - k) + sw * Math.sin(Math.PI * k); return out.lerpVectors(A, B, k).addScaledVector(u, Math.cos(a) * r).addScaledVector(w, Math.sin(a) * r); };
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), P2 = new THREE.Vector3(), S = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
+    return { object: m, update: (f) => { for (let i = 0; i < n; i++) { const T = 24 / (p.speed ?? 1) * (0.7 + hash01(i, seed + 2) * 0.7), c = (f - on) / T - hash01(i, seed + 3) * 1.4, born = on + (Math.floor(c) + hash01(i, seed + 3) * 1.4) * T, k = c - Math.floor(c), e = k ** 1.8, live = (c >= 0 || on < -900) && born <= off;
+      at(i, e, P); at(i, Math.min(1, e + 0.04), P2).sub(P); const l = P2.length(); Q.setFromUnitVectors(Z, l > 1e-6 ? P2.divideScalar(l) : Z); const s = live ? sz * (0.5 + hash01(i, seed + 5)) * Math.min(1, k * 6) * (1 - e * 0.5) : 0; m.setMatrixAt(i, M.compose(P, Q, S.set(s, s, s * (1.5 + e * 9)))); } m.instanceMatrix.needsUpdate = true; } };
+  });
+  /** stars over the horizon; `out` = the frame they start to go out (sweeping up from the horizon over `sweep` frames) */
+  vfx.add("skystars", (p, seed) => {
+    const n = p.n ?? 260, R = p.r ?? 620, geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), m = new THREE.PointsMaterial({ map: disc(), size: p.size ?? 15, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+    const q = Array.from({ length: n }, (_, i) => { const a = Math.PI + 0.7 + hash01(i, seed) * (Math.PI - 1.4), h = 0.12 + hash01(i, seed + 1) * 1.0; pos.set([Math.cos(a) * Math.cos(h) * R, Math.sin(h) * R, Math.sin(a) * Math.cos(h) * R], i * 3); return { h: (h - 0.12) / 1.0, b: 0.35 + hash01(i, seed + 2) ** 2 * 1.4, c: new THREE.Color(i % 5 ? "#dfe6ff" : "#ffe0b0") }; });
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); const o = new THREE.Points(geo, m); o.frustumCulled = false; o.renderOrder = -6;
+    return { object: o, update: (f) => { q.forEach((s, i) => { const d = f - (p.out ?? 1e9) - s.h * (p.sweep ?? 24), k = d < 0 ? 1 : d < 3 ? 1.8 : 0, b = s.b * k * (0.85 + 0.15 * Math.sin(f * 0.3 + i * 2)); col.set([s.c.r * b, s.c.g * b, s.c.b * b], i * 3); }); geo.attributes.color.needsUpdate = true; } };
+  });
+  /** an eye that opens in the ground: pos, w (width), yaw (degrees), on, grow, color; the pupil slides by look [{f,v}] (-1..1) */
+  vfx.add("groundeye", (p, seed) => {
+    const W = p.w ?? 90, on = p.on ?? 0, grow = p.grow ?? 8, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, uniforms: { uO: { value: 0 }, uT: { value: 0 }, uL: { value: 0 }, uK: { value: 1 }, uC: { value: hdr(p.color ?? "#ffb21e", p.gain ?? 1.5) } }, vertexShader: `varying vec2 vP; void main() { vP = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec2 vP; uniform float uO, uT, uL, uK; uniform vec3 uC; ${NOISE} void main() { vec2 q = vP * vec2(1.25, 0.85); float ax = abs(q.x); q.y -= q.x * 0.16 * uK; float lid = ax < 1.0 ? pow(1.0 - ax * ax, 0.85) * 0.52 * uO : 0.0; float d = lid - abs(q.y); float edge = n(q * 14.0) * 0.03;
+        vec2 e = q - vec2(uL * 0.3, 0.0); float r = length(e), a = atan(e.y, e.x); float iris = smoothstep(0.5, 0.46, r), rays = 0.45 + 0.55 * n(vec2(a * 14.0, r * 5.0 - uT)); float slit = smoothstep(0.012, 0.035, abs(e.x) - 0.075 * sqrt(max(0.0, 1.0 - pow(e.y / 0.46, 2.0))) * step(abs(e.y), 0.46)); float in_ = smoothstep(0.0, 0.02, d - edge) * step(0.02, uO);
+        vec3 c = mix(uC * 0.28, uC * (0.35 + rays) * mix(vec3(1.0), vec3(1.0, 0.45, 0.2), smoothstep(0.15, 0.48, r)), iris); c += vec3(1.0, 0.95, 0.75) * smoothstep(0.24, 0.05, r) * 0.7; c *= slit; float halo = exp(-max(0.0, -d) * 7.0) * uO * smoothstep(1.0, 0.6, length(vP));
+        gl_FragColor = vec4(mix(uC * 0.8, c, in_), max(in_, halo * 0.75)); }` });
+    const g = new THREE.Group(), o = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, W * 1.2), m), lamp = new THREE.PointLight(p.color ?? "#ffb21e", 0, W * 3, 1.2); g.position.set(...((p.pos ?? [0, 0.2, 0]) as V3)); g.rotation.y = (p.yaw ?? 0) * d2r; o.rotation.x = -Math.PI / 2; lamp.position.y = W * 0.12; g.add(o, lamp); void seed;
+    m.uniforms.uK.value = p.side ?? 1;
+    return { object: g, update: (f) => { const u = Math.max(0, Math.min(1, (f - on) / grow)), e = u < 1 ? 1 - (1 - u) ** 3 : 1; m.uniforms.uO.value = e; m.uniforms.uT.value = f / 30; m.uniforms.uL.value = p.look ? evalTrack(p.look, f) : 0; lamp.intensity = e * (p.lamp ?? W * 22); g.visible = u > 0; } };
   });
 
   // ---------------------------------------------------------------- bound to the camera
