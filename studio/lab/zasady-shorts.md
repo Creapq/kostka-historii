@@ -44,6 +44,7 @@ się psuje → 2 nieudane próby, stawka rośnie → zwrot → krótki finał.
 
 ## 6. Koniec
 - Short po prostu się kończy: ostatnie zdanie krótkie (≤ 10 słów), zmienia sens początku, potem cięcie.
+- (Wyjątek od 23.12.2026: pauza z prośbą o lajka w środku filmu, §17.)
 - Bez „dzięki za obejrzenie”, „subskrybuj”, „daj łapkę”, „część 2 wkrótce” w lektorze. Wezwanie najwyżej jako
   przypięty komentarz.
 - Dobrze, gdy ostatni obraz/zdanie łączy się z pierwszym (pętla = dodatkowe odtworzenia), ale nie na siłę.
@@ -173,3 +174,12 @@ Michał: „żeby każdy film dział się gdzie indziej, inna lokacja”, „pos
   - „Średni procent obejrzenia” ocenia resztę filmu. U niego wszystkie 5 filmów z wynikiem od 79 % wzwyż ruszyło, a z 11 słabszych tylko 2 przekroczyły 3 tys. Cel: co najmniej 79 %.
   - Słaba pierwsza liczba: popraw klatkę 0 i 1. zdanie. Słaba druga: wytnij zdania, przy których wykres spada.
 - Kontrola w `shorts_check.py`: „1.–2. zdanie mówi do widza”, „koniec bez pytania do widza”. Filmy z nagranym już lektorem (`words.json`) dostają przy tym tylko „info”.
+
+## 17. Pauza z prośbą o lajka w każdym filmie (decyzja Michała 23.12.2026)
+Michał: „Od teraz każdy film niech ma pauzę, w której lektor prosi o lajka w zamian za szybszą publikację nowego materiału”. Obowiązuje każdy nowy film i jest ważniejsza niż zakaz wezwań z §6. Zakaz pytania na końcu (§16) zostaje.
+- **Gdzie:** raz, około połowy filmu (35–65 % słów), w chwili największego napięcia, tuż przed rozwiązaniem. Nigdy w pierwszych sekundach ani na końcu.
+- **Co mówi lektor:** krótko (do ok. 12 słów, 5–6 s): zatrzymanie, prośba o lajka za szybszy następny film, powrót. Wzór: „Stop, pauza. Chcecie szybciej część trzecią? Zostawcie lajka. Dobra, lecimy dalej.” Gdy historia nie ma dalszego ciągu: „Chcecie szybciej następny film?”. Słowo „lajk” musi paść. Zmieniaj brzmienie między filmami.
+- **Obraz:** świat zamiera i szarzeje (`lookOverrides` z `grade.saturation` 0.1, zero ruchu i drgań kamery), nad bohaterem znak pauzy, bohater odwraca się do widza i mówi, przy „lajka” pojawia się kciuk, przy powrocie znak „play”, potem wraca kolor. Znaki: vfx `counter` z `solid: true` i `t` = `pauza` | `lajk` | `graj`.
+- **Dźwięk:** muzyka i efekty urywają się jak zatrzymana taśma, pod prośbą gra cicho, wraca z uderzeniem w pierwszym ujęciu po pauzie.
+- Gotowy przykład: `projects/nikt` (ujęcia `pauza`, `lajk`, `graj` w `make_story.py`, dźwięk w `dzwiek.py`).
+- Kontrola w `shorts_check.py`: „pauza z prośbą o lajka w środku”. Filmy z nagranym już lektorem dostają tylko „info”.
