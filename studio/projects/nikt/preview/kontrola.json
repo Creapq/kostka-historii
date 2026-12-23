@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "51311104009",
+  "project": "nikt",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 3499,
+    "speech_end": 114.222,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 116.633322,
+    "frames": 3499,
+    "min_frame_std": 12.61,
+    "longest_still_s": 0.27,
+    "audio_s": 116.63,
+    "last_sound_s": 116.5,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.89,
+    "clip_frac": 7.145143588805561e-07,
+    "clip_runs": 0,
+    "sheet_tiles": 74
+  },
+  "video_sha256": "b849b7bb99bd80ea18185e74929de57564202afaf01ff3b0f538e5e588d43570"
+}
