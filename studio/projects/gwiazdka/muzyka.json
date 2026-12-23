@@ -1,0 +1,15 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "gwiazda_a",
+   "sekundy": 80,
+   "prompt": "Dark epic winter phonk instrumental, 135 BPM, D minor. Hard clipped kick and snare from the very first second, distorted sliding 808 bass, a menacing original melody played on bright sleigh bells and deep church bells, icy glass chimes, low male choir pads, tape saturation, heavy sidechain. Christmas Eve night atmosphere but dark and cinematic. Starts at full power immediately, no intro. Original melody, no known carol or song. Not cheerful, not bouncy."
+  },
+  {
+   "nazwa": "tlo",
+   "sekundy": 90,
+   "prompt": "Dark atmospheric winter phonk background, 120 BPM, muffled lo-fi drums, deep rolling 808, sparse eerie bell and celesta motif in a minor key, cold wind texture, tape hiss, mysterious snowy night mood. Steady, no drops, no vocals, leaves room for a narrator. Original melody, no known carol. Not happy, not bouncy."
+  }
+ ]
+}
