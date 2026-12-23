@@ -18,6 +18,7 @@ import base64, json, os, re, subprocess, sys, urllib.request, urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dopasuj_slowa  # noqa: E402  (czasy słów dociągane do nagrania)
 from jezyk import lang_of  # noqa: E402  (en/pl z projects/<nazwa>/jezyk.txt, domyślnie pl)
 
 PREMADE = {"Liam": "TX3LPaxmHKxFdv7VOQHJ", "Brian": "nPczCjzI2devNBz1zQrb", "Adam": "pNInz6obpgDQGcFmaJgB",
@@ -195,6 +196,9 @@ def main(proj, voice="Brian"):
     dw = strip_tags(directed).split()
     out = [{"w": sw, "t": round(w[1], 3), "end": round(w[2], 3), **({"emph": True} if len(norm(d)) > 1 and d.upper() == d and any(ch.isalpha() for ch in d) else {})}
            for sw, w, d in zip(script_words, words, dw)]
+    # czasy z ElevenLabs odjeżdżają od głosu; dociągnij je do ciszy w gotowym nagraniu
+    out, fix, n, total = dopasuj_slowa.apply(proj / "audio" / "narration.wav", out)
+    print(f"czasy słów: dopasowane {n} z {total} przerw, największa poprawka {fix:.2f} s")
     speech_end = out[-1]["end"] if out else 0
     (proj / "words.json").write_text(json.dumps({"speech_end": round(speech_end, 3), "model": model, "words": out}, ensure_ascii=False, indent=1),
                                      encoding="utf-8")

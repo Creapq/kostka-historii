@@ -427,7 +427,7 @@
   },
   {
    "id": "02_budzi",
-   "cueTime": 0.6666666666666666,
+   "cueTime": 0.8,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -665,7 +665,7 @@
   },
   {
    "id": "03_zjada",
-   "cueTime": 2.6666666666666665,
+   "cueTime": 2.966666666666667,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -886,7 +886,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 72,
+        "f": 68,
         "v": 16,
         "ease": "easeInCubic"
        }
@@ -903,7 +903,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 72,
+        "f": 68,
         "v": 0.75,
         "ease": "linear"
        }
@@ -1037,7 +1037,7 @@
   },
   {
    "id": "04_kotek",
-   "cueTime": 5.066666666666666,
+   "cueTime": 5.233333333333333,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -1338,7 +1338,7 @@
   },
   {
    "id": "05_plac",
-   "cueTime": 6.933333333333334,
+   "cueTime": 7.1,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -1483,7 +1483,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 3,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     },
     {
@@ -1498,7 +1498,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 4,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -1512,7 +1512,7 @@
   },
   {
    "id": "06_dwaZera",
-   "cueTime": 8.266666666666667,
+   "cueTime": 8.433333333333334,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -1699,7 +1699,7 @@
      "color": "#b87aff",
      "keys": [
       {
-       "f": 23,
+       "f": 21,
        "t": "00"
       }
      ],
@@ -1714,19 +1714,19 @@
     },
     {
      "type": "bim",
-     "at": 23,
+     "at": 21,
      "gain": -4
     },
     {
      "type": "puls",
-     "at": 23,
+     "at": 21,
      "gain": 0
     }
    ]
   },
   {
    "id": "07_kto",
-   "cueTime": 9.833333333333334,
+   "cueTime": 10.1,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -1885,7 +1885,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 5,
-     "mood": "nervous",
+     "mood": "worried",
      "walk": 0
     }
    ],
@@ -1899,7 +1899,7 @@
   },
   {
    "id": "08_nikt",
-   "cueTime": 11.8,
+   "cueTime": 12.066666666666666,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -2069,7 +2069,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 12,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -2088,7 +2088,7 @@
   },
   {
    "id": "09_zaBurmistrza",
-   "cueTime": 13.1,
+   "cueTime": 13.266666666666667,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -2225,7 +2225,7 @@
        ]
       },
       {
-       "f": 30,
+       "f": 27,
        "pos": [
         1.6,
         -3.4
@@ -2287,7 +2287,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 6,
-     "mood": "nervous",
+     "mood": "worried",
      "walk": 0
     }
    ],
@@ -2301,7 +2301,7 @@
   },
   {
    "id": "10_zartuje",
-   "cueTime": 14.633333333333333,
+   "cueTime": 14.7,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -2456,7 +2456,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 5,
-     "mood": "nervous",
+     "mood": "worried",
      "walk": 0
     }
    ],
@@ -2464,7 +2464,7 @@
   },
   {
    "id": "11_wstal",
-   "cueTime": 15.766666666666667,
+   "cueTime": 15.9,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -2692,7 +2692,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 60,
+        "f": 54,
         "v": 138,
         "ease": "easeInOutSine"
        }
@@ -2704,7 +2704,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 60,
+        "f": 54,
         "v": 16,
         "ease": "easeInOutSine"
        }
@@ -2722,7 +2722,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 60,
+        "f": 54,
         "v": -4,
         "ease": "easeInOutSine"
        }
@@ -2734,12 +2734,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 42,
+        "f": 36,
         "v": 0,
         "ease": "easeInOutSine"
        },
        {
-        "f": 50,
+        "f": 44,
         "v": 1,
         "ease": "easeInOutSine"
        }
@@ -2784,7 +2784,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 7,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -2808,7 +2808,7 @@
   },
   {
    "id": "12_gwiazdy",
-   "cueTime": 17.766666666666666,
+   "cueTime": 17.7,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -3083,7 +3083,7 @@
   },
   {
    "id": "13_dziura",
-   "cueTime": 19.433333333333334,
+   "cueTime": 19.366666666666667,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -3311,7 +3311,7 @@
   },
   {
    "id": "14_pozera",
-   "cueTime": 21.7,
+   "cueTime": 21.933333333333334,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -3528,7 +3528,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 51,
+        "f": 47,
         "v": 1.8,
         "ease": "easeInOutSine"
        }
@@ -3653,7 +3653,7 @@
   },
   {
    "id": "15_mojPotwor",
-   "cueTime": 23.4,
+   "cueTime": 23.5,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -3942,7 +3942,7 @@
   },
   {
    "id": "16_przodem",
-   "cueTime": 24.866666666666667,
+   "cueTime": 25.1,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -4232,7 +4232,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 42,
+        "f": 41,
         "v": -46,
         "ease": "linear"
        }
@@ -4442,7 +4442,7 @@
   },
   {
    "id": "17_bieg",
-   "cueTime": 26.266666666666666,
+   "cueTime": 26.466666666666665,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -4717,7 +4717,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 46,
+        "f": 34,
         "v": 62,
         "ease": "linear"
        }
@@ -4871,7 +4871,7 @@
   },
   {
    "id": "18_skok",
-   "cueTime": 27.8,
+   "cueTime": 27.6,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -5088,7 +5088,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 49,
+        "f": 30,
         "v": 58,
         "ease": "easeOutCubic"
        }
@@ -5100,7 +5100,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 49,
+        "f": 30,
         "v": -34,
         "ease": "easeOutCubic"
        }
@@ -5328,7 +5328,7 @@
   },
   {
    "id": "19_zwolnienie",
-   "cueTime": 29.433333333333334,
+   "cueTime": 28.6,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -5666,7 +5666,7 @@
   },
   {
    "id": "20_cios1",
-   "cueTime": 31.3,
+   "cueTime": 31.366666666666667,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -6188,7 +6188,7 @@
   },
   {
    "id": "21_szyby",
-   "cueTime": 31.966666666666665,
+   "cueTime": 32.06666666666667,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -6401,7 +6401,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 9,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -6616,12 +6616,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 33,
+        "f": 21,
         "v": 4,
         "ease": "easeInOutSine"
        },
        {
-        "f": 47,
+        "f": 35,
         "v": 22,
         "ease": "easeInOutSine"
        }
@@ -6638,7 +6638,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 41,
+        "f": 29,
         "v": -3,
         "ease": "easeInOutSine"
        }
@@ -6655,7 +6655,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 41,
+        "f": 29,
         "v": 0,
         "ease": "easeInOutSine"
        }
@@ -6711,14 +6711,14 @@
     },
     {
      "type": "puls",
-     "at": 37,
+     "at": 25,
      "gain": 1
     }
    ]
   },
   {
    "id": "23_urosl",
-   "cueTime": 35.03333333333333,
+   "cueTime": 34.63333333333333,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -6911,7 +6911,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 50,
+        "f": 48,
         "v": 50,
         "ease": "easeInOutSine"
        }
@@ -6923,7 +6923,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 50,
+        "f": 48,
         "v": 50,
         "ease": "easeInOutSine"
        }
@@ -6935,7 +6935,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 50,
+        "f": 48,
         "v": 60,
         "ease": "easeInOutSine"
        }
@@ -6947,7 +6947,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 50,
+        "f": 48,
         "v": 60,
         "ease": "easeInOutSine"
        }
@@ -6959,7 +6959,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 50,
+        "f": 48,
         "v": 44,
         "ease": "easeInOutSine"
        }
@@ -6971,12 +6971,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 19,
+        "f": 23,
         "v": 1.02,
         "ease": "easeInOutSine"
        },
        {
-        "f": 50,
+        "f": 48,
         "v": 1.6,
         "ease": "easeOutCubic"
        }
@@ -6988,7 +6988,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 50,
+        "f": 48,
         "v": 1.9,
         "ease": "easeInOutSine"
        }
@@ -7045,7 +7045,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 11,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -7069,7 +7069,7 @@
   },
   {
    "id": "24_pazury",
-   "cueTime": 36.7,
+   "cueTime": 36.233333333333334,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -7381,7 +7381,7 @@
   },
   {
    "id": "25_zamach",
-   "cueTime": 37.9,
+   "cueTime": 37.666666666666664,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -7907,7 +7907,7 @@
   },
   {
    "id": "26_nadMiastem",
-   "cueTime": 39.03333333333333,
+   "cueTime": 38.36666666666667,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -8108,7 +8108,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 31,
         "v": 160,
         "ease": "easeInOutSine"
        }
@@ -8120,7 +8120,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 31,
         "v": 100,
         "ease": "easeInOutSine"
        }
@@ -8138,7 +8138,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 31,
         "v": 118,
         "ease": "linear"
        }
@@ -8150,12 +8150,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 22,
+        "f": 15,
         "v": 34,
         "ease": "easeOutCubic"
        },
        {
-        "f": 44,
+        "f": 31,
         "v": 30,
         "ease": "easeInCubic"
        }
@@ -8167,7 +8167,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 31,
         "v": -118,
         "ease": "linear"
        }
@@ -8179,7 +8179,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 31,
         "v": 20,
         "ease": "easeInOutSine"
        }
@@ -8191,7 +8191,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 31,
         "v": 70,
         "ease": "easeInOutSine"
        }
@@ -8346,7 +8346,7 @@
   },
   {
    "id": "27_ladowanie",
-   "cueTime": 40.5,
+   "cueTime": 39.4,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -8709,8 +8709,385 @@
    ]
   },
   {
-   "id": "28_laduje",
-   "cueTime": 41.56666666666667,
+   "id": "28_chowanie",
+   "cueTime": 40.36666666666667,
+   "set": "arena",
+   "setParams": {
+    "hall": false
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a0420",
+     "horizon": "#3c1a7a",
+     "gradientHeight": 0.5,
+     "haze": "#7a3ad8",
+     "hazeHeight": 0.06,
+     "cloudLight": "#6a3ab8",
+     "cloudDark": "#140a30",
+     "cloudCover": 0.72,
+     "cloudScale": 1.3,
+     "cloudSeed": 5
+    },
+    "fog": {
+     "color": "#2a1458",
+     "density": 0.0032
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#a88af0",
+      "ground": "#2a1848",
+      "intensity": 1.3
+     },
+     "key": {
+      "color": "#dcccff",
+      "intensity": 2.1,
+      "from": [
+       -0.4,
+       0.75,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1,
+     "bloom": {
+      "strength": 0.75,
+      "radius": 0.75,
+      "threshold": 0.85
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 1.15,
+      "contrast": 1.06,
+      "lift": [
+       0,
+       0,
+       0
+      ],
+      "gain": [
+       1.0,
+       0.98,
+       1.05
+      ],
+      "gamma": 1,
+      "vignette": 0.28
+     }
+    }
+   },
+   "vivid": 0.3,
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -10
+    ],
+    "extent": 50
+   },
+   "actors": [
+    {
+     "character": "straznik",
+     "pos": [
+      -0.4,
+      0.4
+     ],
+     "yaw": 0,
+     "emote": false,
+     "life": 0.45,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 109,
+       "v": "nervous"
+      },
+      {
+       "word": 112,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "calm",
+       "at": 0
+      },
+      {
+       "clip": "runLeaning",
+       "at": 54
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -0.4,
+        0.4
+       ]
+      },
+      {
+       "f": 56,
+       "pos": [
+        -0.4,
+        0.4
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        -1.8,
+        -2.4
+       ]
+      },
+      {
+       "f": 73,
+       "pos": [
+        -0.5,
+        -5.0
+       ]
+      },
+      {
+       "f": 400,
+       "pos": [
+        -0.45,
+        -5.0
+       ]
+      }
+     ]
+    },
+    {
+     "character": "burmistrz",
+     "pos": [
+      4.6,
+      1.6
+     ],
+     "yaw": -60,
+     "emote": false,
+     "life": 0.45,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 112,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      },
+      {
+       "clip": "calm",
+       "at": 24
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        5.0,
+        1.8
+       ]
+      },
+      {
+       "f": 10,
+       "pos": [
+        3.2,
+        -1.6
+       ]
+      },
+      {
+       "f": 22,
+       "pos": [
+        1.7,
+        -2.4
+       ]
+      },
+      {
+       "f": 400,
+       "pos": [
+        1.7,
+        -2.45
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       4.9,
+       10.8
+      ],
+      "target": [
+       0.1,
+       4.6,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       5.0,
+       9.4
+      ],
+      "target": [
+       0.1,
+       4.7,
+       -2
+      ],
+      "ease": "easeOutCubic"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 200,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "random",
+      "decay": 1
+     },
+     {
+      "f0": 10,
+      "f1": 22,
+      "ampDeg": [
+       1.2,
+       1.2
+      ],
+      "mode": "alt",
+      "decay": 0.8
+     },
+     {
+      "f0": 60,
+      "f1": 72,
+      "ampDeg": [
+       1.4,
+       1.4
+      ],
+      "mode": "alt",
+      "decay": 0.8
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "flash",
+     "on": 10,
+     "life": 6,
+     "k": 0.35,
+     "color": "#c8a0ff"
+    },
+    {
+     "type": "flash",
+     "on": 60,
+     "life": 6,
+     "k": 0.35,
+     "color": "#9fd0ff"
+    },
+    {
+     "type": "debris",
+     "pos": [
+      0,
+      20,
+      -14
+     ],
+     "n": 60,
+     "power": 0.4,
+     "size": 0.8,
+     "on": 2,
+     "area": 26,
+     "areaY": 8,
+     "dir": [
+      0,
+      -0.4,
+      0.4
+     ],
+     "colors": [
+      "#2a2450",
+      "#4a1f3a",
+      "#1d2f4e",
+      "#6a4a3a",
+      "#3a2a56"
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 50,
+     "area": [
+      -9,
+      -10,
+      9,
+      4
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "water",
+     "count": 18,
+     "area": [
+      -19,
+      -25,
+      19,
+      -12
+     ],
+     "facing": 0,
+     "cheer": 0.3,
+     "seed": 21,
+     "mood": "panic",
+     "walk": 1,
+     "run": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kroki",
+     "at": 0,
+     "gain": 0
+    },
+    {
+     "type": "cios",
+     "at": 10,
+     "gain": 3
+    },
+    {
+     "type": "gruz",
+     "at": 12,
+     "gain": 0
+    },
+    {
+     "type": "kroki",
+     "at": 56,
+     "gain": 0
+    },
+    {
+     "type": "cios",
+     "at": 60,
+     "gain": 3
+    }
+   ]
+  },
+  {
+   "id": "29_laduje",
+   "cueTime": 43.733333333333334,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -8886,7 +9263,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 37,
         "v": 30,
         "ease": "easeInOutSine"
        }
@@ -8898,7 +9275,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 37,
         "v": 30,
         "ease": "easeInOutSine"
        }
@@ -8910,7 +9287,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 34,
+        "f": 43,
         "v": 40,
         "ease": "easeInOutSine"
        }
@@ -8922,7 +9299,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 37,
         "v": -8,
         "ease": "easeInOutSine"
        }
@@ -8934,7 +9311,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 26,
+        "f": 35,
         "v": 0,
         "ease": "easeInOutSine"
        }
@@ -8946,7 +9323,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 37,
         "v": -2,
         "ease": "easeInOutSine"
        }
@@ -8958,7 +9335,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 37,
         "v": 50,
         "ease": "easeInOutSine"
        }
@@ -8970,7 +9347,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 37,
         "v": 50,
         "ease": "easeInOutSine"
        }
@@ -8982,7 +9359,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 34,
+        "f": 43,
         "v": 1.7,
         "ease": "easeInOutSine"
        }
@@ -9019,7 +9396,7 @@
        "v": 0
       },
       {
-       "f": 34,
+       "f": 43,
        "v": 1
       }
      ]
@@ -9068,8 +9445,8 @@
    ]
   },
   {
-   "id": "29_strzelaja",
-   "cueTime": 42.7,
+   "id": "30_strzelaja",
+   "cueTime": 45.166666666666664,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -9435,8 +9812,257 @@
    ]
   },
   {
-   "id": "30_starcie",
-   "cueTime": 43.766666666666666,
+   "id": "31_dzien",
+   "cueTime": 45.96666666666667,
+   "set": "arena",
+   "setParams": {
+    "hall": false
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "sky": {
+     "top": "#1f6fd8",
+     "horizon": "#6fb4f0",
+     "gradientHeight": 0.5,
+     "haze": "#8cc8f8",
+     "hazeHeight": 0.06,
+     "cloudLight": "#c8e4fa",
+     "cloudDark": "#5a9ade",
+     "cloudCover": 0.7,
+     "cloudScale": 1.3,
+     "cloudSeed": 5
+    },
+    "fog": {
+     "color": "#7ab4e8",
+     "density": 0.002
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#e8f6ff",
+      "ground": "#8a90b0",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#ffffff",
+      "intensity": 2.1,
+      "from": [
+       -0.4,
+       0.75,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1,
+     "bloom": {
+      "strength": 0.35,
+      "radius": 0.7,
+      "threshold": 0.95
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 1.15,
+      "contrast": 1.06,
+      "lift": [
+       0,
+       0,
+       0
+      ],
+      "gain": [
+       0.98,
+       1,
+       1.07
+      ],
+      "gamma": 1,
+      "vignette": 0.28
+     }
+    }
+   },
+   "vivid": 0.3,
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -10
+    ],
+    "extent": 50
+   },
+   "actors": [
+    {
+     "character": "maly",
+     "pos": [
+      -2.2,
+      0.4
+     ],
+     "yaw": 25,
+     "emote": false,
+     "life": 0.45,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 6
+      }
+     ]
+    },
+    {
+     "character": "straznik",
+     "pos": [
+      2.4,
+      -0.6
+     ],
+     "yaw": -20,
+     "emote": false,
+     "life": 0.45,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "at": 3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.4,
+       3.4,
+       16.5
+      ],
+      "target": [
+       0,
+       9.0,
+       -14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.2,
+       3.6,
+       14.5
+      ],
+      "target": [
+       0,
+       8.2,
+       -14
+      ],
+      "ease": "easeOutCubic"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 200,
+      "ampDeg": [
+       0.3,
+       0.3
+      ],
+      "mode": "random",
+      "decay": 1
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "flash",
+     "on": 0,
+     "life": 7,
+     "k": 0.45,
+     "color": "#e8f6ff"
+    },
+    {
+     "type": "beam",
+     "from": [
+      -90,
+      62,
+      -96
+     ],
+     "to": [
+      90,
+      78,
+      -96
+     ],
+     "on": -20,
+     "pal": "blue",
+     "r": 2.4,
+     "lamp": 160,
+     "gain": 0.45
+    },
+    {
+     "type": "flare",
+     "pos": [
+      0,
+      70,
+      -96
+     ],
+     "size": 40,
+     "color": "#d8f0ff",
+     "lit": [
+      {
+       "f": 0,
+       "v": 1.0
+      },
+      {
+       "f": 45,
+       "v": 0.5
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 22,
+     "area": [
+      -18,
+      -26,
+      18,
+      -12
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 22,
+     "mood": "stunned",
+     "walk": 0
+    }
+   ],
+   "sfx": [
+    {
+     "type": "promien",
+     "at": 0,
+     "gain": 5
+    },
+    {
+     "type": "blask",
+     "at": 0,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "32_starcie",
+   "cueTime": 47.46666666666667,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -9670,7 +10296,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 51,
+        "f": 32,
         "v": 6,
         "ease": "easeInOutSine"
        }
@@ -9789,7 +10415,7 @@
        "v": 0.58
       },
       {
-       "f": 51,
+       "f": 32,
        "v": 0.38
       }
      ],
@@ -9834,7 +10460,7 @@
        "ease": "linear"
       },
       {
-       "f": 51,
+       "f": 32,
        "v": 0.62,
        "ease": "linear"
       }
@@ -9924,8 +10550,8 @@
    ]
   },
   {
-   "id": "31_wichura",
-   "cueTime": 45.46666666666667,
+   "id": "33_wichura",
+   "cueTime": 48.53333333333333,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -10187,8 +10813,8 @@
    ]
   },
   {
-   "id": "32_polyka",
-   "cueTime": 46.733333333333334,
+   "id": "34_polyka",
+   "cueTime": 50.4,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -10386,12 +11012,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 32,
+        "f": 63,
         "v": 60,
         "ease": "easeInOutSine"
        },
        {
-        "f": 37,
+        "f": 68,
         "v": 0,
         "ease": "easeInCubic"
        }
@@ -10403,12 +11029,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 36,
+        "f": 67,
         "v": 3.0,
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 75,
         "v": 1.6,
         "ease": "easeInOutSine"
        }
@@ -10432,12 +11058,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 36,
+        "f": 67,
         "v": 1,
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 75,
         "v": 1.06,
         "ease": "easeInOutSine"
        }
@@ -10457,7 +11083,7 @@
       -164
      ],
      "on": -20,
-     "off": 34,
+     "off": 65,
      "pal": "blue",
      "r": 3.0,
      "lamp": 90,
@@ -10480,11 +11106,11 @@
      "size": 1.3,
      "area": 20,
      "swirl": 8,
-     "off": 30
+     "off": 61
     },
     {
      "type": "flash",
-     "on": 36,
+     "on": 67,
      "life": 5,
      "k": 0.4,
      "color": "#c8a0ff"
@@ -10503,19 +11129,19 @@
     },
     {
      "type": "lup",
-     "at": 36,
+     "at": 67,
      "gain": 6
     },
     {
      "type": "gasnie",
-     "at": 38,
+     "at": 69,
      "gain": 2
     }
    ]
   },
   {
-   "id": "33_ugrzezla",
-   "cueTime": 48.2,
+   "id": "35_ugrzezla",
+   "cueTime": 52.9,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -10826,7 +11452,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 74,
+        "f": 73,
         "v": 1,
         "ease": "easeInOutSine"
        }
@@ -10900,7 +11526,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 74,
+        "f": 73,
         "v": 36,
         "ease": "easeInOutSine"
        }
@@ -10912,7 +11538,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 74,
+        "f": 73,
         "v": 2.2,
         "ease": "easeInOutSine"
        }
@@ -10929,7 +11555,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 74,
+        "f": 73,
         "v": 24,
         "ease": "easeInOutSine"
        }
@@ -10941,7 +11567,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 74,
+        "f": 73,
         "v": 30,
         "ease": "easeInOutSine"
        }
@@ -11015,8 +11641,8 @@
    ]
   },
   {
-   "id": "34_najada",
-   "cueTime": 50.666666666666664,
+   "id": "36_najada",
+   "cueTime": 55.333333333333336,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -11267,7 +11893,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 76,
+        "f": 68,
         "v": 16,
         "ease": "easeInOutSine"
        }
@@ -11279,7 +11905,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 76,
+        "f": 68,
         "v": 1.1,
         "ease": "easeInOutSine"
        }
@@ -11339,8 +11965,8 @@
    ]
   },
   {
-   "id": "35_licznik",
-   "cueTime": 53.2,
+   "id": "37_licznik",
+   "cueTime": 57.6,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -11505,7 +12131,7 @@
        "v": 1.4
       },
       {
-       "f": 57,
+       "f": 58,
        "v": 0.9
       }
      ],
@@ -11534,7 +12160,7 @@
        "t": "82"
       },
       {
-       "f": 40,
+       "f": 39,
        "t": "70"
       }
      ],
@@ -11554,14 +12180,14 @@
     },
     {
      "type": "puls",
-     "at": 40,
+     "at": 39,
      "gain": 3
     }
    ]
   },
   {
-   "id": "36_gasnie",
-   "cueTime": 55.1,
+   "id": "38_gasnie",
+   "cueTime": 59.53333333333333,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -11658,7 +12284,7 @@
        "v": "coolAngry"
       },
       {
-       "word": 104,
+       "word": 158,
        "v": "grittedAngry"
       }
      ],
@@ -11727,7 +12353,7 @@
      "pal": "blue",
      "on": -999,
      "gain": 0.5,
-     "off": 25
+     "off": 27
     },
     {
      "type": "counter",
@@ -11745,11 +12371,11 @@
        "t": "40"
       },
       {
-       "f": 9,
+       "f": 10,
        "t": "25"
       },
       {
-       "f": 19,
+       "f": 21,
        "t": "10"
       }
      ]
@@ -11786,7 +12412,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 13,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -11798,19 +12424,19 @@
     },
     {
      "type": "puls",
-     "at": 19,
+     "at": 21,
      "gain": 5
     },
     {
      "type": "gasnie",
-     "at": 19,
+     "at": 21,
      "gain": 2
     }
    ]
   },
   {
-   "id": "37_kolana",
-   "cueTime": 56.46666666666667,
+   "id": "39_kolana",
+   "cueTime": 61.03333333333333,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -11932,8 +12558,8 @@
     ],
     "shake": [
      {
-      "f0": 28,
-      "f1": 54,
+      "f0": 25,
+      "f1": 51,
       "ampDeg": [
        2.4,
        2.4
@@ -12004,7 +12630,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 25,
         "v": -12.5,
         "ease": "easeInCubic"
        }
@@ -12016,12 +12642,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 25,
         "v": 10,
         "ease": "easeInOutSine"
        },
        {
-        "f": 38,
+        "f": 35,
         "v": 34,
         "ease": "easeInOutSine"
        }
@@ -12033,7 +12659,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 25,
         "v": 4,
         "ease": "easeInOutSine"
        }
@@ -12045,7 +12671,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 25,
         "v": 4,
         "ease": "easeInOutSine"
        }
@@ -12057,7 +12683,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 25,
         "v": 90,
         "ease": "easeInCubic"
        }
@@ -12069,7 +12695,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 25,
         "v": 90,
         "ease": "easeInCubic"
        }
@@ -12081,7 +12707,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 38,
+        "f": 35,
         "v": 30,
         "ease": "easeInOutSine"
        }
@@ -12093,7 +12719,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 40,
+        "f": 37,
         "v": 0.25,
         "ease": "easeInOutSine"
        }
@@ -12182,7 +12808,7 @@
       -72
      ],
      "size": 66,
-     "on": 28,
+     "on": 25,
      "life": 26,
      "pal": "blue",
      "dome": false
@@ -12197,7 +12823,7 @@
      "n": 110,
      "power": 1.0,
      "size": 2.6,
-     "on": 28,
+     "on": 25,
      "area": 50,
      "colors": [
       "#2a2450",
@@ -12226,19 +12852,19 @@
    "sfx": [
     {
      "type": "cios",
-     "at": 28,
+     "at": 25,
      "gain": 6
     },
     {
      "type": "gruz",
-     "at": 30,
+     "at": 27,
      "gain": 2
     }
    ]
   },
   {
-   "id": "38_oczyGasna",
-   "cueTime": 58.1,
+   "id": "40_oczyGasna",
+   "cueTime": 62.6,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -12432,12 +13058,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 18,
+        "f": 26,
         "v": 0.35,
         "ease": "easeInOutSine"
        },
        {
-        "f": 26,
+        "f": 34,
         "v": 0,
         "ease": "easeInOutSine"
        }
@@ -12449,7 +13075,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 36,
         "v": 0,
         "ease": "easeInOutSine"
        }
@@ -12489,14 +13115,14 @@
     },
     {
      "type": "puls",
-     "at": 24,
+     "at": 32,
      "gain": 2
     }
    ]
   },
   {
-   "id": "39_lapa",
-   "cueTime": 59.166666666666664,
+   "id": "41_lapa",
+   "cueTime": 63.93333333333333,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -12679,7 +13305,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 59,
+        "f": 47,
         "v": 4,
         "ease": "easeInOutSine"
        }
@@ -12702,7 +13328,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 59,
+        "f": 47,
         "v": 0.3,
         "ease": "easeInOutSine"
        }
@@ -12720,7 +13346,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 59,
+        "f": 47,
         "v": 92,
         "ease": "easeInOutSine"
        }
@@ -12744,7 +13370,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 59,
+        "f": 47,
         "v": 44,
         "ease": "easeInOutSine"
        }
@@ -12756,7 +13382,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 59,
+        "f": 47,
         "v": 6,
         "ease": "easeInOutSine"
        }
@@ -12805,8 +13431,8 @@
    ]
   },
   {
-   "id": "40_pauza",
-   "cueTime": 61.13333333333333,
+   "id": "42_pauza",
+   "cueTime": 65.5,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -13066,8 +13692,8 @@
    ]
   },
   {
-   "id": "41_lajk",
-   "cueTime": 62.96666666666667,
+   "id": "43_lajk",
+   "cueTime": 67.03333333333333,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -13172,7 +13798,7 @@
        "v": "cool"
       },
       {
-       "word": 122,
+       "word": 176,
        "v": "coolSmirk"
       }
      ],
@@ -13183,16 +13809,16 @@
       },
       {
        "clip": "holdUp",
-       "at": 44
+       "at": 38
       }
      ],
      "talk": [
-      120,
-      121,
-      122,
-      123,
-      124,
-      125
+      174,
+      175,
+      176,
+      177,
+      178,
+      179
      ]
     }
    ],
@@ -13332,7 +13958,7 @@
        "t": "pauza"
       },
       {
-       "f": 48,
+       "f": 42,
        "t": "lajk"
       }
      ]
@@ -13341,14 +13967,14 @@
    "sfx": [
     {
      "type": "dzyn",
-     "at": 48,
+     "at": 42,
      "gain": 2
     }
    ]
   },
   {
-   "id": "42_graj",
-   "cueTime": 65.8,
+   "id": "44_graj",
+   "cueTime": 69.43333333333334,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -13607,14 +14233,14 @@
     },
     {
      "type": "whoosh_air",
-     "at": 48,
+     "at": 28,
      "gain": 6
     }
    ]
   },
   {
-   "id": "43_kasjanBiegnie",
-   "cueTime": 67.73333333333333,
+   "id": "45_kasjanBiegnie",
+   "cueTime": 70.7,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -13817,7 +14443,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 14,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -13835,8 +14461,8 @@
    ]
   },
   {
-   "id": "44_rog",
-   "cueTime": 68.8,
+   "id": "46_rog",
+   "cueTime": 71.8,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -14008,7 +14634,7 @@
        "v": 0.3
       },
       {
-       "f": 62,
+       "f": 63,
        "v": 1
       }
      ]
@@ -14090,8 +14716,8 @@
    ]
   },
   {
-   "id": "45_naKolana",
-   "cueTime": 70.86666666666666,
+   "id": "47_naKolana",
+   "cueTime": 73.9,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -14187,7 +14813,7 @@
        "v": "coolAngry"
       },
       {
-       "word": 141,
+       "word": 195,
        "v": "coolSmirk"
       }
      ],
@@ -14198,8 +14824,8 @@
       }
      ],
      "talk": [
-      138,
-      140
+      192,
+      194
      ],
      "wind": 5
     }
@@ -14264,7 +14890,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 14,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -14277,8 +14903,8 @@
    ]
   },
   {
-   "id": "46_klekam",
-   "cueTime": 72.7,
+   "id": "48_klekam",
+   "cueTime": 75.66666666666667,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -14429,7 +15055,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 15,
-     "mood": "nervous",
+     "mood": "worried",
      "walk": 0
     }
    ],
@@ -14442,8 +15068,8 @@
    ]
   },
   {
-   "id": "47_spodnie",
-   "cueTime": 74.0,
+   "id": "49_spodnie",
+   "cueTime": 76.93333333333334,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -14540,7 +15166,7 @@
        "v": "deadpan"
       },
       {
-       "word": 146,
+       "word": 200,
        "v": "cool"
       }
      ],
@@ -14615,8 +15241,8 @@
    ]
   },
   {
-   "id": "48_nadGlowa",
-   "cueTime": 74.96666666666667,
+   "id": "50_nadGlowa",
+   "cueTime": 77.93333333333334,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -14697,8 +15323,8 @@
    "vivid": 0.3,
    "motionBlur": [
     [
-     13,
-     19
+     12,
+     18
     ]
    ],
    "shadow": {
@@ -14767,8 +15393,8 @@
     ],
     "shake": [
      {
-      "f0": 17,
-      "f1": 43,
+      "f0": 16,
+      "f1": 42,
       "ampDeg": [
        2.6,
        2.6
@@ -14803,7 +15429,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 17,
+        "f": 16,
         "v": 2,
         "ease": "easeInCubic"
        }
@@ -14833,7 +15459,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 17,
+        "f": 16,
         "v": 88,
         "ease": "easeInCubic"
        }
@@ -14851,12 +15477,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 19,
+        "f": 18,
         "v": 0,
         "ease": "easeInCubic"
        },
        {
-        "f": 46,
+        "f": 44,
         "v": -3,
         "ease": "easeInOutSine"
        }
@@ -14868,7 +15494,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 17,
+        "f": 16,
         "v": 6,
         "ease": "easeInOutSine"
        }
@@ -14937,12 +15563,12 @@
       ],
       "jaw": [
        {
-        "f": 17,
+        "f": 16,
         "v": 40,
         "ease": "easeInOutSine"
        },
        {
-        "f": 23,
+        "f": 22,
         "v": 10,
         "ease": "easeInOutSine"
        }
@@ -14969,7 +15595,7 @@
      ],
      "k": 0.45,
      "color": "#ffb0a0",
-     "on": 11
+     "on": 10
     },
     {
      "type": "debris",
@@ -14981,7 +15607,7 @@
      "n": 50,
      "power": 0.5,
      "size": 0.6,
-     "on": 13,
+     "on": 12,
      "area": 14,
      "dir": [
       0,
@@ -14993,19 +15619,19 @@
    "sfx": [
     {
      "type": "whoosh_air",
-     "at": 11,
+     "at": 10,
      "gain": 9
     },
     {
      "type": "ryk_krol",
-     "at": 13,
+     "at": 12,
      "gain": 3
     }
    ]
   },
   {
-   "id": "49_krolTrafia",
-   "cueTime": 76.5,
+   "id": "51_krolTrafia",
+   "cueTime": 79.4,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -15530,8 +16156,8 @@
    ]
   },
   {
-   "id": "50_krolRyk",
-   "cueTime": 77.63333333333334,
+   "id": "52_krolRyk",
+   "cueTime": 80.53333333333333,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -15818,8 +16444,8 @@
    ]
   },
   {
-   "id": "51_podbrodkowy",
-   "cueTime": 78.96666666666667,
+   "id": "53_podbrodkowy",
+   "cueTime": 81.5,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -15904,8 +16530,8 @@
      4
     ],
     [
-     12,
-     17
+     30,
+     35
     ]
    ],
    "shadow": {
@@ -15960,8 +16586,8 @@
       "decay": 0.8
      },
      {
-      "f0": 16,
-      "f1": 42,
+      "f0": 34,
+      "f1": 60,
       "ampDeg": [
        3.0,
        3.0
@@ -16007,7 +16633,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 16,
+        "f": 34,
         "v": 30,
         "ease": "easeInCubic"
        }
@@ -16048,7 +16674,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 16,
+        "f": 34,
         "v": 150,
         "ease": "easeInCubic"
        }
@@ -16076,7 +16702,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 16,
+        "f": 34,
         "v": -20,
         "ease": "easeInCubic"
        }
@@ -16088,7 +16714,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 16,
+        "f": 34,
         "v": -14,
         "ease": "easeInCubic"
        }
@@ -16100,7 +16726,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 16,
+        "f": 34,
         "v": 14,
         "ease": "easeInCubic"
        }
@@ -16175,18 +16801,78 @@
       ],
       "jaw": [
        {
-        "f": 16,
+        "f": 34,
         "v": 30,
         "ease": "easeInOutSine"
        },
        {
-        "f": 18,
+        "f": 36,
         "v": 0,
         "ease": "easeInOutSine"
        },
        {
-        "f": 24,
+        "f": 42,
         "v": 40,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 46,
+        "v": 2,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 49,
+        "v": 30,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 52,
+        "v": 2,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 55,
+        "v": 30,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 58,
+        "v": 2,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 61,
+        "v": 30,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 64,
+        "v": 2,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 67,
+        "v": 30,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 70,
+        "v": 2,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 73,
+        "v": 30,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 76,
+        "v": 2,
+        "ease": "easeInOutSine"
+       },
+       {
+        "f": 79,
+        "v": 30,
         "ease": "easeInOutSine"
        }
       ],
@@ -16208,41 +16894,41 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 16,
+        "f": 34,
         "v": 20,
         "ease": "easeInOutSine"
        },
        {
-        "f": 22,
+        "f": 40,
         "v": -6,
         "ease": "easeOutCubic"
        }
       ],
       "headPitch": [
        {
-        "f": 16,
+        "f": 34,
         "v": 10,
         "ease": "easeInOutSine"
        },
        {
-        "f": 20,
+        "f": 38,
         "v": -30,
         "ease": "easeOutCubic"
        },
        {
-        "f": 34,
+        "f": 88,
         "v": -22,
         "ease": "easeInOutSine"
        }
       ],
       "y": [
        {
-        "f": 16,
+        "f": 34,
         "v": 0,
         "ease": "easeInOutSine"
        },
        {
-        "f": 26,
+        "f": 44,
         "v": 8,
         "ease": "easeOutCubic"
        }
@@ -16288,7 +16974,7 @@
      ],
      "size": 13,
      "pal": "gold",
-     "on": 16,
+     "on": 34,
      "life": 30,
      "n": 9
     },
@@ -16300,7 +16986,7 @@
       -164
      ],
      "size": 33.800000000000004,
-     "on": 16,
+     "on": 34,
      "life": 22,
      "pal": "gold",
      "tilt": [
@@ -16312,13 +16998,13 @@
     {
      "type": "invert",
      "at": [
-      16,
-      17
+      34,
+      35
      ]
     },
     {
      "type": "flash",
-     "on": 18,
+     "on": 36,
      "life": 5,
      "k": 0.55
     },
@@ -16333,15 +17019,15 @@
      "color": "#ffd98a",
      "lit": [
       {
-       "f": 16,
+       "f": 34,
        "v": 0
       },
       {
-       "f": 18,
+       "f": 36,
        "v": 1.2
       },
       {
-       "f": 32,
+       "f": 50,
        "v": 0,
        "ease": "easeOutCubic"
       }
@@ -16362,7 +17048,7 @@
       90,
       0
      ],
-     "on": 11,
+     "on": 29,
      "sweep": 6,
      "life": 14,
      "pal": "red"
@@ -16381,24 +17067,266 @@
     },
     {
      "type": "cios",
-     "at": 16,
+     "at": 34,
      "gain": 10
     },
     {
      "type": "grzmot",
-     "at": 16,
+     "at": 34,
      "gain": 4
     },
     {
      "type": "trzask",
-     "at": 17,
+     "at": 35,
      "gain": 3
     }
    ]
   },
   {
-   "id": "52_lapieKrola",
-   "cueTime": 80.43333333333334,
+   "id": "54_kasjanPlacze",
+   "cueTime": 84.43333333333334,
+   "set": "arena",
+   "setParams": {
+    "hall": false
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "sky": {
+     "top": "#1a0614",
+     "horizon": "#8a1c30",
+     "gradientHeight": 0.5,
+     "haze": "#c83a34",
+     "hazeHeight": 0.06,
+     "cloudLight": "#c84a4a",
+     "cloudDark": "#220a1c",
+     "cloudCover": 0.7,
+     "cloudScale": 1.3,
+     "cloudSeed": 5
+    },
+    "fog": {
+     "color": "#5a1a34",
+     "density": 0.0034
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#c87a90",
+      "ground": "#4a1828",
+      "intensity": 1.25
+     },
+     "key": {
+      "color": "#ffc0ac",
+      "intensity": 2.0,
+      "from": [
+       0.5,
+       0.7,
+       0.6
+      ],
+      "shadow": true
+     }
+    },
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1,
+     "bloom": {
+      "strength": 0.75,
+      "radius": 0.75,
+      "threshold": 0.85
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 0.9
+     },
+     "grade": {
+      "saturation": 1.15,
+      "contrast": 1.06,
+      "lift": [
+       0,
+       0,
+       0
+      ],
+      "gain": [
+       1.05,
+       1,
+       1
+      ],
+      "gamma": 1,
+      "vignette": 0.28
+     }
+    }
+   },
+   "vivid": 0.3,
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -10
+    ],
+    "extent": 50
+   },
+   "actors": [
+    {
+     "character": "kasjan",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "emote": false,
+     "life": 0.45,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 220,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "heart",
+       "at": 2
+      }
+     ],
+     "wind": 2
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.8,
+       4.9,
+       7.2
+      ],
+      "target": [
+       0,
+       4.9,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.5,
+       4.9,
+       6.0
+      ],
+      "target": [
+       0,
+       4.9,
+       0
+      ],
+      "ease": "easeOutCubic"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 200,
+      "ampDeg": [
+       0.25,
+       0.25
+      ],
+      "mode": "random",
+      "decay": 1
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "drain",
+     "from": [
+      -0.36,
+      5.0,
+      1.0
+     ],
+     "to": [
+      -0.864,
+      1.0,
+      1.7
+     ],
+     "n": 10,
+     "color": "#5aa8e8",
+     "gain": 0.7,
+     "size": 0.055,
+     "area": 0.06,
+     "swirl": 0.03,
+     "speed": 0.8,
+     "on": 2
+    },
+    {
+     "type": "drain",
+     "from": [
+      0.36,
+      5.0,
+      1.0
+     ],
+     "to": [
+      0.864,
+      1.0,
+      1.7
+     ],
+     "n": 10,
+     "color": "#5aa8e8",
+     "gain": 0.7,
+     "size": 0.055,
+     "area": 0.06,
+     "swirl": 0.03,
+     "speed": 0.8,
+     "on": 2
+    },
+    {
+     "type": "aura",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "r": 1.9,
+     "h": 8,
+     "pal": "red",
+     "on": -999,
+     "gain": 0.25
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 8,
+     "area": [
+      -19,
+      -25,
+      19,
+      -14
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 14,
+     "mood": "stunned",
+     "walk": 0
+    }
+   ],
+   "sfx": [
+    {
+     "type": "plum",
+     "at": 2,
+     "gain": -2
+    },
+    {
+     "type": "ziew",
+     "at": 8,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "55_lapieKrola",
+   "cueTime": 85.6,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -16635,7 +17563,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 51,
+        "f": 45,
         "v": 16,
         "ease": "easeInOutSine"
        }
@@ -16789,7 +17717,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 51,
+        "f": 45,
         "v": 56,
         "ease": "easeInOutSine"
        }
@@ -16873,8 +17801,8 @@
    ]
   },
   {
-   "id": "53_zjadaKrola",
-   "cueTime": 82.13333333333334,
+   "id": "56_zjadaKrola",
+   "cueTime": 87.1,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -16998,8 +17926,8 @@
       "decay": 1
      },
      {
-      "f0": 46,
-      "f1": 60,
+      "f0": 50,
+      "f1": 64,
       "ampDeg": [
        1.6,
        1.6
@@ -17077,22 +18005,22 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 42,
+        "f": 46,
         "v": 58,
         "ease": "easeInOutSine"
        },
        {
-        "f": 46,
+        "f": 50,
         "v": 0,
         "ease": "easeInCubic"
        },
        {
-        "f": 54,
+        "f": 58,
         "v": 0,
         "ease": "easeInOutSine"
        },
        {
-        "f": 58,
+        "f": 62,
         "v": 8,
         "ease": "easeInOutSine"
        }
@@ -17104,12 +18032,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 46,
+        "f": 50,
         "v": 2.8,
         "ease": "easeInOutSine"
        },
        {
-        "f": 62,
+        "f": 66,
         "v": 1.4,
         "ease": "easeInOutSine"
        }
@@ -17188,7 +18116,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 48,
         "v": 0,
         "ease": "easeInCubic"
        }
@@ -17200,7 +18128,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 48,
         "v": 0.95,
         "ease": "linear"
        }
@@ -17224,7 +18152,7 @@
      "size": 1.4,
      "area": 24,
      "swirl": 8,
-     "off": 38
+     "off": 42
     }
    ],
    "sfx": [
@@ -17240,19 +18168,19 @@
     },
     {
      "type": "lup",
-     "at": 46,
+     "at": 50,
      "gain": 7
     },
     {
      "type": "dzyn",
-     "at": 58,
+     "at": 62,
      "gain": -6
     }
    ]
   },
   {
-   "id": "54_wystarczyly",
-   "cueTime": 84.2,
+   "id": "57_wystarczyly",
+   "cueTime": 89.3,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -17349,7 +18277,7 @@
        "v": "cool"
       },
       {
-       "word": 162,
+       "word": 229,
        "v": "coolSmirk"
       }
      ],
@@ -17408,14 +18336,14 @@
    "sfx": [
     {
      "type": "puls",
-     "at": 18,
+     "at": 14,
      "gain": 4
     }
    ]
   },
   {
-   "id": "55_gasi",
-   "cueTime": 85.66666666666667,
+   "id": "58_gasi",
+   "cueTime": 90.76666666666667,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -17512,11 +18440,11 @@
        "v": "cool"
       },
       {
-       "word": 167,
+       "word": 234,
        "v": "blank"
       },
       {
-       "word": 168,
+       "word": 235,
        "v": "cool"
       }
      ],
@@ -17573,7 +18501,7 @@
      "pal": "blue",
      "on": -999,
      "gain": 0.5,
-     "off": 36
+     "off": 33
     },
     {
      "type": "shockwave",
@@ -17583,7 +18511,7 @@
       0
      ],
      "size": 16,
-     "on": 32,
+     "on": 29,
      "life": 20,
      "pal": "blue",
      "dome": false
@@ -17603,15 +18531,15 @@
        "t": "10"
       },
       {
-       "f": 10,
+       "f": 9,
        "t": "07"
       },
       {
-       "f": 21,
+       "f": 19,
        "t": "03"
       },
       {
-       "f": 32,
+       "f": 29,
        "t": "00"
       }
      ]
@@ -17625,24 +18553,24 @@
     },
     {
      "type": "click",
-     "at": 10,
+     "at": 9,
      "gain": 0
     },
     {
      "type": "click",
-     "at": 21,
+     "at": 19,
      "gain": 0
     },
     {
      "type": "gasnie",
-     "at": 32,
+     "at": 29,
      "gain": 5
     }
    ]
   },
   {
-   "id": "56_prawdziwe",
-   "cueTime": 87.33333333333333,
+   "id": "59_prawdziwe",
+   "cueTime": 92.43333333333334,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -17860,7 +18788,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 39,
+        "f": 40,
         "v": 24,
         "ease": "easeInOutSine"
        }
@@ -17872,7 +18800,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 39,
+        "f": 40,
         "v": 14,
         "ease": "easeInOutSine"
        }
@@ -17917,8 +18845,8 @@
    ]
   },
   {
-   "id": "57_zaladunek",
-   "cueTime": 88.63333333333334,
+   "id": "60_zaladunek",
+   "cueTime": 93.76666666666667,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -18069,12 +18997,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 33,
+        "f": 32,
         "v": 100,
         "ease": "easeInOutSine"
        },
        {
-        "f": 41,
+        "f": 40,
         "v": 30,
         "ease": "easeInCubic"
        }
@@ -18104,12 +19032,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 33,
+        "f": 32,
         "v": 165,
         "ease": "easeInOutSine"
        },
        {
-        "f": 41,
+        "f": 40,
         "v": 120,
         "ease": "easeInCubic"
        }
@@ -18133,7 +19061,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 41,
+        "f": 40,
         "v": 56,
         "ease": "easeInOutSine"
        }
@@ -18145,7 +19073,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 41,
+        "f": 40,
         "v": 2.6,
         "ease": "easeInOutSine"
        }
@@ -18157,12 +19085,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 33,
+        "f": 32,
         "v": -34,
         "ease": "easeInOutSine"
        },
        {
-        "f": 41,
+        "f": 40,
         "v": 10,
         "ease": "easeInCubic"
        }
@@ -18174,12 +19102,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 33,
+        "f": 32,
         "v": -10,
         "ease": "easeInOutSine"
        },
        {
-        "f": 41,
+        "f": 40,
         "v": 24,
         "ease": "easeInCubic"
        }
@@ -18201,7 +19129,7 @@
        "v": 0
       },
       {
-       "f": 37,
+       "f": 36,
        "v": 1.1
       }
      ]
@@ -18247,14 +19175,14 @@
     },
     {
      "type": "whoosh_air",
-     "at": 31,
+     "at": 30,
      "gain": 8
     }
    ]
   },
   {
-   "id": "58_przedNosem",
-   "cueTime": 90.0,
+   "id": "61_przedNosem",
+   "cueTime": 95.1,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -18336,7 +19264,7 @@
    "motionBlur": [
     [
      1,
-     15
+     13
     ]
    ],
    "shadow": {
@@ -18405,8 +19333,8 @@
     ],
     "shake": [
      {
-      "f0": 15,
-      "f1": 27,
+      "f0": 13,
+      "f1": 25,
       "ampDeg": [
        1.6,
        1.6
@@ -18496,7 +19424,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 15,
+        "f": 13,
         "v": 0,
         "ease": "easeInCubic"
        }
@@ -18511,7 +19439,7 @@
       0
      ],
      "size": 13,
-     "on": 15,
+     "on": 13,
      "life": 18,
      "pal": "violet",
      "tilt": [
@@ -18531,7 +19459,7 @@
      "n": 46,
      "power": 0.4,
      "size": 0.5,
-     "on": 15,
+     "on": 13,
      "area": 8,
      "dir": [
       -1.2,
@@ -18546,7 +19474,7 @@
       1,
       0
      ],
-     "at": 15,
+     "at": 13,
      "count": 8,
      "spread": 9,
      "rise": 5,
@@ -18563,7 +19491,7 @@
      ],
      "k": 0.4,
      "color": "#d0b0ff",
-     "off": 15
+     "off": 13
     }
    ],
    "sfx": [
@@ -18574,14 +19502,14 @@
     },
     {
      "type": "wiatr",
-     "at": 15,
+     "at": 13,
      "gain": 4
     }
    ]
   },
   {
-   "id": "59_niemaCzego",
-   "cueTime": 93.3,
+   "id": "62_niemaCzego",
+   "cueTime": 98.66666666666667,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -18762,7 +19690,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 52,
+        "f": 49,
         "v": 6,
         "ease": "easeInOutSine"
        }
@@ -18774,7 +19702,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 52,
+        "f": 49,
         "v": 0.5,
         "ease": "easeInOutSine"
        }
@@ -18786,7 +19714,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 44,
+        "f": 41,
         "v": 26,
         "ease": "easeInOutSine"
        }
@@ -18847,8 +19775,8 @@
    ]
   },
   {
-   "id": "60_nieMasz",
-   "cueTime": 95.03333333333333,
+   "id": "63_nieMasz",
+   "cueTime": 100.3,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -18960,8 +19888,8 @@
       }
      ],
      "talk": [
-      188,
-      190
+      255,
+      257
      ]
     }
    ],
@@ -19100,8 +20028,8 @@
    ]
   },
   {
-   "id": "61_toMaszZero",
-   "cueTime": 96.66666666666667,
+   "id": "64_toMaszZero",
+   "cueTime": 101.93333333333334,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -19332,7 +20260,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 26,
         "v": 0,
         "ease": "easeInOutSine"
        }
@@ -19344,7 +20272,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 28,
+        "f": 26,
         "v": 1,
         "ease": "easeInOutSine"
        }
@@ -19361,8 +20289,8 @@
    ]
   },
   {
-   "id": "62_niebieskie",
-   "cueTime": 97.6,
+   "id": "65_niebieskie",
+   "cueTime": 102.8,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -19543,12 +20471,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 30,
+        "f": 32,
         "v": 4,
         "ease": "easeInOutSine"
        },
        {
-        "f": 36,
+        "f": 38,
         "v": 26,
         "ease": "easeInOutSine"
        }
@@ -19631,7 +20559,7 @@
        "v": 1
       },
       {
-       "f": 36,
+       "f": 38,
        "v": 0.3
       }
      ]
@@ -19651,8 +20579,8 @@
    ]
   },
   {
-   "id": "63_wypluwa",
-   "cueTime": 98.8,
+   "id": "66_wypluwa",
+   "cueTime": 104.06666666666666,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -20031,8 +20959,8 @@
    ]
   },
   {
-   "id": "64_wracaja",
-   "cueTime": 100.33333333333333,
+   "id": "67_wracaja",
+   "cueTime": 105.56666666666666,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -20404,7 +21332,7 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 47,
+        "f": 45,
         "v": 12,
         "ease": "easeInOutSine"
        }
@@ -20501,8 +21429,8 @@
    ]
   },
   {
-   "id": "65_kotekWraca",
-   "cueTime": 101.9,
+   "id": "68_kotekWraca",
+   "cueTime": 107.06666666666666,
    "set": "arena",
    "setParams": {
     "hall": false
@@ -20663,12 +21591,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 32,
+        "f": 37,
         "v": 14,
         "ease": "easeInOutSine"
        },
        {
-        "f": 36,
+        "f": 41,
         "v": 160,
         "ease": "easeInOutSine"
        }
@@ -20685,12 +21613,12 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 32,
+        "f": 37,
         "v": 14,
         "ease": "easeInOutSine"
        },
        {
-        "f": 36,
+        "f": 41,
         "v": 160,
         "ease": "easeInOutSine"
        }
@@ -20707,17 +21635,17 @@
         "ease": "easeInOutSine"
        },
        {
-        "f": 32,
+        "f": 37,
         "v": 8,
         "ease": "easeInOutSine"
        },
        {
-        "f": 36,
+        "f": 41,
         "v": 46,
         "ease": "easeInOutSine"
        },
        {
-        "f": 48,
+        "f": 60,
         "v": 40,
         "ease": "easeInOutSine"
        }
@@ -20798,14 +21726,14 @@
     },
     {
      "type": "miau",
-     "at": 32,
+     "at": 37,
      "gain": 0
     }
    ]
   },
   {
-   "id": "66_dwaPotwory",
-   "cueTime": 103.5,
+   "id": "69_dwaPotwory",
+   "cueTime": 109.06666666666666,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -21346,8 +22274,8 @@
    ]
   },
   {
-   "id": "67_zDrogi",
-   "cueTime": 105.03333333333333,
+   "id": "70_zDrogi",
+   "cueTime": 110.53333333333333,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -21497,7 +22425,7 @@
      "faces": [
       {
        "f": 0,
-       "v": "nervous"
+       "v": "worried"
       }
      ],
      "clips": [
@@ -21641,7 +22569,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 17,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     },
     {
@@ -21656,7 +22584,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 18,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -21679,8 +22607,8 @@
    ]
   },
   {
-   "id": "68_noc",
-   "cueTime": 106.76666666666667,
+   "id": "71_noc",
+   "cueTime": 112.33333333333333,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -21826,8 +22754,8 @@
    ]
   },
   {
-   "id": "69_sam",
-   "cueTime": 107.53333333333333,
+   "id": "72_sam",
+   "cueTime": 113.2,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -21974,7 +22902,7 @@
        "v": 0.7
       },
       {
-       "f": 62,
+       "f": 67,
        "v": 0.9
       }
      ]
@@ -21994,8 +22922,8 @@
    ]
   },
   {
-   "id": "70_odlicza10",
-   "cueTime": 109.6,
+   "id": "73_odlicza10",
+   "cueTime": 115.43333333333334,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -22189,8 +23117,8 @@
    ]
   },
   {
-   "id": "71_odlicza09",
-   "cueTime": 110.4,
+   "id": "74_odlicza09",
+   "cueTime": 116.3,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -22384,8 +23312,8 @@
    ]
   },
   {
-   "id": "72_odlicza08",
-   "cueTime": 111.2,
+   "id": "75_odlicza08",
+   "cueTime": 117.2,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -22579,8 +23507,8 @@
    ]
   },
   {
-   "id": "73_podMiastem",
-   "cueTime": 111.86666666666666,
+   "id": "76_podMiastem",
+   "cueTime": 117.9,
    "set": "arena",
    "setParams": {
     "hall": false,
@@ -22678,7 +23606,7 @@
        "v": "cool"
       },
       {
-       "word": 236,
+       "word": 303,
        "v": "blank"
       }
      ],
@@ -22790,7 +23718,7 @@
      "facing": 0,
      "cheer": 0.0,
      "seed": 19,
-     "mood": "scared",
+     "mood": "panic",
      "walk": 0
     }
    ],
@@ -22808,8 +23736,8 @@
    ]
   },
   {
-   "id": "74_oczyZiemi",
-   "cueTime": 113.1,
+   "id": "77_oczyZiemi",
+   "cueTime": 118.96666666666667,
    "set": "arena",
    "setParams": {
     "hall": false

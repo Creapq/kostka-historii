@@ -6,7 +6,7 @@
   "shots": [
    {
     "id": "01_paszcza",
-    "frames": 20,
+    "frames": 24,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -30,7 +30,7 @@
        ]
       },
       {
-       "f": 19,
+       "f": 23,
        "pos": [
         -6,
         118,
@@ -406,7 +406,7 @@
    },
    {
     "id": "02_budzi",
-    "frames": 60,
+    "frames": 65,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -432,7 +432,7 @@
         "v": "blank"
        },
        {
-        "f": 22,
+        "f": 21,
         "v": "bigHappy"
        }
       ],
@@ -457,7 +457,7 @@
        ]
       },
       {
-       "f": 59,
+       "f": 64,
        "pos": [
         -1,
         3.2,
@@ -632,7 +632,7 @@
    },
    {
     "id": "03_zjada",
-    "frames": 72,
+    "frames": 68,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -679,7 +679,7 @@
        ]
       },
       {
-       "f": 71,
+       "f": 67,
        "pos": [
         0.8,
         2.3,
@@ -788,7 +788,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 72,
+         "f": 68,
          "v": 16,
          "ease": "easeInCubic"
         }
@@ -805,7 +805,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 72,
+         "f": 68,
          "v": 0.75,
          "ease": "linear"
         }
@@ -1356,7 +1356,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 3,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      },
      {
@@ -1371,7 +1371,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 4,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -1443,7 +1443,7 @@
    },
    {
     "id": "06_dwaZera",
-    "frames": 47,
+    "frames": 50,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -1512,7 +1512,7 @@
        ]
       },
       {
-       "f": 46,
+       "f": 49,
        "pos": [
         0.2,
         3.3,
@@ -1565,7 +1565,7 @@
       "color": "#b87aff",
       "keys": [
        {
-        "f": 23,
+        "f": 21,
         "t": "00"
        }
       ],
@@ -1666,7 +1666,7 @@
         "v": "coolAngry"
        },
        {
-        "f": 28,
+        "f": 25,
         "v": "cool"
        }
       ],
@@ -1676,12 +1676,12 @@
         3
        ],
        [
-        5,
-        8
+        3,
+        6
        ],
        [
-        8,
-        25
+        6,
+        18
        ]
       ],
       "blink": false,
@@ -1744,7 +1744,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 5,
-      "mood": "nervous",
+      "mood": "worried",
       "walk": 0
      }
     ],
@@ -1816,7 +1816,7 @@
    },
    {
     "id": "08_nikt",
-    "frames": 39,
+    "frames": 36,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -1842,14 +1842,14 @@
         "v": "worried"
        },
        {
-        "f": 19,
+        "f": 18,
         "v": "hollowShock"
        }
       ],
       "talk": [
        [
         0,
-        19
+        11
        ]
       ],
       "life": 0.45,
@@ -1873,7 +1873,7 @@
        ]
       },
       {
-       "f": 38,
+       "f": 35,
        "pos": [
         -0.6,
         4.9,
@@ -1923,7 +1923,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 12,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -1995,7 +1995,7 @@
    },
    {
     "id": "09_zaBurmistrza",
-    "frames": 46,
+    "frames": 43,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -2021,7 +2021,7 @@
         "v": "deadpan"
        },
        {
-        "f": 17,
+        "f": 15,
         "v": "nervous"
        }
       ],
@@ -2056,7 +2056,7 @@
         ]
        },
        {
-        "f": 30,
+        "f": 27,
         "pos": [
          1.6,
          -3.4
@@ -2091,7 +2091,7 @@
        ]
       },
       {
-       "f": 45,
+       "f": 42,
        "pos": [
         0.4,
         4.3,
@@ -2129,7 +2129,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 6,
-      "mood": "nervous",
+      "mood": "worried",
       "walk": 0
      }
     ],
@@ -2201,7 +2201,7 @@
    },
    {
     "id": "10_zartuje",
-    "frames": 34,
+    "frames": 36,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -2227,7 +2227,7 @@
         "v": "cool"
        },
        {
-        "f": 12,
+        "f": 13,
         "v": "coolSmirk"
        }
       ],
@@ -2253,7 +2253,7 @@
        ]
       },
       {
-       "f": 33,
+       "f": 35,
        "pos": [
         0.7,
         4.9,
@@ -2291,7 +2291,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 5,
-      "mood": "nervous",
+      "mood": "worried",
       "walk": 0
      }
     ],
@@ -2363,7 +2363,7 @@
    },
    {
     "id": "11_wstal",
-    "frames": 60,
+    "frames": 54,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -2411,7 +2411,7 @@
        ]
       },
       {
-       "f": 59,
+       "f": 53,
        "pos": [
         0.2,
         2.6,
@@ -2526,7 +2526,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 60,
+         "f": 54,
          "v": 138,
          "ease": "easeInOutSine"
         }
@@ -2538,7 +2538,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 60,
+         "f": 54,
          "v": 16,
          "ease": "easeInOutSine"
         }
@@ -2556,7 +2556,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 60,
+         "f": 54,
          "v": -4,
          "ease": "easeInOutSine"
         }
@@ -2568,12 +2568,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 42,
+         "f": 36,
          "v": 0,
          "ease": "easeInOutSine"
         },
         {
-         "f": 50,
+         "f": 44,
          "v": 1,
          "ease": "easeInOutSine"
         }
@@ -2618,7 +2618,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 7,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -2948,7 +2948,7 @@
    },
    {
     "id": "13_dziura",
-    "frames": 68,
+    "frames": 77,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -2972,7 +2972,7 @@
        ]
       },
       {
-       "f": 67,
+       "f": 76,
        "pos": [
         14,
         72,
@@ -3164,7 +3164,7 @@
    },
    {
     "id": "14_pozera",
-    "frames": 51,
+    "frames": 47,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -3188,7 +3188,7 @@
        ]
       },
       {
-       "f": 50,
+       "f": 46,
        "pos": [
         0,
         30,
@@ -3316,7 +3316,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 51,
+         "f": 47,
          "v": 1.8,
          "ease": "easeInOutSine"
         }
@@ -3494,7 +3494,7 @@
    },
    {
     "id": "15_mojPotwor",
-    "frames": 44,
+    "frames": 48,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -3542,7 +3542,7 @@
        ]
       },
       {
-       "f": 43,
+       "f": 47,
        "pos": [
         0.6,
         2.3,
@@ -3766,7 +3766,7 @@
    },
    {
     "id": "16_przodem",
-    "frames": 42,
+    "frames": 41,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -3822,7 +3822,7 @@
        ]
       },
       {
-       "f": 41,
+       "f": 40,
        "pos": [
         1.4,
         2.6,
@@ -3991,7 +3991,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 42,
+         "f": 41,
          "v": -46,
          "ease": "linear"
         }
@@ -4244,7 +4244,7 @@
    },
    {
     "id": "17_bieg",
-    "frames": 46,
+    "frames": 34,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -4276,7 +4276,7 @@
        ]
       },
       {
-       "f": 45,
+       "f": 33,
        "pos": [
         -10,
         6,
@@ -4445,7 +4445,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 46,
+         "f": 34,
          "v": 62,
          "ease": "linear"
         }
@@ -4651,7 +4651,7 @@
    },
    {
     "id": "18_skok",
-    "frames": 49,
+    "frames": 30,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -4683,7 +4683,7 @@
        ]
       },
       {
-       "f": 48,
+       "f": 29,
        "pos": [
         8,
         6,
@@ -4803,7 +4803,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 49,
+         "f": 30,
          "v": 58,
          "ease": "easeOutCubic"
         }
@@ -4815,7 +4815,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 49,
+         "f": 30,
          "v": -34,
          "ease": "easeOutCubic"
         }
@@ -5091,7 +5091,7 @@
    },
    {
     "id": "19_zwolnienie",
-    "frames": 56,
+    "frames": 83,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -5115,7 +5115,7 @@
        ]
       },
       {
-       "f": 55,
+       "f": 82,
        "pos": [
         -22,
         74,
@@ -5412,7 +5412,7 @@
    },
    {
     "id": "20_cios1",
-    "frames": 20,
+    "frames": 21,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -5436,7 +5436,7 @@
        ]
       },
       {
-       "f": 19,
+       "f": 20,
        "pos": [
         108,
         98,
@@ -5917,7 +5917,7 @@
    },
    {
     "id": "21_szyby",
-    "frames": 45,
+    "frames": 42,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -5942,7 +5942,7 @@
        ]
       },
       {
-       "f": 44,
+       "f": 41,
        "pos": [
         4,
         10,
@@ -6065,7 +6065,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 9,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -6137,7 +6137,7 @@
    },
    {
     "id": "22_odwraca",
-    "frames": 47,
+    "frames": 35,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -6161,7 +6161,7 @@
        ]
       },
       {
-       "f": 46,
+       "f": 34,
        "pos": [
         -9,
         117,
@@ -6253,12 +6253,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 33,
+         "f": 21,
          "v": 4,
          "ease": "easeInOutSine"
         },
         {
-         "f": 47,
+         "f": 35,
          "v": 22,
          "ease": "easeInOutSine"
         }
@@ -6275,7 +6275,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 41,
+         "f": 29,
          "v": -3,
          "ease": "easeInOutSine"
         }
@@ -6292,7 +6292,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 41,
+         "f": 29,
          "v": 0,
          "ease": "easeInOutSine"
         }
@@ -6408,7 +6408,7 @@
    },
    {
     "id": "23_urosl",
-    "frames": 50,
+    "frames": 48,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -6456,7 +6456,7 @@
        ]
       },
       {
-       "f": 49,
+       "f": 47,
        "pos": [
         0.4,
         2.4,
@@ -6536,7 +6536,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 50,
+         "f": 48,
          "v": 50,
          "ease": "easeInOutSine"
         }
@@ -6548,7 +6548,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 50,
+         "f": 48,
          "v": 50,
          "ease": "easeInOutSine"
         }
@@ -6560,7 +6560,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 50,
+         "f": 48,
          "v": 60,
          "ease": "easeInOutSine"
         }
@@ -6572,7 +6572,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 50,
+         "f": 48,
          "v": 60,
          "ease": "easeInOutSine"
         }
@@ -6584,7 +6584,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 50,
+         "f": 48,
          "v": 44,
          "ease": "easeInOutSine"
         }
@@ -6596,12 +6596,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 19,
+         "f": 23,
          "v": 1.02,
          "ease": "easeInOutSine"
         },
         {
-         "f": 50,
+         "f": 48,
          "v": 1.6,
          "ease": "easeOutCubic"
         }
@@ -6613,7 +6613,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 50,
+         "f": 48,
          "v": 1.9,
          "ease": "easeInOutSine"
         }
@@ -6670,7 +6670,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 11,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -6742,7 +6742,7 @@
    },
    {
     "id": "24_pazury",
-    "frames": 36,
+    "frames": 43,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -6766,7 +6766,7 @@
        ]
       },
       {
-       "f": 35,
+       "f": 42,
        "pos": [
         20,
         74,
@@ -7042,7 +7042,7 @@
    },
    {
     "id": "25_zamach",
-    "frames": 34,
+    "frames": 21,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -7074,7 +7074,7 @@
        ]
       },
       {
-       "f": 33,
+       "f": 20,
        "pos": [
         -106,
         70,
@@ -7546,7 +7546,7 @@
    },
    {
     "id": "26_nadMiastem",
-    "frames": 44,
+    "frames": 31,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -7603,7 +7603,7 @@
        ]
       },
       {
-       "f": 43,
+       "f": 30,
        "pos": [
         0.9,
         2,
@@ -7682,7 +7682,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 31,
          "v": 160,
          "ease": "easeInOutSine"
         }
@@ -7694,7 +7694,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 31,
          "v": 100,
          "ease": "easeInOutSine"
         }
@@ -7712,7 +7712,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 31,
          "v": 118,
          "ease": "linear"
         }
@@ -7724,12 +7724,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 22,
+         "f": 15,
          "v": 34,
          "ease": "easeOutCubic"
         },
         {
-         "f": 44,
+         "f": 31,
          "v": 30,
          "ease": "easeInCubic"
         }
@@ -7741,7 +7741,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 31,
          "v": -118,
          "ease": "linear"
         }
@@ -7753,7 +7753,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 31,
          "v": 20,
          "ease": "easeInOutSine"
         }
@@ -7765,7 +7765,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 31,
          "v": 70,
          "ease": "easeInOutSine"
         }
@@ -7968,7 +7968,7 @@
    },
    {
     "id": "27_ladowanie",
-    "frames": 32,
+    "frames": 29,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -8000,7 +8000,7 @@
        ]
       },
       {
-       "f": 31,
+       "f": 28,
        "pos": [
         -20,
         9,
@@ -8314,8 +8314,358 @@
     ]
    },
    {
-    "id": "28_laduje",
-    "frames": 34,
+    "id": "28_chowanie",
+    "frames": 101,
+    "set": "arena",
+    "setParams": {
+     "hall": false
+    },
+    "look": "NIGHT_EMBER",
+    "actors": [
+     {
+      "character": "straznik",
+      "pos": [
+       -0.4,
+       0.4
+      ],
+      "yaw": 0,
+      "clips": [
+       {
+        "clip": "calm",
+        "at": 0
+       },
+       {
+        "clip": "runLeaning",
+        "at": 54
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 26,
+        "v": "nervous"
+       },
+       {
+        "f": 56,
+        "v": "hollowShock"
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -0.4,
+         0.4
+        ]
+       },
+       {
+        "f": 56,
+        "pos": [
+         -0.4,
+         0.4
+        ]
+       },
+       {
+        "f": 64,
+        "pos": [
+         -1.8,
+         -2.4
+        ]
+       },
+       {
+        "f": 73,
+        "pos": [
+         -0.5,
+         -5
+        ]
+       },
+       {
+        "f": 400,
+        "pos": [
+         -0.45,
+         -5
+        ]
+       }
+      ],
+      "life": 0.45,
+      "emote": false
+     },
+     {
+      "character": "burmistrz",
+      "pos": [
+       4.6,
+       1.6
+      ],
+      "yaw": -60,
+      "clips": [
+       {
+        "clip": "runLeaning",
+        "at": 0
+       },
+       {
+        "clip": "calm",
+        "at": 24
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "hollowShock"
+       },
+       {
+        "f": 56,
+        "v": "nervous"
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         5,
+         1.8
+        ]
+       },
+       {
+        "f": 10,
+        "pos": [
+         3.2,
+         -1.6
+        ]
+       },
+       {
+        "f": 22,
+        "pos": [
+         1.7,
+         -2.4
+        ]
+       },
+       {
+        "f": 400,
+        "pos": [
+         1.7,
+         -2.45
+        ]
+       }
+      ],
+      "life": 0.45,
+      "emote": false
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.8,
+        4.9,
+        10.8
+       ],
+       "target": [
+        0.1,
+        4.6,
+        -1
+       ]
+      },
+      {
+       "f": 100,
+       "pos": [
+        0.6,
+        5,
+        9.4
+       ],
+       "target": [
+        0.1,
+        4.7,
+        -2
+       ],
+       "ease": "easeOutCubic"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 0,
+       "f1": 200,
+       "ampDeg": [
+        0.35,
+        0.35
+       ],
+       "mode": "random",
+       "decay": 1
+      },
+      {
+       "f0": 10,
+       "f1": 22,
+       "ampDeg": [
+        1.2,
+        1.2
+       ],
+       "mode": "alt",
+       "decay": 0.8
+      },
+      {
+       "f0": 60,
+       "f1": 72,
+       "ampDeg": [
+        1.4,
+        1.4
+       ],
+       "mode": "alt",
+       "decay": 0.8
+      }
+     ]
+    },
+    "vivid": 0.3,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -10
+     ],
+     "extent": 50
+    },
+    "vfx": [
+     {
+      "type": "flash",
+      "on": 10,
+      "life": 6,
+      "k": 0.35,
+      "color": "#c8a0ff"
+     },
+     {
+      "type": "flash",
+      "on": 60,
+      "life": 6,
+      "k": 0.35,
+      "color": "#9fd0ff"
+     },
+     {
+      "type": "debris",
+      "pos": [
+       0,
+       20,
+       -14
+      ],
+      "n": 60,
+      "power": 0.4,
+      "size": 0.8,
+      "on": 2,
+      "area": 26,
+      "areaY": 8,
+      "dir": [
+       0,
+       -0.4,
+       0.4
+      ],
+      "colors": [
+       "#2a2450",
+       "#4a1f3a",
+       "#1d2f4e",
+       "#6a4a3a",
+       "#3a2a56"
+      ]
+     },
+     {
+      "type": "embers",
+      "count": 50,
+      "area": [
+       -9,
+       -10,
+       9,
+       4
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "palette": "water",
+      "count": 18,
+      "area": [
+       -19,
+       -25,
+       19,
+       -12
+      ],
+      "facing": 0,
+      "cheer": 0.3,
+      "seed": 21,
+      "mood": "panic",
+      "walk": 1,
+      "run": true
+     }
+    ],
+    "lookOverrides": {
+     "sky": {
+      "top": "#0a0420",
+      "horizon": "#3c1a7a",
+      "gradientHeight": 0.5,
+      "haze": "#7a3ad8",
+      "hazeHeight": 0.06,
+      "cloudLight": "#6a3ab8",
+      "cloudDark": "#140a30",
+      "cloudCover": 0.72,
+      "cloudScale": 1.3,
+      "cloudSeed": 5
+     },
+     "fog": {
+      "color": "#2a1458",
+      "density": 0.0032
+     },
+     "lights": {
+      "hemi": {
+       "sky": "#a88af0",
+       "ground": "#2a1848",
+       "intensity": 1.3
+      },
+      "key": {
+       "color": "#dcccff",
+       "intensity": 2.1,
+       "from": [
+        -0.4,
+        0.75,
+        0.6
+       ],
+       "shadow": true
+      }
+     },
+     "post": {
+      "toneMapping": "none",
+      "exposure": 1,
+      "bloom": {
+       "strength": 0.75,
+       "radius": 0.75,
+       "threshold": 0.85
+      },
+      "ao": {
+       "radius": 1.4,
+       "intensity": 0.9
+      },
+      "grade": {
+       "saturation": 1.15,
+       "contrast": 1.06,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        0.98,
+        1.05
+       ],
+       "gamma": 1,
+       "vignette": 0.28
+      }
+     }
+    },
+    "motionBlur": "off"
+   },
+   {
+    "id": "29_laduje",
+    "frames": 43,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -8347,7 +8697,7 @@
        ]
       },
       {
-       "f": 33,
+       "f": 42,
        "pos": [
         -12,
         34,
@@ -8426,7 +8776,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 37,
          "v": 30,
          "ease": "easeInOutSine"
         }
@@ -8438,7 +8788,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 37,
          "v": 30,
          "ease": "easeInOutSine"
         }
@@ -8450,7 +8800,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 34,
+         "f": 43,
          "v": 40,
          "ease": "easeInOutSine"
         }
@@ -8462,7 +8812,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 37,
          "v": -8,
          "ease": "easeInOutSine"
         }
@@ -8474,7 +8824,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 26,
+         "f": 35,
          "v": 0,
          "ease": "easeInOutSine"
         }
@@ -8486,7 +8836,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 37,
          "v": -2,
          "ease": "easeInOutSine"
         }
@@ -8498,7 +8848,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 37,
          "v": 50,
          "ease": "easeInOutSine"
         }
@@ -8510,7 +8860,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 37,
          "v": 50,
          "ease": "easeInOutSine"
         }
@@ -8522,7 +8872,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 34,
+         "f": 43,
          "v": 1.7,
          "ease": "easeInOutSine"
         }
@@ -8559,7 +8909,7 @@
         "v": 0
        },
        {
-        "f": 34,
+        "f": 43,
         "v": 1
        }
       ]
@@ -8661,8 +9011,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "29_strzelaja",
-    "frames": 32,
+    "id": "30_strzelaja",
+    "frames": 24,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -8694,7 +9044,7 @@
        ]
       },
       {
-       "f": 31,
+       "f": 23,
        "pos": [
         76,
         46,
@@ -9016,8 +9366,245 @@
     "motionBlur": "off"
    },
    {
-    "id": "30_starcie",
-    "frames": 51,
+    "id": "31_dzien",
+    "frames": 45,
+    "set": "arena",
+    "setParams": {
+     "hall": false
+    },
+    "look": "NIGHT_EMBER",
+    "actors": [
+     {
+      "character": "maly",
+      "pos": [
+       -2.2,
+       0.4
+      ],
+      "yaw": 25,
+      "clips": [
+       {
+        "clip": "armsUp",
+        "at": 6
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "hollowShock"
+       }
+      ],
+      "life": 0.45,
+      "emote": false
+     },
+     {
+      "character": "straznik",
+      "pos": [
+       2.4,
+       -0.6
+      ],
+      "yaw": -20,
+      "clips": [
+       {
+        "clip": "handUpQuick",
+        "at": 3
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "nervous"
+       }
+      ],
+      "life": 0.45,
+      "emote": false
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.4,
+        3.4,
+        16.5
+       ],
+       "target": [
+        0,
+        9,
+        -14
+       ]
+      },
+      {
+       "f": 44,
+       "pos": [
+        0.2,
+        3.6,
+        14.5
+       ],
+       "target": [
+        0,
+        8.2,
+        -14
+       ],
+       "ease": "easeOutCubic"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 0,
+       "f1": 200,
+       "ampDeg": [
+        0.3,
+        0.3
+       ],
+       "mode": "random",
+       "decay": 1
+      }
+     ]
+    },
+    "vivid": 0.3,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -10
+     ],
+     "extent": 50
+    },
+    "vfx": [
+     {
+      "type": "flash",
+      "on": 0,
+      "life": 7,
+      "k": 0.45,
+      "color": "#e8f6ff"
+     },
+     {
+      "type": "beam",
+      "from": [
+       -90,
+       62,
+       -96
+      ],
+      "to": [
+       90,
+       78,
+       -96
+      ],
+      "on": -20,
+      "pal": "blue",
+      "r": 2.4,
+      "lamp": 160,
+      "gain": 0.45
+     },
+     {
+      "type": "flare",
+      "pos": [
+       0,
+       70,
+       -96
+      ],
+      "size": 40,
+      "color": "#d8f0ff",
+      "lit": [
+       {
+        "f": 0,
+        "v": 1
+       },
+       {
+        "f": 45,
+        "v": 0.5
+       }
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "palette": "fire",
+      "count": 22,
+      "area": [
+       -18,
+       -26,
+       18,
+       -12
+      ],
+      "facing": 0,
+      "cheer": 0,
+      "seed": 22,
+      "mood": "stunned",
+      "walk": 0
+     }
+    ],
+    "lookOverrides": {
+     "sky": {
+      "top": "#1f6fd8",
+      "horizon": "#6fb4f0",
+      "gradientHeight": 0.5,
+      "haze": "#8cc8f8",
+      "hazeHeight": 0.06,
+      "cloudLight": "#c8e4fa",
+      "cloudDark": "#5a9ade",
+      "cloudCover": 0.7,
+      "cloudScale": 1.3,
+      "cloudSeed": 5
+     },
+     "fog": {
+      "color": "#7ab4e8",
+      "density": 0.002
+     },
+     "lights": {
+      "hemi": {
+       "sky": "#e8f6ff",
+       "ground": "#8a90b0",
+       "intensity": 1.25
+      },
+      "key": {
+       "color": "#ffffff",
+       "intensity": 2.1,
+       "from": [
+        -0.4,
+        0.75,
+        0.6
+       ],
+       "shadow": true
+      }
+     },
+     "post": {
+      "toneMapping": "none",
+      "exposure": 1,
+      "bloom": {
+       "strength": 0.35,
+       "radius": 0.7,
+       "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.4,
+       "intensity": 0.9
+      },
+      "grade": {
+       "saturation": 1.15,
+       "contrast": 1.06,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        0.98,
+        1,
+        1.07
+       ],
+       "gamma": 1,
+       "vignette": 0.28
+      }
+     }
+    },
+    "motionBlur": "off"
+   },
+   {
+    "id": "32_starcie",
+    "frames": 32,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -9049,7 +9636,7 @@
        ]
       },
       {
-       "f": 50,
+       "f": 31,
        "pos": [
         84,
         58,
@@ -9186,7 +9773,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 51,
+         "f": 32,
          "v": 6,
          "ease": "easeInOutSine"
         }
@@ -9305,7 +9892,7 @@
         "v": 0.58
        },
        {
-        "f": 51,
+        "f": 32,
         "v": 0.38
        }
       ],
@@ -9350,7 +9937,7 @@
         "ease": "linear"
        },
        {
-        "f": 51,
+        "f": 32,
         "v": 0.62,
         "ease": "linear"
        }
@@ -9483,8 +10070,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "31_wichura",
-    "frames": 38,
+    "id": "33_wichura",
+    "frames": 56,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -9541,7 +10128,7 @@
        ]
       },
       {
-       "f": 37,
+       "f": 55,
        "pos": [
         -0.9,
         3.9,
@@ -9734,8 +10321,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "32_polyka",
-    "frames": 44,
+    "id": "34_polyka",
+    "frames": 75,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -9759,7 +10346,7 @@
        ]
       },
       {
-       "f": 43,
+       "f": 74,
        "pos": [
         -15,
         112,
@@ -9868,12 +10455,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 32,
+         "f": 63,
          "v": 60,
          "ease": "easeInOutSine"
         },
         {
-         "f": 37,
+         "f": 68,
          "v": 0,
          "ease": "easeInCubic"
         }
@@ -9885,12 +10472,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 36,
+         "f": 67,
          "v": 3,
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 75,
          "v": 1.6,
          "ease": "easeInOutSine"
         }
@@ -9914,12 +10501,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 36,
+         "f": 67,
          "v": 1,
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 75,
          "v": 1.06,
          "ease": "easeInOutSine"
         }
@@ -9939,7 +10526,7 @@
        -164
       ],
       "on": -20,
-      "off": 34,
+      "off": 65,
       "pal": "blue",
       "r": 3,
       "lamp": 90,
@@ -9962,11 +10549,11 @@
       "size": 1.3,
       "area": 20,
       "swirl": 8,
-      "off": 30
+      "off": 61
      },
      {
       "type": "flash",
-      "on": 36,
+      "on": 67,
       "life": 5,
       "k": 0.4,
       "color": "#c8a0ff"
@@ -10039,8 +10626,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "33_ugrzezla",
-    "frames": 74,
+    "id": "35_ugrzezla",
+    "frames": 73,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -10072,7 +10659,7 @@
        ]
       },
       {
-       "f": 73,
+       "f": 72,
        "pos": [
         98,
         82,
@@ -10281,7 +10868,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 74,
+         "f": 73,
          "v": 1,
          "ease": "easeInOutSine"
         }
@@ -10355,7 +10942,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 74,
+         "f": 73,
          "v": 36,
          "ease": "easeInOutSine"
         }
@@ -10367,7 +10954,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 74,
+         "f": 73,
          "v": 2.2,
          "ease": "easeInOutSine"
         }
@@ -10384,7 +10971,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 74,
+         "f": 73,
          "v": 24,
          "ease": "easeInOutSine"
         }
@@ -10396,7 +10983,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 74,
+         "f": 73,
          "v": 30,
          "ease": "easeInOutSine"
         }
@@ -10518,8 +11105,8 @@
     ]
    },
    {
-    "id": "34_najada",
-    "frames": 76,
+    "id": "36_najada",
+    "frames": 68,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -10551,7 +11138,7 @@
        ]
       },
       {
-       "f": 75,
+       "f": 67,
        "pos": [
         -27,
         79,
@@ -10705,7 +11292,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 76,
+         "f": 68,
          "v": 16,
          "ease": "easeInOutSine"
         }
@@ -10717,7 +11304,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 76,
+         "f": 68,
          "v": 1.1,
          "ease": "easeInOutSine"
         }
@@ -10820,8 +11407,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "35_licznik",
-    "frames": 57,
+    "id": "37_licznik",
+    "frames": 58,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -10869,7 +11456,7 @@
        ]
       },
       {
-       "f": 56,
+       "f": 57,
        "pos": [
         0.6,
         4.2,
@@ -10921,7 +11508,7 @@
         "v": 1.4
        },
        {
-        "f": 57,
+        "f": 58,
         "v": 0.9
        }
       ],
@@ -10950,7 +11537,7 @@
         "t": "82"
        },
        {
-        "f": 40,
+        "f": 39,
         "t": "70"
        }
       ],
@@ -11024,8 +11611,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "36_gasnie",
-    "frames": 41,
+    "id": "38_gasnie",
+    "frames": 45,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -11051,7 +11638,7 @@
         "v": "coolAngry"
        },
        {
-        "f": 19,
+        "f": 21,
         "v": "grittedAngry"
        }
       ],
@@ -11077,7 +11664,7 @@
        ]
       },
       {
-       "f": 40,
+       "f": 44,
        "pos": [
         0.7,
         4.7,
@@ -11126,7 +11713,7 @@
       "pal": "blue",
       "on": -999,
       "gain": 0.5,
-      "off": 25
+      "off": 27
      },
      {
       "type": "counter",
@@ -11144,11 +11731,11 @@
         "t": "40"
        },
        {
-        "f": 9,
+        "f": 10,
         "t": "25"
        },
        {
-        "f": 19,
+        "f": 21,
         "t": "10"
        }
       ]
@@ -11185,7 +11772,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 13,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -11256,8 +11843,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "37_kolana",
-    "frames": 49,
+    "id": "39_kolana",
+    "frames": 47,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -11289,7 +11876,7 @@
        ]
       },
       {
-       "f": 48,
+       "f": 46,
        "pos": [
         -30,
         12,
@@ -11305,8 +11892,8 @@
      ],
      "shake": [
       {
-       "f0": 28,
-       "f1": 54,
+       "f0": 25,
+       "f1": 51,
        "ampDeg": [
         2.4,
         2.4
@@ -11386,7 +11973,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 25,
          "v": -12.5,
          "ease": "easeInCubic"
         }
@@ -11398,12 +11985,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 25,
          "v": 10,
          "ease": "easeInOutSine"
         },
         {
-         "f": 38,
+         "f": 35,
          "v": 34,
          "ease": "easeInOutSine"
         }
@@ -11415,7 +12002,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 25,
          "v": 4,
          "ease": "easeInOutSine"
         }
@@ -11427,7 +12014,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 25,
          "v": 4,
          "ease": "easeInOutSine"
         }
@@ -11439,7 +12026,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 25,
          "v": 90,
          "ease": "easeInCubic"
         }
@@ -11451,7 +12038,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 25,
          "v": 90,
          "ease": "easeInCubic"
         }
@@ -11463,7 +12050,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 38,
+         "f": 35,
          "v": 30,
          "ease": "easeInOutSine"
         }
@@ -11475,7 +12062,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 40,
+         "f": 37,
          "v": 0.25,
          "ease": "easeInOutSine"
         }
@@ -11564,7 +12151,7 @@
        -72
       ],
       "size": 66,
-      "on": 28,
+      "on": 25,
       "life": 26,
       "pal": "blue",
       "dome": false
@@ -11579,7 +12166,7 @@
       "n": 110,
       "power": 1,
       "size": 2.6,
-      "on": 28,
+      "on": 25,
       "area": 50,
       "colors": [
        "#2a2450",
@@ -11672,8 +12259,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "38_oczyGasna",
-    "frames": 32,
+    "id": "40_oczyGasna",
+    "frames": 40,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -11705,7 +12292,7 @@
        ]
       },
       {
-       "f": 31,
+       "f": 39,
        "pos": [
         -10,
         39,
@@ -11802,12 +12389,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 18,
+         "f": 26,
          "v": 0.35,
          "ease": "easeInOutSine"
         },
         {
-         "f": 26,
+         "f": 34,
          "v": 0,
          "ease": "easeInOutSine"
         }
@@ -11819,7 +12406,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 36,
          "v": 0,
          "ease": "easeInOutSine"
         }
@@ -11918,8 +12505,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "39_lapa",
-    "frames": 59,
+    "id": "41_lapa",
+    "frames": 47,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -11975,7 +12562,7 @@
        ]
       },
       {
-       "f": 58,
+       "f": 46,
        "pos": [
         0.3,
         2.2,
@@ -12037,7 +12624,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 59,
+         "f": 47,
          "v": 4,
          "ease": "easeInOutSine"
         }
@@ -12060,7 +12647,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 59,
+         "f": 47,
          "v": 0.3,
          "ease": "easeInOutSine"
         }
@@ -12078,7 +12665,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 59,
+         "f": 47,
          "v": 92,
          "ease": "easeInOutSine"
         }
@@ -12102,7 +12689,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 59,
+         "f": 47,
          "v": 44,
          "ease": "easeInOutSine"
         }
@@ -12114,7 +12701,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 59,
+         "f": 47,
          "v": 6,
          "ease": "easeInOutSine"
         }
@@ -12211,8 +12798,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "40_pauza",
-    "frames": 55,
+    "id": "42_pauza",
+    "frames": 46,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -12268,7 +12855,7 @@
        ]
       },
       {
-       "f": 54,
+       "f": 45,
        "pos": [
         0.3,
         2.2,
@@ -12465,8 +13052,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "41_lajk",
-    "frames": 85,
+    "id": "43_lajk",
+    "frames": 72,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -12495,7 +13082,7 @@
        },
        {
         "clip": "holdUp",
-        "at": 44
+        "at": 38
        }
       ],
       "faces": [
@@ -12504,18 +13091,18 @@
         "v": "cool"
        },
        {
-        "f": 21,
+        "f": 17,
         "v": "coolSmirk"
        }
       ],
       "talk": [
        [
         0,
-        6
+        7
        ],
        [
-        10,
-        20
+        8,
+        15
        ]
       ],
       "blink": false,
@@ -12540,7 +13127,7 @@
        ]
       },
       {
-       "f": 84,
+       "f": 71,
        "pos": [
         0.3,
         4.9,
@@ -12668,7 +13255,7 @@
         "t": "pauza"
        },
        {
-        "f": 48,
+        "f": 42,
         "t": "lajk"
        }
       ]
@@ -12741,8 +13328,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "42_graj",
-    "frames": 58,
+    "id": "44_graj",
+    "frames": 38,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -12798,7 +13385,7 @@
        ]
       },
       {
-       "f": 57,
+       "f": 37,
        "pos": [
         0.3,
         2.3,
@@ -12995,8 +13582,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "43_kasjanBiegnie",
-    "frames": 32,
+    "id": "45_kasjanBiegnie",
+    "frames": 33,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -13031,7 +13618,7 @@
         ]
        },
        {
-        "f": 31,
+        "f": 32,
         "pos": [
          2.2,
          1.5
@@ -13083,7 +13670,7 @@
        ]
       },
       {
-       "f": 31,
+       "f": 32,
        "pos": [
         2,
         3.6,
@@ -13146,7 +13733,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 14,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -13217,8 +13804,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "44_rog",
-    "frames": 62,
+    "id": "46_rog",
+    "frames": 63,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -13274,7 +13861,7 @@
        ]
       },
       {
-       "f": 61,
+       "f": 62,
        "pos": [
         -1,
         3.8,
@@ -13325,7 +13912,7 @@
         "v": 0.3
        },
        {
-        "f": 62,
+        "f": 63,
         "v": 1
        }
       ]
@@ -13455,8 +14042,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "45_naKolana",
-    "frames": 55,
+    "id": "47_naKolana",
+    "frames": 53,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -13482,22 +14069,22 @@
         "v": "coolAngry"
        },
        {
-        "f": 35,
+        "f": 33,
         "v": "coolSmirk"
        }
       ],
       "talk": [
        [
         0,
-        4
+        3
        ],
        [
-        5,
-        22
+        4,
+        14
        ],
        [
-        27,
-        33
+        18,
+        29
        ]
       ],
       "life": 0.45,
@@ -13522,7 +14109,7 @@
        ]
       },
       {
-       "f": 54,
+       "f": 52,
        "pos": [
         -0.9,
         4.8,
@@ -13574,7 +14161,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 14,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -13645,8 +14232,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "46_klekam",
-    "frames": 39,
+    "id": "48_klekam",
+    "frames": 38,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -13694,7 +14281,7 @@
        ]
       },
       {
-       "f": 38,
+       "f": 37,
        "pos": [
         0.8,
         3.5,
@@ -13732,7 +14319,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 15,
-      "mood": "nervous",
+      "mood": "worried",
       "walk": 0
      }
     ],
@@ -13803,8 +14390,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "47_spodnie",
-    "frames": 29,
+    "id": "49_spodnie",
+    "frames": 30,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -13830,7 +14417,7 @@
         "v": "deadpan"
        },
        {
-        "f": 10,
+        "f": 13,
         "v": "cool"
        }
       ],
@@ -13856,7 +14443,7 @@
        ]
       },
       {
-       "f": 28,
+       "f": 29,
        "pos": [
         0.6,
         3,
@@ -13964,8 +14551,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "48_nadGlowa",
-    "frames": 46,
+    "id": "50_nadGlowa",
+    "frames": 44,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -14021,7 +14608,7 @@
        ]
       },
       {
-       "f": 45,
+       "f": 43,
        "pos": [
         -0.4,
         1.6,
@@ -14037,8 +14624,8 @@
      ],
      "shake": [
       {
-       "f0": 17,
-       "f1": 43,
+       "f0": 16,
+       "f1": 42,
        "ampDeg": [
         2.6,
         2.6
@@ -14082,7 +14669,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 17,
+         "f": 16,
          "v": 2,
          "ease": "easeInCubic"
         }
@@ -14112,7 +14699,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 17,
+         "f": 16,
          "v": 88,
          "ease": "easeInCubic"
         }
@@ -14130,12 +14717,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 19,
+         "f": 18,
          "v": 0,
          "ease": "easeInCubic"
         },
         {
-         "f": 46,
+         "f": 44,
          "v": -3,
          "ease": "easeInOutSine"
         }
@@ -14147,7 +14734,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 17,
+         "f": 16,
          "v": 6,
          "ease": "easeInOutSine"
         }
@@ -14216,12 +14803,12 @@
        ],
        "jaw": [
         {
-         "f": 17,
+         "f": 16,
          "v": 40,
          "ease": "easeInOutSine"
         },
         {
-         "f": 23,
+         "f": 22,
          "v": 10,
          "ease": "easeInOutSine"
         }
@@ -14248,7 +14835,7 @@
       ],
       "k": 0.45,
       "color": "#ffb0a0",
-      "on": 11
+      "on": 10
      },
      {
       "type": "debris",
@@ -14260,7 +14847,7 @@
       "n": 50,
       "power": 0.5,
       "size": 0.6,
-      "on": 13,
+      "on": 12,
       "area": 14,
       "dir": [
        0,
@@ -14335,13 +14922,13 @@
     },
     "motionBlur": [
      [
-      13,
-      19
+      12,
+      18
      ]
     ]
    },
    {
-    "id": "49_krolTrafia",
+    "id": "51_krolTrafia",
     "frames": 34,
     "set": "arena",
     "setParams": {
@@ -14850,8 +15437,8 @@
     ]
    },
    {
-    "id": "50_krolRyk",
-    "frames": 40,
+    "id": "52_krolRyk",
+    "frames": 29,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -14883,7 +15470,7 @@
        ]
       },
       {
-       "f": 39,
+       "f": 28,
        "pos": [
         -4,
         60,
@@ -15126,8 +15713,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "51_podbrodkowy",
-    "frames": 44,
+    "id": "53_podbrodkowy",
+    "frames": 88,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -15159,7 +15746,7 @@
        ]
       },
       {
-       "f": 43,
+       "f": 87,
        "pos": [
         94,
         42,
@@ -15185,8 +15772,8 @@
        "decay": 0.8
       },
       {
-       "f0": 16,
-       "f1": 42,
+       "f0": 34,
+       "f1": 60,
        "ampDeg": [
         3,
         3
@@ -15241,7 +15828,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 16,
+         "f": 34,
          "v": 30,
          "ease": "easeInCubic"
         }
@@ -15282,7 +15869,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 16,
+         "f": 34,
          "v": 150,
          "ease": "easeInCubic"
         }
@@ -15310,7 +15897,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 16,
+         "f": 34,
          "v": -20,
          "ease": "easeInCubic"
         }
@@ -15322,7 +15909,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 16,
+         "f": 34,
          "v": -14,
          "ease": "easeInCubic"
         }
@@ -15334,7 +15921,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 16,
+         "f": 34,
          "v": 14,
          "ease": "easeInCubic"
         }
@@ -15409,18 +15996,78 @@
        ],
        "jaw": [
         {
-         "f": 16,
+         "f": 34,
          "v": 30,
          "ease": "easeInOutSine"
         },
         {
-         "f": 18,
+         "f": 36,
          "v": 0,
          "ease": "easeInOutSine"
         },
         {
-         "f": 24,
+         "f": 42,
          "v": 40,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 46,
+         "v": 2,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 49,
+         "v": 30,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 52,
+         "v": 2,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 55,
+         "v": 30,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 58,
+         "v": 2,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 61,
+         "v": 30,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 64,
+         "v": 2,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 67,
+         "v": 30,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 70,
+         "v": 2,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 73,
+         "v": 30,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 76,
+         "v": 2,
+         "ease": "easeInOutSine"
+        },
+        {
+         "f": 79,
+         "v": 30,
          "ease": "easeInOutSine"
         }
        ],
@@ -15442,41 +16089,41 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 16,
+         "f": 34,
          "v": 20,
          "ease": "easeInOutSine"
         },
         {
-         "f": 22,
+         "f": 40,
          "v": -6,
          "ease": "easeOutCubic"
         }
        ],
        "headPitch": [
         {
-         "f": 16,
+         "f": 34,
          "v": 10,
          "ease": "easeInOutSine"
         },
         {
-         "f": 20,
+         "f": 38,
          "v": -30,
          "ease": "easeOutCubic"
         },
         {
-         "f": 34,
+         "f": 88,
          "v": -22,
          "ease": "easeInOutSine"
         }
        ],
        "y": [
         {
-         "f": 16,
+         "f": 34,
          "v": 0,
          "ease": "easeInOutSine"
         },
         {
-         "f": 26,
+         "f": 44,
          "v": 8,
          "ease": "easeOutCubic"
         }
@@ -15522,7 +16169,7 @@
       ],
       "size": 13,
       "pal": "gold",
-      "on": 16,
+      "on": 34,
       "life": 30,
       "n": 9
      },
@@ -15534,7 +16181,7 @@
        -164
       ],
       "size": 33.800000000000004,
-      "on": 16,
+      "on": 34,
       "life": 22,
       "pal": "gold",
       "tilt": [
@@ -15546,13 +16193,13 @@
      {
       "type": "invert",
       "at": [
-       16,
-       17
+       34,
+       35
       ]
      },
      {
       "type": "flash",
-      "on": 18,
+      "on": 36,
       "life": 5,
       "k": 0.55
      },
@@ -15567,15 +16214,15 @@
       "color": "#ffd98a",
       "lit": [
        {
-        "f": 16,
+        "f": 34,
         "v": 0
        },
        {
-        "f": 18,
+        "f": 36,
         "v": 1.2
        },
        {
-        "f": 32,
+        "f": 50,
         "v": 0,
         "ease": "easeOutCubic"
        }
@@ -15596,7 +16243,7 @@
        90,
        0
       ],
-      "on": 11,
+      "on": 29,
       "sweep": 6,
       "life": 14,
       "pal": "red"
@@ -15672,14 +16319,244 @@
       4
      ],
      [
-      12,
-      17
+      30,
+      35
      ]
     ]
    },
    {
-    "id": "52_lapieKrola",
-    "frames": 51,
+    "id": "54_kasjanPlacze",
+    "frames": 35,
+    "set": "arena",
+    "setParams": {
+     "hall": false
+    },
+    "look": "NIGHT_EMBER",
+    "actors": [
+     {
+      "character": "kasjan",
+      "pos": [
+       0,
+       0
+      ],
+      "yaw": 0,
+      "clips": [
+       {
+        "clip": "heart",
+        "at": 2
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 16,
+        "v": "worried"
+       }
+      ],
+      "life": 0.45,
+      "emote": false,
+      "wind": 2
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.8,
+        4.9,
+        7.2
+       ],
+       "target": [
+        0,
+        4.9,
+        0
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        -0.5,
+        4.9,
+        6
+       ],
+       "target": [
+        0,
+        4.9,
+        0
+       ],
+       "ease": "easeOutCubic"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 0,
+       "f1": 200,
+       "ampDeg": [
+        0.25,
+        0.25
+       ],
+       "mode": "random",
+       "decay": 1
+      }
+     ]
+    },
+    "vivid": 0.3,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -10
+     ],
+     "extent": 50
+    },
+    "vfx": [
+     {
+      "type": "drain",
+      "from": [
+       -0.36,
+       5,
+       1
+      ],
+      "to": [
+       -0.864,
+       1,
+       1.7
+      ],
+      "n": 10,
+      "color": "#5aa8e8",
+      "gain": 0.7,
+      "size": 0.055,
+      "area": 0.06,
+      "swirl": 0.03,
+      "speed": 0.8,
+      "on": 2
+     },
+     {
+      "type": "drain",
+      "from": [
+       0.36,
+       5,
+       1
+      ],
+      "to": [
+       0.864,
+       1,
+       1.7
+      ],
+      "n": 10,
+      "color": "#5aa8e8",
+      "gain": 0.7,
+      "size": 0.055,
+      "area": 0.06,
+      "swirl": 0.03,
+      "speed": 0.8,
+      "on": 2
+     },
+     {
+      "type": "aura",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "r": 1.9,
+      "h": 8,
+      "pal": "red",
+      "on": -999,
+      "gain": 0.25
+     }
+    ],
+    "crowds": [
+     {
+      "palette": "fire",
+      "count": 8,
+      "area": [
+       -19,
+       -25,
+       19,
+       -14
+      ],
+      "facing": 0,
+      "cheer": 0,
+      "seed": 14,
+      "mood": "stunned",
+      "walk": 0
+     }
+    ],
+    "lookOverrides": {
+     "sky": {
+      "top": "#1a0614",
+      "horizon": "#8a1c30",
+      "gradientHeight": 0.5,
+      "haze": "#c83a34",
+      "hazeHeight": 0.06,
+      "cloudLight": "#c84a4a",
+      "cloudDark": "#220a1c",
+      "cloudCover": 0.7,
+      "cloudScale": 1.3,
+      "cloudSeed": 5
+     },
+     "fog": {
+      "color": "#5a1a34",
+      "density": 0.0034
+     },
+     "lights": {
+      "hemi": {
+       "sky": "#c87a90",
+       "ground": "#4a1828",
+       "intensity": 1.25
+      },
+      "key": {
+       "color": "#ffc0ac",
+       "intensity": 2,
+       "from": [
+        0.5,
+        0.7,
+        0.6
+       ],
+       "shadow": true
+      }
+     },
+     "post": {
+      "toneMapping": "none",
+      "exposure": 1,
+      "bloom": {
+       "strength": 0.75,
+       "radius": 0.75,
+       "threshold": 0.85
+      },
+      "ao": {
+       "radius": 1.4,
+       "intensity": 0.9
+      },
+      "grade": {
+       "saturation": 1.15,
+       "contrast": 1.06,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1.05,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0.28
+      }
+     }
+    },
+    "motionBlur": "off"
+   },
+   {
+    "id": "55_lapieKrola",
+    "frames": 45,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -15711,7 +16588,7 @@
        ]
       },
       {
-       "f": 50,
+       "f": 44,
        "pos": [
         -80,
         92,
@@ -15846,7 +16723,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 51,
+         "f": 45,
          "v": 16,
          "ease": "easeInOutSine"
         }
@@ -16000,7 +16877,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 51,
+         "f": 45,
          "v": 56,
          "ease": "easeInOutSine"
         }
@@ -16137,8 +17014,8 @@
     ]
    },
    {
-    "id": "53_zjadaKrola",
-    "frames": 62,
+    "id": "56_zjadaKrola",
+    "frames": 66,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -16162,7 +17039,7 @@
        ]
       },
       {
-       "f": 61,
+       "f": 65,
        "pos": [
         -10,
         118,
@@ -16188,8 +17065,8 @@
        "decay": 1
       },
       {
-       "f0": 46,
-       "f1": 60,
+       "f0": 50,
+       "f1": 64,
        "ampDeg": [
         1.6,
         1.6
@@ -16276,22 +17153,22 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 42,
+         "f": 46,
          "v": 58,
          "ease": "easeInOutSine"
         },
         {
-         "f": 46,
+         "f": 50,
          "v": 0,
          "ease": "easeInCubic"
         },
         {
-         "f": 54,
+         "f": 58,
          "v": 0,
          "ease": "easeInOutSine"
         },
         {
-         "f": 58,
+         "f": 62,
          "v": 8,
          "ease": "easeInOutSine"
         }
@@ -16303,12 +17180,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 46,
+         "f": 50,
          "v": 2.8,
          "ease": "easeInOutSine"
         },
         {
-         "f": 62,
+         "f": 66,
          "v": 1.4,
          "ease": "easeInOutSine"
         }
@@ -16387,7 +17264,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 48,
          "v": 0,
          "ease": "easeInCubic"
         }
@@ -16399,7 +17276,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 48,
          "v": 0.95,
          "ease": "linear"
         }
@@ -16423,7 +17300,7 @@
       "size": 1.4,
       "area": 24,
       "swirl": 8,
-      "off": 38
+      "off": 42
      }
     ],
     "lookOverrides": {
@@ -16493,7 +17370,7 @@
     "motionBlur": "off"
    },
    {
-    "id": "54_wystarczyly",
+    "id": "57_wystarczyly",
     "frames": 44,
     "set": "arena",
     "setParams": {
@@ -16520,7 +17397,7 @@
         "v": "cool"
        },
        {
-        "f": 18,
+        "f": 14,
         "v": "coolSmirk"
        }
       ],
@@ -16649,7 +17526,7 @@
     "motionBlur": "off"
    },
    {
-    "id": "55_gasi",
+    "id": "58_gasi",
     "frames": 50,
     "set": "arena",
     "setParams": {
@@ -16676,7 +17553,7 @@
         "v": "cool"
        },
        {
-        "f": 32,
+        "f": 29,
         "v": "blank"
        },
        {
@@ -16743,7 +17620,7 @@
       "pal": "blue",
       "on": -999,
       "gain": 0.5,
-      "off": 36
+      "off": 33
      },
      {
       "type": "shockwave",
@@ -16753,7 +17630,7 @@
        0
       ],
       "size": 16,
-      "on": 32,
+      "on": 29,
       "life": 20,
       "pal": "blue",
       "dome": false
@@ -16773,15 +17650,15 @@
         "t": "10"
        },
        {
-        "f": 10,
+        "f": 9,
         "t": "07"
        },
        {
-        "f": 21,
+        "f": 19,
         "t": "03"
        },
        {
-        "f": 32,
+        "f": 29,
         "t": "00"
        }
       ]
@@ -16854,8 +17731,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "56_prawdziwe",
-    "frames": 39,
+    "id": "59_prawdziwe",
+    "frames": 40,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -16904,7 +17781,7 @@
        ]
       },
       {
-       "f": 38,
+       "f": 39,
        "pos": [
         0.3,
         3,
@@ -17008,7 +17885,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 39,
+         "f": 40,
          "v": 24,
          "ease": "easeInOutSine"
         }
@@ -17020,7 +17897,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 39,
+         "f": 40,
          "v": 14,
          "ease": "easeInOutSine"
         }
@@ -17118,8 +17995,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "57_zaladunek",
-    "frames": 41,
+    "id": "60_zaladunek",
+    "frames": 40,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -17143,7 +18020,7 @@
        ]
       },
       {
-       "f": 40,
+       "f": 39,
        "pos": [
         18,
         56,
@@ -17205,12 +18082,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 33,
+         "f": 32,
          "v": 100,
          "ease": "easeInOutSine"
         },
         {
-         "f": 41,
+         "f": 40,
          "v": 30,
          "ease": "easeInCubic"
         }
@@ -17240,12 +18117,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 33,
+         "f": 32,
          "v": 165,
          "ease": "easeInOutSine"
         },
         {
-         "f": 41,
+         "f": 40,
          "v": 120,
          "ease": "easeInCubic"
         }
@@ -17269,7 +18146,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 41,
+         "f": 40,
          "v": 56,
          "ease": "easeInOutSine"
         }
@@ -17281,7 +18158,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 41,
+         "f": 40,
          "v": 2.6,
          "ease": "easeInOutSine"
         }
@@ -17293,12 +18170,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 33,
+         "f": 32,
          "v": -34,
          "ease": "easeInOutSine"
         },
         {
-         "f": 41,
+         "f": 40,
          "v": 10,
          "ease": "easeInCubic"
         }
@@ -17310,12 +18187,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 33,
+         "f": 32,
          "v": -10,
          "ease": "easeInOutSine"
         },
         {
-         "f": 41,
+         "f": 40,
          "v": 24,
          "ease": "easeInCubic"
         }
@@ -17337,7 +18214,7 @@
         "v": 0
        },
        {
-        "f": 37,
+        "f": 36,
         "v": 1.1
        }
       ]
@@ -17437,8 +18314,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "58_przedNosem",
-    "frames": 99,
+    "id": "61_przedNosem",
+    "frames": 107,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -17494,7 +18371,7 @@
        ]
       },
       {
-       "f": 98,
+       "f": 106,
        "pos": [
         0.8,
         5,
@@ -17510,8 +18387,8 @@
      ],
      "shake": [
       {
-       "f0": 15,
-       "f1": 27,
+       "f0": 13,
+       "f1": 25,
        "ampDeg": [
         1.6,
         1.6
@@ -17610,7 +18487,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 15,
+         "f": 13,
          "v": 0,
          "ease": "easeInCubic"
         }
@@ -17625,7 +18502,7 @@
        0
       ],
       "size": 13,
-      "on": 15,
+      "on": 13,
       "life": 18,
       "pal": "violet",
       "tilt": [
@@ -17645,7 +18522,7 @@
       "n": 46,
       "power": 0.4,
       "size": 0.5,
-      "on": 15,
+      "on": 13,
       "area": 8,
       "dir": [
        -1.2,
@@ -17660,7 +18537,7 @@
        1,
        0
       ],
-      "at": 15,
+      "at": 13,
       "count": 8,
       "spread": 9,
       "rise": 5,
@@ -17677,7 +18554,7 @@
       ],
       "k": 0.4,
       "color": "#d0b0ff",
-      "off": 15
+      "off": 13
      }
     ],
     "lookOverrides": {
@@ -17747,13 +18624,13 @@
     "motionBlur": [
      [
       1,
-      15
+      13
      ]
     ]
    },
    {
-    "id": "59_niemaCzego",
-    "frames": 52,
+    "id": "62_niemaCzego",
+    "frames": 49,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -17777,7 +18654,7 @@
        ]
       },
       {
-       "f": 51,
+       "f": 48,
        "pos": [
         -14,
         111,
@@ -17869,7 +18746,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 52,
+         "f": 49,
          "v": 6,
          "ease": "easeInOutSine"
         }
@@ -17881,7 +18758,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 52,
+         "f": 49,
          "v": 0.5,
          "ease": "easeInOutSine"
         }
@@ -17893,7 +18770,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 44,
+         "f": 41,
          "v": 26,
          "ease": "easeInOutSine"
         }
@@ -18007,7 +18884,7 @@
     "motionBlur": "off"
    },
    {
-    "id": "60_nieMasz",
+    "id": "63_nieMasz",
     "frames": 49,
     "set": "arena",
     "setParams": {
@@ -18048,12 +18925,12 @@
         3
        ],
        [
-        5,
-        8
+        3,
+        6
        ],
        [
-        9,
-        26
+        7,
+        22
        ]
       ],
       "blink": false,
@@ -18263,8 +19140,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "61_toMaszZero",
-    "frames": 28,
+    "id": "64_toMaszZero",
+    "frames": 26,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -18320,7 +19197,7 @@
        ]
       },
       {
-       "f": 27,
+       "f": 25,
        "pos": [
         1.2,
         3.2,
@@ -18430,7 +19307,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 26,
          "v": 0,
          "ease": "easeInOutSine"
         }
@@ -18442,7 +19319,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 28,
+         "f": 26,
          "v": 1,
          "ease": "easeInOutSine"
         }
@@ -18517,8 +19394,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "62_niebieskie",
-    "frames": 36,
+    "id": "65_niebieskie",
+    "frames": 38,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -18542,7 +19419,7 @@
        ]
       },
       {
-       "f": 35,
+       "f": 37,
        "pos": [
         -6,
         114,
@@ -18634,12 +19511,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 30,
+         "f": 32,
          "v": 4,
          "ease": "easeInOutSine"
         },
         {
-         "f": 36,
+         "f": 38,
          "v": 26,
          "ease": "easeInOutSine"
         }
@@ -18722,7 +19599,7 @@
         "v": 1
        },
        {
-        "f": 36,
+        "f": 38,
         "v": 0.3
        }
       ]
@@ -18795,8 +19672,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "63_wypluwa",
-    "frames": 46,
+    "id": "66_wypluwa",
+    "frames": 45,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -18820,7 +19697,7 @@
        ]
       },
       {
-       "f": 45,
+       "f": 44,
        "pos": [
         -6,
         40,
@@ -19163,8 +20040,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "64_wracaja",
-    "frames": 47,
+    "id": "67_wracaja",
+    "frames": 45,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -19220,7 +20097,7 @@
        ]
       },
       {
-       "f": 46,
+       "f": 44,
        "pos": [
         0.8,
         2.8,
@@ -19471,7 +20348,7 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 47,
+         "f": 45,
          "v": 12,
          "ease": "easeInOutSine"
         }
@@ -19611,8 +20488,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "65_kotekWraca",
-    "frames": 48,
+    "id": "68_kotekWraca",
+    "frames": 60,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -19636,7 +20513,7 @@
        ]
       },
       {
-       "f": 47,
+       "f": 59,
        "pos": [
         0.5,
         1.05,
@@ -19708,12 +20585,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 32,
+         "f": 37,
          "v": 14,
          "ease": "easeInOutSine"
         },
         {
-         "f": 36,
+         "f": 41,
          "v": 160,
          "ease": "easeInOutSine"
         }
@@ -19730,12 +20607,12 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 32,
+         "f": 37,
          "v": 14,
          "ease": "easeInOutSine"
         },
         {
-         "f": 36,
+         "f": 41,
          "v": 160,
          "ease": "easeInOutSine"
         }
@@ -19752,17 +20629,17 @@
          "ease": "easeInOutSine"
         },
         {
-         "f": 32,
+         "f": 37,
          "v": 8,
          "ease": "easeInOutSine"
         },
         {
-         "f": 36,
+         "f": 41,
          "v": 46,
          "ease": "easeInOutSine"
         },
         {
-         "f": 48,
+         "f": 60,
          "v": 40,
          "ease": "easeInOutSine"
         }
@@ -19902,8 +20779,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "66_dwaPotwory",
-    "frames": 46,
+    "id": "69_dwaPotwory",
+    "frames": 44,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -19946,7 +20823,7 @@
         ]
        },
        {
-        "f": 45,
+        "f": 43,
         "pos": [
          0,
          6
@@ -19975,7 +20852,7 @@
        ]
       },
       {
-       "f": 45,
+       "f": 43,
        "pos": [
         -1.2,
         3.2,
@@ -20439,8 +21316,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "67_zDrogi",
-    "frames": 52,
+    "id": "70_zDrogi",
+    "frames": 54,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -20483,7 +21360,7 @@
         ]
        },
        {
-        "f": 51,
+        "f": 53,
         "pos": [
          0,
          0
@@ -20532,7 +21409,7 @@
       "faces": [
        {
         "f": 0,
-        "v": "nervous"
+        "v": "worried"
        }
       ],
       "life": 0.45,
@@ -20556,7 +21433,7 @@
        ]
       },
       {
-       "f": 51,
+       "f": 53,
        "pos": [
         0.3,
         3.8,
@@ -20681,7 +21558,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 17,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      },
      {
@@ -20696,7 +21573,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 18,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -20767,8 +21644,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "68_noc",
-    "frames": 23,
+    "id": "71_noc",
+    "frames": 26,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -20793,7 +21670,7 @@
        ]
       },
       {
-       "f": 22,
+       "f": 25,
        "pos": [
         2.6,
         7,
@@ -20907,8 +21784,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "69_sam",
-    "frames": 62,
+    "id": "72_sam",
+    "frames": 67,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -20933,7 +21810,7 @@
        ]
       },
       {
-       "f": 61,
+       "f": 66,
        "pos": [
         0.5,
         4.8,
@@ -20990,7 +21867,7 @@
         "v": 0.7
        },
        {
-        "f": 62,
+        "f": 67,
         "v": 0.9
        }
       ]
@@ -21063,8 +21940,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "70_odlicza10",
-    "frames": 24,
+    "id": "73_odlicza10",
+    "frames": 26,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -21089,7 +21966,7 @@
        ]
       },
       {
-       "f": 23,
+       "f": 25,
        "pos": [
         0.46499999999999997,
         5.182,
@@ -21241,8 +22118,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "71_odlicza09",
-    "frames": 24,
+    "id": "74_odlicza09",
+    "frames": 27,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -21267,7 +22144,7 @@
        ]
       },
       {
-       "f": 23,
+       "f": 26,
        "pos": [
         -0.744,
         5.217,
@@ -21419,8 +22296,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "72_odlicza08",
-    "frames": 20,
+    "id": "75_odlicza08",
+    "frames": 21,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -21445,7 +22322,7 @@
        ]
       },
       {
-       "f": 19,
+       "f": 20,
        "pos": [
         0.27899999999999997,
         5.252,
@@ -21597,8 +22474,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "73_podMiastem",
-    "frames": 37,
+    "id": "76_podMiastem",
+    "frames": 32,
     "set": "arena",
     "setParams": {
      "hall": false,
@@ -21625,7 +22502,7 @@
         "v": "cool"
        },
        {
-        "f": 12,
+        "f": 11,
         "v": "blank"
        }
       ],
@@ -21655,7 +22532,7 @@
        ]
       },
       {
-       "f": 36,
+       "f": 31,
        "pos": [
         0.8,
         6.2,
@@ -21743,7 +22620,7 @@
       "facing": 0,
       "cheer": 0,
       "seed": 19,
-      "mood": "scared",
+      "mood": "panic",
       "walk": 0
      }
     ],
@@ -21814,8 +22691,8 @@
     "motionBlur": "off"
    },
    {
-    "id": "74_oczyZiemi",
-    "frames": 106,
+    "id": "77_oczyZiemi",
+    "frames": 105,
     "set": "arena",
     "setParams": {
      "hall": false
@@ -21839,7 +22716,7 @@
        ]
       },
       {
-       "f": 105,
+       "f": 104,
        "pos": [
         0,
         460,
@@ -22213,165 +23090,165 @@
   },
   {
    "w": "MIEŚCIE",
-   "f": 8
+   "f": 10
   },
   {
    "w": "TWOJA",
-   "f": 20
+   "f": 24
   },
   {
    "w": "AURA",
-   "f": 32,
+   "f": 34,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "BUDZI",
-   "f": 42
+   "f": 45
   },
   {
    "w": "POTWORA",
-   "f": 50,
+   "f": 53,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "A OD",
-   "f": 78
+   "f": 87
   },
   {
    "w": "WCZORAJ",
-   "f": 86
+   "f": 94
   },
   {
    "w": "COŚ TE",
-   "f": 107
+   "f": 110
   },
   {
    "w": "POTWORY",
-   "f": 118,
+   "f": 122,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "ZJADA",
-   "f": 129,
+   "f": 133,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "ZACZĘŁO",
-   "f": 152
+   "f": 157
   },
   {
    "w": "OD TAKIEGO",
-   "f": 164
+   "f": 168
   },
   {
    "w": "WIELKOŚCI",
-   "f": 176
+   "f": 179
   },
   {
    "w": "KOTA",
-   "f": 188,
+   "f": 193,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "DO RANA",
-   "f": 208
+   "f": 213
   },
   {
    "w": "CAŁY",
-   "f": 225
+   "f": 229
   },
   {
    "w": "PLAC",
-   "f": 233
+   "f": 237
   },
   {
    "w": "MIAŁ NA",
-   "f": 240
+   "f": 245
   },
   {
    "w": "KRYSZTALE",
-   "f": 248,
+   "f": 253,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "DWA ZERA",
-   "f": 271,
+   "f": 274,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "KTO TO",
-   "f": 295
-  },
-  {
-   "w": "ZROBIŁ",
    "f": 303
   },
   {
+   "w": "ZROBIŁ",
+   "f": 309
+  },
+  {
    "w": "SPYTAŁEM",
-   "f": 323
+   "f": 328
   },
   {
    "w": "STRAŻNIKA",
-   "f": 332
+   "f": 336
   },
   {
    "w": "NIKT",
-   "f": 354,
+   "f": 362,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "WYSZEPTAŁ",
-   "f": 373
+   "f": 380
   },
   {
    "w": "I SCHOWAŁ",
-   "f": 393
+   "f": 398
   },
   {
    "w": "SIĘ ZA",
-   "f": 406
+   "f": 410
   },
   {
    "w": "BURMISTRZA",
-   "f": 413
+   "f": 417
   },
   {
    "w": "MYŚLAŁEM",
-   "f": 439
+   "f": 441
   },
   {
    "w": "ŻE ŻARTUJE",
-   "f": 449
+   "f": 451
   },
   {
    "w": "A POTEM",
-   "f": 473
+   "f": 477
   },
   {
    "w": "NIKT",
-   "f": 494,
+   "f": 490,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "WSTAŁ",
-   "f": 502
+   "f": 498
   },
   {
    "w": "ZA MIASTEM",
-   "f": 510
+   "f": 506
   },
   {
    "w": "I ZGASŁY",
-   "f": 533
+   "f": 531
   },
   {
    "w": "WSZYSTKIE",
@@ -22379,111 +23256,139 @@
   },
   {
    "w": "GWIAZDY",
-   "f": 558,
+   "f": 560,
    "e": true,
    "c": "#FF9A2E"
   },
   {
    "w": "TO POTWÓR",
-   "f": 583,
+   "f": 581,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "KTÓRY",
-   "f": 596
+   "f": 594
   },
   {
    "w": "NIGDY",
-   "f": 606
+   "f": 603
   },
   {
    "w": "NIE MIAŁ",
-   "f": 613
+   "f": 612
   },
   {
    "w": "SWOJEGO",
-   "f": 621
+   "f": 619
   },
   {
    "w": "CZŁOWIEKA",
-   "f": 631
+   "f": 629
   },
   {
-   "w": "WIĘC",
-   "f": 651
-  },
-  {
-   "w": "POŻERA",
-   "f": 657,
+   "w": "WIĘC POŻERA",
+   "f": 658,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "CUDZE",
-   "f": 670
+   "f": 674
   },
   {
    "w": "AURY",
-   "f": 680,
+   "f": 684,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "MÓJ JEST",
-   "f": 702,
+   "f": 705,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "WIELKOŚCI",
-   "f": 717
+   "f": 720
   },
   {
    "w": "GÓRY",
-   "f": 732,
+   "f": 735,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "WIĘC",
-   "f": 746
+   "f": 753
   },
   {
    "w": "PUŚCIŁEM",
-   "f": 754
+   "f": 759
   },
   {
    "w": "GO PRZODEM",
-   "f": 764
+   "f": 771
+  },
+  {
+   "w": "ROZPĘDZIŁ",
+   "f": 792
+  },
+  {
+   "w": "SIĘ PRZEZ",
+   "f": 806
+  },
+  {
+   "w": "PÓŁ LASU",
+   "f": 818
+  },
+  {
+   "w": "I SKOCZYŁ",
+   "f": 831
+  },
+  {
+   "w": "WYŻEJ",
+   "f": 845
+  },
+  {
+   "w": "NIŻ",
+   "f": 853
+  },
+  {
+   "w": "RATUSZOWA",
+   "f": 858
+  },
+  {
+   "w": "WIEŻA",
+   "f": 870
   },
   {
    "w": "",
-   "f": 790
+   "f": 887
   },
   {
    "w": "PIERWSZY",
-   "f": 942
+   "f": 944
   },
   {
    "w": "CIOS",
-   "f": 950,
+   "f": 954,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "WYBIŁ",
-   "f": 959
+   "f": 962
   },
   {
    "w": "SZYBY",
-   "f": 966,
+   "f": 969,
    "e": true,
    "c": "#FF9A2E"
   },
   {
    "w": "W CAŁYM",
-   "f": 974
+   "f": 976
   },
   {
    "w": "MIEŚCIE",
@@ -22491,607 +23396,783 @@
   },
   {
    "w": "",
-   "f": 1013
+   "f": 1009
   },
   {
    "w": "A NIKT",
-   "f": 1051,
+   "f": 1039,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "TYLKO",
-   "f": 1070
+   "f": 1062
   },
   {
    "w": "URÓSŁ",
-   "f": 1081,
+   "f": 1071,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "",
-   "f": 1105
+   "f": 1093
   },
   {
-   "w": "PRZY DRUGIM",
-   "f": 1446
+   "w": "MACHNĄŁ",
+   "f": 1122
   },
   {
-   "w": "RĘKA",
+   "w": "ŁAPĄ",
+   "f": 1132
+  },
+  {
+   "w": "I MÓJ",
+   "f": 1143,
+   "e": true,
+   "c": "#4FC3FF"
+  },
+  {
+   "w": "PRZELECIAŁ",
+   "f": 1151
+  },
+  {
+   "w": "NAD RYNKIEM",
+   "f": 1162
+  },
+  {
+   "w": "RAZEM",
+   "f": 1176
+  },
+  {
+   "w": "Z DACHEM",
+   "f": 1182
+  },
+  {
+   "w": "PIEKARNI",
+   "f": 1192
+  },
+  {
+   "w": "BURMISTRZ",
+   "f": 1213
+  },
+  {
+   "w": "SCHOWAŁ",
+   "f": 1227
+  },
+  {
+   "w": "SIĘ ZA",
+   "f": 1234
+  },
+  {
+   "w": "STRAŻNIKIEM",
+   "f": 1241
+  },
+  {
+   "w": "A STRAŻNIK",
+   "f": 1264
+  },
+  {
+   "w": "ZA",
+   "f": 1287
+  },
+  {
+   "w": "BURMISTRZEM",
+   "f": 1291
+  },
+  {
+   "w": "MÓJ WSTAŁ",
+   "f": 1312,
+   "e": true,
+   "c": "#4FC3FF"
+  },
+  {
+   "w": "NABRAŁ",
+   "f": 1335
+  },
+  {
+   "w": "ŚWIATŁA",
+   "f": 1344
+  },
+  {
+   "w": "I STRZELIŁ",
+   "f": 1355
+  },
+  {
+   "w": "AŻ W NOCY",
+   "f": 1376
+  },
+  {
+   "w": "ZROBIŁ",
+   "f": 1389
+  },
+  {
+   "w": "SIĘ DZIEŃ",
+   "f": 1396
+  },
+  {
+   "w": "NIKT",
+   "f": 1424,
+   "e": true,
+   "c": "#C06BFF"
+  },
+  {
+   "w": "STRZELIŁ",
+   "f": 1433
+  },
+  {
+   "w": "SWOIM",
+   "f": 1442
+  },
+  {
+   "w": "I PRZEZ",
+   "f": 1454
+  },
+  {
+   "w": "CHWILĘ",
    "f": 1462
   },
   {
+   "w": "WYGRYWALIŚMY",
+   "f": 1469
+  },
+  {
+   "w": "A POTEM",
+   "f": 1512
+  },
+  {
+   "w": "TO WYPIŁ",
+   "f": 1525
+  },
+  {
+   "w": "",
+   "f": 1559
+  },
+  {
+   "w": "PRZY",
+   "f": 1587
+  },
+  {
+   "w": "DRUGIM",
+   "f": 1595
+  },
+  {
+   "w": "RĘKA",
+   "f": 1604
+  },
+  {
    "w": "MOJEGO",
-   "f": 1470
+   "f": 1611
   },
   {
    "w": "UGRZĘZŁA",
-   "f": 1480,
+   "f": 1621,
    "e": true,
    "c": "#FF9A2E"
   },
   {
    "w": "W NIM PO",
-   "f": 1493
+   "f": 1632
   },
   {
    "w": "ŁOKIEĆ",
-   "f": 1502
+   "f": 1641
   },
   {
    "w": "ON SIĘ TYMI",
-   "f": 1520
+   "f": 1660
   },
   {
    "w": "CIOSAMI",
-   "f": 1534
+   "f": 1672
   },
   {
    "w": "NAJADAŁ",
-   "f": 1557,
+   "f": 1693,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "LICZNIK",
-   "f": 1596,
+   "f": 1728,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "MOJEJ",
-   "f": 1606
+   "f": 1736
   },
   {
    "w": "AURY",
-   "f": 1612,
+   "f": 1742,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "SPADAŁ",
-   "f": 1620,
+   "f": 1750,
    "e": true,
    "c": "#FF9A2E"
   },
   {
    "w": "SIEDEMDZIESIĄT",
-   "f": 1636,
+   "f": 1767,
    "e": true,
    "c": "#FF9A2E"
   },
   {
    "w": "CZTERDZIEŚCI",
-   "f": 1653,
+   "f": 1786,
    "e": true,
    "c": "#FF9A2E"
   },
   {
    "w": "DZIESIĘĆ",
-   "f": 1672,
+   "f": 1807,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "MÓJ POTWÓR",
-   "f": 1694,
+   "f": 1831,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "PADŁ",
-   "f": 1712
+   "f": 1845
   },
   {
    "w": "NA KOLANA",
-   "f": 1719,
+   "f": 1853,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "I ZAMKNĄŁ",
-   "f": 1743
+   "f": 1878
   },
   {
    "w": "OCZY",
-   "f": 1757,
+   "f": 1893,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "NIKT",
-   "f": 1775,
+   "f": 1918,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "WYCIĄGNĄŁ",
-   "f": 1785
+   "f": 1927
   },
   {
    "w": "PO MNIE",
-   "f": 1797
+   "f": 1940
   },
   {
    "w": "ŁAPĘ",
-   "f": 1805,
+   "f": 1948,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "STOP",
-   "f": 1840
+   "f": 1971
   },
   {
    "w": "PAUZA",
-   "f": 1870,
+   "f": 1991,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "CHCECIE",
-   "f": 1889
+   "f": 2011
   },
   {
    "w": "SZYBCIEJ",
-   "f": 1899
+   "f": 2019
   },
   {
    "w": "CZĘŚĆ",
-   "f": 1910
+   "f": 2028
   },
   {
    "w": "TRZECIĄ",
-   "f": 1918
+   "f": 2034
   },
   {
    "w": "ZOSTAWCIE",
-   "f": 1937
+   "f": 2053
   },
   {
    "w": "LAJKA",
-   "f": 1953,
+   "f": 2065,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "DOBRA",
-   "f": 1974
+   "f": 2083
   },
   {
    "w": "LECIMY",
-   "f": 1993
+   "f": 2096
   },
   {
    "w": "DALEJ",
-   "f": 1999
+   "f": 2106
   },
   {
    "w": "WTEDY",
-   "f": 2032
+   "f": 2121
   },
   {
    "w": "WYBIEGŁ",
-   "f": 2040
+   "f": 2129
   },
   {
    "w": "KASJAN",
-   "f": 2051,
+   "f": 2141,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "Z ROGIEM",
-   "f": 2062,
+   "f": 2151,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "OSTATNIM",
-   "f": 2074
+   "f": 2167
   },
   {
    "w": "KAWAŁKIEM",
-   "f": 2089
+   "f": 2179
   },
   {
    "w": "SWOJEGO",
-   "f": 2100
+   "f": 2189
   },
   {
    "w": "KRÓLA",
-   "f": 2110,
+   "f": 2200,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "NA KOLANA",
-   "f": 2126,
+   "f": 2217,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "ZERO",
-   "f": 2153,
+   "f": 2235,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "RZUCIŁ",
-   "f": 2161
+   "f": 2250
   },
   {
    "w": "UKLĄKŁEM",
-   "f": 2181
+   "f": 2270
   },
   {
    "w": "TRUDNO",
-   "f": 2204
+   "f": 2294
   },
   {
    "w": "SPODNIE",
-   "f": 2220,
+   "f": 2308,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "SIĘ",
-   "f": 2228
+   "f": 2318
   },
   {
    "w": "WYPIERZE",
-   "f": 2230
+   "f": 2321
   },
   {
    "w": "I NAD GŁOWĄ",
-   "f": 2249
+   "f": 2338
   },
   {
    "w": "PRZELECIAŁA",
-   "f": 2266
+   "f": 2354
   },
   {
    "w": "MI PIĘŚĆ",
-   "f": 2280,
+   "f": 2367,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "ROGATEGO",
-   "f": 2295,
+   "f": 2382,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "KRÓLA",
-   "f": 2307,
+   "f": 2394,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "",
-   "f": 2330
+   "f": 2413
+  },
+  {
+   "w": "PRAWY",
+   "f": 2448
+  },
+  {
+   "w": "LEWY",
+   "f": 2461
+  },
+  {
+   "w": "I OD DOŁU",
+   "f": 2470
+  },
+  {
+   "w": "AŻ NIKTOWI",
+   "f": 2488
+  },
+  {
+   "w": "DZWONIŁY",
+   "f": 2504
+  },
+  {
+   "w": "ZĘBY",
+   "f": 2515
+  },
+  {
+   "w": "KASJAN",
+   "f": 2533,
+   "e": true,
+   "c": "#FF3B30"
+  },
+  {
+   "w": "AŻ SIĘ",
+   "f": 2546
+  },
+  {
+   "w": "POPŁAKAŁ",
+   "f": 2552
+  },
+  {
+   "w": "",
+   "f": 2575
   },
   {
    "w": "KRÓL",
-   "f": 2464,
+   "f": 2613,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "WRÓCIŁ",
-   "f": 2474
+   "f": 2620
   },
   {
    "w": "NA CAŁE",
-   "f": 2480
+   "f": 2631
   },
   {
    "w": "TRZY",
-   "f": 2499
+   "f": 2651
   },
   {
    "w": "SEKUNDY",
-   "f": 2504,
+   "f": 2656,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "MNIE",
-   "f": 2526
+   "f": 2679
   },
   {
    "w": "WYSTARCZYŁY",
-   "f": 2544,
+   "f": 2693,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "ZGASIŁEM",
-   "f": 2570
+   "f": 2723
   },
   {
    "w": "SWOJĄ",
-   "f": 2583
+   "f": 2734
   },
   {
-   "w": "AURĘ",
-   "f": 2592,
+   "w": "AURĘ DO",
+   "f": 2743,
    "e": true,
    "c": "#4FC3FF"
   },
   {
-   "w": "DO ZERA",
-   "f": 2598,
+   "w": "ZERA",
+   "f": 2752,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "TYM RAZEM",
-   "f": 2620
+   "f": 2773
   },
   {
    "w": "PRAWDZIWEGO",
-   "f": 2632,
+   "f": 2786,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "NIKT",
-   "f": 2659,
+   "f": 2813,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "UDERZYŁ",
-   "f": 2667
+   "f": 2824
   },
   {
    "w": "Z CAŁEJ",
-   "f": 2679
+   "f": 2832
   },
   {
    "w": "SIŁY",
-   "f": 2691
+   "f": 2844
   },
   {
    "w": "A PIĘŚĆ",
-   "f": 2700,
+   "f": 2853,
    "e": true,
    "c": "#FF3B30"
   },
   {
    "w": "STANĘŁA",
-   "f": 2715
+   "f": 2866
   },
   {
    "w": "MI PRZED",
-   "f": 2725
+   "f": 2876
   },
   {
    "w": "SAMYM",
-   "f": 2744
+   "f": 2895
   },
   {
    "w": "NOSEM",
-   "f": 2750
+   "f": 2902
   },
   {
    "w": "",
-   "f": 2774
+   "f": 2925
   },
   {
    "w": "NIE MIAŁ",
-   "f": 2799
+   "f": 2960
   },
   {
    "w": "JUŻ CZEGO",
-   "f": 2809
+   "f": 2969
   },
   {
    "w": "ZJEŚĆ",
-   "f": 2827
+   "f": 2988
   },
   {
    "w": "NIE MASZ",
-   "f": 2851
+   "f": 3009
   },
   {
    "w": "NIKOGO",
-   "f": 2860,
+   "f": 3016,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "SPYTAŁEM",
-   "f": 2878
+   "f": 3036
   },
   {
    "w": "TO MASZ",
-   "f": 2900
+   "f": 3058
   },
   {
    "w": "ZERO",
-   "f": 2910,
+   "f": 3068,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "OCZY",
-   "f": 2928,
+   "f": 3084,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "ZROBIŁY",
-   "f": 2934
+   "f": 3091
   },
   {
    "w": "MU SIĘ",
-   "f": 2943
+   "f": 3101
   },
   {
    "w": "NIEBIESKIE",
-   "f": 2950,
+   "f": 3108,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "I WYPLUŁ",
-   "f": 2964,
+   "f": 3122,
    "e": true,
    "c": "#FF9A2E"
   },
   {
    "w": "WSZYSTKO",
-   "f": 2978
+   "f": 3136
   },
   {
    "w": "CO ZJADŁ",
-   "f": 2988,
+   "f": 3146,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "",
-   "f": 3013
+   "f": 3170
   },
   {
    "w": "NAJPIERW",
-   "f": 3057
+   "f": 3212
   },
   {
    "w": "TEGO",
-   "f": 3070
+   "f": 3226
   },
   {
    "w": "WIELKOŚCI",
-   "f": 3075
+   "f": 3233
   },
   {
    "w": "KOTA",
-   "f": 3089,
+   "f": 3249,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "TERAZ",
-   "f": 3105
+   "f": 3272
   },
   {
    "w": "CHODZĄ ZA",
-   "f": 3116
+   "f": 3280
   },
   {
    "w": "MNĄ DWA",
-   "f": 3125
+   "f": 3289
   },
   {
    "w": "POTWORY",
-   "f": 3137,
+   "f": 3301,
    "e": true,
    "c": "#C06BFF"
   },
   {
    "w": "I CAŁE",
-   "f": 3151
+   "f": 3316
   },
   {
    "w": "MIASTO",
-   "f": 3163
+   "f": 3328
   },
   {
    "w": "SCHODZI",
-   "f": 3173
+   "f": 3336
   },
   {
    "w": "MI Z DROGI",
-   "f": 3180
+   "f": 3345
   },
   {
    "w": "TYLKO",
-   "f": 3203
+   "f": 3370
   },
   {
    "w": "ŻE W NOCY",
-   "f": 3209
+   "f": 3378
   },
   {
    "w": "KRYSZTAŁ",
-   "f": 3226,
+   "f": 3396,
    "e": true,
    "c": "#4FC3FF"
   },
   {
    "w": "SAM ZACZĄŁ",
-   "f": 3241
+   "f": 3411
   },
   {
    "w": "ODLICZAĆ",
-   "f": 3262,
+   "f": 3434,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "DZIESIĘĆ",
-   "f": 3288,
+   "f": 3463,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "DZIEWIĘĆ",
-   "f": 3312,
+   "f": 3489,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "OSIEM",
-   "f": 3336,
+   "f": 3516,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "I COŚ POD",
-   "f": 3356
+   "f": 3537
   },
   {
    "w": "MIASTEM",
-   "f": 3368
+   "f": 3548
   },
   {
    "w": "OTWORZYŁO",
-   "f": 3393
+   "f": 3569
   },
   {
    "w": "OCZY",
-   "f": 3409,
+   "f": 3585,
    "e": true,
    "c": "#FFD91F"
   },
   {
    "w": "",
-   "f": 3445
+   "f": 3620
   }
  ],
  "audio": "audio/nikt.wav"

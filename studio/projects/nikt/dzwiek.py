@@ -1,4 +1,4 @@
-"""Muzyka i miks filmu „nikt”: phonk cicho pod lektorem, w walkach bez słów kinowa wersja pełną mocą. Wszystko składane kodem, bez cudzych nagrań.
+"""Muzyka i miks filmu „nikt”: prawdziwy phonk (ElevenLabs Music, audio/muzyka) cicho pod lektorem, bliżej głosu w walkach, pełną mocą w ciosach bez słów.
 usage: python3 projects/nikt/dzwiek.py  (po build-video.ts)  -> public/audio/nikt.wav (stereo)"""
 import json, os, sys, wave, subprocess
 from functools import lru_cache
@@ -27,29 +27,6 @@ def saws(m, d, n, spread, seed=1):
     t = T(d); r = np.random.default_rng(seed + int(m)); return sum(2 * ((hz(m) * (1 + r.uniform(-spread, spread)) * t + r.uniform()) % 1) - 1 for _ in range(n)) / n
 # ---------------------------------------------------------------- instrumenty
 @lru_cache(None)
-def kick(): t = T(0.45); return norm(sat(sweep(47 + 170 * np.exp(-t / 0.028)) * np.exp(-t / 0.17), 2.4) + band(len(t), 1500, 6000) * np.exp(-t / 0.006) * 0.35)
-@lru_cache(None)
-def snare(): t = T(0.45); return norm(band(len(t), 900, 5000) * (np.exp(-t / 0.09) + 0.6 * np.exp(-np.abs(t - 0.016) / 0.005)) + sweep(185 + 60 * np.exp(-t / 0.02)) * np.exp(-t / 0.07) * 0.6)
-@lru_cache(None)
-def hat(o): t = T(0.3); return band(len(t), 7500, 15000) * np.exp(-t / (0.11 if o else 0.03))
-@lru_cache(None)
-def bell(m):                                                 # krowi dzwonek z przesterem
-    t = T(0.5); f = hz(m); y = np.sign(np.sin(2 * np.pi * f * t)) + 0.8 * np.sign(np.sin(2 * np.pi * f * 1.503 * t)); return norm(hp(sat(y * np.exp(-t / 0.13), 1.4), 350))
-@lru_cache(None)
-def b808(m, d, drive): t = T(d); y = np.sin(2 * np.pi * np.cumsum(hz(m) * (1 + 0.6 * np.exp(-t / 0.03))) / SR); return lp(sat(y * np.minimum(1, (d - t) / 0.04) * np.exp(-t / (d * 1.1)), drive), 2600)
-@lru_cache(None)
-def choir(ms, d):
-    y = sum(saws(m, d, 4, 0.005, 3) for m in ms); t = T(d)
-    y = eq(y, lambda f: np.exp(-((f - 520) / 200) ** 2) + 0.55 * np.exp(-((f - 900) / 220) ** 2) + 0.14 * np.exp(-((f - 2600) / 400) ** 2) + 0.3 * np.exp(-(f / 260) ** 2)); return norm(y) * np.minimum(1, t / 0.2) * np.minimum(1, (d - t) / 0.25)
-@lru_cache(None)
-def brass(ms, d, bright):                                    # sekcja blach: ostry atak, otwierający się filtr
-    t = T(d); y = sum(saws(m, d, 5, 0.006, 7) for m in ms); k = np.minimum(1, t / 0.05) * np.exp(-t / (d * 0.45)); return norm(sat(norm(lp(y, 420)) * (1 - k) + norm(lp(y, bright)) * k, 1.7)) * np.minimum(1, t / 0.012) * np.minimum(1, (d - t) / 0.12) * np.exp(-t / (d * 1.2))
-@lru_cache(None)
-def braam():                                                 # wielki, zwiastunowy cios blach
-    d = 3.2; t = T(d); y = sum(saws(m, d, 6, 0.007, 5) * g for m, g in [(28, 1), (40, 1), (47, 0.7), (52, 0.6), (53, 0.35)]); k = np.exp(-t / 0.7); return norm(sat(norm(lp(y, 300)) * (1 - k) + norm(lp(y, 2600)) * k, 2.6) + 0.5 * sweep(41.2 + 25 * np.exp(-t / 0.1))) * np.minimum(1, t / 0.02) * np.clip((d - t) / 1.8, 0, 1)
-@lru_cache(None)
-def string(m): t = T(0.24); return norm(lp(saws(m, 0.24, 6, 0.006, 9), 3600)) * np.minimum(1, t / 0.008) * np.exp(-t / 0.075)
-@lru_cache(None)
 def taiko(f): t = T(1.0); return norm(sat(sweep(f + f * 0.9 * np.exp(-t / 0.035)) * np.exp(-t / 0.24), 1.7) + band(len(t), 180, 1400) * np.exp(-t / 0.035) * 0.7)
 @lru_cache(None)
 def boom(): t = T(2.6); return norm(sat(sweep(30 + 62 * np.exp(-t / 0.22)) * np.exp(-t / 0.75), 2.2) + band(len(t), 60, 320) * np.exp(-t / 0.35) * 0.6)
@@ -64,36 +41,20 @@ def put(y, t, g, pan=0.0, rev=0.0):
     i = int(t * SR); y = y[: max(0, dry.shape[1] - i)]; e = i + len(y); L, R = np.cos((pan + 1) * np.pi / 4) * 1.414, np.sin((pan + 1) * np.pi / 4) * 1.414
     dry[0, i:e] += y * g * L; dry[1, i:e] += y * g * R
     if rev: wet[0, i:e] += y * g * rev * L; wet[1, i:e] += y * g * rev * R
-ROOT = [28, 28, 31, 26, 28, 28, 33, 29]                       # e, e, g, d, e, e, a, f (własna linia)
-RIFF = [[76, None, None, 76, 79, None, 76, None, 74, None, 71, None, 74, None, 76, None], [76, None, None, 76, 81, None, 79, None, 77, None, 76, None, 74, None, 71, None]]
-OST = [0, 0, 12, 0, 1, 0, 12, 0, 0, 0, 12, 0, 7, 0, 3, 1]     # smyczkowe ostinato szesnastkami
-def part(t0, t1, drums=0, mel=0, ch=0, bass=0, epic=0, first=0):
-    """Fragment od t0 do t1. Tempo dociąga się do pełnych taktów (ok. 140 BPM), więc zmiana części zawsze wypada na raz."""
-    bars = max(0.5, round((t1 - t0) / (240 / 140) * 2) / 2); B = (t1 - t0) / bars / 4
-    for k in range(int(np.ceil(bars))):
-        bar = k + first; t = t0 + k * 4 * B; left = t1 - t; r = ROOT[bar % 8]; L = round(min(4 * B, left), 3)
-        if ch: put(choir((r + 24, r + 31, r + 36, r + 39), L + 0.2), t, 0.30 * ch, 0, 0.6)
-        if bass:
-            for b, d, o in [(0, 1.45, 0), (1.5, 0.95, 0), (2.5, 1.0, 12 if bar % 2 else 0), (3.5, 0.48, -2 if bar % 4 == 3 else 0)]:
-                if b * B < left - 0.02: put(b808(r + o, round(min(d * B, left - b * B), 3), 2.8 if epic < 0.5 else 3.6), t + b * B, 0.5 * bass)
-        if epic:
-            for b, d in [(0, 1.3), (1.5, 0.5), (2.5, 1.3)]:
-                if b * B < left - 0.02: put(brass((r + 12, r + 19, r + 24, r + 31, r + 36), round(d * B, 3), 3000), t + b * B, 0.30 * epic, 0, 0.5)
-            if bar % 4 == 0: put(crash(), t, 0.22 * epic, 0.2, 0.3)
-        for q in range(16):
-            x = q * B / 4
-            if x >= left - 0.02: break
-            fill = q >= 12 and (bar % 4 == 3 or left <= 4 * B + 0.01)
-            if drums:
-                if q in ((0, 3, 6, 10) if epic else (0, 6, 10)): put(kick(), t + x, 0.62 * drums)
-                if q in (4, 12): put(snare(), t + x, 0.42 * drums, 0, 0.35)
-                if drums > 0.6 or q % 2 == 0: put(hat(q % 8 == 6), t + x, (0.10 if q % 2 else 0.16) * drums, 0.35 if q % 4 < 2 else -0.35)
-                if drums > 0.6 and q in (7, 15): put(hat(0), t + x + B / 8, 0.12 * drums, -0.3)
-            if epic:
-                if q in (0, 3, 6, 8, 11, 14) or fill: put(taiko(62 if q % 8 == 0 else 88 if q % 2 else 74), t + x, (0.42 if q % 8 == 0 else 0.28) * epic * (0.7 + 0.1 * (q - 12) if fill else 1), 0.5 if q % 4 == 3 else -0.4 if q % 4 == 2 else 0, 0.45)
-                put(string(r + 36 + OST[q]), t + x, (0.24 if q % 4 == 0 else 0.16) * epic, -0.55, 0.3); put(string(r + 48 + OST[q]), t + x, 0.10 * epic, 0.55, 0.3)
-            m = RIFF[bar % 2][q]
-            if mel and m: put(bell(m), t + x, 0.17 * mel, 0.15 if q % 4 else -0.1, 0.25); epic and put(bell(m - 12), t + x, 0.10 * mel, -0.3, 0.2)
+# ---------------------------------------------------------------- phonk (ElevenLabs Music, opis w muzyka.json)
+def stereo(p):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout; return np.frombuffer(raw, np.int16).reshape(-1, 2).T / 32768
+def phone(y):                                                 # mniej samego dołu, więcej dzwonka i werbla: w głośniku telefonu bas poniżej 100 Hz znika
+    return np.stack([eq(c, lambda f: 10 ** ((-5.0 / (1 + (f / 95) ** 4) + 6.0 * np.exp(-((np.log2(np.maximum(f, 20) / 1500)) / 1.9) ** 2)) / 20)) for c in y])
+TR = {}
+for name in ("walka_a", "walka_b", "tlo"): y = phone(stereo(os.path.join(HERE, "audio", "muzyka", name + ".mp3"))); TR[name] = y / np.sqrt((y[:, 15 * SR:60 * SR] ** 2).mean()) * 0.2
+def onset(y, a, b, k=0.5):                                    # pierwsze mocne uderzenie w odcinku (a, b) utworu
+    m = np.abs(y[:, int(a * SR):int(b * SR)]).max(0); return a + int(np.argmax(m > k * m.max())) / SR
+def seg(name, src, t0, t1, g=1.0, fi=0.012, fo=0.05, cut=None):
+    """kawałek utworu od sekundy src, zagrany w filmie od t0 do t1; cut = filtr dolnoprzepustowy (muzyka „zza ściany”)"""
+    y = TR[name]; i, n = int(src * SR), int((t1 - t0) * SR); x = np.take(y, np.arange(i, i + n) % (y.shape[1] - 3 * SR), axis=1).copy()
+    if cut: x = np.stack([lp(c, cut) for c in x])
+    a, b = max(1, int(fi * SR)), max(1, int(fo * SR)); x[:, :a] *= np.linspace(0, 1, a); x[:, -b:] *= np.linspace(1, 0, b) ** 1.3; p = int(t0 * SR); m = min(n, dry.shape[1] - p); dry[:, p:p + m] += x[:, :m] * g
 def beats(t0, t1, step, g):                                   # bicie serca w zwolnieniu
     t = t0
     while t < t1 - 0.1: put(taiko(52), t, g, 0, 0.6); put(taiko(48), t + 0.2, g * 0.7, 0, 0.6); t += step
@@ -101,40 +62,24 @@ def beats(t0, t1, step, g):                                   # bicie serca w zw
 h1 = next(s["t"] for s in hits if s["t"] > at(10) - 0.5)       # pierwszy cios
 hk = next(s["t"] for s in hits if s["t"] > at(20, 0) + 1)      # Król trafia
 hs = at(24, 5) + 0.0; stop = next(s["t"] for s in SOUNDS if s["type"] == "wiatr" and s["t"] > sh("przedNosem") + 0.1)   # pięść staje
-put(braam(), 0, 0.55, 0, 0.6); part(0, at(3), 0.8, 0.9, 0.5, 0.9)
-part(at(3), at(6), 0.7, 0.55, 0.4, 0.8, first=2)
-part(at(6), at(7), 0, 0, 0.7, 0.4)
-put(braam(), at(7), 0.75, 0, 0.7); part(at(7), at(8), 0, 0, 1.0, 0.6); put(braam(), at(7) + 1.9, 0.6, 0, 0.7)
-part(at(8), at(9), 0.7, 0.5, 0.9, 0.9)
-part(at(9), sh("skok"), 0.9, 0.7, 0.8, 1.0, 0.75)              # mój potwór rusza
-part(sh("skok"), sh("zwolnienie"), 1.0, 1.0, 1.0, 1.0, 1.0, first=2)
-put(subdrop(1.6), sh("zwolnienie"), 0.6, 0, 0.4); beats(sh("zwolnienie") + 0.1, h1, 0.62, 0.5); put(riser(h1 - sh("zwolnienie") - 0.12), sh("zwolnienie"), 0.42, 0, 0.3)
-part(h1, at(11), 1.0, 1.0, 0.8, 1.0, 1.0)                      # pierwszy cios: pełne wejście
-put(braam(), at(11), 0.8, 0, 0.7)
-part(end(11) + 0.15, sh("laduje"), 1.0, 1.0, 1.0, 1.0, 1.0, first=4)             # duża walka
-put(riser(sh("strzelaja") - sh("laduje")), sh("laduje"), 0.45, 0, 0.3); part(sh("laduje"), sh("strzelaja"), 0.5, 0, 1.0, 0.8, 0.5)
-put(braam(), sh("strzelaja"), 0.7, 0, 0.6); part(sh("strzelaja"), at(12), 1.05, 1.1, 1.1, 1.05, 1.15)
-part(at(12), at(14), 0.7, 0.4, 1.0, 0.9, 0.3)
-part(at(14), at(15), 0.4, 0, 1.0, 0.7)
-put(braam(), at(15) + 1.2, 0.5, 0, 0.7); part(at(15), at(16, 5), 0, 0, 0.9, 0.4)
-pz = sh("pauza"); part(pz + 0.35, at(16, 13), 0.4, 0.45, 0, 0.5)     # pauza: świat staje, zostaje sam lekki phonk
-put(riser(at(17) - at(16, 13)), at(16, 13), 0.4, 0, 0.3)
-part(at(17), at(19), 0.9, 0.9, 0.6, 1.0)                       # Kasjan biegnie
-part(at(19), at(20), 0.3, 0, 0.6, 0.5); put(riser(hk - at(19)), at(19), 0.35, 0, 0.3)
-part(at(20), hk, 0.8, 0, 1.0, 0.9, 0.8)
-part(hk, at(21), 1.1, 1.1, 1.1, 1.05, 1.2)                     # trzy sekundy Króla
-put(braam(), at(21), 0.55, 0, 0.7); part(at(21), at(22), 0, 0, 0.8, 0.5)
-beats(at(23), at(24), 0.85, 0.5); part(at(23), at(24), 0, 0, 0.5, 0.3)   # „Mnie wystarczyły” zostaje w ciszy, potem tylko serce
-part(at(24), stop, 0.9, 0, 1.1, 1.0, 1.1); put(riser(stop - at(24)), at(24), 0.5, 0, 0.3)
+pz = sh("pauza"); eyes = sh("oczyZiemi"); slow = sh("zwolnienie"); boss = at(27, 5)
+A0 = onset(TR["walka_a"], 0, 3); B0 = onset(TR["walka_b"], 4, 11, 0.8); BA, BB = 240 / 147, 240 / 132     # początek i długość taktu
+seg("walka_a", A0, 0, at(7), 0.9, fo=0.3)                      # phonk od pierwszej klatki
+seg("tlo", 24, at(7) - 0.2, at(9), 1.0, fi=0.3, fo=0.2)        # Nikt wstaje: ciemno
+seg("walka_b", B0, at(9), slow, 1.0, fo=0.08)                  # mój potwór rusza
+seg("walka_b", B0 + BB, slow, h1 - 0.1, 0.8, cut=260); beats(slow + 0.1, h1, 0.62, 0.35); put(riser(h1 - slow - 0.12), slow, 0.28, 0, 0.3)   # zwolnienie: muzyka jak spod wody
+seg("walka_a", A0 + 8 * BA, h1, at(14), 1.1, fo=0.25)          # pierwszy cios = drop
+seg("tlo", 40, at(14) - 0.15, pz, 1.0, fi=0.2)
+seg("tlo", 40 + pz - at(14), pz + 0.4, at(16, 13), 0.8, fi=0.2, cut=700); put(riser(at(17) - at(16, 13)), at(16, 13), 0.25, 0, 0.3)   # pauza: phonk zza ściany
+seg("walka_b", B0 + 4 * BB, at(17), at(20) - 0.05, 0.95, fo=0.1)
+seg("walka_a", A0 + 24 * BA, at(20) - 0.02, at(22) - 0.25, 1.1, fo=0.05)       # trzy sekundy Króla
+beats(at(23), at(24), 0.85, 0.4)                               # „Mnie wystarczyły” w ciszy, potem tylko serce
+seg("walka_a", A0 + 8 * BA, at(24), stop, 1.1); put(riser(stop - at(24)), at(24), 0.3, 0, 0.3)
 #   pięść staje przed nosem: kompletna cisza, tylko wiatr
-part(at(25), at(27), 0, 0, 0.5, 0.25)
-part(at(27), at(27, 5), 0, 0, 0.9, 0.5); put(riser(at(27, 5) - at(27)), at(27), 0.4, 0, 0.4)
-put(braam(), at(27, 5), 0.6, 0, 0.6); part(at(27, 5), at(29), 1.0, 0.9, 0.9, 1.0, 0.7)
-part(at(29), at(30) - 0.02, 1.0, 1.2, 0.8, 1.0, 0.8)            # wyjście jak szef
-part(at(30), at(31), 0, 0, 0.8, 0.4)
-for k in range(3): put(taiko(50), at(31, k), 0.7 + 0.1 * k, 0, 0.7)
-part(at(31), at(32), 0, 0, 1.0, 0.5); put(riser(sh("oczyZiemi") - at(31)), at(31), 0.45, 0, 0.4)
-put(braam(), sh("oczyZiemi"), 1.0, 0, 0.7); put(boom(), sh("oczyZiemi"), 0.8, 0, 0.3); part(sh("oczyZiemi"), total + 1.5, 0, 0, 1.0, 0.6)
+seg("tlo", 60, at(25), boss, 0.7, fi=0.8, cut=900); put(riser(boss - at(27)), at(27), 0.25, 0, 0.4)
+seg("walka_a", A0 + 32 * BA, boss, at(30) - 0.05, 1.0, fo=0.4)  # wypluwa wszystko i wychodzi jak szef
+seg("tlo", 70, at(30) - 0.1, eyes, 0.9, fi=0.3, fo=0.1); put(riser(eyes - at(31)), at(31), 0.3, 0, 0.4)
+put(boom(), eyes, 0.7, 0, 0.3); seg("walka_b", B0, eyes, total + 1.0, 1.1)
 # ---------------------------------------------------------------- pogłos hali i sklejenie muzyki
 def reverb(x, d, seed):
     n = int(d * SR); r = np.random.default_rng(seed); ir = r.standard_normal(n) * np.exp(-np.arange(n) / SR / (d / 5.5)); ir = lp(hp(ir, 180), 5500); ir /= np.sqrt((ir ** 2).sum()); L = 1 << int(np.ceil(np.log2(len(x) + n))); return np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(ir, L), L)[: len(x)]
@@ -142,7 +87,7 @@ mus = np.stack([dry[c] + 0.7 * reverb(wet[c], 2.4, 21 + c) for c in (0, 1)])[:, 
 i0, i1 = int(stop * SR), int(at(25) * SR); g = np.ones(N); g[i0:i1] = 0; k = int(0.03 * SR); g[i0 - k:i0] = np.linspace(1, 0, k); mus *= g   # twarde cięcie w ciszę, bez ogona pogłosu
 a0, n0 = int((pz - 0.1) * SR), int(0.45 * SR); u = np.arange(n0) / n0; src = a0 + n0 * (u - u ** 2 / 2)   # muzyka staje jak zatrzymana taśma
 for c in (0, 1): mus[c, a0:a0 + n0] = np.interp(src, np.arange(a0, a0 + n0), mus[c, a0:a0 + n0]) * (1 - u ** 4)
-mus /= 1.6; mus = np.tanh(mus * 1.15) / np.tanh(1.15)
+mus = np.tanh(mus * 1.4) / 1.4
 # ---------------------------------------------------------------- lektor i głośność muzyki
 v = load(os.path.join(HERE, "audio", "narration.wav")); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v *= 0.22 / rms(v)
 def smooth(x, d): k = int(d * SR) | 1; c = np.cumsum(np.pad(x, (k // 2 + 1, k // 2), mode="edge")); return (c[k:] - c[:-k]) / k
@@ -150,8 +95,10 @@ talk = smooth(np.clip(np.sqrt(np.maximum(0, smooth(v ** 2, 0.05))) / 0.1, 0, 1),
 speech = np.zeros(N)                                          # zdania z marginesem: między słowami muzyka nie podskakuje
 for w in W: speech[max(0, int((w["t"] - 0.12) * SR)): int((w["end"] + 0.45) * SR)] = 1
 free = np.clip(smooth(1 - speech, 0.24), 0, 1)                # 1 = scena bez lektora
-loud = 0.22 / np.sqrt((mus[:, int(sh("strzelaja") * SR): int(at(12) * SR)] ** 2).mean()); mus *= loud
-mus *= 10 ** ((-9.5 - 2.5 * talk) * (1 - free) / 20) * 10 ** (-1.0 * free / 20)
+loud = 0.22 / np.sqrt((mus[:, int(h1 * SR): int(at(14) * SR)] ** 2).mean()); mus *= loud
+war = np.zeros(N)
+for a, b in ((at(9, 8), at(14)), (at(20), at(22)), (boss, at(30)), (0, at(2))): war[int(a * SR):int(b * SR)] = 1     # w walkach phonk bliżej głosu
+mus *= 10 ** ((-12.0 + 3.5 * smooth(war, 0.3) - 1.5 * talk) * (1 - free) / 20) * 10 ** (-1.5 * free / 20)
 # ---------------------------------------------------------------- efekty: warstwy, przestrzeń, ugięcie muzyki pod ciosem
 fx = np.zeros(N + PAD); space = np.zeros(N + PAD); duck = np.ones(N); files = {}
 def add(bus, y, t, g): i = int(t * SR); y = y[: max(0, len(bus) - i)]; bus[i:i + len(y)] += y * g
