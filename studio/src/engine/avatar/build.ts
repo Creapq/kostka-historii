@@ -124,6 +124,13 @@ export class Avatar {
       const ring = shadow(new THREE.Mesh(new RoundedBoxGeometry(2.2 * W, 0.42, 1.2, 3, 0.12), sm)); ring.position.set(0, 4.02, 0); this.upper.add(ring);
       const tail = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.55, 1.35, 0.14, 3, 0.05), sm)); tail.position.set(0.42 * W, 3.25, 0.6); tail.rotation.z = 0.06; this.upper.add(tail);
     }
+    if (def.gear?.backpack) { // gwiazdka (23.12.2026): a big hiking backpack on the back, a rolled mat on top, two straps over the chest
+      const bm = mat({ color: def.gear.backpack, roughness: 0.7 }), dk = mat({ color: new THREE.Color(def.gear.backpack).multiplyScalar(0.7), roughness: 0.75 });
+      const bag = shadow(new THREE.Mesh(new RoundedBoxGeometry(1.7 * W, 2.1, 0.9, 4, 0.22), bm)); bag.position.set(0, 2.95, -0.98); this.upper.add(bag);
+      const pocket = shadow(new THREE.Mesh(new RoundedBoxGeometry(1.1 * W, 0.8, 0.3, 3, 0.1), dk)); pocket.position.set(0, 2.55, -1.5); this.upper.add(pocket);
+      const roll = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.9 * W, 16), mat({ color: "#e2a23a", roughness: 0.8 }))); roll.rotation.z = Math.PI / 2; roll.position.set(0, 4.22, -1.0); this.upper.add(roll);
+      for (const sx of [-1, 1]) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.7, 0.06), dk); st.position.set(sx * 0.55 * W, 3.15, 0.53); this.upper.add(st); const top = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 1.08), dk); top.position.set(sx * 0.55 * W, 4.03, 0); this.upper.add(top); }
+    }
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 }); // skin: softer sheen so the face never blows out
     this.headMat.emissive = new THREE.Color("#ffffff"); this.headMat.emissiveIntensity = 0.16; // eyes stay white and the mimika readable in shade

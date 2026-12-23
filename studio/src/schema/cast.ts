@@ -17,7 +17,7 @@ const torso = z.discriminatedUnion("kind", [
 export const characterDef = z.object({
   skin: hex,
   /** drawn on the face: moustache and/or glasses (colour) */
-  gear: z.object({ moustache: hex.optional(), glasses: hex.optional(), lashes: z.boolean().optional(), whistle: hex.optional(), laces: hex.optional(), ink: hex.optional(), scarf: hex.optional(), muffle: hex.optional(), flower: hex.optional(), stain: hex.optional(), /** colour of the irises */ iris: hex.optional(), /** eyes that burn with light */ glowEyes: hex.optional(), /** a long cape that waves behind the back */ cape: hex.optional() }).strict().optional(),
+  gear: z.object({ moustache: hex.optional(), glasses: hex.optional(), lashes: z.boolean().optional(), whistle: hex.optional(), laces: hex.optional(), ink: hex.optional(), scarf: hex.optional(), muffle: hex.optional(), flower: hex.optional(), stain: hex.optional(), /** colour of the irises */ iris: hex.optional(), /** eyes that burn with light */ glowEyes: hex.optional(), /** a long cape that waves behind the back */ cape: hex.optional(), /** a big backpack on the back */ backpack: hex.optional() }).strict().optional(),
   /** body width multiplier (1 = normal, 1.3 = round) */
   width: z.number().min(0.8).max(1.6).optional(),
   /** not a person: its own head and body on the same rig (avatar/creature.ts); hair and gear are ignored */

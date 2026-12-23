@@ -41,6 +41,7 @@ export const MOODS: Record<string, string[]> = {
   cheer: ["bigHappy", "laugh", "happyArcs", "bigHappy"],
   yawn: ["yawn", "yawn", "eyesClosedTalk", "yawn", "happyArcs"],
   stunned: ["blank", "hollowShock", "blank", "worried"],
+  angry: ["angryTalk", "angryFrown", "grittedAngry", "angryTalk"], // gwiazdka: the whole market roars "not with a finger!"
 };
 
 export type CrowdSpec = {

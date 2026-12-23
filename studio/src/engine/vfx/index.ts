@@ -10,6 +10,7 @@ import { buildDialProp } from "../avatar/dial";
 import { registerSkala } from "./skala";
 import { registerThought } from "./thought";
 import { registerTytan } from "./tytan";
+import { registerGwiazda } from "./gwiazda";
 
 export type Vfx = { object: THREE.Object3D; update: (f: number, camera: THREE.PerspectiveCamera) => void };
 export type VfxBuilder = (params: Record<string, any>, seed: number) => Vfx;
@@ -561,6 +562,7 @@ vfx.add("dial", (p) => buildDialProp(p));
 registerSkala(vfx);
 registerThought(vfx);
 registerTytan(vfx);
+registerGwiazda(vfx);
 
 /** a ring of smoke (torus) that rises and grows: pos, size (ring radius at the end), f0..f1 (frames), rise, color; faces the camera side (+Z) */
 vfx.add("smokering", (p) => {

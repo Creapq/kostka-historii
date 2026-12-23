@@ -1,0 +1,452 @@
+[
+ {
+  "n": 1,
+  "id": "01_upadek",
+  "t": 0,
+  "dur": 0.77,
+  "line": "W moim mieście",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_promien",
+  "t": 0.77,
+  "dur": 2.83,
+  "line": "wystarczy, że pokażesz palcem pierwszą gwiazdkę,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "very wide, pull-back x1.3, pan/whip"
+ },
+ {
+  "n": 3,
+  "id": "03_podNogi",
+  "t": 3.6,
+  "dur": 1.43,
+  "line": "i spada ci pod nogi.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 4 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_winny",
+  "t": 5.03,
+  "dur": 1.73,
+  "line": "Zapomniałem się, pokazałem,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, whip-in, push-in 7 %"
+ },
+ {
+  "n": 5,
+  "id": "05_niebo",
+  "t": 6.77,
+  "dur": 1.7,
+  "line": "trzask, no i po niebie.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "very wide, pull-back x1.9, pan/whip"
+ },
+ {
+  "n": 6,
+  "id": "06_lokcie",
+  "t": 8.47,
+  "dur": 2.2,
+  "line": "Cały jarmark, grzecznie z łokciami w górze,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 7,
+  "id": "07_ryk",
+  "t": 10.67,
+  "dur": 0.97,
+  "line": "ryknął: „Tylko nie",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, whip-in, push-in 6 %, shake"
+ },
+ {
+  "n": 8,
+  "id": "08_zazenowany",
+  "t": 11.63,
+  "dur": 0.8,
+  "line": "palcem!”",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 9,
+  "id": "09_lampki",
+  "t": 12.43,
+  "dur": 1.63,
+  "line": "Trochę późno: pstryk,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 10,
+  "id": "10_cien",
+  "t": 14.07,
+  "dur": 1.63,
+  "line": "zgasł cały rząd lampek.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 5 %, pan/whip"
+ },
+ {
+  "n": 11,
+  "id": "11_pole",
+  "t": 15.7,
+  "dur": 1.83,
+  "line": "A mój brat Igor wracał na Wigilię przez",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 12,
+  "id": "12_promyk",
+  "t": 17.53,
+  "dur": 1.63,
+  "line": "pole, prosto na gwiazdkę.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 13,
+  "id": "13_kolko",
+  "t": 19.17,
+  "dur": 1.8,
+  "line": "Bez niej chodził w kółko i trzeci raz",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 5 %"
+ },
+ {
+  "n": 14,
+  "id": "14_plot",
+  "t": 20.97,
+  "dur": 1.37,
+  "line": "mijał ten sam płot.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 15,
+  "id": "15_lapie",
+  "t": 22.33,
+  "dur": 2.03,
+  "line": "Złapałem więc gwiazdę i cały świeciłem,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 4 %, shake"
+ },
+ {
+  "n": 16,
+  "id": "16_oczami",
+  "t": 24.37,
+  "dur": 1.6,
+  "line": "dla odmiany nie tylko oczami.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 17,
+  "id": "17_plan",
+  "t": 25.97,
+  "dur": 2.43,
+  "line": "Miałem genialny plan: odrzucić ją na miejsce, zanim",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 18,
+  "id": "18_rondo",
+  "t": 28.4,
+  "dur": 1.57,
+  "line": "Igor wydepcze w polu rondo.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 19,
+  "id": "19_rzut",
+  "t": 29.97,
+  "dur": 1.3,
+  "line": "Leciała pięknie, więc",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "wide, pull-back x1.8, pan/whip"
+ },
+ {
+  "n": 20,
+  "id": "20_palcem",
+  "t": 31.27,
+  "dur": 0.8,
+  "line": "pokazałem jej, gdzie ma",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 21,
+  "id": "21_czerwona",
+  "t": 32.07,
+  "dur": 1.1,
+  "line": "wisieć. Palcem,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "wide, push-in 14 %, shake"
+ },
+ {
+  "n": 22,
+  "id": "22_zrezygnowany",
+  "t": 33.17,
+  "dur": 0.9,
+  "line": "oczywiście.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 23,
+  "id": "23_pauza",
+  "t": 34.07,
+  "dur": 1.13,
+  "line": "Stop, zanim oberwę.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium"
+ },
+ {
+  "n": 24,
+  "id": "24_lajk",
+  "t": 35.2,
+  "dur": 2.27,
+  "line": "Chcecie szybciej następny film? Zostawcie lajka.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 25,
+  "id": "25_graj",
+  "t": 37.47,
+  "dur": 1,
+  "line": "Dobra, spadamy.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 26,
+  "id": "26_lup",
+  "t": 38.47,
+  "dur": 0.63,
+  "line": "Łup,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 8 %, shake"
+ },
+ {
+  "n": 27,
+  "id": "27_bumerang",
+  "t": 39.1,
+  "dur": 1.73,
+  "line": "i wróciła do mnie jak bumerang.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 28,
+  "id": "28_rzut1",
+  "t": 40.83,
+  "dur": 0.8,
+  "line": "Rzucałem dalej,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 29,
+  "id": "29_rzut2",
+  "t": 41.63,
+  "dur": 0.93,
+  "line": "bez palca, ale",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 30,
+  "id": "30_wata",
+  "t": 42.57,
+  "dur": 1.63,
+  "line": "ręce miałem już jak z waty.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 31,
+  "id": "31_ostatnia",
+  "t": 44.2,
+  "dur": 1.47,
+  "line": "Zgasła ostatnia lampka",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 32,
+  "id": "32_tylkoJa",
+  "t": 45.67,
+  "dur": 2.63,
+  "line": "i na całym jarmarku świeciłem już tylko ja.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, shake"
+ },
+ {
+  "n": 33,
+  "id": "33_staje",
+  "t": 48.3,
+  "dur": 1.53,
+  "line": "A daleko w polu ktoś się wreszcie",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 4 %"
+ },
+ {
+  "n": 34,
+  "id": "34_nadzieja",
+  "t": 49.83,
+  "dur": 0.97,
+  "line": "zatrzymał.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 35,
+  "id": "35_rozsadny",
+  "t": 50.8,
+  "dur": 2.23,
+  "line": "Igor, ten rozsądny z nas, wyciągnął palec i",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 36,
+  "id": "36_jestGwiazdka",
+  "t": 53.03,
+  "dur": 1.87,
+  "line": "krzyknął: „Jest gwiazdka!”",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 37,
+  "id": "37_nitka",
+  "t": 54.9,
+  "dur": 0.93,
+  "line": "Zaraz, przecież",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 38,
+  "id": "38_olsnienie",
+  "t": 55.83,
+  "dur": 1.8,
+  "line": "tą gwiazdką byłem ja.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 39,
+  "id": "39_wybuch",
+  "t": 57.63,
+  "dur": 1.2,
+  "line": "Poleciałem do niego łukiem,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 4 %, shake"
+ },
+ {
+  "n": 40,
+  "id": "40_lot",
+  "t": 58.83,
+  "dur": 1,
+  "line": "z gwiazdą pod pachą i",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "medium, push-in 4 %, pan/whip"
+ },
+ {
+  "n": 41,
+  "id": "41_powiat",
+  "t": 59.83,
+  "dur": 1.63,
+  "line": "wrzaskiem na cały powiat.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 42,
+  "id": "42_szczyt",
+  "t": 61.47,
+  "dur": 2.3,
+  "line": "Na szczycie puściłem ją, ręce w kieszenie,",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 43,
+  "id": "43_zostala",
+  "t": 63.77,
+  "dur": 0.77,
+  "line": "i została.",
+  "look": "NIGHT_EMBER",
+  "set": "winter",
+  "camera": "very wide, pan/whip"
+ },
+ {
+  "n": 44,
+  "id": "44_spadlem",
+  "t": 64.53,
+  "dur": 1.33,
+  "line": "Za to ja spadłem,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 7 %, shake"
+ },
+ {
+  "n": 45,
+  "id": "45_podNogiBrata",
+  "t": 65.87,
+  "dur": 3.13,
+  "line": "prosto bratu pod nogi.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 4 %"
+ }
+]

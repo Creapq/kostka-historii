@@ -1,0 +1,34 @@
+{
+ "tymek": {
+  "skin": "#f4d2b4",
+  "hair": { "style": "sidePart", "color": "#5a3a22", "hat": "#e2262e" },
+  "outfit": {
+   "torso": { "kind": "coat", "color": "#2f78e8", "trim": "#f4f8ff" },
+   "sleeves": { "color": "#2f78e8", "cuff": "#f4f8ff" },
+   "legs": { "color": "#34385a", "shoes": "#5a3826" }
+  },
+  "scale": 0.8
+ },
+ "igor": {
+  "skin": "#eec6a4",
+  "hair": { "style": "spikyTop", "color": "#3a2618" },
+  "gear": { "backpack": "#d8582a" },
+  "outfit": {
+   "torso": { "kind": "coat", "color": "#2f9a4a", "trim": "#1f6e34" },
+   "sleeves": { "color": "#2f9a4a" },
+   "legs": { "color": "#4a4038", "shoes": "#2a2420" }
+  },
+  "scale": 1.05
+ },
+ "hania": {
+  "skin": "#f6dac4",
+  "gear": { "lashes": true, "scarf": "#ffc928" },
+  "hair": { "style": "pigtails", "color": "#c8782e" },
+  "outfit": {
+   "torso": { "kind": "coat", "color": "#d84aa0", "trim": "#ffffff" },
+   "sleeves": { "color": "#d84aa0" },
+   "legs": { "color": "#5a3a8a", "shoes": "#ffffff" }
+  },
+  "scale": 0.6
+ }
+}
