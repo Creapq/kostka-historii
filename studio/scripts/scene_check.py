@@ -151,8 +151,15 @@ def set_furniture(sh):
 
 def place_repeats(proj, shots):
     """każdy film gdzie indziej (Michał 22.12.2026): główne miejsce inne niż w 6 poprzednich filmach, a miejsca z ostatniego filmu
-    najwyżej 30% czasu. Kolejność filmów: projects/<p>/miejsce.json, zapisuje je build-video.ts"""
+    najwyżej 30% czasu. Kolejność filmów: projects/<p>/miejsce.json, zapisuje je build-video.ts.
+    Wyjątek: dalszy ciąg historii (plik kontynuacja.txt z nazwą projektu poprzedniej części) może wrócić do miejsc z tamtej części."""
     here, films = os.path.abspath(proj), []
+    cont, back = os.path.join(here, "kontynuacja.txt"), set()
+    if os.path.exists(cont):
+        prev = os.path.join(os.path.dirname(here), open(cont, encoding="utf-8").read().strip(), "miejsce.json")
+        if not os.path.exists(prev):
+            return [f"film: kontynuacja.txt wskazuje na projekt bez miejsce.json: {prev}"]
+        back = set(json.load(open(prev, encoding="utf-8"))["miejsca"])
     for f in glob.glob(os.path.join(os.path.dirname(here), "*", "miejsce.json")):
         films.append((json.load(open(f, encoding="utf-8")), os.path.dirname(os.path.abspath(f))))
     mine = next((m["data"] for m, d in films if d == here), "9999")
@@ -165,9 +172,9 @@ def place_repeats(proj, shots):
     main, out, total = time.most_common(1)[0][0], [], sum(time.values()) or 1
     last = [m["miejsce"] for m in before[-6:]]
     free = [p for p in [*PLACES["places"], "sunnyStreet", "tabletPlaza", "waterCourtyard", "nightField", "volcano"] if p not in last]
-    if main in last:
+    if main in last and main not in back:
         out.append(f"film: MIEJSCE JUŻ BYŁO: główne miejsce {main} było w jednym z 6 ostatnich filmów; przenieś akcję, wolne są: {', '.join(free)}")
-    again = sum(v for k, v in time.items() if k in before[-1]["miejsca"])
+    again = sum(v for k, v in time.items() if k in before[-1]["miejsca"] and k not in back)
     if again / total > 0.3:
         out.append(f"film: MIEJSCE JUŻ BYŁO: {100 * again / total:.0f}% czasu w miejscach z poprzedniego filmu ({', '.join(before[-1]['miejsca'])}), dozwolone 30%")
     return out

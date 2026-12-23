@@ -112,6 +112,13 @@ if os.path.exists(script_path):
            "powiedz zasadę na „ty”: „wystarczy, że potrząśniesz prezentem, i zabiera cię potwór” (§16)")
     endq = [s for s in S[-2:] if s.rstrip().endswith("?") and to_viewer(s)]
     rule16(not endq, "koniec bez pytania do widza", endq or "brak", "film kończy się razem z historią (§16)")
+    # §17 (Michał 23.12.2026): każdy film ma w środku pauzę z prośbą o lajka
+    pos, seen = [], 0
+    for x in S:
+        if re.search(r"\b(lajk\w*|like\w*)\b" if LANG == "pl" else r"\blike\b", x.lower()): pos.append(round(100 * seen / len(W)))
+        seen += len(words(x))
+    rule16(len(pos) == 1 and 35 <= pos[0] <= 65, "pauza z prośbą o lajka w środku (raz)", [f"{q}% filmu" for q in pos] or "brak",
+           "„Stop, pauza. Chcecie szybciej następny film? Zostawcie lajka. Dobra, lecimy dalej.” około połowy (§17)")
     info("klatka 0", "obejrzyj ją: czy bez dźwięku widać rzecz, która JUŻ idzie źle? (§16)")
     long_ = [(i + 1, n) for i, n in enumerate(L) if n > 14]
     row(not long_, "zdania ≤ 14 słów", long_[:6] or "wszystkie", "podziel długie zdania (jedno zdanie = jedno ujęcie)")

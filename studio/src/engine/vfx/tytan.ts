@@ -1,10 +1,13 @@
 // Titans and aura fights (22.12.2026, film "zero"; Michał: monsters that look awesome, a fight, auras).
 //   titan:     a colossus 10 units tall (times `scale`), kind "krol" (the horned king: black armour, bone horns, red cracks) or
-//              "gora" (the mountain: slate, snowy peaks, pines on the shoulders). Joints are driven by `keys`:
+//              "gora" (the mountain: slate, snowy peaks, pines on the shoulders) or "nikt" (nobody's monster, 23.12.2026: a gaunt
+//              black body with a hole where the heart should be, a cracked bone mask, a broken halo). Joints are driven by `keys`:
 //              { channel: [{ f, v, ease }] }; angles in degrees. Channels: x y z yaw lean twist headPitch headYaw jaw eyes glow
-//              burst (0..1 falls to dust), L./R. arm (0 hangs, 90 forward, 180 up) roll elbow grip (0 open, 1 fist) hip knee.
+//              grow (times the scale), turn (0..1 the light changes from `glow` to `glow2`), burst (0..1 falls to dust), L./R. arm (0 hangs, 90 forward, 180 up) roll elbow grip (0 open, 1 fist) hip knee.
 //   aura:      a burning energy shell round a figure; beam, shockwave, rift (torn sky), bolts, debris, crystal, counter, and the
-//              camera-bound flash and speedlines.
+//              camera-bound flash and speedlines; drain (sparks sucked from one place to another), skystars (stars that go out),
+//              groundeye (an eye that opens in the ground), blast (a billowing explosion), slash (the arc of a blow), flare (a lens streak),
+//              invert (a frame or two in negative, on the hardest hits).
 // Everything is a pure function of the frame, like the rest of the library.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -49,7 +52,7 @@ type Part = { group: THREE.Group; geos: Record<Layer, THREE.BufferGeometry[]> };
 type BoxOpts = { l?: Layer; c: string; rot?: V3; top?: [number, number]; sh?: [number, number] };
 
 const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) => {
-  const r = rng(seed + 77), king = kind === "krol";
+  const r = rng(seed + 77), king = kind === "krol", nikt = kind === "nikt";
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const parts: Part[] = [];
   const part = (parent: THREE.Object3D, x: number, y: number, z: number): Part => { const group = new THREE.Group(); group.position.set(x, y, z); parent.add(group); const p: Part = { group, geos: { rock: [], bone: [], glow: [] } }; parts.push(p); return p; };
@@ -70,19 +73,26 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     p.geos[o.l ?? "rock"].push(g);
   };
   const both = (fn: (s: number) => void) => { fn(1); fn(-1); };
-  const D = king ? "#1b1218" : "#2b3142", M = king ? "#3a141c" : "#414a60", L = king ? "#6e1c22" : "#5d6985", B = king ? "#cdbb96" : "#dfe9f6", GOLD = "#b8862e";
+  const D = king ? "#1b1218" : nikt ? "#0e0a1a" : "#2b3142", M = king ? "#3a141c" : nikt ? "#1c1433" : "#414a60", L = king ? "#6e1c22" : nikt ? "#33255c" : "#5d6985", B = king ? "#cdbb96" : nikt ? "#d9cfee" : "#dfe9f6", GOLD = "#b8862e";
   /** a horn: a chain of narrowing blocks along a bend */
   const horn = (p: Part, from: V3, a0: number, bend: number, len: number, w: number, n: number, side: number, tilt = 0): V3[] => {
     let [x, y, z] = from, a = a0; const at: V3[] = [];
-    for (let i = 0; i < n; i++) { const k = 1 - i / n, seg = len / n; x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; z += tilt * seg; box(p, x, y, z, w * k + 0.05, seg * 1.22, w * k + 0.05, { l: "bone", c: i % 2 ? "#a8926a" : B, rot: [0, 0, -a * side], top: [0.82, 0.82] }); x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; at.push([x, y, z]); a += bend / n; }
+    for (let i = 0; i < n; i++) { const k = 1 - i / n, seg = len / n; x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; z += tilt * seg; box(p, x, y, z, w * k + 0.05, seg * 1.22, w * k + 0.05, { l: nikt ? "rock" : "bone", c: nikt ? (i % 2 ? M : L) : i % 2 ? "#a8926a" : B, rot: [0, 0, -a * side], top: [0.82, 0.82] }); x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; at.push([x, y, z]); a += bend / n; }
     return at;
   };
 
   // hips and belly
   const hips = part(body, 0, 3.6, 0);
   box(hips, 0, 0, 0, 2.3, 0.9, 1.5, { c: D }); box(hips, 0, -0.45, 0.72, 0.9, 1.3, 0.3, { c: L, top: [1.35, 1] });
+  if (nikt) for (let i = 0; i < 13; i++) { const a = (i / 13) * 6.283, q = 2.3 + (i * 7 % 5) * 0.34; box(hips, Math.sin(a) * 1.15, -0.2 - q / 2, Math.cos(a) * 0.85, 0.62, q, 0.16, { c: i % 3 ? D : M, top: [1.3, 1], rot: [-Math.cos(a) * 0.2, a, 0] }); } // the torn robe
   both((s) => { box(hips, s * 1.05, -0.3, 0.45, 0.85, 1.2, 0.9, { c: M, top: [1.15, 1.1], rot: [0, 0, s * 0.18] }); if (king) box(hips, s * 0.75, 0.32, 0.8, 0.7, 0.24, 0.16, { l: "bone", c: GOLD }); });
   const chest = part(hips.group, 0, 0.4, 0);
+  if (nikt) {
+    // ribs round a hole: there is nobody inside
+    box(chest, 0, 0.3, 0, 1.15, 1.1, 0.9, { c: D }); box(chest, 0, 1.9, -0.75, 2.9, 2.5, 0.5, { c: "#07050d", top: [1.15, 1] }); box(chest, 0, 3.05, -0.1, 3.7, 0.7, 1.5, { c: D, top: [0.7, 0.8] });
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283 + 0.26, x = Math.sin(a), y = Math.cos(a); box(chest, x * 1.32, 1.86 + y * 1.18, 0.35, 0.66, 0.8 + (i % 3) * 0.14, 1.5 - (i % 2) * 0.35, { c: i % 3 === 0 ? L : i % 2 ? M : D, top: [1.35, 0.8], rot: [0, 0, -a] }); box(chest, x * 0.9, 1.86 + y * 0.8, 0.62, 0.42, 0.07, 0.5, { l: "glow", c: "#ffffff", rot: [0, 0, -a] }); }
+    both((s) => { for (let i = 0; i < 3; i++) box(chest, s * (1.5 + i * 0.14), 1.0 + i * 0.75, 0.75, 0.9, 0.2, 0.5, { l: "bone", c: B, rot: [0, -s * 0.5, s * 0.5], top: [0.8, 0.7] }); });
+  } else {
   box(chest, 0, 0.45, 0, 1.75, 1.1, 1.2, { c: D }); for (let i = 0; i < 3; i++) both((s) => box(chest, s * 0.48, 0.1 + i * 0.36, 0.62, 0.8, 0.27, 0.3, { c: i % 2 ? M : L, rot: [0, 0, s * 0.12] }));
   box(chest, 0, 2.0, -0.05, 3.5, 2.2, 1.9, { c: D, top: [1.16, 0.95] });
   both((s) => {
@@ -94,8 +104,9 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
   // the heart: a lozenge of light in a dark setting, veins running from it
   box(chest, 0, 1.82, 1.2, 0.72, 0.72, 0.3, { c: "#0a080c", rot: [0, 0, Math.PI / 4] }); box(chest, 0, 1.82, 1.36, 0.44, 0.44, 0.2, { l: "glow", c: "#ffffff", rot: [0, 0, Math.PI / 4] });
   both((s) => { box(chest, s * 0.62, 2.12, 1.27, 0.62, 0.07, 0.1, { l: "glow", c: "#ffffff", rot: [0, 0, s * 0.45] }); box(chest, s * 0.5, 1.4, 1.22, 0.5, 0.07, 0.1, { l: "glow", c: "#ffffff", rot: [0, 0, -s * 0.6] }); });
+  }
   // spine spikes, seen on the silhouette
-  for (let i = 0; i < 5; i++) box(chest, 0, 0.6 + i * 0.62, -1.15 - 0.1 * i, 0.34, 1.0 + i * 0.12, 0.5, { l: king ? "bone" : "rock", c: king ? B : M, top: [0.1, 0.1], rot: [-0.9, 0, 0] });
+  for (let i = 0; i < 5; i++) box(chest, 0, 0.6 + i * 0.62, -1.15 - 0.1 * i, 0.34, 1.0 + i * 0.12, 0.5, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [0.1, 0.1], rot: [-0.9, 0, 0] });
 
   // head
   const head = part(chest.group, 0, 3.15, 0.55), jaw = part(head.group, 0, 0.32, 0.15), eyes: THREE.Group[] = [];
@@ -124,6 +135,26 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     for (let i = -2; i <= 2; i++) box(head, i * 0.34, 2.05 - Math.abs(i) * 0.1, 0.1, 0.24, 0.95 - Math.abs(i) * 0.2, 0.24, { l: "bone", c: GOLD, top: [0.1, 0.1], rot: [0, 0, -i * 0.14] });
     box(jaw, 0, -0.14, 0.22, 1.25, 0.32, 1.0, { l: "bone", c: "#8d7c62", top: [1.1, 1.05] }); box(jaw, 0, -0.3, 0.6, 0.5, 0.42, 0.35, { l: "bone", c: "#a8926a", rot: [Math.PI, 0, 0], top: [0.4, 0.5] });
     box(head, 0, 0.36, 0.2, 1.0, 0.3, 0.8, { l: "glow", c: "#ffffff" });                                                                // fire in the throat
+  } else if (nikt) {
+    box(head, 0, 1.15, -0.2, 1.3, 2.0, 1.3, { c: D, top: [0.75, 0.7] });
+    // a long cracked mask with a frown, narrow at the bottom; the jaws are far too big for it
+    box(head, 0, 2.02, 0.5, 1.5, 0.9, 0.5, { l: "bone", c: B, top: [0.42, 0.5], rot: [-0.2, 0, 0] }); box(head, 0, 1.08, 0.72, 0.3, 1.2, 0.44, { l: "bone", c: B, top: [1.3, 0.9] }); box(head, 0, 0.62, 0.95, 0.2, 0.34, 0.1, { c: "#05030a", top: [0.2, 1] });
+    both((s) => {
+      box(head, s * 0.42, 1.52, 0.86, 0.95, 0.34, 0.5, { l: "bone", c: "#efe8ff", rot: [0.15, 0, s * 0.5], top: [1, 0.5] }); box(head, s * 0.44, 1.16, 0.7, 0.78, 0.62, 0.14, { c: "#040208" }); eye(s * 0.42, 1.14, 0.82, 0.58, 0.22, s * 0.5);
+      box(head, s * 0.52, 0.66, 0.6, 0.5, 0.75, 0.42, { l: "bone", c: "#a99cc9", rot: [0, s * 0.3, -s * 0.32], top: [1.5, 1] });
+      box(head, s * 0.26, 2.05, 0.77, 0.3, 0.18, 0.1, { c: "#040208", rot: [0, 0, s * 0.7] }); eye(s * 0.26, 2.05, 0.83, 0.24, 0.1, s * 0.7);                                    // a second, smaller pair
+      for (let i = 0; i < 6; i++) { const x = 0.1 + i * 0.17, z = 0.86 - i * i * 0.028; box(head, s * x, 0.34 - [0.42, 0.26, 0.36, 0.2, 0.3, 0.16][i] - 0.02 + i * 0.03, z, 0.15, [0.84, 0.52, 0.72, 0.4, 0.6, 0.32][i], 0.15, { l: "bone", c: "#f4efff", top: [0.06, 0.06], rot: [Math.PI, 0, s * i * 0.03] });
+        box(jaw, s * x, 0.04 + i * 0.05, z - 0.12, 0.14, [0.5, 0.78, 0.44, 0.66, 0.38, 0.3][i], 0.14, { l: "bone", c: "#e2d8f8", top: [0.06, 0.06] }); }
+      box(jaw, s * 0.62, 0.0, 0.05, 0.55, 0.5, 1.5, { c: M, rot: [0, -s * 0.22, 0] }); box(jaw, s * 0.95, 0.5, -0.25, 0.24, 1.3, 0.6, { l: "bone", c: "#a99cc9", top: [0.4, 0.5], rot: [0, 0, -s * 0.15] });
+      box(jaw, s * 0.4, -0.75, 0.55, 0.12, 1.3, 0.12, { c: D, rot: [Math.PI, 0, 0], top: [0.1, 0.1] }); box(jaw, s * 0.72, -0.6, 0.3, 0.1, 0.9, 0.1, { c: D, rot: [Math.PI, 0, 0], top: [0.1, 0.1] });                       // black slime hanging off the chin
+      box(head, s * 0.98, 1.5, -0.2, 0.42, 3.1, 0.9, { c: M, top: [0.2, 0.4], sh: [s * 0.35, -0.3] });                                                                        // the hood
+    });
+    box(jaw, 0, -0.3, 0.55, 1.1, 0.4, 0.7, { c: M, top: [1.2, 1.1] }); box(head, 0, -0.05, 0.25, 1.15, 1.3, 0.5, { l: "glow", c: "#ffffff" });
+    box(head, 0.34, 1.95, 0.8, 0.05, 0.9, 0.06, { l: "glow", c: "#fff", rot: [-0.2, 0, 0.5] }); box(head, -0.12, 0.98, 0.95, 0.04, 0.6, 0.05, { l: "glow", c: "#fff", rot: [0, 0, -0.35] });
+    // six long limbs like a spider's, growing out of the back
+    both((s) => { for (const [y, a0, bend, len, z] of [[2.9, 0.5, 1.9, 8.4, 0.03], [2.2, 1.0, 1.7, 7.6, 0.07], [1.4, 1.5, 1.5, 6.6, 0.11]] as const) horn(chest, [s * 0.9, y, -1.1], a0, bend, len, 0.5, 9, s, z); });
+    // the broken halo: shards hanging in a ring behind the head, two of them missing
+    for (let i = 0; i < 13; i++) { if (i === 4 || i === 9) continue; const a = (i / 13) * 6.283 + 0.2, k = 0.95 + (i * 5 % 4) * 0.3; box(head, Math.sin(a) * 2.35, 1.5 + Math.cos(a) * 2.35, -0.95, 0.42, k, 0.22, { l: "bone", c: i % 2 ? B : "#a89cc8", top: [0.12, 0.6], rot: [0, 0, -a] }); box(head, Math.sin(a) * 1.72, 1.5 + Math.cos(a) * 1.72, -0.95, 0.5, 0.09, 0.09, { l: "glow", c: "#fff", rot: [0, 0, -a] }); }
   } else {
     box(head, 0, 0.95, 0, 1.75, 1.35, 1.6, { c: D, top: [0.8, 0.8] }); box(head, 0, 1.38, 0.42, 1.62, 0.5, 0.95, { c: M, top: [0.7, 0.55] });
     both((s) => {
@@ -151,21 +182,24 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     if (king) {
       box(up, s * 0.4, 0.35, 0, 1.75, 0.85, 1.75, { c: L, top: [0.7, 0.75], rot: [0, 0, -s * 0.22] }); box(up, s * 0.62, -0.06, 0, 1.75, 0.5, 1.6, { c: M, rot: [0, 0, -s * 0.34] }); box(up, s * 0.42, 0.05, 0.86, 1.5, 0.14, 0.1, { l: "bone", c: GOLD, rot: [0, 0, -s * 0.24] });
       for (const [x, z, k] of [[0.1, 0.1, 1.5], [0.75, 0.2, 1.75], [0.5, -0.5, 1.3]] as const) box(up, s * x, 0.7 + k / 2, z, 0.4, k, 0.4, { l: "bone", c: B, top: [0.08, 0.08], rot: [0, 0, -s * (0.25 + x * 0.5)] });
+    } else if (nikt) {
+      box(up, s * 0.3, 0.3, 0, 1.3, 0.7, 1.3, { c: L, top: [0.6, 0.7], rot: [0, 0, -s * 0.3] }); for (const [x, z, k] of [[0.2, 0, 2.3], [0.7, 0.15, 1.7], [0.95, -0.3, 1.1]] as const) box(up, s * x, 0.5 + k / 2, z - 0.2, 0.36, k, 0.36, { l: "bone", c: B, top: [0.06, 0.06], sh: [s * 0.35, -0.3], rot: [0, 0, -s * (0.2 + x * 0.6)] });
     } else {
       for (const [x, y, z, w, k] of [[0.1, 0.5, 0, 1.6, 2.2], [0.85, 0.2, 0.15, 1.3, 1.5], [0.45, 0.35, -0.6, 1.3, 1.8], [0.4, 0.15, 0.62, 1.1, 1.2]] as const) { box(up, s * x, y + k * 0.3, z, w, k, w, { c: k > 2 ? L : M, top: [0.2, 0.2], rot: [0, k, -s * 0.12] }); if (k > 1.4) box(up, s * (x + 0.06 * k), y + k * 0.66, z, w * 0.42, k * 0.36, w * 0.42, { l: "bone", c: B, top: [0.12, 0.12], rot: [0, k, -s * 0.12] }); }
       for (let i = 0; i < 7; i++) { const a = i * 2.4, x = s * (0.4 + Math.cos(a) * 0.72), z = Math.sin(a) * 0.72, y = 0.42 + (i % 3) * 0.08; for (let q = 0; q < 2; q++) box(up, x, y + q * 0.16, z, 0.26 - q * 0.08, 0.28, 0.26 - q * 0.08, { l: "bone", c: "#1f5a44", top: [0.1, 0.1] }); }
     }
     const el = part(up.group, s * 0.38, -1.75, 0);
     box(el, 0, -0.95, 0.03, 1.05, 1.9, 1.05, { c: D, top: [0.9, 0.9] }); box(el, s * 0.16, -0.95, 0.12, 1.1, 1.5, 1.15, { c: L, top: [1.2, 1.15] }); box(el, 0, -0.05, -0.25, 0.8, 0.8, 0.9, { c: M });
-    for (let i = 0; i < 3; i++) box(el, s * (0.72 + 0.03 * i), -0.4 - i * 0.5, 0, 0.3, 0.85 - i * 0.14, 0.42, { l: king ? "bone" : "rock", c: king ? B : M, top: [0.1, 0.1], rot: [0, 0, -s * 1.1] });
+    for (let i = 0; i < 3; i++) box(el, s * (0.72 + 0.03 * i), -0.4 - i * 0.5, 0, 0.3, 0.85 - i * 0.14, 0.42, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [0.1, 0.1], rot: [0, 0, -s * 1.1] });
     box(el, s * 0.1, -0.95, 0.72, 0.12, 1.1, 0.08, { l: "glow", c: "#fff" });
     const hand = part(el.group, 0, -2.0, 0.02), fingers: THREE.Group[] = [];
     box(hand, 0, -0.35, 0, 1.0, 0.8, 0.95, { c: M }); box(hand, s * 0.22, -0.3, 0, 0.75, 0.66, 1.02, { c: L });
     for (let i = 0; i < 4; i++) { // along z, curling toward the body
       const k1 = part(hand.group, s * 0.1, -0.72, -0.36 + i * 0.25); box(k1, 0, -0.24, 0, 0.3, 0.56, 0.22, { c: D }); box(k1, s * 0.1, -0.2, 0, 0.2, 0.4, 0.23, { c: L });
-      const k2 = part(k1.group, 0, -0.5, 0); box(k2, 0, -0.26, 0, 0.26, 0.6, 0.2, { l: king ? "bone" : "rock", c: king ? B : M, top: [1, 1], rot: [0, 0, 0] }); fingers.push(k1.group, k2.group);
+      const k2 = part(k1.group, 0, -0.5, 0); box(k2, 0, -0.26, 0, 0.26, 0.6, 0.2, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [1, 1], rot: nikt ? [0, 0, Math.PI] : [0, 0, 0] }); if (nikt) box(k2, 0, -0.75, 0, 0.24, 0.7, 0.18, { l: "bone", c: B, rot: [Math.PI, 0, 0], top: [0.1, 0.1] }); fingers.push(k1.group, k2.group);
     }
     const th = part(hand.group, -s * 0.3, -0.35, 0.5); box(th, 0, -0.22, 0.05, 0.3, 0.66, 0.28, { c: M }); fingers.push(th.group);
+    if (nikt) { up.group.scale.set(0.86, 1.14, 0.86); hand.group.scale.setScalar(1.22); }   // long thin arms, big claws
     arms[S] = { sh: up.group, el: el.group, fingers, hand: hand.group };
     const hip = part(body, s * 0.85, 3.4, 0); box(hip, 0, -0.75, 0, 1.15, 1.9, 1.2, { c: D }); box(hip, s * 0.12, -0.7, 0.28, 1.15, 1.35, 1.0, { c: M, top: [1.15, 1.1] });
     const kn = part(hip.group, 0, -1.65, 0); box(kn, 0, -0.8, 0, 1.15, 1.75, 1.2, { c: D, top: [0.85, 0.85] }); box(kn, 0, -0.75, 0.32, 1.1, 1.35, 0.85, { c: L, top: [1.0, 1.0] }); box(kn, 0, 0.1, 0.55, 0.8, 0.85, 0.5, { l: king ? "bone" : "rock", c: king ? B : L, top: [0.4, 0.4] }); box(kn, 0, -1.55, 0.35, 1.5, 0.45, 2.0, { c: M, top: [0.8, 0.7] });
@@ -187,19 +221,21 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
   const light = canBurst(glowM.clone()) as THREE.MeshBasicMaterial; light.fog = false;
   const mats: Record<Layer, THREE.Material> = { rock, bone, glow: light };
   for (const p of parts) for (const l of ["rock", "bone", "glow"] as Layer[]) if (p.geos[l].length) { const m = new THREE.Mesh(mergeGeometries(p.geos[l]), mats[l]); m.castShadow = m.receiveShadow = l !== "glow"; m.frustumCulled = false; p.group.add(m); }
-  return { root, body, hips: hips.group, chest: chest.group, head: head.group, jaw: jaw.group, eyes, arms, legs, rock, light, glowM, hotM, burst };
+  return { root, body, hips: hips.group, chest: chest.group, head: head.group, jaw: jaw.group, eyes, arms, legs, rock, light, glowM, hotM, burst, halos: eyes.map((e) => (e.children[2] as THREE.Sprite).material) };
 };
 
 export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   vfx.add("titan", (p, seed) => {
-    const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
-    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : 23, gain), at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
+    const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : p.kind === "nikt" ? "#b03cff" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
+    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : 23, gain), at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
     t.root.scale.setScalar(scale);
-    const lamp = new THREE.PointLight(glow, 0, scale * 9, 1.4); lamp.position.set(0, 6.5, 2.6); t.root.add(lamp);
+    const lamp = new THREE.PointLight(glow, 0, scale * 9, 1.4); lamp.position.set(0, p.kind === "nikt" ? 5 : 6.5, p.kind === "nikt" ? 5 : 2.6); t.root.add(lamp);
     const eyeC = t.glowM.color.clone(), hotC = t.hotM.color.clone(), litC = t.light.color.clone();
+    const other = p.glow2 ? new THREE.Color(p.glow2) : null, first = new THREE.Color(glow), white = new THREE.Color("#ffffff"), now = new THREE.Color();
     return { object: t.root, update: (f) => {
       const v = (n: string, r = 0) => track(k, n, f, r), br = Math.sin(f * 0.07 + seed) * (p.breath ?? 1);
-      t.root.position.set(at[0] + v("x"), at[1] + v("y"), at[2] + v("z")); t.root.rotation.y = (yaw0 + v("yaw")) * d2r;
+      t.root.position.set(at[0] + v("x"), at[1] + v("y"), at[2] + v("z")); t.root.rotation.y = (yaw0 + v("yaw")) * d2r; t.root.scale.setScalar(scale * v("grow", 1));
+      if (other) { now.lerpColors(first, other, v("turn")); eyeC.copy(now).multiplyScalar(gain); litC.copy(eyeC); hotC.copy(now).lerp(white, 0.7).multiplyScalar(gain * 1.1); t.rock.emissive.copy(now); lamp.color.copy(now); for (const h of t.halos) h.color.copy(now).multiplyScalar(0.42); }
       t.body.rotation.x = v("tip") * d2r;
       t.hips.rotation.set(v("lean") * 0.35 * d2r, v("twist") * 0.4 * d2r, 0); t.chest.rotation.set((v("lean") * 0.65 + br * 0.8) * d2r, v("twist") * 0.6 * d2r, v("side") * d2r);
       t.head.rotation.set((v("headPitch") + br) * d2r, v("headYaw") * d2r, v("headRoll") * d2r); t.jaw.rotation.x = v("jaw") * d2r;
@@ -212,7 +248,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
       const open = v("eyes", 1), lit = v("glow", 1), fl = 0.92 + 0.08 * Math.sin(f * 0.9 + seed);
       for (const e of t.eyes) { e.scale.set(1, Math.max(0.001, open), 1); e.visible = open > 0.01; }
       t.glowM.color.copy(eyeC).multiplyScalar(0.35 + 0.65 * open); t.hotM.color.copy(hotC);
-      t.light.color.copy(litC).multiplyScalar(lit * fl + 0.02); t.rock.emissiveIntensity = lit * fl * (p.cracks ?? 1.5); lamp.intensity = lit * (p.lamp ?? scale * 60);
+      t.light.color.copy(litC).multiplyScalar(lit * fl + 0.02); t.rock.emissiveIntensity = lit * fl * (p.cracks ?? 1.5); lamp.intensity = lit * (p.lamp ?? scale * (p.kind === "nikt" ? 26 : 60));
       t.burst.value = v("burst"); lamp.visible = t.burst.value < 0.6; for (const e of t.eyes) e.visible &&= t.burst.value < 0.05;
     } };
   });
@@ -277,7 +313,8 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   });
 
   // ---------------------------------------------------------------- beam
-  /** a ray of energy from `from` to `to`: r, pal, on (frame it fires), grow (frames to arrive), off (frame it dies), hit = burst at the end */
+  /** a ray of energy from `from` to `to`: r, pal, on (frame it fires), grow (frames to arrive), off (frame it dies), hit = burst at the end,
+   *  reach [{f,v}] = how much of the way it gets (two beams pushing against each other) */
   vfx.add("beam", (p, seed) => {
     const [c0, c1, c2] = PAL[p.pal ?? "red"], A = new THREE.Vector3(...(p.from as V3)), B = new THREE.Vector3(...(p.to as V3)), L = A.distanceTo(B), R = p.r ?? 2, on = p.on ?? 0, grow = p.grow ?? 5, off = p.off ?? 1e9, g = new THREE.Group();
     const mk = (r: number, gn: number, order: number) => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side: THREE.FrontSide, uniforms: { uT: { value: 0 }, uG: { value: gn }, uC: { value: hdr(c0, 1.7) }, uM: { value: hdr(c1, 1.4) }, uE: { value: hdr(c2, 1) }, uL: { value: L / R } },
@@ -288,7 +325,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     for (const t of tubes) { t.o.position.copy(A); t.o.quaternion.copy(q); }
     const s0 = glowSprite(c1, 1.1 * (p.gain ?? 1), R * 6), s1 = glowSprite(c0, 1.2 * (p.gain ?? 1), R * 8), lamp = new THREE.PointLight(c1, 0, R * 40, 1.3); s0.position.copy(A); g.add(s0, s1, lamp);
     return { object: g, update: (f) => {
-      const u = Math.max(0, Math.min(1, (f - on) / grow)), d = Math.max(0, Math.min(1, (off - f) / 6)); g.visible = u > 0 && d > 0; if (!g.visible) return;
+      const u = Math.max(0, Math.min(1, (f - on) / grow)) * (p.reach ? evalTrack(p.reach, f) : 1), d = Math.max(0, Math.min(1, (off - f) / 6)); g.visible = u > 0 && d > 0; if (!g.visible) return;
       const w = d * (0.88 + 0.24 * hash01(Math.floor(f), seed)); for (const t of tubes) { t.o.scale.set(w, L * u, w); t.m.uniforms.uT.value = f / 30; t.m.uniforms.uG.value = t.gn * (p.gain ?? 1); }
       s1.position.lerpVectors(A, B, u); lamp.position.copy(s1.position); s1.scale.setScalar(R * (p.hit === false ? 3 : 8) * w); s0.scale.setScalar(R * 6 * w); lamp.intensity = (p.lamp ?? R * 160) * w;
     } };
@@ -340,8 +377,8 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     const g = new THREE.Group(), n = 11, H = p.h ?? 6, R = p.r ?? 0.8, bone = ["#d6c49e", "#b09a70"].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 })); g.position.set(...((p.pos ?? [0, 0, 0]) as V3)); g.rotation.y = (p.yaw ?? 0) * d2r;
     let x = 0, y = -0.3, a = (p.lean ?? -22) * d2r; const seg = H / n;
     for (let i = 0; i < n; i++) { const k = 1 - i / n, w = R * 2 * (k * 0.92 + 0.06); x += Math.sin(a) * seg * 0.5; y += Math.cos(a) * seg * 0.5; const o = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.42, w * 0.52, seg * 1.25, 8), bone[i % 2]); o.position.set(x, y, 0); o.rotation.z = -a; o.castShadow = o.receiveShadow = true; g.add(o); x += Math.sin(a) * seg * 0.5; y += Math.cos(a) * seg * 0.5; a += 0.13; }
-    const hot = glowSprite(p.glow ?? "#ff3a12", 0.7, R * 5); hot.position.set(0, 0.3, 0.6); g.add(hot);
-    return { object: g, update: () => {} };
+    const hot = glowSprite(p.glow ?? "#ff3a12", 0.7, R * 5); hot.position.set(0, 0.3, 0.6); g.add(hot); const outer = new THREE.Group(); outer.add(g);   // outer: "follow" moves it with an actor
+    return { object: outer, update: () => {} };
   });
 
   // ---------------------------------------------------------------- the crystal that measures auras, and its number
@@ -358,12 +395,73 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     return { object: g, update: (f, cam) => { const v = p.lit ? evalTrack(p.lit, f) : 0.1, cr = p.crack !== undefined ? Math.max(0, Math.min(1, (f - p.crack) / 20)) : 0, blown = f >= (p.blow ?? 1e9); gem.emissiveIntensity = 0.08 + v * 0.9; veins.color.setScalar(cr * 0.8); lamp.intensity = v * 130; halo.material.opacity = Math.min(1, v); halo.visible = v > 0.01 && !blown; gems.visible = !blown; shards.update(f, cam); } };
   });
   /** glowing number in the air: pos, size, keys [{ f, t }] (text from that frame), color, glitch */
+  // znaki rysowane kształtem (bez czcionki; solid = pełny kolor z obrysem zamiast świecenia): t = "pauza" | "graj" | "lajk" (klockowy kciuk w górę)
+  const box = (x: number, y: number, w: number, h: number): [number, number][] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  const ICONS: Record<string, [number, number][][]> = { pauza: [box(166, 34, 66, 188), box(280, 34, 66, 188)], graj: [[[180, 30], [360, 128], [180, 226]]], lajk: [box(140, 116, 44, 108), [[196, 116], [236, 60], [240, 26], [276, 26], [288, 52], [280, 102], [372, 102], [372, 132], [364, 132], [364, 162], [354, 162], [354, 192], [342, 192], [342, 222], [196, 222]]] };
   vfx.add("counter", (p, seed) => {
     const keys = p.keys as { f: number; t: string }[], tex = new Map<string, THREE.Texture>(), col = p.color ?? "#9fd4ff";
-    const draw = (t: string) => { let x = tex.get(t); if (x) return x; const c = document.createElement("canvas"); c.width = 512; c.height = 256; const g = c.getContext("2d")!; g.textAlign = "center"; g.textBaseline = "middle"; const fs = Math.min(210, 700 / Math.max(1, t.length)); g.font = `900 ${fs}px "DejaVu Sans", sans-serif`; g.shadowColor = "#fff"; g.shadowBlur = 24; g.fillStyle = "#fff"; g.fillText(t, 256, 134); g.shadowBlur = 0; g.fillText(t, 256, 134); x = new THREE.CanvasTexture(c); tex.set(t, x); return x; };
+    const draw = (t: string) => { let x = tex.get(t); if (x) return x; const c = document.createElement("canvas"); c.width = 512; c.height = 256; const g = c.getContext("2d")!; g.textAlign = "center"; g.textBaseline = "middle"; const fs = Math.min(210, 700 / Math.max(1, t.length)); g.font = `900 ${fs}px "DejaVu Sans", sans-serif`; g.shadowColor = "#fff"; g.shadowBlur = 24; g.fillStyle = "#fff"; const ink = () => { const I = ICONS[t]; if (I) { g.beginPath(); for (const q of I) q.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))), g.closePath(); if (p.solid) { g.shadowBlur = 0; g.lineWidth = 26; g.lineJoin = "round"; g.strokeStyle = "#08060f"; g.stroke(); } g.fill(); } else g.fillText(t, 256, 134); }; ink(); g.shadowBlur = 0; ink(); x = new THREE.CanvasTexture(c); tex.set(t, x); return x; };
     keys.forEach((k) => draw(k.t));
-    const m = new THREE.SpriteMaterial({ map: draw(keys[0].t), color: hdr(col, p.gain ?? 1.5), transparent: true, depthWrite: false, depthTest: false, fog: false, blending: THREE.AdditiveBlending }), s = new THREE.Sprite(m), size = p.size ?? 3; s.renderOrder = 8; const at = (p.pos ?? [0, 9, 0]) as V3;
+    const m = new THREE.SpriteMaterial({ map: draw(keys[0].t), color: hdr(col, p.gain ?? 1.5), transparent: true, depthWrite: false, depthTest: false, fog: false, blending: p.solid ? THREE.NormalBlending : THREE.AdditiveBlending }), s = new THREE.Sprite(m), size = p.size ?? 3; s.renderOrder = 8; const at = (p.pos ?? [0, 9, 0]) as V3;
     return { object: s, update: (f) => { let k = keys[0]; for (const q of keys) if (q.f <= f) k = q; m.map = draw(k.t); s.visible = f >= keys[0].f; const pop = 1 + 0.5 * Math.max(0, 1 - (f - k.f) / 4), j = p.glitch ? (hash01(Math.floor(f), seed) - 0.5) * size * 0.16 : 0; s.position.set(at[0] + j, at[1], at[2]); s.scale.set(size * 2 * pop, size * pop, 1); } };
+  });
+
+  // ---------------------------------------------------------------- drain: sparks sucked out of one place into another
+  /** from, to, n, pal (or color), size, area (how wide they start), swirl, speed, on/off */
+  vfx.add("drain", (p, seed) => {
+    const n = p.n ?? 90, A = new THREE.Vector3(...(p.from as V3)), B = new THREE.Vector3(...(p.to as V3)), len = A.distanceTo(B), area = p.area ?? len * 0.15, sw = p.swirl ?? len * 0.08, on = p.on ?? -999, off = p.off ?? 1e9, sz = p.size ?? len * 0.012;
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: hdr(p.color ?? PAL[p.pal ?? "blue"][1], p.gain ?? 1.8), fog: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), n); m.frustumCulled = false;
+    const dir = B.clone().sub(A).normalize(), u = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), w = dir.clone().cross(u), at = (i: number, k: number, out: THREE.Vector3) => { const a = hash01(i, seed) * 6.283 + k * 4, r = area * hash01(i, seed + 1) * (1 - k) + sw * Math.sin(Math.PI * k); return out.lerpVectors(A, B, k).addScaledVector(u, Math.cos(a) * r).addScaledVector(w, Math.sin(a) * r); };
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), P2 = new THREE.Vector3(), S = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
+    return { object: m, update: (f) => { for (let i = 0; i < n; i++) { const T = 24 / (p.speed ?? 1) * (0.7 + hash01(i, seed + 2) * 0.7), c = (f - on) / T - hash01(i, seed + 3) * 1.4, born = on + (Math.floor(c) + hash01(i, seed + 3) * 1.4) * T, k = c - Math.floor(c), e = k ** 1.8, live = (c >= 0 || on < -900) && born <= off;
+      at(i, e, P); at(i, Math.min(1, e + 0.04), P2).sub(P); const l = P2.length(); Q.setFromUnitVectors(Z, l > 1e-6 ? P2.divideScalar(l) : Z); const s = live ? sz * (0.5 + hash01(i, seed + 5)) * Math.min(1, k * 6) * (1 - e * 0.5) : 0; m.setMatrixAt(i, M.compose(P, Q, S.set(s, s, s * (1.5 + e * 9)))); } m.instanceMatrix.needsUpdate = true; } };
+  });
+  /** stars over the horizon; `out` = the frame they start to go out (sweeping up from the horizon over `sweep` frames) */
+  vfx.add("skystars", (p, seed) => {
+    const n = p.n ?? 260, R = p.r ?? 620, geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), m = new THREE.PointsMaterial({ map: disc(), size: p.size ?? 15, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+    const q = Array.from({ length: n }, (_, i) => { const a = Math.PI + 0.7 + hash01(i, seed) * (Math.PI - 1.4), h = 0.12 + hash01(i, seed + 1) * 1.0; pos.set([Math.cos(a) * Math.cos(h) * R, Math.sin(h) * R, Math.sin(a) * Math.cos(h) * R], i * 3); return { h: (h - 0.12) / 1.0, b: 0.35 + hash01(i, seed + 2) ** 2 * 1.4, c: new THREE.Color(i % 5 ? "#dfe6ff" : "#ffe0b0") }; });
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); const o = new THREE.Points(geo, m); o.frustumCulled = false; o.renderOrder = -6;
+    return { object: o, update: (f) => { q.forEach((s, i) => { const d = f - (p.out ?? 1e9) - s.h * (p.sweep ?? 24), k = d < 0 ? 1 : d < 3 ? 1.8 : 0, b = s.b * k * (0.85 + 0.15 * Math.sin(f * 0.3 + i * 2)); col.set([s.c.r * b, s.c.g * b, s.c.b * b], i * 3); }); geo.attributes.color.needsUpdate = true; } };
+  });
+  /** an eye that opens in the ground: pos, w (width), yaw (degrees), on, grow, color; the pupil slides by look [{f,v}] (-1..1) */
+  vfx.add("groundeye", (p, seed) => {
+    const W = p.w ?? 90, on = p.on ?? 0, grow = p.grow ?? 8, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, uniforms: { uO: { value: 0 }, uT: { value: 0 }, uL: { value: 0 }, uK: { value: 1 }, uC: { value: hdr(p.color ?? "#ffb21e", p.gain ?? 1.5) } }, vertexShader: `varying vec2 vP; void main() { vP = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec2 vP; uniform float uO, uT, uL, uK; uniform vec3 uC; ${NOISE} void main() { vec2 q = vP * vec2(1.25, 0.85); float ax = abs(q.x); q.y -= q.x * 0.16 * uK; float lid = ax < 1.0 ? pow(1.0 - ax * ax, 0.85) * 0.52 * uO : 0.0; float d = lid - abs(q.y); float edge = n(q * 14.0) * 0.03;
+        vec2 e = q - vec2(uL * 0.3, 0.0); float r = length(e), a = atan(e.y, e.x); float iris = smoothstep(0.5, 0.46, r), rays = 0.45 + 0.55 * n(vec2(a * 14.0, r * 5.0 - uT)); float slit = smoothstep(0.012, 0.035, abs(e.x) - 0.075 * sqrt(max(0.0, 1.0 - pow(e.y / 0.46, 2.0))) * step(abs(e.y), 0.46)); float in_ = smoothstep(0.0, 0.02, d - edge) * step(0.02, uO);
+        vec3 c = mix(uC * 0.28, uC * (0.35 + rays) * mix(vec3(1.0), vec3(1.0, 0.45, 0.2), smoothstep(0.15, 0.48, r)), iris); c += vec3(1.0, 0.95, 0.75) * smoothstep(0.24, 0.05, r) * 0.7; c *= slit; float halo = exp(-max(0.0, -d) * 7.0) * uO * smoothstep(1.0, 0.6, length(vP));
+        gl_FragColor = vec4(mix(uC * 0.8, c, in_), max(in_, halo * 0.75)); }` });
+    const g = new THREE.Group(), o = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, W * 1.2), m), lamp = new THREE.PointLight(p.color ?? "#ffb21e", 0, W * 3, 1.2); g.position.set(...((p.pos ?? [0, 0.2, 0]) as V3)); g.rotation.y = (p.yaw ?? 0) * d2r; o.rotation.x = -Math.PI / 2; lamp.position.y = W * 0.12; g.add(o, lamp); void seed;
+    m.uniforms.uK.value = p.side ?? 1;
+    return { object: g, update: (f) => { const u = Math.max(0, Math.min(1, (f - on) / grow)), e = u < 1 ? 1 - (1 - u) ** 3 : 1; m.uniforms.uO.value = e; m.uniforms.uT.value = f / 30; m.uniforms.uL.value = p.look ? evalTrack(p.look, f) : 0; lamp.intensity = e * (p.lamp ?? W * 22); g.visible = u > 0; } };
+  });
+
+  /** a billowing explosion: pos, size, pal, on, life; the fire cools into smoke */
+  vfx.add("blast", (p, seed) => {
+    const [c0, c1, c2] = PAL[p.pal ?? "gold"], R = p.size ?? 20, on = p.on ?? 0, life = p.life ?? 34, g = new THREE.Group(); g.position.set(...((p.pos ?? [0, 0, 0]) as V3));
+    const geo = new THREE.IcosahedronGeometry(1, 5), ms: { m: THREE.ShaderMaterial; o: THREE.Mesh; d: THREE.Vector3; k: number; t: number }[] = [];
+    for (let i = 0; i < (p.n ?? 9); i++) { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { uK: { value: 0 }, uS: { value: i * 3.7 + (seed % 17) }, uA: { value: hdr(c0, 1.9) }, uB: { value: hdr(c1, 1.5) }, uC: { value: hdr(c2, 0.7) }, uD: { value: new THREE.Color(p.smoke ?? "#17131f") } },
+      vertexShader: `uniform float uK, uS; varying float vN, vF; float h3(vec3 p) { p = fract(p * 0.3183 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); } float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+        void main() { vec3 q = position * 2.2 + uS + vec3(0.0, -uK * 1.6, 0.0); vN = n3(q) * 0.6 + n3(q * 2.3) * 0.28 + n3(q * 5.0) * 0.12; vec4 mv = modelViewMatrix * vec4(position * (0.7 + vN * 0.75), 1.0); vF = abs(dot(normalize(normalMatrix * normal), normalize(mv.xyz))); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform float uK; uniform vec3 uA, uB, uC, uD; varying float vN, vF; void main() { float t = vN * 1.15 + 0.35 - uK * 1.35; vec3 c = mix(uD, uC, smoothstep(0.0, 0.25, t)); c = mix(c, uB, smoothstep(0.2, 0.5, t)); c = mix(c, uA, smoothstep(0.5, 0.85, t)); gl_FragColor = vec4(c, smoothstep(0.05, 0.45, vF) * (1.0 - smoothstep(0.55, 1.0, uK))); }` });
+      const o = new THREE.Mesh(geo, m), a = hash01(i, seed) * 6.283, e = hash01(i, seed + 1) * 1.6 - 0.5; o.renderOrder = 4; g.add(o); ms.push({ m, o, d: i ? new THREE.Vector3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)) : new THREE.Vector3(), k: i ? 0.35 + hash01(i, seed + 2) * 0.35 : 0.7, t: i ? hash01(i, seed + 3) * 0.12 : 0 }); }
+    const lamp = new THREE.PointLight(c1, 0, R * 9, 1.3); g.add(lamp);
+    return { object: g, update: (f) => { const u = (f - on) / life; g.visible = u >= 0 && u < 1.15; if (!g.visible) return; for (const q of ms) { const k = Math.max(0, Math.min(1, u - q.t)), e = 1 - (1 - k) ** 4; q.m.uniforms.uK.value = k; q.o.position.copy(q.d).multiplyScalar(R * 0.75 * e); q.o.position.y += R * 0.25 * k; q.o.scale.setScalar(Math.max(0.001, R * q.k * (0.15 + 0.85 * e))); q.o.visible = k > 0 && k < 1; } lamp.intensity = (p.lamp ?? R * 60) * Math.max(0, 1 - u) ** 2; } };
+  });
+  /** the glowing arc a blow leaves in the air: pos, r, a0/a1 (degrees it sweeps from and to), rot [x,y,z] degrees, pal, on, sweep (frames), life, w (width) */
+  vfx.add("slash", (p) => {
+    const [c0, c1] = PAL[p.pal ?? "blue"], R = p.r ?? 20, a0 = (p.a0 ?? -60) * d2r, a1 = (p.a1 ?? 120) * d2r, on = p.on ?? 0, sw = p.sweep ?? 5, life = p.life ?? 12, w = p.w ?? 0.35, N = 60, geo = new THREE.BufferGeometry(), pos: number[] = [], uv: number[] = [], idx: number[] = [];
+    for (let i = 0; i <= N; i++) { const a = a0 + ((a1 - a0) * i) / N, t = Math.sin(Math.PI * Math.min(1, (i / N) * 1.0)) ** 0.7; pos.push(Math.cos(a) * R, Math.sin(a) * R, 0, Math.cos(a) * R * (1 - w * t), Math.sin(a) * R * (1 - w * t), 0); uv.push(i / N, 1, i / N, 0); if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3); }
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side: THREE.DoubleSide, uniforms: { uH: { value: 0 }, uD: { value: 0 }, uA: { value: hdr(c0, 1.8) }, uB: { value: hdr(c1, 1.4) } }, vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec2 vUv; uniform float uH, uD; uniform vec3 uA, uB; ${NOISE} void main() { float s = n(vec2(vUv.y * 16.0, vUv.x * 5.0)); float k = step(vUv.x, uH) * smoothstep(uH - 0.95, uH, vUv.x) * (0.35 + 0.65 * s) * smoothstep(0.0, 0.5, vUv.y); gl_FragColor = vec4(mix(uB, uA, smoothstep(0.7, 1.0, vUv.y)) * k * (1.0 - uD) * 1.5, 1.0); }` });
+    const o = new THREE.Mesh(geo, m); o.position.set(...((p.pos ?? [0, 0, 0]) as V3)); const q = (p.rot ?? [0, 0, 0]) as V3; o.rotation.set(q[0] * d2r, q[1] * d2r, q[2] * d2r); o.renderOrder = 7; o.frustumCulled = false;
+    return { object: o, update: (f) => { const t = f - on; o.visible = t >= 0 && t < sw + life; m.uniforms.uH.value = Math.min(1, (t + 1) / sw); m.uniforms.uD.value = Math.max(0, (t - sw) / life); } };
+  });
+  /** a horizontal lens streak on a bright point: pos, size, color, k keys via `lit` [{f,v}] */
+  vfx.add("flare", (p) => {
+    const g = new THREE.Group(), S = p.size ?? 60, mk = (w: number, hh: number, k: number) => { const s = glowSprite(p.color ?? "#9fd0ff", k, 1); s.scale.set(w, hh, 1); s.material.depthTest = false; s.renderOrder = 9; g.add(s); return { s, w, hh }; }; g.position.set(...((p.pos ?? [0, 0, 0]) as V3));
+    const l = [mk(S * 2.6, S * 0.05, 1.6), mk(S * 1.3, S * 0.12, 0.8), mk(S * 0.5, S * 0.5, 0.7), mk(S * 0.06, S * 0.9, 0.7)];
+    return { object: g, update: (f) => { const v = p.lit ? evalTrack(p.lit, f) : 1; g.visible = v > 0.01; for (const q of l) q.s.scale.set(q.w * v, q.hh * (0.5 + 0.5 * v), 1); } };
   });
 
   // ---------------------------------------------------------------- bound to the camera
@@ -371,6 +469,8 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     const m = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, fog: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms, vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`, fragmentShader: frag });
     const o = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); o.frustumCulled = false; o.renderOrder = 50; return { o, m };
   };
+  /** the picture in negative for a frame or two, on the hardest hits: at = list of frames */
+  vfx.add("invert", (p) => { const { o, m } = screen(`uniform float uK; void main() { gl_FragColor = vec4(vec3(uK), 1.0); }`, { uK: { value: 1 } }); m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.OneMinusDstColorFactor; m.blendDst = THREE.ZeroFactor; o.renderOrder = 60; const at = (p.at ?? [0]) as number[]; return { object: o, update: (f) => { o.visible = at.includes(Math.ceil(f)); } }; });
   /** a full-frame flash: on (frame), life (frames to fade), color, k (strength, keep it under 0.8) */
   vfx.add("flash", (p) => { const { o, m } = screen(`uniform vec3 uC; uniform float uA; void main() { gl_FragColor = vec4(uC, uA); }`, { uC: { value: new THREE.Color(p.color ?? "#ffffff") }, uA: { value: 0 } }, true); const on = p.on ?? 0, life = p.life ?? 6, k = p.k ?? 0.7; return { object: o, update: (f) => { const u = (f - on) / life; o.visible = u >= 0 && u < 1; m.uniforms.uA.value = k * (1 - u) ** 1.6; } }; });
   /** rays that rush toward a point of the frame: at [x, y] (0..1), color, k, on, off */
