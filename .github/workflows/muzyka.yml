@@ -1,0 +1,48 @@
+name: Muzyka (ElevenLabs)
+# Rusza, gdy w projekcie pojawi się albo zmieni muzyka.json (opis utworów); gotowe pliki pomija.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["studio/projects/*/muzyka.json"]
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "projekt w studio/projects, np. nikt"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: muzyka-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  muzyka:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Skomponuj
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PROJECT: ${{ inputs.project }}
+        working-directory: studio
+        run: |
+          if [[ -n "$PROJECT" ]]; then
+            [[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu"; exit 1; }
+            LISTA="projects/$PROJECT"
+          else
+            LISTA=$(git diff --name-only --relative HEAD~1 HEAD -- 'projects/*/muzyka.json' | xargs -r -n1 dirname)
+          fi
+          for p in $LISTA; do python scripts/eleven_music.py "$p"; done
+      - name: Zapisz w repo
+        if: always()
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -f studio/projects/*/audio/muzyka 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Muzyka z ElevenLabs [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1

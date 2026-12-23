@@ -6,9 +6,9 @@
 [deadpan] Myślałem, że ŻARTUJE.
 [ominous] A potem NIKT wstał za miastem… i zgasły WSZYSTKIE gwiazdy.
 [whispers] To potwór, który NIGDY nie miał swojego człowieka, [menacing] więc pożera CUDZE aury.
-[proud] Mój jest wielkości GÓRY, [amused] więc puściłem go przodem.
+[proud] Mój jest wielkości GÓRY, [amused] więc puściłem go przodem. [excited] Rozpędził się przez PÓŁ LASU i skoczył WYŻEJ niż ratuszowa wieża!
 [shouts] Pierwszy cios WYBIŁ szyby w CAŁYM mieście!
-[cold] A Nikt… tylko URÓSŁ.
+[cold] A Nikt… tylko URÓSŁ. [shouts] Machnął ŁAPĄ i mój przeleciał nad rynkiem, razem z dachem PIEKARNI! [amused] Burmistrz schował się za strażnikiem, a strażnik… za burmistrzem. [excited] Mój WSTAŁ, nabrał światła i STRZELIŁ, aż w nocy zrobił się DZIEŃ! [breathless] Nikt strzelił swoim i przez chwilę WYGRYWALIŚMY! [deadpan] A potem to… wypił.
 [intense] Przy drugim ręka mojego UGRZĘZŁA w nim po łokieć!
 [whispers] On się tymi ciosami… NAJADAŁ.
 [breathless] Licznik mojej aury SPADAŁ: siedemdziesiąt, CZTERDZIEŚCI, DZIESIĘĆ!
@@ -17,7 +17,7 @@
 [excited] Wtedy wybiegł KASJAN z ROGIEM, ostatnim kawałkiem swojego Króla!
 [shouts] „Na KOLANA, Zero!”, [calm] rzucił.
 [deadpan] Ukląkłem… trudno, SPODNIE się wypierze.
-[excited] I nad głową przeleciała mi PIĘŚĆ ROGATEGO KRÓLA!
+[excited] I nad głową przeleciała mi PIĘŚĆ ROGATEGO KRÓLA! [shouts] PRAWY, LEWY i od DOŁU, aż Niktowi dzwoniły ZĘBY! [amused] Kasjan aż się popłakał.
 [amused] Król wrócił na CAŁE… trzy sekundy.
 [cold] Mnie… WYSTARCZYŁY.
 [quietly] Zgasiłem swoją aurę do ZERA… tym razem PRAWDZIWEGO.
