@@ -50,3 +50,10 @@ Bez postaci, nazw i grafik z cudzych gier.
 
 ## Zasady Shortsów
 Przed każdym filmem: `studio/lab/zasady-shorts.md` (haczyk, kształt historii, tempo, finał, tytuł/opis, anty-AI-slop) i kontrola `python studio/scripts/shorts_check.py studio/projects/<nazwa>`.
+
+## TikTok
+
+`.github/workflows/tiktok.yml` wrzuca na TikToka (przez Buffera, sekret `BUFFER_API_KEY`) każdy film, który wychodzi na YouTube:
+publiczne od razu, zaplanowane na tę samą minutę (gdy do terminu zostaje mniej niż godzina), starsze zaległości po jednym na przebieg.
+Opis powstaje z `youtube.json`: tytuł, zajawka, zachęta na kanał YT i 5 hashtagów. Stan: `studio/projects/<film>/tiktok.json`.
+Po błędzie film nie ponawia się sam: uruchom workflow z `project=<film>`. Podgląd opisów bez wrzutki: `dry_run`.
