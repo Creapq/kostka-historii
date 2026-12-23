@@ -1,10 +1,14 @@
 """Wrzuca na TikToka (przez Buffera) Shorty, które wychodzą na YouTube.
 
 Michał 23.12.2026: każdy Short z YouTube leci od razu też na TikToka, z zachętą do kanału YT i hashtagami.
-Uruchamia to .github/workflows/tiktok.yml co kwadrans i po każdej publikacji:
-  - film publiczny na YT, jeszcze nie na TikToku   -> wrzutka od razu,
-  - film z publishAt w ciągu najbliższej godziny   -> zaplanowany w Bufferze na tę samą minutę,
-  - starsze zaległości                             -> po jednym na przebieg, od najstarszego.
+Uruchamia to .github/workflows/tiktok.yml po każdej publikacji, zmianie terminu i miniaturki na YouTube
+(plus zegar GitHuba jako zapas, bo bywa mocno spóźniony):
+  - film z terminem na YT  -> od razu planowany w Bufferze na tę samą minutę; gdy zmieni się termin albo
+                              miniaturka, stary post znika z Buffera i powstaje nowy,
+  - świeżo publiczny na YT -> wrzutka od razu (bez miniaturki czeka na nią do 3 godzin),
+  - starsze zaległości     -> wrzucane od razu, od najstarszego.
+Miniaturka: TikTok nie przyjmuje osobnego obrazka, tylko klatkę z filmu, więc miniatura.jpg jest doklejana
+na ostatnie 0,2 s filmu i wskazywana jako okładka.
 Stan filmu jest w studio/projects/<p>/tiktok.json. Plik trafia do repo PRZED wrzutką, więc awaria w połowie
 nie zrobi dubla. Ponowna próba po błędzie: usuń tiktok.json albo uruchom workflow z project=<p>.
 """
@@ -30,7 +34,8 @@ API = "https://api.buffer.com"
 UPLOADS = "https://uploads.buffer.com/uploads"
 MAX_TAGS = 5  # TikTok przyjmuje najwyżej 5 hashtagów w opisie
 MAX_BYTES = 95 * 1024 * 1024  # Buffer: do 100 MB w jednym żądaniu
-AHEAD = timedelta(minutes=60)
+COVER_S = 0.2
+THUMB_WAIT = timedelta(hours=3)
 FRESH = timedelta(hours=6)
 # Filmy sprzed „W tym mieście każdy ma myśli nad głową”: Michał ich na TikToku nie chciał.
 SKIP = {"echo", "guzik", "newton"}
@@ -80,17 +85,25 @@ def parse(ts):
 
 
 def choose(videos, now):
-    """videos: [(projekt, status YT, publishedAt)] bez tiktok.json -> [(projekt, dueAt albo None)]"""
+    """videos: [(projekt, status YT, publishedAt, czy jest miniaturka)] bez tiktok.json
+    -> [(projekt, termin albo None, publishAt z YT albo None)]"""
     due, fresh, old = [], [], []
-    for proj, st, published in videos:
+    for proj, st, published, thumb in videos:
         if st.get("privacyStatus") == "public":
-            (fresh if now - parse(published) < FRESH else old).append((parse(published), proj))
-        elif st.get("publishAt"):
-            at = parse(st["publishAt"])
-            if now + timedelta(minutes=2) < at <= now + AHEAD:
-                due.append((at, proj))
-    out = [(p, at) for at, p in sorted(due)] + [(p, None) for _, p in sorted(fresh)]
-    return out + [(p, None) for _, p in sorted(old)[:1]]
+            age = now - parse(published)
+            if not thumb and age < THUMB_WAIT:
+                print(f"{proj}: czeka na miniaturkę")
+                continue
+            (fresh if age < FRESH else old).append((parse(published), proj))
+        elif st.get("publishAt") and parse(st["publishAt"]) > now + timedelta(minutes=2):
+            due.append((parse(st["publishAt"]), proj, st["publishAt"]))
+    out = [(p, at, raw) for at, p, raw in sorted(due)] + [(p, None, None) for _, p in sorted(fresh)]
+    return out + [(p, None, None) for _, p in sorted(old)]
+
+
+def thumb_id(proj):
+    f = ROOT / proj / "miniatura.jpg"
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:12] if f.exists() else None
 
 
 # ---------- Buffer ----------
@@ -145,11 +158,11 @@ class Buffer:
             time.sleep(20 * (attempt + 1))
         raise BufferError(f"Wysyłka pliku do Buffera nie udała się: {err}")
 
-    def create_post(self, text, asset, due):
+    def create_post(self, text, asset, due, cover_ms=None):
         inp = {
             "channelId": self.channel, "text": text, "schedulingType": "automatic", "needsApproval": False,
             "mode": "customScheduled" if due else "shareNow",
-            "assets": [{"video": {"id": asset}}],
+            "assets": [{"video": {"id": asset, **({"metadata": {"thumbnailOffset": cover_ms}} if cover_ms else {})}}],
             "metadata": {"tiktok": {"isAiGenerated": True}},
         }
         if due:
@@ -159,6 +172,12 @@ class Buffer:
         if "post" not in res:
             raise BufferError(f"Buffer odrzucił post: {res.get('message') or res['__typename']}")
         return res["post"]
+
+    def delete_post(self, post_id):
+        res = self.gql("""mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename
+            ... on MutationError { message } } }""", i={"id": post_id})["deletePost"]
+        if res["__typename"] != "DeletePostSuccess":
+            raise BufferError(f"Buffer nie usunął starego posta: {res.get('message') or res['__typename']}")
 
     def post(self, post_id):
         return self.gql("query($i: PostInput!) { post(input: $i) { id status externalLink error { message } } }",
@@ -177,16 +196,30 @@ def fetch_video(proj, tmp):
     got = hashlib.sha256(path.read_bytes()).hexdigest()
     if want and got != want:
         raise RuntimeError(f"Plik {proj} różni się od sprawdzonego ({got[:8]} zamiast {want[:8]})")
-    if path.stat().st_size > MAX_BYTES:
-        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg", shell=True, check=True)
-        small = path.with_name("video_mniejszy.mp4")
-        secs = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
-        kbps = int(MAX_BYTES * 8 * 0.93 / 1000 / secs) - 192
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-c:v", "libx264", "-preset", "medium", "-b:v", f"{kbps}k",
-                        "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-                        "-movflags", "+faststart", str(small)], check=True)
-        path = small
     return path
+
+
+def with_cover(path, thumb):
+    """Dokleja miniaturkę na koniec i pilnuje limitu rozmiaru. Zwraca (plik, ms okładki albo None)."""
+    if not thumb.exists() and path.stat().st_size <= MAX_BYTES:
+        return path, None
+    probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                                "stream=width,height,r_frame_rate:format=duration", "-of", "json", str(path)]))
+    v, secs = probe["streams"][0], float(probe["format"]["duration"])
+    out = path.with_name("tiktok.mp4")
+    kbps = min(12000, int(MAX_BYTES * 8 * 0.9 / 1000 / secs) - 192)
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(path)]
+    if thumb.exists():
+        w, h, fps = v["width"], v["height"], v["r_frame_rate"]
+        cmd += ["-loop", "1", "-framerate", fps, "-t", str(COVER_S), "-i", str(thumb), "-filter_complex",
+                f"[0:v]setsar=1,format=yuv420p[a];[1:v]scale={w}:{h}:force_original_aspect_ratio=increase:out_color_matrix=bt709:out_range=tv,"
+                f"crop={w}:{h},setsar=1,format=yuv420p[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]apad=pad_dur={COVER_S}[s]",
+                "-map", "[v]", "-map", "[s]"]
+    subprocess.run(cmd + ["-c:v", "libx264", "-preset", "fast", "-crf", "17", "-maxrate", f"{kbps}k", "-bufsize", f"{kbps}k",
+                          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
+    if out.stat().st_size > 100_000_000:
+        raise RuntimeError("Film po przeliczeniu przekracza 100 MB")
+    return out, int((secs + COVER_S / 2) * 1000) if thumb.exists() else None
 
 
 def git(*args, check=True):
@@ -198,6 +231,8 @@ def save(proj, state):
     f = ROOT / proj / "tiktok.json"
     f.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     git("add", str(f))
+    if (f.parent / "miniatura.jpg").exists():  # miniaturka mogła przyjść z gałęzi innego wątku
+        git("add", str(f.parent / "miniatura.jpg"))
     if git("diff", "--cached", "--quiet", check=False).returncode == 0:
         return
     git("commit", "-q", "-m", f"TikTok {proj}: {state['status']} [skip ci]")
@@ -225,25 +260,28 @@ def refresh(buf, proj, state, wait=0):
     return p["status"] != "error"
 
 
-def publish(buf, proj, due, name, handle):
+def publish(buf, proj, due, name, handle, yt_due=None):
     state = {"status": "w trakcie"}
     save(proj, state)
     try:
         yt = json.loads((ROOT / proj / "youtube.json").read_text(encoding="utf-8"))
         text = caption(yt, video_language(yt, ROOT / proj), name, handle, proj)
         with tempfile.TemporaryDirectory() as tmp:
-            asset = buf.upload(fetch_video(proj, tmp))
+            film, cover = with_cover(fetch_video(proj, tmp), ROOT / proj / "miniatura.jpg")
+            asset = buf.upload(film)
         if due and due < datetime.now(timezone.utc) + timedelta(minutes=1):
             due = None  # pobieranie trwało za długo, termin właśnie minął
-        post = buf.create_post(text, asset, due)
+        post = buf.create_post(text, asset, due, cover)
     except Exception as e:
         state.update(status="błąd", blad=str(e)[:500])
         save(proj, state)
         print(f"::error::{proj}: {e}")
         return False
-    state.update(status="zaplanowany" if due else "wysłany", post_id=post["id"], opis=text)
+    state.update(status="zaplanowany" if due else "wysłany", post_id=post["id"], opis=text, miniatura=thumb_id(proj))
     if due:
         state["termin"] = due.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if yt_due:
+            state["termin_yt"] = yt_due
     save(proj, state)
     print(f"{proj}: {state['status']} {state.get('termin', '')}")
     try:
@@ -251,6 +289,13 @@ def publish(buf, proj, due, name, handle):
     except BufferError as e:  # post jest już w Bufferze; stan sprawdzi następny przebieg
         print(f"::warning::{proj}: {e}")
         return True
+
+
+def outdated(proj, state, st, now):
+    """Czy zaplanowany post trzeba zrobić od nowa: na YouTube zmienił się termin, widoczność albo miniaturka."""
+    if "termin_yt" not in state or parse(state["termin"]) < now + timedelta(minutes=5):
+        return False
+    return st.get("publishAt") != state["termin_yt"] or thumb_id(proj) != state.get("miniatura")
 
 
 def main():
@@ -282,33 +327,49 @@ def main():
     yt = youtube()
     ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]["snippet"]
     name, handle = ch["title"], ch.get("customUrl", "")
-    videos, ids = [], list(todo)
+    now = datetime.now(timezone.utc)
+    follow = {json.loads((ROOT / p / "uploaded.json").read_text(encoding="utf-8"))["video_id"]: (p, s) for p, s in waiting if "termin_yt" in s}
+    videos, stale, ids = [], [], list(todo) + list(follow)
     for i in range(0, len(ids), 50):
         for v in yt.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute().get("items", []):
-            videos.append((todo[v["id"]], v["status"], v["snippet"]["publishedAt"]))
-    now = datetime.now(timezone.utc)
+            if v["id"] in follow:
+                proj, state = follow[v["id"]]
+                if not outdated(proj, state, v["status"], now):
+                    continue
+                stale.append((proj, state))
+            else:
+                proj = todo[v["id"]]
+            videos.append((proj, v["status"], v["snippet"]["publishedAt"], bool(thumb_id(proj))))
     if a.project:  # wprost wskazany film leci nawet wtedy, gdy na YouTube jest prywatny (ale nie przed swoim terminem)
-        early = [p for p, st, _ in videos if st.get("publishAt") and parse(st["publishAt"]) > now]
-        chosen = choose(videos, now) if early else [(p, None) for p, _, _ in videos]
+        early = [p for p, st, *_ in videos if st.get("publishAt") and parse(st["publishAt"]) > now]
+        chosen = choose(videos, now) if early else [(p, None, None) for p, *_ in videos]
     else:
         chosen = choose(videos, now)
-    print("Czekają:", [(p, s["privacyStatus"], s.get("publishAt")) for p, s, _ in videos], "| teraz:", [p for p, _ in chosen])
+    print("Czekają:", [(p, s["privacyStatus"], s.get("publishAt")) for p, s, *_ in videos], "| teraz:", [(p, str(d or "od razu")) for p, d, _ in chosen])
     if a.dry_run:
-        for proj, _, _ in videos:
+        for proj, *_ in videos:
             y = json.loads((ROOT / proj / "youtube.json").read_text(encoding="utf-8"))
             print(f"--- {proj}\n{caption(y, video_language(y, ROOT / proj), name, handle, proj)}")
         return 0
 
     waiting = [(p, s) for p, s in waiting if "termin" not in s or parse(s["termin"]) < now]
-    if not chosen and not waiting:
+    if not chosen and not waiting and not stale:
         return 0
     buf = Buffer(key)
     print("TikTok:", buf.connect())
     ok = True
     for proj, state in waiting:
         ok &= refresh(buf, proj, state)
-    for proj, due in chosen:
-        ok &= publish(buf, proj, due, name, handle)
+    for proj, state in stale:
+        buf.delete_post(state["post_id"])
+        (ROOT / proj / "tiktok.json").unlink()
+        git("commit", "-qam", f"TikTok {proj}: stary termin usunięty [skip ci]")
+        print(f"{proj}: usunięty z Buffera, bo na YouTube zmienił się termin albo miniaturka")
+    if stale:
+        git("pull", "--rebase", "-q")
+        git("push", "-q")
+    for proj, due, yt_due in chosen:
+        ok &= publish(buf, proj, due, name, handle, yt_due)
     return 0 if ok else 1
 
 

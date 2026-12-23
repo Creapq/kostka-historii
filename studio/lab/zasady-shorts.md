@@ -58,6 +58,16 @@ się psuje → 2 nieudane próby, stawka rośnie → zwrot → krótki finał.
   najwyżej 1–2 ogólne (#animacja, #historyjka). Pierwsze 3 hashtagi YouTube pokazuje nad tytułem, więc najmocniejsze
   tematyczne idą pierwsze. Hashtagów nie ma w tytule. upload.py i tak wycina #shorts z tytułu, opisu i tagów.
 - Tagi: 5–10 trafnych, z tematu (bez „shorts”), bez upychania.
+- **Tytuł zostawia otwartą sprawę do finału (23.12.2026).** Zasada świata plus coś niedokończonego, np. „Twoja aura budzi potwora.
+  Ja miałem zero”: widz zostaje, żeby poznać wynik. Finał musi to domknąć, a tytuł nie zdradza wyniku. Puste „zobacz, co na końcu”
+  odpada. Gdy brakuje miejsca, ważniejsza jest konkretna zasada (§11).
+- **Miniaturka pracuje poza feedem Shorts (23.12.2026).** W feedzie jej nie widać, ale widać ją na stronie głównej, w wyszukiwarce
+  i na kanale, skąd wyświetlenia mogą przychodzić jeszcze długo po publikacji. YouTube przycina tam górę i dół, więc napis, twarz
+  i najważniejszy przedmiot mieszczą się między 300. a 1620. pikselem wysokości (obraz 1080×1920). Miniaturkę robi Dizajner.
+  Źródła tych dwóch rad: Money Guy „The RIGHT Way to Upload Shorts in 2026” (a-yeaMDQN8w, wskazał Michał; liczby autora
+  niesprawdzone), pole bezpieczne: Creator Insider 27.11.2026 (środek 2:3) i vidIQ (ok. 380 px od góry i dołu); 300 px to nasz wybór.
+- Z tego samego filmu NIE bierzemy: „nie klikaj w dźwięk” (sztuczne klikanie), „tylko z telefonu” (miniaturkę ustawia
+  `yt-miniatura.yml`), „nigdy prywatny, bo YouTube nie sprawdzi praw” (pomoc YouTube tego nie potwierdza, a film z terminem jest prywatny).
 - Po publikacji dodaj „powiązany film” (inny nasz Short) w YouTube Studio.
 - Oznaczenie „treści syntetyczne” nie jest wymagane dla kreskówek, ale u nas i tak jest ustawiane (upload.py).
 
@@ -183,3 +193,14 @@ Michał: „Od teraz każdy film niech ma pauzę, w której lektor prosi o lajka
 - **Dźwięk:** muzyka i efekty urywają się jak zatrzymana taśma, pod prośbą gra cicho, wraca z uderzeniem w pierwszym ujęciu po pauzie.
 - Gotowy przykład: `projects/nikt` (ujęcia `pauza`, `lajk`, `graj` w `make_story.py`, dźwięk w `dzwiek.py`).
 - Kontrola w `shorts_check.py`: „pauza z prośbą o lajka w środku”. Filmy z nagranym już lektorem dostają tylko „info”.
+
+## 18. Sekundy 5–10 i widownia rodzinna (dane z YouTube Studio, 23.12.2026)
+Pierwsze prawdziwe dane z Analytics (wcześniej były tylko publiczne wyświetlenia). Tabela i wykresy zdanie po zdaniu: `analiza-filmow.md`, wpis „Stan 23.12.2026”. To 8 filmów i jeden duży hit, więc wnioski są mocną wskazówką, a nie dowodem.
+- **O wyniku decydują sekundy 5–10.** Do 5. sekundy pięć porównanych filmów wygląda prawie tak samo (96–107 %). W 10. sekundzie „drzwi” mają 98 %, a pozostałe 68–78 %. Po 15. sekundzie „drzwi” też tracą powoli.
+- **Zdania 2–4 pokazują zasadę na konkretnej osobie i kończą się zdarzeniem z dźwiękiem, przed 11. sekundą.** Wzór („drzwi”): skutek zasady → „U sąsiadów ostatni jest zawsze Olek” → „Trzask. To Olek wrócił.” Tuż po tym strata bohatera („tata pracował na morzu”, 13. s).
+- **Czego nie ma w sekundach 5–10**, bo tam widzowie uciekali: opisu zwyczaju („Śpiewa codziennie na placu, całe miasto mu dziękuje…”: 99 → 70 %), scenerii („Szkoła była pusta…”: 96 → 75 %), tłumaczenia zasady („Sekretów tu nie ma, bo każdy je widzi”: 102 → 85 %).
+- **Ostatnie zdanie to finał, nie epilog.** „Drzwi” tracą 9 punktów w ostatnich 10 s, już po rozwiązaniu; „wulkan” i „echo” podobnie. Po zwrocie najwyżej 2 krótkie zdania.
+- **Oglądają nas głównie dorośli, często w domu przed telewizorem.** 25–44 lata to 63 % wyświetleń, telewizor to 36 % czasu oglądania (przy „drzwiach” 41 %), średnio 1,55 osoby przed ekranem. Pewnie rodzice z dziećmi (wniosek, nie pomiar). Najbezpieczniejszy temat: dom, rodzina, tęsknota, ktoś wraca, dziecko kontra dziwna zasada. Motyw od Michała ma pierwszeństwo, a serię „aura” oceniamy osobno, po jej własnych liczbach.
+- **Cel z §16 potwierdza się u nas:** „drzwi” 79,1 % kontynuowało i 71 % średniego obejrzenia = 43 tys. wyświetleń; reszta 51–72 % i 30–68 % = 0,4–1,7 tys.
+- **Pauza z lajkiem (§17, wchodzi razem z filmem „nikt”):** po pierwszym filmie z pauzą sprawdź na wykresie, ile punktów spada dokładnie w tym miejscu, i pokaż to Michałowi.
+- **Podobny film** (§7): przy „drzwiach” pole było puste (23.12). Przy każdym nowym filmie ustaw je od razu po publikacji.
