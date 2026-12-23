@@ -96,6 +96,9 @@ def choose(videos, now):
                 continue
             (fresh if age < FRESH else old).append((parse(published), proj))
         elif st.get("publishAt") and parse(st["publishAt"]) > now + timedelta(minutes=2):
+            if not thumb:  # okładki nie da się dodać później, więc planuje dopiero z miniaturką
+                print(f"{proj}: zaplanuje, gdy będzie miniaturka")
+                continue
             due.append((parse(st["publishAt"]), proj, st["publishAt"]))
     out = [(p, at, raw) for at, p, raw in sorted(due)] + [(p, None, None) for _, p in sorted(fresh)]
     return out + [(p, None, None) for _, p in sorted(old)]
@@ -292,10 +295,12 @@ def publish(buf, proj, due, name, handle, yt_due=None):
 
 
 def outdated(proj, state, st, now):
-    """Czy zaplanowany post trzeba zrobić od nowa: na YouTube zmienił się termin, widoczność albo miniaturka."""
+    """Czy zaplanowany post trzeba zrobić od nowa: na YouTube zmienił się termin, widoczność albo miniaturka.
+    Post zaplanowany bez miniaturki też wycofuje: wróci, gdy miniaturka będzie."""
     if "termin_yt" not in state or parse(state["termin"]) < now + timedelta(minutes=5):
         return False
-    return st.get("publishAt") != state["termin_yt"] or thumb_id(proj) != state.get("miniatura")
+    thumb = thumb_id(proj)
+    return not thumb or st.get("publishAt") != state["termin_yt"] or thumb != state.get("miniatura")
 
 
 def main():
@@ -364,7 +369,7 @@ def main():
         buf.delete_post(state["post_id"])
         (ROOT / proj / "tiktok.json").unlink()
         git("commit", "-qam", f"TikTok {proj}: stary termin usunięty [skip ci]")
-        print(f"{proj}: usunięty z Buffera, bo na YouTube zmienił się termin albo miniaturka")
+        print(f"{proj}: usunięty z Buffera, bo na YouTube zmienił się termin albo miniaturka, albo miniaturki jeszcze nie ma")
     if stale:
         git("pull", "--rebase", "-q")
         git("push", "-q")
