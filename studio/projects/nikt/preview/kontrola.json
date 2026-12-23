@@ -1,27 +1,27 @@
 {
   "ok": true,
-  "run_id": "51311104009",
+  "run_id": "51325303977",
   "project": "nikt",
   "errors": [],
   "warnings": [],
   "metrics": {
     "fps_want": 30.0,
     "size_want": "720x1280",
-    "frames_want": 3499,
-    "speech_end": 114.222,
+    "frames_want": 3674,
+    "speech_end": 120.05,
     "size": "720x1280",
     "fps": 30.0,
-    "duration": 116.633322,
-    "frames": 3499,
-    "min_frame_std": 12.61,
-    "longest_still_s": 0.27,
-    "audio_s": 116.63,
-    "last_sound_s": 116.5,
-    "longest_silence_s": 0.0,
-    "peak_db": 0.89,
-    "clip_frac": 7.145143588805561e-07,
+    "duration": 122.466656,
+    "frames": 3674,
+    "min_frame_std": 19.48,
+    "longest_still_s": 0.23,
+    "audio_s": 122.45,
+    "last_sound_s": 122.4,
+    "longest_silence_s": 0.1,
+    "peak_db": 1.01,
+    "clip_frac": 9.35730618466899e-07,
     "clip_runs": 0,
-    "sheet_tiles": 74
+    "sheet_tiles": 77
   },
-  "video_sha256": "b849b7bb99bd80ea18185e74929de57564202afaf01ff3b0f538e5e588d43570"
+  "video_sha256": "118fac0d33963f6cb149ead8092e1d58104a2e10aa6b781e4f93135789881811"
 }
