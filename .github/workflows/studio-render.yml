@@ -55,6 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 18  # GitHub daje 20 maszyn naraz; 2 zostają dla TikToka, publikacji i miniaturek
       matrix:
         r: ${{ fromJson(needs.plan.outputs.ranges) }}
     defaults:
