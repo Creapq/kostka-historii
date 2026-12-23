@@ -54,6 +54,13 @@ Silnik (`src/engine/avatar/crowdMotion.ts`) sam pilnuje: idący statysta ma jede
 
 ## Open
 
+From "gwiazdka" (2026-12-23, issue #47, Wigilia, night market + snowy field):
+- **Glow effects at night wash faces out fast**: first storyboard had 10+ white frames. What worked: aura `gain` ~0.3 (helper multiplies by 0.55) and `front` 0.08, `flare` size ≤ 0.7 × shockwave size with `lit` ≤ 0.6, `flash` k 0.25, `beam` r ≤ 0.35 and never between the camera and the hero (put it 8+ studs to the side), star point light ≤ 2.5 (0 in close-ups).
+- **New engine pieces**: vfx `gwiazda` (star on a path, `red`, `trail`), `rysy` (sky cracks, `k` track, `gain` ≤ 0.8, put at y 120 so close-ups still see faces), `lampki` (fairy-light string going out/on), all in `src/engine/vfx/gwiazda.ts`; `gear.backpack`; clips `pointDown/pointSky/pointFwd/hideHand/elbowUp/starHold/windUp/throwUp/pockets/scratchHead/countFingers/stomp/fly`; crowd mood `angry`.
+- **Fairy lights near the camera turn into giant colour discs**: keep `lampki` strings 8+ studs from the camera (z ≤ -9 with the camera at z ≥ 0) and bulbs at 1.35× colour, halo 0.45.
+- **Faces under the caption**: captions sit at ~67 % of the frame; for the 0.6 child aim the camera at y 2.4 from h 2.7, for the 0.8 kid in the pause shots aim at y 2.6–3.1, or the face lands under the word.
+- **`storyboard.ts` overwrites `beats.md`**: keep your own "Autorskie" part in a separate file and prepend it after the last storyboard run; `projects/*/final.json` and `public/audio/` are git-ignored, add them with `git add -f` before the render.
+
 From "pokretlo" (2026-12-21, issue #24, first speed-dial film):
 - **Never use `motionBlur` ranges in a film**: a blurred frame (8 samples) takes 30+ s on swangle, and every render chunk starting on one died on Remotion's 33 s first-frame timeout (run 50896918115, 4 of 20 chunks). For speed use the new actor `trail` (see-through copies; `trailLag` in frames so copies sit ~1 stud apart: 0.9 at 1 stud/frame, 0.2 at 5) — it also smears fast-shaking arms (`jarShake`).
 - **The speed dial is an engine feature**: actor `dial` {v, changes [{f, v, rust}], rust}, crowd `dial` (fraction), vfx `dial` for close inserts (pos, r, changes); `src/engine/avatar/dial.ts`. A pure white face bloomed out in full sun until it got a grey tint (#c4c0b8).
