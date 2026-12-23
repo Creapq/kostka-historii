@@ -204,3 +204,13 @@ Pierwsze prawdziwe dane z Analytics (wcześniej były tylko publiczne wyświetle
 - **Cel z §16 potwierdza się u nas:** „drzwi” 79,1 % kontynuowało i 71 % średniego obejrzenia = 43 tys. wyświetleń; reszta 51–72 % i 30–68 % = 0,4–1,7 tys.
 - **Pauza z lajkiem (§17, wchodzi razem z filmem „nikt”):** po pierwszym filmie z pauzą sprawdź na wykresie, ile punktów spada dokładnie w tym miejscu, i pokaż to Michałowi.
 - **Podobny film** (§7): przy „drzwiach” pole było puste (23.12). Przy każdym nowym filmie ustaw je od razu po publikacji.
+
+## 19. Efekty jak w „aurach”, mocny lektor, dźwięk od klatki 0 (decyzja Michała 23.12.2026)
+Michał: jak już są efekty, to takie jak w aurach; lektor i efekty na najwyższym poziomie; efekty dźwiękowe „dopaminka od samego początku”. Obowiązuje każdy nowy film, także wesoły. Wzory: `projects/zero` i `projects/nikt`.
+- **Efekt albo mocny, albo żaden.** Główna zasada świata i każdy zwrot dostają pełny zestaw, nie sam znaczek nad głową. Klocki z `src/engine/vfx/tytan.ts`: `aura`, `beam`, `bolts`, `rift`, `shockwave`, `blast`, `debris`, `crystal`, `counter`, `flare`, `flash`, `invert`, `embers`, `skystars`. Gotowe zestawienia: `hit(...)`, `aura(...)`, `V(...)` w `projects/nikt/make_story.py`. Barwy dobierz do historii (`pal`), kształtów i postaci z tamtych filmów nie kopiuj.
+- **Światło robi efekt.** Aury i promienie świecą tylko w ciemniejszym kadrze: wieczór albo noc z kolorowym światłem jak w `projects/zero/swiatlo.py` i `vivid` ok. 0.3. Twarze dalej jasne i czytelne. W pełnym słońcu efekty bledną.
+- **Rytm:** mocny efekt w klatce 0, następny przed 5. sekundą, potem co 5–8 s, a największy w zwrocie. Między nimi spokojniejsze ujęcia z twarzą, żeby było na czym budować.
+- **Dźwięk od klatki 0.** Pierwsze uderzenie jest równo z pierwszym kadrem, muzyka gra od razu, bez ciszy i narastania. W pierwszych 3 s co najmniej 3 różne dźwięki zgodne z obrazem (np. `aura`, `cios`, `krysztal`, `blask`, `promien`, `dudnienie`). Każdy efekt na ekranie ma swój dźwięk, przed dużym jest krótki `riser` albo urwana muzyka.
+- **Lektor zawsze najlepiej słyszalny.** Muzyka 13 dB pod głosem, mocniejsza tylko w chwilach bez słów. `lektor.txt` zmienia ton co 1–2 zdania: szept przed zwrotem, krzyk w uderzeniu, kpina w żarcie.
+- **Muzyka** z `muzyka.json` (workflow `muzyka.yml` z `project`), prawdziwy utwór pasujący do tematu, uderza od pierwszej sekundy. Wzór miksu: `projects/nikt/dzwiek.py`. Nie skoczna i nie dziecinna.
+- Bez krwi i broni. Efekty nie zasłaniają twarzy ani napisów i nie migają szybciej niż 3 razy na sekundę.
