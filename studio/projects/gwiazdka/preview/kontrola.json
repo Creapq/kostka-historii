@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "51365856794",
+  "project": "gwiazdka",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 2070,
+    "speech_end": 66.985,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 68.999989,
+    "frames": 2070,
+    "min_frame_std": 30.39,
+    "longest_still_s": 0.03,
+    "audio_s": 68.99,
+    "last_sound_s": 68.9,
+    "longest_silence_s": 0.0,
+    "peak_db": -0.0,
+    "clip_frac": 1.509836889301175e-07,
+    "clip_runs": 0,
+    "sheet_tiles": 45
+  },
+  "video_sha256": "89acc63570c9e7a94dce4b820238bb135e8bbb398566e416c23bd8cba8be1d49"
+}
