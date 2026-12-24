@@ -11,15 +11,15 @@ Miejsca: kuchnia Oli (set kitchen, wieczór i jedno wspomnienie za dnia), podwó
 | # | Start (s) | Length (s) | Words | Set | Look | Who (faces) (gestures) | Crowd / effects | Camera | Sound |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 0.00 | 2.93 | W moim mieście twoja lampka świeci tylko wtedy, | kitchen | INTERIOR_NEUTRAL | ola [hollowShock → blank]; mama [worried → nervous] | props, snow, flare, shockwave, flash | medium, push-in 4 %, shake | trzask, blask, dom |
-| 2 | 2.93 | 1.80 | gdy ktoś mocno o tobie myśli. | kitchen | INTERIOR_NEUTRAL | ola [scream → hollowShock] | props, snow, flare, shockwave, shockwave, flash | medium, push-in 15 %, shake | swisz, dom |
-| 3 | 4.73 | 1.10 | Moja na przykład oszalała, | kitchen | INTERIOR_NEUTRAL | mama [angryFrown → angryTalk] (pointFwd, stomp) | props, snow, flare | close-up, whip-in | bzyk, whoosh_short, dom |
+| 2 | 2.93 | 1.80 | gdy ktoś mocno o tobie myśli. | kitchen | INTERIOR_NEUTRAL | ola [hollowShock → hollowShock] | props, snow, flare, shockwave, shockwave, flash | medium, push-in 15 %, shake | swisz, dom |
+| 3 | 4.73 | 1.10 | Moja na przykład oszalała, | kitchen | INTERIOR_NEUTRAL | mama [angryFrown → angryTalk] (pointFwd, stomp) | props, snow, flare | close-up, whip-in, push-in 23 % | bzyk, whoosh_short, dom |
 | 4 | 5.83 | 1.83 | gdy mama zobaczyła brudne talerze. | kitchen | INTERIOR_NEUTRAL | mama [angryTalk → grittedAngry] (stomp) | props, snow, flare | close-up, push-in 11 %, shake | swisz, dom |
-| 5 | 7.67 | 1.43 | „Ola, miałaś pozmywać!” | kitchen | INTERIOR_NEUTRAL | mama [scream → hollowShock] (pointFwd) | props, snow, flare | medium, whip-in, push-in 20 %, shake | whoosh_short, dom |
+| 5 | 7.67 | 1.43 | „Ola, miałaś pozmywać!” | kitchen | INTERIOR_NEUTRAL | mama [scream → hollowShock] (pointFwd) | props, snow, flare | close-up, whip-in, shake | whoosh_short, dom |
 | 6 | 9.10 | 2.67 | Trzask, i serwetkę miałam na nosie. | kitchen | INTERIOR_NEUTRAL | ola [hollowShock → nervous] | props, snow, flare, shockwave, flash | close-up, push-in 8 %, shake | trzask, blask, dom |
 | 7 | 11.77 | 2.27 | Ale ja czekałam na błysk od Kacpra, | kitchen | INTERIOR_NEUTRAL | ola [worried → nervous] (walk) | props, snow, flare | medium, push-in 11 % | clock_tick, whoosh_quick, dom |
 | 8 | 14.03 | 1.40 | mojego najlepszego kumpla. | kitchen | INTERIOR_NEUTRAL | ola [worried → nervous] (reachForward) | props, snow | close-up, push-in 8 % | swisz, dom |
 | 9 | 15.43 | 0.77 | Zeżarł mi kanapkę, | kitchen | INTERIOR_NEUTRAL | kacper [bigHappy → laugh] (handUpQuick) | props | close-up, whip-in, push-in 5 % | transition, whoosh_short, dom |
-| 10 | 16.20 | 1.80 | więc to on miał przeprosić, nie ja. | kitchen | INTERIOR_NEUTRAL | ola [angryTalk → grittedAngry] (reachForward); kacper [smug → happyArcs] | props | close-up, push-in 8 % | dom |
+| 10 | 16.20 | 1.80 | więc to on miał przeprosić, nie ja. | kitchen | INTERIOR_NEUTRAL | ola [angryTalk → grittedAngry] (reachForward); kacper [smug → happyArcs] | props | close-up, push-in 10 % | dom |
 | 11 | 18.00 | 1.40 | Walnęłam pionkiem o szachownicę | kitchen | INTERIOR_NEUTRAL | — | props, snow, shockwave | close-up, shake | whoosh_quick, dom |
 | 12 | 19.40 | 2.60 | i syknęłam do lampki: „Twój ruch, Kacper.” | kitchen | INTERIOR_NEUTRAL | ola [angryFrown → smug] (showHand) | props, snow | close-up, push-in 11 % | swisz, dom |
 | 13 | 22.00 | 0.83 | Równo o dziewiętnastej | kitchen | INTERIOR_NEUTRAL | ola [worried → hollowShock] | props, snow | close-up, pull-back x1.4, shake | clock_tick, whoosh_quick, dom |
@@ -43,7 +43,7 @@ Miejsca: kuchnia Oli (set kitchen, wieczór i jedno wspomnienie za dnia), podwó
 | 31 | 49.40 | 2.57 | „To nie ja. Ja cały tydzień myślałem o kanapce.” | kitchen | INTERIOR_NEUTRAL | kacper [mouthSmall → dotSmile] (shrugOut) | props, snow | close-up, push-in 5 % | whoosh_quick, dom |
 | 32 | 51.97 | 1.93 | To kto, do licha, tak do mnie stukał? | kitchen | INTERIOR_NEUTRAL | ola [worried → nervous] (scratchHead); kacper [blank → worried] | props, snow, embers | medium, push-in 17 % | clock_tick, bzyk, dom |
 | 33 | 53.90 | 2.03 | Spojrzałam na szachy pod lampką: | kitchen | INTERIOR_NEUTRAL | ola [blank → worried] | props, snow, steam | close-up | whoosh_quick, dom |
-| 34 | 55.93 | 1.03 | dziewiętnasta, | kitchen | INTERIOR_NEUTRAL | — | props, snow, flare | close-up, push-in 7 % | camera_shutter, dom |
+| 34 | 55.93 | 1.03 | dziewiętnasta, | kitchen | INTERIOR_NEUTRAL | — | props, snow, flare | close-up, push-in 6 % | camera_shutter, dom |
 | 35 | 56.97 | 1.80 | nasza partia z dziadkiem przez podwórko. | kitchen | INTERIOR_NEUTRAL | ola [worried → hollowShock] | props, snow | close-up, whip-in, push-in 8 %, shake | whoosh_short, dom |
 | 36 | 58.77 | 1.40 | Zawsze poganiał mnie pionkiem: | kitchen | INTERIOR_NEUTRAL | ola [hollowShock → worried] | props, snow | close-up, push-in 14 % | swisz, dom |
 | 37 | 60.17 | 1.27 | stuk, stuk, stuk, | kitchen | INTERIOR_NEUTRAL | — | props, snow, flare | close-up | stuk, dom |
@@ -52,7 +52,7 @@ Miejsca: kuchnia Oli (set kitchen, wieczór i jedno wspomnienie za dnia), podwó
 | 40 | 65.17 | 1.33 | a ja o nim ani razu. | kitchen | INTERIOR_NEUTRAL | ola [nervous → grittedAngry] | props, snow, flare | close-up, push-in 14 % | dom |
 | 41 | 66.50 | 1.37 | No to teraz ja pomyślałam o nim | kitchen | INTERIOR_NEUTRAL | ola [grittedAngry → scream] (fists) | props, snow, embers, flare | close-up, shake | ladowanie, dom |
 | 42 | 67.87 | 1.40 | mocno, z całej siły! | sunnyStreet | SUNNY_TOY | ola [hollowShock → bigHappy] | 10 water crowd, 6 fire crowd, props, snow, beam, shockwave, flash, flare, embers | wide, push-in 8 %, shake | transition, transition, wiatr, ulica |
-| 43 | 69.27 | 1.77 | Dziadek wybiegł na śnieg w kapciach, | sunnyStreet | SUNNY_TOY | dziadek [bigHappy → laugh] (runLeaning); olaSzal [happyArcs → dotSmile] (runLeaning) | 10 water crowd, 6 fire crowd, props, snow | medium, push-in 12 % | kroki, wiatr, whoosh_quick, ulica |
+| 43 | 69.27 | 1.77 | Dziadek wybiegł na śnieg w kapciach, | sunnyStreet | SUNNY_TOY | dziadek [bigHappy → laugh] (runLeaning); olaSzal [happyArcs → dotSmile] (runLeaning) | 10 water crowd, 6 fire crowd, props, snow | medium, push-in 10 %, pan/whip | kroki, wiatr, whoosh_quick, ulica |
 | 44 | 71.03 | 1.23 | z pionkiem w ręku. | sunnyStreet | SUNNY_TOY | dziadek [laugh → bigHappy] (holdUp) | 10 water crowd, 6 fire crowd, props, snow | close-up, push-in 8 % | wiatr, swisz, ulica |
-| 45 | 72.27 | 1.50 | I mówi, jakby nigdy nic: | sunnyStreet | SUNNY_TOY | dziadek [dotSmile → happyArcs] (pointFwd); olaSzal [laugh → bigHappy] (clap) | 10 water crowd, 6 fire crowd, props, snow, flare, flare | medium, push-in 12 % | wiatr, whoosh_quick, ulica |
-| 46 | 73.77 | 2.57 | „Twój ruch, Ola.” | sunnyStreet | SUNNY_TOY | olaSzal [bigHappy → laugh] | 10 water crowd, 6 fire crowd, props, snow, embers | close-up, push-in 8 % | wiatr, swisz, ulica |
+| 45 | 72.27 | 1.50 | I mówi, jakby nigdy nic: | sunnyStreet | SUNNY_TOY | dziadek [dotSmile → happyArcs] (holdUp); olaSzal [laugh → bigHappy] | 10 water crowd, 6 fire crowd, props, snow, flare, flare | medium, push-in 7 % | wiatr, whoosh_quick, ulica |
+| 46 | 73.77 | 2.57 | „Twój ruch, Ola.” | sunnyStreet | SUNNY_TOY | olaSzal [bigHappy → laugh] | 10 water crowd, 6 fire crowd, props, snow, embers | close-up, push-in 7 % | wiatr, swisz, ulica |

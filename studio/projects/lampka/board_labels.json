@@ -27,7 +27,7 @@
   "line": "Moja na przykład oszalała,",
   "look": "INTERIOR_NEUTRAL",
   "set": "kitchen",
-  "camera": "close-up, whip-in"
+  "camera": "close-up, whip-in, push-in 23 %"
  },
  {
   "n": 4,
@@ -47,7 +47,7 @@
   "line": "„Ola, miałaś pozmywać!”",
   "look": "INTERIOR_NEUTRAL",
   "set": "kitchen",
-  "camera": "medium, whip-in, push-in 20 %, shake"
+  "camera": "close-up, whip-in, shake"
  },
  {
   "n": 6,
@@ -97,7 +97,7 @@
   "line": "więc to on miał przeprosić, nie ja.",
   "look": "INTERIOR_NEUTRAL",
   "set": "kitchen",
-  "camera": "close-up, push-in 8 %"
+  "camera": "close-up, push-in 10 %"
  },
  {
   "n": 11,
@@ -337,7 +337,7 @@
   "line": "dziewiętnasta,",
   "look": "INTERIOR_NEUTRAL",
   "set": "kitchen",
-  "camera": "close-up, push-in 7 %"
+  "camera": "close-up, push-in 6 %"
  },
  {
   "n": 35,
@@ -427,7 +427,7 @@
   "line": "Dziadek wybiegł na śnieg w kapciach,",
   "look": "SUNNY_TOY",
   "set": "sunnyStreet",
-  "camera": "medium, push-in 12 %"
+  "camera": "medium, push-in 10 %, pan/whip"
  },
  {
   "n": 44,
@@ -447,7 +447,7 @@
   "line": "I mówi, jakby nigdy nic:",
   "look": "SUNNY_TOY",
   "set": "sunnyStreet",
-  "camera": "medium, push-in 12 %"
+  "camera": "medium, push-in 7 %"
  },
  {
   "n": 46,
@@ -457,6 +457,6 @@
   "line": "„Twój ruch, Ola.”",
   "look": "SUNNY_TOY",
   "set": "sunnyStreet",
-  "camera": "close-up, push-in 8 %"
+  "camera": "close-up, push-in 7 %"
  }
 ]

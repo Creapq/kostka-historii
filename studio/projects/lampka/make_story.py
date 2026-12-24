@@ -29,7 +29,7 @@ YARD = {"sky": {"top": "#22306a", "horizon": "#d88a8a", "gradientHeight": 0.5, "
         "lights": {"hemi": {"sky": "#b8c0f0", "ground": "#c8c0d0", "intensity": 1.1}, "key": {"color": "#ffc090", "intensity": 2.0, "from": [0.55, 0.32, 0.65], "shadow": True}},
         "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.32, "radius": 0.7, "threshold": 0.9}, "ao": {"radius": 1.2, "intensity": 0.8}, "grade": {"saturation": 1.12, "contrast": 1.04, "lift": [0, 0, 0], "gain": [1.04, 0.99, 0.97], "gamma": 1, "vignette": 0.16}}}
 TABLE = {"x": -4.0, "z": -3.0, "yaw": 0, "length": 5.4, "width": 3.0, "height": 3.0, "color": "#c89a5a"}
-HOME_P = {"table": TABLE, "chairs": [], "window": {"z": -5.5, "width": 5, "y0": 6.0, "y1": 9.8, "glow": 0.5, "sky": "#2a3260"}}
+HOME_P = {"table": TABLE, "chairs": [], "window": {"z": -5.5, "width": 5, "y0": 4.4, "y1": 8.6, "glow": 0.5, "sky": "#2a3260"}}
 STREET_P = {"road": 7, "pavement": 4, "walls": ["#f3d27a", "#e9a98f", "#a9cbe0", "#b8d8b0", "#d9785c", "#f0c0a8", "#c8b0e0"],
             "clear": [[-6, -20, 6, 2]], "plain": [[-11.5, -17, -10.5, -11], [10.5, -17, 11.5, -11]]}
 SCENES = {
@@ -104,12 +104,12 @@ def PLATES(n=5, wob=True):
     it.append(cyl([PX, TOP + 0.09 + n * 0.17 - 0.07, PZ], 0.4, 0.02, "#c8702a", **({"pivot": [PX, TOP, PZ], "wobble": {"axis": "z", "amp": 2 + n * 1.5, "period": 9}} if wob else {})))
     return it
 # blok naprzeciwko w oknie (lewa ściana x = -15, okno z -5.5, y 6..9.8): ciemna fasada, okna w kolorach, okno dziadka ciemne
-WIN = [(-7.0, 7.1), (-5.5, 7.1), (-4.0, 7.1), (-7.0, 8.9), (-5.5, 8.9), (-4.0, 8.9)]
+WIN = [(-7.0, 5.6), (-5.5, 5.6), (-4.0, 5.6), (-7.0, 7.4), (-5.5, 7.4), (-4.0, 7.4)]
 WCOL = ["#ffd36a", "#ff9a6a", "#8ad0ff", "#a8f0a0", "#ffb0d8", "#ffe28a"]
 GW = 1                                         # okno dziadka: (-5.5, 7.1)
 def BLOCK(lit=(0, 2, 3, 4, 5), on_at=None, gran=False, gran_at=None):
     """lit = które okna świecą; on_at = {okno: klatka zapalenia}; gran = okno dziadka świeci (od klatki gran_at)"""
-    it = [box([-15.43, 7.9, -5.5], [0.03, 3.9, 5.1], "#2e3460")]
+    it = [box([-15.43, 6.5, -5.5], [0.03, 4.3, 5.1], "#2e3460")]
     for i, (z, y) in enumerate(WIN):
         if i == GW:
             dark = box([-15.39, y, z], [0.03, 0.9, 1.0], "#14162a")
@@ -121,7 +121,7 @@ def BLOCK(lit=(0, 2, 3, 4, 5), on_at=None, gran=False, gran_at=None):
         elif i in lit: it.append(w)
         else: it.append(box([-15.39, y, z], [0.03, 0.9, 1.0], "#14162a"))
     return it
-WSNOW = V("snow", count=60, box=[0.25, 3.6, 4.8], centre=[-15.32, 7.9, -5.5], speed=0.04, size=0.05, drift=0.3, wind=0.05, opacity=0.9)
+WSNOW = V("snow", count=60, box=[0.25, 4.0, 4.8], centre=[-15.32, 6.5, -5.5], speed=0.04, size=0.05, drift=0.3, wind=0.05, opacity=0.9)
 def FLARE(pos, keys, size=3.2, color="#ffd36a"): return V("flare", pos=list(pos), size=size, color=color, lit=keys)
 def blink_keys(frames, peak=1.0, rest=0.0, hold=3, fall=10):
     k = [{"f": 0, "v": rest}]
@@ -198,23 +198,23 @@ cu = c(1); sfx(cu, "trzask", 0, 2); sfx(cu, "blask", 0, -2); sfx(cu, "brzdek", 4
 S("wybuch", cu, "eve", [OLA(O1[0], O1[1], "hollowShock", yaw=-25, path=[{"f": 0, "pos": list(O1)}, {"f": 10, "pos": [O1[0] + 0.6, O1[1] + 0.5]}], look=[-0.04, -0.02]),
                         A("mama", M1[0], M1[1] - 3.0, 35, "worried", life=0.4)],
   cam([-0.6, 3.3, -1.6], [3.0, 3.8, 6.0], push=0.12, shake=IMPACT(0, 0.8)),
-  vfx=KITCHEN("blink", plates=5, extra=NAPS(0, 12, 1, up=True, dur=20)) + [FLARE(BULB, [{"f": 0, "v": 1.6}, {"f": 14, "v": 0.6, "ease": "easeOutCubic"}, {"f": 28, "v": 0.3}], size=5.0), RING(0, 14), V("flash", on=0, life=8, k=0.3, color="#ffd890")])
+  vfx=KITCHEN("blink", plates=5, extra=NAPS(0, 12, 1, up=True, dur=20)) + [FLARE(BULB, [{"f": 0, "v": 1.1}, {"f": 14, "v": 0.6, "ease": "easeOutCubic"}, {"f": 28, "v": 0.3}], size=2.6), RING(0, 14), V("flash", on=0, life=6, k=0.12, color="#ffd890")])
 cu = c(1, 8); f2 = L(c(1, 10), cu); sfx(cu, "riser", f2, -6, lead=0.8); sfx(cu, "blask", f2, 0); sfx(cu, "whoosh_air", f2 + 2, -4)
-S("mocno", cu, "eve", [OLA(O1[0] + 0.8, O1[1] + 0.8, "scream", yaw=-30, look=[-0.04, -0.03], faces=[(c(1, 12), "hollowShock")])],
+S("mocno", cu, "eve", [OLA(O1[0] + 0.8, O1[1] + 0.8, "hollowShock", life=0.2, yaw=-10, look=[-0.04, -0.03], faces=[(c(1, 12), "hollowShock")])],
   cam([-1.6, 4.0, -2.6], [7.2, 6.2, 7.6], push=0.1, shake=IMPACT(f2, 0.7)),
   vfx=KITCHEN("blink", plates=5, extra=NAPS(0, 6, 3, up=False, y1=7.0, dur=10) + NAPS(f2, 12, 5, up=True, spread=4.2, dur=22)) + [FLARE(BULB, [{"f": 0, "v": 0.3}, {"f": f2 - 1, "v": 0.3}, {"f": f2 + 1, "v": 2.0}, {"f": f2 + 20, "v": 0.6, "ease": "easeOutCubic"}], size=5.5), RING(f2, 18), RING(f2 + 6, 26), V("flash", on=f2 + 1, life=8, k=0.35, color="#ffd890")])
 
 # ================================================================ 2-3. mama i brudne talerze
 cu = c(2); sfx(cu, "brzdek", 2, -4); sfx(cu, "bzyk", 0, -8)
-S("talerze", cu, "eve", [A("mama", M1[0], M1[1], 75, "angryFrown", clips=[("pointFwd", c(2, 3)), ("stomp", c(2, 5))], faces=[(c(2, 5), "angryTalk")])],
-  adult(M1[0], M1[1], side=4.6, dist=7.4, whip=4),
+S("talerze", cu, "eve", [A("mama", M1[0], M1[1], 45, "angryFrown", clips=[("pointFwd", c(2, 3)), ("stomp", c(2, 5))], faces=[(c(2, 5), "angryTalk")])],
+  adult(M1[0], M1[1], side=-2.4, dist=7.8, whip=4),
   vfx=KITCHEN("blink", plates=6) + [FLARE(BULB, [{"f": 0, "v": 0.4}, {"f": 30, "v": 0.9}, {"f": 60, "v": 1.3}], size=3.4, color="#ffb050")])
 cu = c(2, 4); fz = L(c(2, 7), cu); sfx(cu, "brzdek", fz, -3); sfx(cu, "stuk", fz, -8)
 S("tupie", cu, "eve", [A("mama", M1[0], M1[1], 50, "angryTalk", clips=[("stomp", c(2, 6))], faces=[(c(2, 7), "grittedAngry")])],
   cam([PX + 0.2, 4.2, PZ], [M1[0] + 7.6, 4.8, M1[1] + 5.4], push=0.08, shake=IMPACT(fz, 0.4)),
   vfx=KITCHEN("blink", plates=6) + [FLARE(BULB, [{"f": 0, "v": 0.9}, {"f": fz, "v": 1.5}, {"f": fz + 6, "v": 1.1}], size=3.6, color="#ff9a40")], still=True)
 cu = c(3); sfx(cu, "brzdek", 3, -5)
-S("pozmywac", cu, "eve", [A("mama", M1[0], M1[1], 70, "scream", clips=[("pointFwd", c(3, 0))], talk=True)], adult(M1[0], M1[1], side=3.8, dist=7.6, whip=-3),
+S("pozmywac", cu, "eve", [A("mama", M1[0], M1[1], 45, "scream", clips=[("stomp", c(3, 1))], talk=True)], adult(M1[0], M1[1], side=-2.0, dist=7.6, whip=-3),
   vfx=KITCHEN("blink", plates=6) + [FLARE(BULB, [{"f": 0, "v": 1.2}, {"f": 20, "v": 1.6}], size=3.6, color="#ff9a40")])
 cu = c(3, 3); ft = 0; sfx(cu, "trzask", 0, 2); sfx(cu, "blask", 0, -3); sfx(cu, "pac", L(c(3, 5), cu) + 4, -4)
 S("trzask", cu, "eve", [OLA(O1[0], O1[1], "hollowShock", yaw=-15, faces=[(c(3, 5), "nervous")], look=[0.0, -0.05])],
@@ -237,8 +237,8 @@ cu = c(5); sfx(cu, "transition", 0, -6); sfx(cu, "chrup" if False else "pac", 6,
 S("kanapka", cu, "day", [A("kacper", K1[0], K1[1], 15, "bigHappy", prop="cookie", propColor="#e8c070", clips=[("handUpQuick", cu)], faces=[(c(5, 2), "laugh")], talk=True)], kac(K1[0], K1[1], side=1.4, dist=6.2, whip=3),
   vfx=KITCHEN("off", snow=False))
 cu = c(5, 3); sfx(cu, "whoosh_quick", 2, -6)
-S("zaPozno", cu, "day", [OLA(1.2, -0.2, "angryTalk", yaw=50, clips=[("reachForward", cu)], faces=[(c(5, 7), "grittedAngry")], talk=True), A("kacper", K1[0] + 0.6, K1[1] - 0.6, -30, "smug", life=0.6)],
-  kid(1.2, -0.2, side=-1.0, dist=7.0), vfx=KITCHEN("off", snow=False))
+S("zaPozno", cu, "day", [OLA(1.2, -0.2, "angryTalk", yaw=50, faces=[(c(5, 7), "grittedAngry")], talk=True), A("kacper", K1[0] + 0.6, K1[1] - 0.6, -30, "smug", life=0.6)],
+  kid(1.2, -0.2, side=-3.0, dist=6.8), vfx=KITCHEN("off", snow=False))
 
 # ================================================================ 6. pionek o szachownicę
 cu = c(6); fs = L(c(6, 2), cu); sfx(cu, "stuk", fs, 4); sfx(cu, "whoosh_quick", fs - 6, -6)
@@ -280,7 +280,7 @@ S("aniSlowa", cu, "eve", [OLA(0.4, -0.8, "nervous", ch="olaPiz", yaw=-20, faces=
 cu = c(10); on = {0: 6, 2: 12, 3: 18, 4: 24, 5: 30}
 for f in on.values(): sfx(cu, "pop_soft", f, -8)
 sfx(cu, "dudnienie", L(c(10, 4), cu), -10)
-S("okno", cu, "blue", [], cam([-15.2, 7.9, -5.5], [-9.4, 6.4, -2.4], push=0.08), vfx=KITCHEN("off", block=BLOCK(on_at=on)), still=True)
+S("okno", cu, "blue", [], cam([-15.2, 6.5, -5.5], [-9.4, 5.2, -2.4], push=0.08), vfx=KITCHEN("off", block=BLOCK(on_at=on)), still=True)
 cu = c(10, 7); sfx(cu, "whoosh_quick", 4, -8)
 S("wazniejsze", cu, "blue", [OLA(-12.2, -3.6, "deadpan", yaw=60, clips=[("shrugOut", c(10, 8))], faces=[(c(10, 9), "smug")], talk=True)],
   kid(-12.2, -3.6, side=5.0, dist=3.8, ty=3.1, h=3.4), vfx=KITCHEN("off"))
@@ -289,7 +289,7 @@ S("wazniejsze", cu, "blue", [OLA(-12.2, -3.6, "deadpan", yaw=60, clips=[("shrugO
 cu = c(11); sfx(cu, "kroki", 0, -8, dur=2.0); sfx(cu, "bzyk", L(c(11, 3), cu), -6); sfx(cu, "bell_pop", L(c(11, 3), cu), -8)
 S("przylazl", cu, "eve", [A("kacper", 4.6, 1.4, None, "worried", clips=[("walk", -1000)], path=[{"f": 0, "pos": [6.0, 2.0]}, {"f": L(c(11, 6), cu), "pos": [K1[0], K1[1]]}], pitch=0, look=[0, 0.06]),
                          OLA(0.4, -0.8, "deadpan", yaw=30)],
-  cam([2.4, 3.4, -1.6], [6.6, 5.6, 9.6], push=0.12), vfx=KITCHEN("on") + [V("snow", count=24, box=[1.2, 1.2, 1.2], centre=[K1[0], 3.6, K1[1]], speed=0.03, size=0.06, drift=0.2, wind=0.0, opacity=0.9)])
+  cam([2.4, 3.4, -1.6], [6.6, 5.6, 9.6], push=0.12), vfx=KITCHEN("on") + [V("snow", count=24, box=[1.2, 1.2, 1.2], centre=[K1[0], 3.6, K1[1]], speed=0.03, size=0.06, drift=0.2, wind=0.0, opacity=0.9)], still=True)
 cu = c(11, 7)
 S("przeprosiny", cu, "eve", [A("kacper", K1[0], K1[1], -10, "nervous", talk=True, look=[0, 0.06], faces=[(c(11, 9), "worried")])], kac(K1[0], K1[1], side=-1.2, dist=6.0), vfx=KITCHEN("on"))
 cu = c(11, 9)
@@ -304,13 +304,13 @@ for i, f in enumerate(K12): sfx(cu, "stuk", f, 2 + 2 * i)
 sfx(cu, "riser", K12[2], -6, lead=1.0)
 S("stukx3", cu, "eve", [OLA(1.0, -0.2, "bigHappy", yaw=-30, look=[-0.04, -0.03]), A("kacper", K1[0] + 0.6, K1[1] - 0.8, -40, "hollowShock")],
   cam([0.8, 3.8, -2.4], [5.8, 5.2, 7.4], push=0.08, shake=IMPACT(K12[2], 0.6)),
-  vfx=KITCHEN("on", extra=NAPS(K12[2], 10, 9, up=True, dur=18)) + BLINKS(K12, big=(0, 1, 2), steady=True, size=3.8))
+  vfx=KITCHEN("on", extra=NAPS(K12[2], 10, 9, up=True, dur=18)) + BLINKS(K12, big=(0, 1, 2), steady=True, size=3.8), still=True)
 
 # ================================================================ 13. PAUZA z prośbą o lajka: świat staje i szarzeje
 cu = c(13); sfx(cu, "click", 2, 4)
 STOI = lambda: props(*[dict(shape="box", pos=p, size=[0.55, 0.03, 0.55], color="#fbfbff", rotY=r, rotX=40) for p, r in (([-0.2, 6.8, -3.4], 20), ([2.0, 7.6, -2.0], 60), ([-2.0, 6.2, -1.2], 35), ([3.0, 5.8, -4.4], 75), ([-1.0, 8.4, -5.0], 10))])
 S("pauza", cu, "grey", [OLA(O1[0], O1[1], "hollowShock", yaw=0, life=0, emote=False), A("kacper", K1[0] + 0.6, K1[1] - 0.8, -40, "hollowShock", life=0, emote=False, blink=False)],
-  cam([2.2, 3.2, -1.6], [2.8, 3.8, 8.6], push=0.0, to=[2.8, 3.8, 8.6]),
+  cam([O1[0] + 1.2, 3.2, O1[1]], [O1[0] + 1.6, 3.8, 8.6], push=0.0, to=[O1[0] + 1.6, 3.8, 8.6]),
   vfx=KITCHEN("on", snow=False) + [STOI(), V("counter", pos=[O1[0], 5.4, O1[1]], size=1.6, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 3, "t": "pauza"}])], energy=False)
 cu = c(13, 3); hl = L(c(13, 8), cu); sfx(cu, "dzyn", hl, 0)
 S("lajk", cu, "grey", [OLA(O1[0], O1[1], "dotSmile", yaw=0, clips=[("holdUp", max(0, hl - 4) * -1 - 1000)], faces=[(c(13, 7), "happyArcs")], talk=True, emote=False)],
@@ -333,15 +333,15 @@ S("kanapce", cu, "eve", [A("kacper", K1[0], K1[1], -15, "mouthSmall", clips=[("s
 # ================================================================ 15. to kto?
 cu = c(15); sfx(cu, "clock_tick", 0, -10, dur=2.0); sfx(cu, "bzyk", 0, -8)
 S("ktoStukal", cu, "eve", [OLA(-1.0, 0.6, "worried", yaw=-20, clips=[("scratchHead", cu)], look=[-0.04, -0.05], faces=[(c(15, 4), "nervous")], talk=True), A("kacper", -4.0, -6.4, 20, "blank", look=[0.04, 0])],
-  cam([-2.2, 3.4, -2.6], [3.0, 4.4, 6.8], push=0.12), vfx=KITCHEN("on", chess=CHESS(dust=True)) + [V("embers", centre=[LX, 4.6, LZ], box=[2.4, 1.7999999999999998, 2.4], count=26, rise=0.8, size=0.08, hot="#fff3b4", cool="#ffd36a", gain=1.6)])
+  cam([-2.2, 3.4, -2.6], [3.0, 4.4, 6.8], push=0.12), vfx=KITCHEN("on", chess=CHESS(dust=True)) + [V("embers", centre=[LX, 4.6, LZ], box=[2.4, 1.7999999999999998, 2.4], count=26, rise=0.8, size=0.08, hot="#fff3b4", cool="#ffd36a", gain=1.6)], still=True)
 
 # ================================================================ 16. szachy i kartka 19:00
 cu = c(16); sfx(cu, "whoosh_quick", 6, -6)
 dust_off = box([BX, TOP + 0.16, BZ], [1.6, 0.03, 1.6], "#cfc6b8"); dust_off.update(to=[BX - 1.0, TOP + 1.4, BZ + 0.6], f0=8, f1=20)
-S("zdmuchuje", cu, "eve", [OLA(-3.2, 0.4, "blank", yaw=-150, look=[0, 0.05])], cam([BX, TOP + 0.6, BZ - 0.4], [BX + 2.2, TOP + 2.6, BZ + 4.4], push=0.08),
+S("zdmuchuje", cu, "eve", [OLA(-4.4, -6.2, "blank", yaw=10, look=[0, 0.06], faces=[(c(16, 3), "worried")])], cam([BX, TOP + 0.6, BZ - 0.4], [BX + 2.2, TOP + 2.6, BZ + 4.4], push=0.08),
   vfx=KITCHEN("on", chess=CHESS() + [dust_off]) + [V("steam", pos=[BX + 0.4, TOP + 0.4, BZ + 0.6], count=8, spread=1.0, rise=1.2, size=0.8, color="#e8e0d0", opacity=0.5, period=30)], still=True)
 cu = c(16, 5); sfx(cu, "stuk", 3, -4); sfx(cu, "camera_shutter", 0, -8)
-S("kartka", cu, "eve", [], cam([BX, TOP + 0.5, BZ - 1.0], [BX + 0.5, TOP + 0.9, BZ + 2.0], push=0.06), vfx=KITCHEN("on") + [FLARE([BX, TOP + 0.5, BZ - 0.95], [{"f": 0, "v": 0}, {"f": 6, "v": 0.5}, {"f": 30, "v": 0.2}], size=1.6)], still=True)
+S("kartka", cu, "eve", [], cam([BX, TOP + 0.5, BZ - 1.0], [BX - 0.3, TOP + 2.3, BZ + 1.0], push=0.06), vfx=KITCHEN("on"), still=True)
 cu = c(16, 6)
 S("dziadek", cu, "eve", [OLA(0.4, -0.8, "worried", yaw=-30, faces=[(c(16, 9), "hollowShock")], look=[-0.03, 0])], kid(0.4, -0.8, side=1.0, dist=6.6, whip=3), vfx=KITCHEN("on"))
 
@@ -352,7 +352,7 @@ cu = c(17, 4); K17 = [L(c(17, 4 + i), cu) for i in range(3)]
 for f in K17: sfx(cu, "stuk", f, -6)
 gz, gy = WIN[GW]
 sil = [appear(box([-15.36, gy - 0.1, gz + 0.1], [0.02, 0.6, 0.34], "#3a2a2a"), K17[0]), appear(box([-15.36, gy + 0.32, gz + 0.1], [0.02, 0.3, 0.3], "#3a2a2a"), K17[0])]
-S("iskierki", cu, "blue", [], cam([-15.2, 7.4, -5.4], [-11.4, 6.8, -3.6], push=0.06), vfx=KITCHEN("on", block=BLOCK() + sil) + [FLARE([-15.3, gy, gz], blink_keys(K17, peak=0.9, hold=2, fall=6), size=1.2)], still=True)
+S("iskierki", cu, "blue", [], cam([-15.2, gy + 0.3, -5.4], [-11.4, gy, -3.6], push=0.06), vfx=KITCHEN("on", block=BLOCK() + sil) + [FLARE([-15.3, gy, gz], blink_keys(K17, peak=0.9, hold=2, fall=6), size=1.2)], still=True)
 cu = c(17, 7)
 S("rzednie", cu, "blue", [OLA(-12.2, -3.6, "nervous", yaw=65, faces=[(c(17, 11), "worried")], look=[0.02, 0.04])], kid(-12.2, -3.6, side=4.6, dist=3.6, ty=3.1, h=3.4), vfx=KITCHEN("on"))
 
@@ -380,7 +380,7 @@ cu = c(20); fsl = L(c(20, 5), cu); sfx(cu, "kroki", 0, -4, dur=2.2); sfx(cu, "pl
 slipper = dict(shape="box", pos=[5.0, 0.2, -8.6], size=[0.5, 0.25, 1.0], color="#c8506a")
 S("kapcie", cu, "yard", [A("dziadek", 9.0, OZ_ + 2.0, None, "bigHappy", prop="pawn", clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [9.0, OZ_ + 2.0]}, {"f": L(c(20, 9), cu), "pos": [3.4, -8.0]}], lift=0.04),
                         OLA(-6.0, -6.4, "happyArcs", ch="olaSzal", yaw=None, clips=[("runLeaning", -1000)], path=[{"f": 0, "pos": [-7.0, -6.6]}, {"f": L(c(20, 9), cu), "pos": [-1.0, -7.4]}], lift=0.04)],
-  cam([1.2, 3.4, -9.0], [1.6, 5.2, 8.0], push=0.1, fov=52), vfx=YARDV(gran_on=1, extra=[appear(slipper, fsl)]), crowds=TOWN(3))
+  {"fov": 50, "keys": [{"u": 0, "pos": [7.0, 5.0, -1.0], "target": [8.6, 4.4, -11.6]}, {"u": 1, "pos": [3.0, 5.0, 1.6], "target": [3.4, 4.2, -8.0], "ease": "linear"}]}, vfx=YARDV(gran_on=1, extra=[appear(slipper, fsl)]), crowds=TOWN(3), still=True)
 cu = c(20, 6)
 S("zPionkiem", cu, "yard", [A("dziadek", 3.4, -8.0, -40, "laugh", prop="pawn", clips=[("holdUp", cu)], lift=0.04, faces=[(c(20, 8), "bigHappy")])], gran(3.4, -8.0, side=-1.8, dist=8.0),
   vfx=YARDV(gran_on=1, extra=[slipper]), crowds=TOWN(4))
@@ -388,10 +388,10 @@ S("zPionkiem", cu, "yard", [A("dziadek", 3.4, -8.0, -40, "laugh", prop="pawn", c
 # ================================================================ 21. Twój ruch, Ola
 cu = c(21); ks = [6, 14, 22]
 for f in ks: sfx(cu, "stuk", f, 0)
-S("stuka", cu, "yard", [A("dziadek", 2.6, -8.2, -60, "dotSmile", prop="pawn", clips=[("pointFwd", cu)], lift=0.04, talk=True), OLA(-0.8, -7.6, "laugh", ch="olaSzal", yaw=60, lift=0.04, clips=[("clap", cu)])],
-  cam([0.9, 3.8, -8.0], [1.2, 4.8, 5.4], push=0.1), vfx=YARDV(gran_on=1, extra=[slipper]) + [V("flare", pos=[x * 10.9, 10.4, OZ_], size=4, color="#ffd98a", lit=blink_keys(ks, peak=1.0, rest=0.3, hold=2, fall=5)) for x in (-1, 1)], crowds=TOWN(5))
+S("stuka", cu, "yard", [A("dziadek", 2.6, -8.2, -40, "dotSmile", prop="pawn", clips=[("holdUp", cu)], lift=0.04, talk=True), OLA(-0.8, -7.6, "laugh", ch="olaSzal", yaw=40, lift=0.04, life=0.3)],
+  cam([0.9, 3.8, -8.0], [1.0, 4.6, 6.0], push=0.06), vfx=YARDV(gran_on=1, extra=[slipper]) + [V("flare", pos=[x * 10.9, 10.4, OZ_], size=4, color="#ffd98a", lit=blink_keys(ks, peak=1.0, rest=0.3, hold=2, fall=5)) for x in (-1, 1)], crowds=TOWN(5), still=True)
 cu = c(21, 5)
-S("twojRuchOla", cu, "yard", [OLA(-0.8, -7.6, "bigHappy", ch="olaSzal", yaw=40, lift=0.04, faces=[(c(21, 7), "laugh")], look=[0.04, 0])], kid(-0.8, -7.6, side=-1.6, dist=7.2, ty=3.0, h=3.5, push=0.08),
+S("twojRuchOla", cu, "yard", [OLA(-0.8, -7.6, "bigHappy", ch="olaSzal", yaw=20, life=0.3, lift=0.04, faces=[(c(21, 7), "laugh")], look=[0.04, 0])], kid(-0.8, -7.6, side=1.2, dist=7.4, ty=2.95, h=3.4, push=0.06),
   vfx=YARDV(gran_on=1, extra=[slipper]) + [V("embers", centre=[0.6, 6.0, -10.0], box=[12.0, 9.0, 12.0], count=60, rise=-0.6, size=0.1, hot="#fff3b4", cool="#ffd36a", gain=1.6)], crowds=TOWN(6))
 
 # ================================================================ żywe twarze: druga mina w dłuższych ujęciach
