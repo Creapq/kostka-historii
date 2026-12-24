@@ -4,7 +4,7 @@ Główne miejsce nowego filmu wybierz z listy WOLNE. Miejsca z ostatniego filmu 
 WOLNE: plaża, las z namiotami, klasa w szkole, sklep, ulica miasteczka, plac, dziedziniec, pole nocą, wulkan
 
 ZAJĘTE (6 ostatnich filmów, od najnowszego):
-- lampka: dom/kuchnia (poza tym: ulica miasteczka)
+- lampka: dom/kuchnia (poza tym: zimowy jarmark)
 - pierwszy: arena
 - gwiazdka: zimowy jarmark (poza tym: pole nocą)
 - nikt: arena
