@@ -54,6 +54,13 @@ Silnik (`src/engine/avatar/crowdMotion.ts`) sam pilnuje: idący statysta ma jede
 
 ## Open
 
+From "lampka" (2026-12-24, issue #54, kitchen at night, 76 s, render 51575095417 passed first time):
+- **The kitchen window can show a story's own view**: lower it (`setParams.window` y0 4.4, y1 8.6) and put a dark facade (box at x -15.43) with glowing window boxes at x -15.38 in the opening, in front of the sky pane at -15.5. At the default y0 6.0 the window sat above a 0.72 kid's head and her close-ups showed only wallpaper (storyboard 2, shots 38-41).
+- **Keep the set table clear of the window corner**: with `table.x` -8 it stood between the camera and Ola at the window in every close-up (only her head showed). `table.x` -4 (x -6.7..-1.3) left the corner x -15..-7 free for the camera.
+- **Gesture clips toward the camera hide faces**: mama's `pointFwd` and Ola's `reachForward`/`armsUp` covered the face in 5 storyboard tiles. In close-ups use `stomp`, `clap`, `shrugOut`, or put the camera 60°+ off the pointing direction; also set `life` 0.2-0.6 on a scared kid in a close-up (fear gestures raise the arms).
+- **A lamp that blinks = static props + `flare` with a `lit` track + flat `shockwave` (`dome: false`) at table height**; `blink_keys()` in `projects/lampka/make_story.py`. Frame 0 with flash k 0.3 and flare size 5 washed the hero white; k 0.12 and size 2.6 kept her face readable.
+- **New engine prop `pawn`** (held chess pawn, `src/engine/avatar/held.ts`); `projects/lampka/dzwiek.py` makes the §17 tape-stop by editing the music file before `mix_audio.py --music`, so standard films get it without a custom mixer.
+
 From "gwiazdka" (2026-12-23, issue #47, Wigilia, night market + snowy field):
 - **Glow effects at night wash faces out fast**: first storyboard had 10+ white frames. What worked: aura `gain` ~0.3 (helper multiplies by 0.55) and `front` 0.08, `flare` size ≤ 0.7 × shockwave size with `lit` ≤ 0.6, `flash` k 0.25, `beam` r ≤ 0.35 and never between the camera and the hero (put it 8+ studs to the side), star point light ≤ 2.5 (0 in close-ups).
 - **New engine pieces**: vfx `gwiazda` (star on a path, `red`, `trail`), `rysy` (sky cracks, `k` track, `gain` ≤ 0.8, put at y 120 so close-ups still see faces), `lampki` (fairy-light string going out/on), all in `src/engine/vfx/gwiazda.ts`; `gear.backpack`; clips `pointDown/pointSky/pointFwd/hideHand/elbowUp/starHold/windUp/throwUp/pockets/scratchHead/countFingers/stomp/fly`; crowd mood `angry`.
