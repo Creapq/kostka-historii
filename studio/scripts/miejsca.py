@@ -5,7 +5,7 @@ import json
 import os
 
 STUDIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-NAMES = {"funfair": "wesołe miasteczko", "beach": "plaża", "forest": "las z namiotami", "school": "klasa w szkole", "shop": "sklep", "winter": "zimowy jarmark",
+NAMES = {"funfair": "wesołe miasteczko", "beach": "plaża", "forest": "las z namiotami", "school": "klasa w szkole", "shop": "sklep", "winter": "zimowy jarmark", "rynek": "rynek z ratuszem",
          "sunnyStreet": "ulica miasteczka", "tabletPlaza": "plac", "waterCourtyard": "dziedziniec", "nightField": "pole nocą", "volcano": "wulkan", "kitchen": "dom/kuchnia"}
 
 films = sorted(((json.load(open(f, encoding="utf-8")), os.path.basename(os.path.dirname(f))) for f in glob.glob(os.path.join(STUDIO, "projects", "*", "miejsce.json"))), key=lambda q: q[0]["data"])[-6:]

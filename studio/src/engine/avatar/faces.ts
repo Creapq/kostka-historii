@@ -202,6 +202,10 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         }
       });
     }
+    if (part[0] === "f") { // freckles (film „jutro”): a little cluster of dots on each cheek
+      g.fillStyle = col;
+      for (const cx of [0.27, 0.73]) for (const [dx, dy, r] of [[-0.05, 0.0, 0.012], [0.0, -0.02, 0.011], [0.05, 0.005, 0.012], [-0.02, 0.035, 0.01], [0.03, 0.04, 0.011]]) { g.beginPath(); g.arc(P(cx + dx), P(0.66 + dy), P(r), 0, Math.PI * 2); g.fill(); }
+    }
     if (part[0] === "g") {
       g.strokeStyle = col; g.lineWidth = 0.028 * S;
       for (const cx of [0.33, 0.67]) { g.beginPath(); g.arc(P(cx), P(0.44), P(0.17), 0, Math.PI * 2); g.stroke(); }

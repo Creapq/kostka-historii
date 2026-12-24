@@ -72,7 +72,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball" || a.prop === "jar" || a.prop === "jarOpen" || a.prop === "bags" || a.prop === "fries" || a.prop === "gift" || a.prop === "pawn") attachHeld(av, a.prop, a.propColor);
+    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball" || a.prop === "jar" || a.prop === "jarOpen" || a.prop === "bags" || a.prop === "fries" || a.prop === "gift" || a.prop === "pawn" || a.prop === "donut" || a.prop === "lantern") attachHeld(av, a.prop, a.propColor);
     const glow0 = a.glow ? attachGlow(av, a.glow) : null, dial = a.dial ? attachDial(av, a.dial) : null;
     const glow = glow0 || dial ? (f: number) => { glow0?.(f); dial?.(f); } : null;
     // speed trail: see-through copies of the figure that follow it a fraction of a frame later (no shadows, no depth writes)

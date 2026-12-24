@@ -114,7 +114,7 @@ const shots = story.shots.map((s: any, i: number) => {
   };
 });
 // ---- energy pass (Michał 22.12.2026: "szybciej, bardziej dopaminowo, zbliżenia, efekty dźwiękowe") ----
-const AMBIENCE: Record<string, [string, number]> = { sunnyStreet: ["ulica", -8], tabletPlaza: ["ulica", -8], waterCourtyard: ["ulica", -8], kitchen: ["dom", -10], funfair: ["lunapark", -8], beach: ["morze", -8], forest: ["las", -9], school: ["klasa", -11], shop: ["sklep", -11], winter: ["jarmark", -9] };
+const AMBIENCE: Record<string, [string, number]> = { sunnyStreet: ["ulica", -8], tabletPlaza: ["ulica", -8], waterCourtyard: ["ulica", -8], kitchen: ["dom", -10], funfair: ["lunapark", -8], beach: ["morze", -8], forest: ["las", -9], school: ["klasa", -11], shop: ["sklep", -11], winter: ["jarmark", -9], rynek: ["jarmark", -10] };
 const REACT: Record<string, [string, number]> = { shock: ["bum", -7], joy: ["dzyn", -11], laugh: ["boing", -12], worry: ["zjazd", -12], anger: ["lup", -9], smug: ["plum", -11] };
 const has = (type: string) => SOUNDS.includes(type) || fs.existsSync(path.join("sfx", `${type}.wav`));
 const put = (t: number, type: string, gain: number, room = 0.18, dur?: number) => { // quiet extra sound, unless another one already plays there

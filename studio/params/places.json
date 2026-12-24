@@ -49,7 +49,10 @@
   "sled": [1.6, 3.2, 1.2, "sanki"],
   "snowLamp": [0.8, 0.8, 7, "latarnię"],
   "snowHouse": [10, 9, 15, "dom"],
-  "gifts": [2.6, 2.2, 2, "prezenty"]
+  "gifts": [2.6, 2.2, 2, "prezenty"],
+  "squareStall": [5.0, 3.2, 6.8, "stragan"],
+  "townHall": [18, 8, 35, "ratusz"],
+  "potPine": [1.7, 1.7, 4.7, "choinkę w donicy"]
  },
  "places": {
   "funfair": { "indoor": false, "nazwa": "wesołe miasteczko", "items": [
@@ -136,6 +139,19 @@
    ["crates", 9.6, -3.4, -90, 1], ["crates", 9.6, 1.6, -90, 1], ["checkout", 11.6, 8, 0, 1], ["cart", -9, 5, 20, 1], ["fridge", 16.3, -13, -90, 1],
    ["fridge", 16.3, -8, -90, 1], ["fridge", 16.3, -3, -90, 1], ["fridge", 16.3, 2, -90, 1], ["wallShelf", -12.0, 16.9, 180, 1], ["wallShelf", -4.4, 16.9, 180, 1],
    ["wallShelf", 3.1999999999999993, 16.9, 180, 1], ["wallShelf", 10.799999999999997, 16.9, 180, 1]
+  ] },
+  "rynek": { "indoor": false, "nazwa": "rynek z ratuszem", "items": [
+   ["squareStall", -12.2, 2, 90, 1], ["squareStall", 12.2, 2, -90, 1], ["squareStall", -12.2, -7, 90, 1], ["squareStall", 12.2, -7, -90, 1], ["squareStall", -12.2, -16, 90, 1],
+   ["squareStall", 12.2, -16, -90, 1], ["squareStall", -12.2, -25, 90, 1], ["squareStall", 12.2, -25, -90, 1], ["snowLamp", -9.6, -2.5, 0, 1], ["snowLamp", 9.6, -2.5, 0, 1],
+   ["snowLamp", -9.6, -11.5, 0, 1], ["snowLamp", 9.6, -11.5, 0, 1], ["snowLamp", -9.6, -20.5, 0, 1], ["snowLamp", 9.6, -20.5, 0, 1], ["snowLamp", -9.6, -29.5, 0, 1],
+   ["snowLamp", 9.6, -29.5, 0, 1], ["potPine", -8.9, 3.0, 0, 1], ["potPine", 8.9, 3.0, 0, 1], ["potPine", -8.9, -7.0, 0, 1], ["potPine", 8.9, -7.0, 0, 1],
+   ["potPine", -8.9, -16.0, 0, 1], ["potPine", 8.9, -16.0, 0, 1], ["bench", -8.9, -25, 90, 1], ["bench", 8.9, -25, -90, 1], ["townHall", 0, -40, 0, 1],
+   ["snowman", -6.5, -33, 25, 0.9], ["sled", 7.0, -33.5, -20, 1], ["gifts", 5.5, -35.5, -15, 1], ["snowHouse", -23, 8, 90, 1], ["snowHouse", 23, 8, -90, 1],
+   ["snowHouse", -23, -4, 90, 1], ["snowHouse", 23, -4, -90, 1], ["snowHouse", -23, -16, 90, 1], ["snowHouse", 23, -16, -90, 1], ["snowHouse", -23, -28, 90, 1],
+   ["snowHouse", 23, -28, -90, 1], ["snowHouse", -22, -44, 0, 1.05], ["snowHouse", 22, -44, 0, 1.05], ["snowHouse", -33, -52, 0, 1.1], ["snowHouse", 33, -52, 0, 1.1],
+   ["squareStall", -7, 28, 180, 1], ["squareStall", 0, 29, 180, 1], ["squareStall", 7, 28, 180, 1], ["snowHouse", -14, 38, 180, 1], ["snowHouse", -3, 39, 180, 1],
+   ["snowHouse", 8, 38, 180, 1], ["snowHouse", 19, 37, 180, 1], ["snowPine", -30, 20, 0, 1.2], ["snowPine", 31, 22, 0, 1.1], ["snowPine", -28, -62, 0, 1.3],
+   ["snowPine", 29, -64, 0, 1.2], ["hill", -70, -60, 0, 2], ["hill", 70, -60, 0, 2.2], ["hill", -75, 40, 0, 2], ["hill", 75, 40, 0, 2]
   ] },
   "winter": { "indoor": false, "nazwa": "zimowy jarmark", "items": [
    ["xmasStall", -12.4, -1, 90, 1], ["xmasStall", 12.4, -1, -90, 1], ["xmasStall", -12.4, -10, 90, 1], ["xmasStall", 12.4, -10, -90, 1], ["xmasStall", -12.4, -19, 90, 1],
