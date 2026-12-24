@@ -1,12 +1,12 @@
 # Miejsca ostatnich filmów (plik pisze skrypt, nie zmieniaj ręcznie)
 Główne miejsce nowego filmu wybierz z listy WOLNE. Miejsca z ostatniego filmu mogą wrócić najwyżej na chwilę.
 
-WOLNE: plaża, las z namiotami, klasa w szkole, sklep, ulica miasteczka, plac, dziedziniec, pole nocą, wulkan
+WOLNE: wesołe miasteczko, plaża, las z namiotami, klasa w szkole, sklep, ulica miasteczka, plac, dziedziniec, pole nocą, wulkan
 
 ZAJĘTE (6 ostatnich filmów, od najnowszego):
+- jutro: rynek z ratuszem
 - lampka: dom/kuchnia (poza tym: ulica miasteczka)
 - pierwszy: arena
 - gwiazdka: zimowy jarmark (poza tym: pole nocą)
 - nikt: arena
 - zero: arena
-- potrzasanie: wesołe miasteczko
