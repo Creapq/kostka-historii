@@ -27,7 +27,7 @@
   "gear": { "moustache": "#1a1210" },
   "width": 1.45,
   "outfit": {
-   "torso": { "kind": "apron", "color": "#7ab8e8", "apron": "#ffffff" },
+   "torso": { "kind": "apron", "color": "#7ab8e8", "apron": "#e6d2c0" },
    "sleeves": { "color": "#7ab8e8", "length": 0.6 },
    "legs": { "color": "#4a4a58", "shoes": "#2a2420" }
   },

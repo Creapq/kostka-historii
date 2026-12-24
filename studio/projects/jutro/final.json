@@ -141,43 +141,45 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
-         "amp": 7,
+         "amp": 6,
          "period": 7
         }
        },
@@ -185,12 +187,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -377,26 +379,26 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.55,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "shockwave",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 14,
       "on": 4,
@@ -412,15 +414,15 @@
       "type": "flash",
       "on": 5,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#d8ecff"
      },
      {
       "type": "flare",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 8.4,
       "color": "#a8d8ff",
@@ -479,30 +481,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -515,9 +517,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -566,26 +568,26 @@
        "f": 0,
        "pos": [
         13,
-        10.600000000000001,
-        -14.700000000000003
+        9.899999999999999,
+        -14.600000000000001
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ]
       },
       {
        "f": 37,
        "pos": [
         10.84,
-        11.632000000000001,
-        -17.220000000000002
+        10.931999999999999,
+        -17.12
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ],
        "ease": "linear"
       }
@@ -626,43 +628,45 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
-         "amp": 9,
+         "amp": 6,
          "period": 7
         }
        },
@@ -670,12 +674,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -862,26 +866,26 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.32,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "shockwave",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 12,
       "on": 36,
@@ -897,15 +901,15 @@
       "type": "flash",
       "on": 37,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#d8ecff"
      },
      {
       "type": "flare",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 7.199999999999999,
       "color": "#a8d8ff",
@@ -964,30 +968,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -1000,9 +1004,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -1154,39 +1158,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -1198,12 +1204,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -1390,19 +1396,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "embers",
@@ -1443,30 +1449,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -1479,9 +1485,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -1628,39 +1634,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -1672,12 +1680,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -1973,19 +1981,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -2009,30 +2017,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -2045,9 +2053,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -2201,39 +2209,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -2245,12 +2255,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -2564,15 +2574,15 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.24,
       "pal": "gold",
       "on": 7,
       "grow": 6,
-      "gain": 1.8
+      "gain": 1.1
      },
      {
       "type": "steam",
@@ -2594,19 +2604,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "shockwave",
@@ -2629,7 +2639,7 @@
       "type": "flash",
       "on": 6,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#ffd8a0"
      },
      {
@@ -2679,33 +2689,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -2715,9 +2725,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -2734,7 +2744,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -2855,39 +2865,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -2899,12 +2911,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -3218,40 +3230,40 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.24,
       "pal": "gold",
       "on": -30,
       "grow": 6,
-      "gain": 1.8
+      "gain": 1.1
      },
      {
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "shockwave",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 10,
       "on": 20,
@@ -3267,15 +3279,15 @@
       "type": "flash",
       "on": 21,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#d8ecff"
      },
      {
       "type": "flare",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 6,
       "color": "#ffc070",
@@ -3299,8 +3311,8 @@
       "type": "shockwave",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 10,
       "on": 44,
@@ -3316,15 +3328,15 @@
       "type": "flash",
       "on": 45,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#d8ecff"
      },
      {
       "type": "flare",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 6,
       "color": "#a8d8ff",
@@ -3366,33 +3378,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -3402,9 +3414,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -3421,7 +3433,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -3542,39 +3554,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -3586,12 +3600,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -3905,15 +3919,15 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.24,
       "pal": "gold",
       "on": -30,
       "grow": 6,
-      "gain": 1.8
+      "gain": 1.1
      },
      {
       "type": "flash",
@@ -4099,33 +4113,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -4135,9 +4149,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -4154,7 +4168,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -4277,39 +4291,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -4321,12 +4337,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -4513,19 +4529,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -4549,33 +4565,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -4585,9 +4601,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -4604,7 +4620,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -4717,39 +4733,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -4761,12 +4779,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -4953,19 +4971,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -4989,30 +5007,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -5025,9 +5043,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -5205,39 +5223,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -5249,12 +5269,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -5441,19 +5461,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -5477,30 +5497,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -5513,9 +5533,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -5651,39 +5671,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -5695,12 +5717,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -5887,19 +5909,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "embers",
@@ -5940,30 +5962,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -5976,9 +5998,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -6121,39 +6143,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -6165,12 +6189,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -6631,30 +6655,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -6667,9 +6691,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -6809,39 +6833,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -6853,12 +6879,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -7408,30 +7434,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -7444,9 +7470,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -7592,39 +7618,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -7636,12 +7664,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -7828,19 +7856,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -7864,30 +7892,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -7900,9 +7928,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -8054,39 +8082,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -8098,12 +8128,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -8290,19 +8320,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "flare",
@@ -8351,30 +8381,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -8387,9 +8417,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -8515,39 +8545,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -8559,12 +8591,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -8751,26 +8783,26 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "flare",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 6,
       "color": "#6ab8ff",
@@ -8811,33 +8843,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -8847,9 +8879,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -8866,7 +8898,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -8985,39 +9017,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -9029,12 +9063,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -9221,19 +9255,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -9257,33 +9291,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -9293,9 +9327,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -9312,7 +9346,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -9427,39 +9461,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -9471,12 +9507,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -9790,33 +9826,33 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.24,
       "pal": "gold",
       "on": -30,
       "grow": 6,
-      "gain": 1.8
+      "gain": 1.1
      },
      {
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "shockwave",
@@ -9839,7 +9875,7 @@
       "type": "flash",
       "on": 11,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#ffd8a0"
      },
      {
@@ -9889,33 +9925,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -9925,9 +9961,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -9944,7 +9980,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -10065,39 +10101,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -10109,12 +10147,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -10428,33 +10466,33 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.24,
       "pal": "gold",
       "on": -30,
       "grow": 6,
-      "gain": 1.8
+      "gain": 1.1
      },
      {
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "flare",
@@ -10502,33 +10540,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -10538,9 +10576,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -10557,7 +10595,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -10696,39 +10734,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -10740,12 +10780,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -10932,19 +10972,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "shockwave",
@@ -11001,33 +11041,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -11037,9 +11077,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -11056,7 +11096,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -11179,39 +11219,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -11223,12 +11265,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -11543,34 +11585,34 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.24,
       "pal": "gold",
       "on": -30,
       "grow": 6,
-      "gain": 1.8,
+      "gain": 1.1,
       "off": 52
      },
      {
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "steam",
@@ -11610,33 +11652,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -11646,9 +11688,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -11665,7 +11707,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -11697,26 +11739,26 @@
        "f": 0,
        "pos": [
         -3,
-        6.600000000000001,
-        -3.700000000000003
+        5.899999999999999,
+        -3.6000000000000014
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ]
       },
       {
        "f": 57,
        "pos": [
         -2.1119999999999997,
-        7.809600000000001,
-        -6.772000000000003
+        7.109599999999999,
+        -6.6720000000000015
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ],
        "ease": "linear"
       }
@@ -11745,55 +11787,58 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
-        "rotX": 0,
-        "rotX1": -100,
-        "f0": 35,
-        "f1": 41
+        "wobble": {
+         "axis": "x",
+         "amp": 6,
+         "period": 7
+        }
        },
        {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -11980,47 +12025,47 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.18,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -12033,9 +12078,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -12171,52 +12216,58 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
-        "rotX": -100
+        "wobble": {
+         "axis": "x",
+         "amp": 1.5,
+         "period": 7
+        }
        },
        {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -12403,19 +12454,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.12,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -12436,30 +12487,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -12472,9 +12523,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -12489,9 +12540,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -12523,26 +12574,26 @@
        "f": 0,
        "pos": [
         15,
-        8.600000000000001,
-        -11.700000000000003
+        7.899999999999999,
+        -11.600000000000001
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ]
       },
       {
        "f": 37,
        "pos": [
         13.5,
-        9.236,
-        -13.140000000000002
+        8.535999999999998,
+        -13.040000000000001
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ],
        "ease": "linear"
       }
@@ -12587,43 +12638,45 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
-         "amp": 14,
+         "amp": 6,
          "period": 7
         }
        },
@@ -12631,12 +12684,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -12823,26 +12876,26 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.5,
       "pal": "blue",
       "on": -3,
       "grow": 3,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "debris",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "n": 30,
       "power": 0.5,
@@ -12875,8 +12928,8 @@
       "type": "shockwave",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 20,
       "on": 0,
@@ -12892,15 +12945,15 @@
       "type": "flash",
       "on": 1,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#d8ecff"
      },
      {
       "type": "flare",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 12,
       "color": "#a8d8ff",
@@ -12949,30 +13002,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -12985,9 +13038,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -13135,39 +13188,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -13179,12 +13234,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -13371,19 +13426,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.5,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -13407,30 +13462,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -13443,9 +13498,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -13510,12 +13565,12 @@
        "f": 0,
        "pos": [
         -2,
-        3.2,
-        5.4
+        3.4,
+        6.4
        ],
        "target": [
         -2.4,
-        2.9,
+        3.4,
         -1
        ]
       },
@@ -13523,12 +13578,12 @@
        "f": 32,
        "pos": [
         -2,
-        3.2,
-        5.4
+        3.4,
+        6.4
        ],
        "target": [
         -2.4,
-        2.9,
+        3.4,
         -1
        ],
        "ease": "linear"
@@ -13558,39 +13613,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -13602,12 +13659,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -13794,28 +13851,28 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.5,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "counter",
       "pos": [
-       -4,
-       5.8,
+       -2.4,
+       5.35,
        -1
       ],
-      "size": 1.6,
+      "size": 1.5,
       "color": "#ffffff",
       "gain": 0.82,
       "solid": true,
@@ -13845,30 +13902,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -13881,9 +13938,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -13957,12 +14014,12 @@
        "f": 0,
        "pos": [
         -1.7999999999999998,
-        3.1,
-        5
+        3.3,
+        6.2
        ],
        "target": [
         -2.4,
-        2.7,
+        3.3,
         -1
        ]
       },
@@ -13970,12 +14027,12 @@
        "f": 65,
        "pos": [
         -1.2239999999999998,
-        3.084,
-        4.76
+        3.3,
+        5.912
        ],
        "target": [
         -2.4,
-        2.7,
+        3.3,
         -1
        ],
        "ease": "linear"
@@ -13999,39 +14056,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -14043,12 +14102,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -14235,28 +14294,28 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.5,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "counter",
       "pos": [
-       -3.8,
-       5.2,
+       -2.4,
+       4.95,
        -1
       ],
-      "size": 1.1,
+      "size": 1.3,
       "color": "#ffffff",
       "gain": 0.82,
       "solid": true,
@@ -14290,30 +14349,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -14326,9 +14385,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -14396,12 +14455,12 @@
        "f": 0,
        "pos": [
         -1.7999999999999998,
-        3.2,
-        5.2
+        3.4,
+        6.2
        ],
        "target": [
         -2.4,
-        2.9,
+        3.4,
         -1
        ]
       },
@@ -14409,12 +14468,12 @@
        "f": 34,
        "pos": [
         -2.4299999999999997,
-        3.185,
-        4.890000000000001
+        3.4,
+        5.84
        ],
        "target": [
         -2.4,
-        2.9,
+        3.4,
         -1
        ],
        "ease": "linear"
@@ -14444,39 +14503,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -14488,12 +14549,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -14680,28 +14741,28 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.5,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "counter",
       "pos": [
-       -4,
-       5.8,
+       -2.4,
+       5.35,
        -1
       ],
-      "size": 1.6,
+      "size": 1.5,
       "color": "#ffffff",
       "gain": 0.82,
       "solid": true,
@@ -14731,30 +14792,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2f6ad0",
-      "horizon": "#ffc8a0",
+      "top": "#2a3f9c",
+      "horizon": "#ff9a78",
       "gradientHeight": 0.5,
-      "haze": "#ffe0c8",
+      "haze": "#f0a890",
       "hazeHeight": 0.06,
-      "cloudLight": "#ffe0d0",
-      "cloudDark": "#8a7ab0",
-      "cloudCover": 0.3,
+      "cloudLight": "#ffc0a8",
+      "cloudDark": "#4a4088",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#c8b0c8",
+      "color": "#8a6a9c",
       "density": 0.0026
      },
      "lights": {
       "hemi": {
-       "sky": "#b8c8ff",
-       "ground": "#f0e0d4",
-       "intensity": 0.9
+       "sky": "#98a8f0",
+       "ground": "#c8a8b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffcf9a",
-       "intensity": 2.1,
+       "color": "#ffc48c",
+       "intensity": 1.55,
        "from": [
         -0.55,
         0.38,
@@ -14767,9 +14828,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.32,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -14914,39 +14975,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -14958,12 +15021,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -15259,19 +15322,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -15295,33 +15358,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -15331,9 +15394,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -15350,7 +15413,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -15483,39 +15546,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -15527,12 +15592,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -15719,19 +15784,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "drain",
@@ -15794,33 +15859,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -15830,9 +15895,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -15849,7 +15914,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -15978,39 +16043,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -16022,12 +16089,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -16214,19 +16281,19 @@
       "type": "beam",
       "from": [
        -1.2,
-       11.675,
-       -18.35
+       11.325,
+       -18.3
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -16250,33 +16317,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -16286,9 +16353,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -16305,7 +16372,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -16446,39 +16513,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -16490,12 +16559,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -16686,15 +16755,15 @@
        -1
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.42,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "aura",
@@ -16748,7 +16817,7 @@
       "type": "flash",
       "on": 5,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#d8ecff"
      },
      {
@@ -16798,33 +16867,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -16834,9 +16903,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -16853,7 +16922,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -16907,27 +16976,27 @@
       {
        "f": 0,
        "pos": [
-        5.2,
-        5,
-        8.5
+        3.4,
+        4,
+        11
        ],
        "target": [
-        -1.8,
-        5.5,
-        -6
+        -1.6,
+        5.2,
+        -4
        ]
       },
       {
        "f": 36,
        "pos": [
-        5.295999999999999,
-        5.036,
-        7.456
+        3.64,
+        4.0864,
+        9.92
        ],
        "target": [
-        -1.8,
-        5.5,
-        -6
+        -1.6,
+        5.2,
+        -4
        ],
        "ease": "linear"
       }
@@ -16968,39 +17037,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -17012,12 +17083,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -17208,15 +17279,15 @@
        -1
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.42,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "aura",
@@ -17254,33 +17325,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -17290,9 +17361,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -17309,7 +17380,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -17446,39 +17517,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -17490,12 +17563,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -17686,15 +17759,15 @@
        -1
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.22,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6,
+      "gain": 1.35,
       "off": 8
      },
      {
@@ -17705,15 +17778,15 @@
        -1
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.6,
       "pal": "blue",
       "on": 12,
       "grow": 2,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "shockwave",
@@ -17736,7 +17809,7 @@
       "type": "flash",
       "on": 13,
       "life": 5,
-      "k": 0.22,
+      "k": 0.12,
       "color": "#d8ecff"
      },
      {
@@ -17786,33 +17859,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -17822,9 +17895,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -17841,7 +17914,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -17961,39 +18034,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -18005,12 +18080,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -18201,15 +18276,15 @@
        -1
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -18233,33 +18308,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -18269,9 +18344,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -18288,7 +18363,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -18430,39 +18505,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -18474,12 +18551,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -18846,15 +18923,15 @@
        -6.4
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "flare",
@@ -18942,33 +19019,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -18978,9 +19055,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -18997,7 +19074,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -19122,39 +19199,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -19166,12 +19245,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -19538,15 +19617,15 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      },
      {
       "type": "flare",
@@ -19634,33 +19713,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -19670,9 +19749,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -19689,7 +19768,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -19814,39 +19893,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -19858,12 +19939,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -20054,15 +20135,15 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6
+      "gain": 1.35
      }
     ],
     "crowds": [
@@ -20086,33 +20167,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -20122,9 +20203,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -20141,7 +20222,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -20262,39 +20343,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -20306,12 +20389,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -20678,15 +20761,15 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       -3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.4,
       "pal": "blue",
       "on": -30,
       "grow": 5,
-      "gain": 2.6,
+      "gain": 1.35,
       "off": 13
      },
      {
@@ -20812,33 +20895,33 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#2448a8",
-      "horizon": "#f8a080",
+      "top": "#101c58",
+      "horizon": "#7a5aa8",
       "gradientHeight": 0.5,
-      "haze": "#f0b8a0",
+      "haze": "#8a6ac0",
       "hazeHeight": 0.06,
-      "cloudLight": "#f8d0c0",
-      "cloudDark": "#6a5aa0",
-      "cloudCover": 0.3,
+      "cloudLight": "#9a88d0",
+      "cloudDark": "#1c1e50",
+      "cloudCover": 0.35,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#b8a0c0",
+      "color": "#4a4088",
       "density": 0.0028
      },
      "lights": {
       "hemi": {
-       "sky": "#b0bcf4",
-       "ground": "#e8d8cc",
-       "intensity": 0.85
+       "sky": "#8c9cf4",
+       "ground": "#a898b8",
+       "intensity": 1
       },
       "key": {
-       "color": "#ffc890",
-       "intensity": 2,
+       "color": "#ffc48c",
+       "intensity": 1.45,
        "from": [
         -0.55,
-        0.32,
+        0.4,
         0.75
        ],
        "shadow": true
@@ -20848,9 +20931,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.12,
+       "strength": 0.42,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.88
       },
       "ao": {
        "radius": 1.4,
@@ -20867,7 +20950,7 @@
        "gain": [
         1.02,
         1,
-        1.02
+        1.04
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -20937,27 +21020,27 @@
       {
        "f": 0,
        "pos": [
-        4.5,
-        5,
-        8.5
+        1.2,
+        4.4,
+        6
        ],
        "target": [
-        -1.5,
-        9,
-        -14
+        -1.6,
+        7,
+        -13
        ]
       },
       {
        "f": 29,
        "pos": [
-        3.324,
-        5.384,
-        6.34
+        0.33120000000000005,
+        4.6496,
+        4.176
        ],
        "target": [
-        -1.5,
-        9,
-        -14
+        -1.6,
+        7,
+        -13
        ],
        "ease": "linear"
       }
@@ -21022,39 +21105,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -21066,12 +21151,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -21454,10 +21539,10 @@
       "type": "blast",
       "pos": [
        0,
-       14,
-       -14
+       17,
+       -24
       ],
-      "size": 6,
+      "size": 3.2,
       "pal": "blue",
       "on": 13,
       "life": 24,
@@ -21496,9 +21581,9 @@
       "pos": [
        0,
        14,
-       -14
+       -20
       ],
-      "size": 40,
+      "size": 26,
       "on": 13,
       "life": 24,
       "pal": "blue",
@@ -21598,30 +21683,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -21634,9 +21719,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -21651,9 +21736,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -21685,26 +21770,26 @@
        "f": 0,
        "pos": [
         -2.5,
-        7.600000000000001,
-        -5.700000000000003
+        6.899999999999999,
+        -5.600000000000001
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ]
       },
       {
        "f": 34,
        "pos": [
         -2.8000000000000003,
-        8.992,
-        -9.300000000000002
+        8.291999999999998,
+        -9.200000000000001
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ],
        "ease": "linear"
       }
@@ -21745,39 +21830,41 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.580000000000005
+         17.9,
+         -35.15
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#1a2050",
         "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
+        "textSize": 158,
+        "bg": "#141a44",
+        "ink": "#ffe27a",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "rotX": 0,
         "rotX1": -100,
@@ -21788,12 +21875,12 @@
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -21980,8 +22067,8 @@
       "type": "shockwave",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 16,
       "on": 8,
@@ -21997,8 +22084,8 @@
       "type": "flare",
       "pos": [
        0,
-       18.6,
-       -35.2
+       22.9,
+       -35.1
       ],
       "size": 7,
       "color": "#ffd890",
@@ -22027,8 +22114,8 @@
       ],
       "centre": [
        0,
-       18.6,
-       -34.2
+       17.9,
+       -34.1
       ],
       "color": "#ffd24a",
       "size": 0.1,
@@ -22037,30 +22124,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -22073,9 +22160,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -22090,9 +22177,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -22211,52 +22298,30 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
-       },
-       {
-        "shape": "plate",
-        "pos": [
-         0,
-         18.6,
-         -35.580000000000005
-        ],
-        "size": [
-         3.6,
-         1.7,
-         0.18
-        ],
-        "color": "#f6f2ea",
-        "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
-        "pivot": [
-         0,
-         19.450000000000003,
-         -35.580000000000005
-        ],
-        "rotX": -100
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -22475,30 +22540,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -22511,9 +22576,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -22528,9 +22593,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -22640,52 +22705,30 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
-       },
-       {
-        "shape": "plate",
-        "pos": [
-         0,
-         18.6,
-         -35.580000000000005
-        ],
-        "size": [
-         3.6,
-         1.7,
-         0.18
-        ],
-        "color": "#f6f2ea",
-        "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
-        "pivot": [
-         0,
-         19.450000000000003,
-         -35.580000000000005
-        ],
-        "rotX": -100
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -23130,30 +23173,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -23166,9 +23209,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -23183,9 +23226,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -23328,52 +23371,30 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
-       },
-       {
-        "shape": "plate",
-        "pos": [
-         0,
-         18.6,
-         -35.580000000000005
-        ],
-        "size": [
-         3.6,
-         1.7,
-         0.18
-        ],
-        "color": "#f6f2ea",
-        "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
-        "pivot": [
-         0,
-         19.450000000000003,
-         -35.580000000000005
-        ],
-        "rotX": -100
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -23886,30 +23907,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -23922,9 +23943,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -23939,9 +23960,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -24064,52 +24085,30 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
-       },
-       {
-        "shape": "plate",
-        "pos": [
-         0,
-         18.6,
-         -35.580000000000005
-        ],
-        "size": [
-         3.6,
-         1.7,
-         0.18
-        ],
-        "color": "#f6f2ea",
-        "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
-        "pivot": [
-         0,
-         19.450000000000003,
-         -35.580000000000005
-        ],
-        "rotX": -100
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -24345,30 +24344,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -24381,9 +24380,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -24398,9 +24397,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -24523,52 +24522,30 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
-       },
-       {
-        "shape": "plate",
-        "pos": [
-         0,
-         18.6,
-         -35.580000000000005
-        ],
-        "size": [
-         3.6,
-         1.7,
-         0.18
-        ],
-        "color": "#f6f2ea",
-        "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
-        "pivot": [
-         0,
-         19.450000000000003,
-         -35.580000000000005
-        ],
-        "rotX": -100
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -24897,30 +24874,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -24933,9 +24910,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -24950,9 +24927,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -25053,52 +25030,30 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e"
-       },
-       {
-        "shape": "plate",
-        "pos": [
-         0,
-         18.6,
-         -35.580000000000005
-        ],
-        "size": [
-         3.6,
-         1.7,
-         0.18
-        ],
-        "color": "#f6f2ea",
-        "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
-        "pivot": [
-         0,
-         19.450000000000003,
-         -35.580000000000005
-        ],
-        "rotX": -100
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0"
        },
        {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -25446,30 +25401,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -25482,9 +25437,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -25499,9 +25454,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -25533,26 +25488,26 @@
        "f": 0,
        "pos": [
         3,
-        6.600000000000001,
-        -1.7000000000000028
+        5.899999999999999,
+        -1.6000000000000014
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ]
       },
       {
        "f": 75,
        "pos": [
         2.1119999999999997,
-        7.809600000000001,
-        -4.964000000000003
+        7.109599999999999,
+        -4.864000000000002
        ],
        "target": [
         0,
-        19.200000000000003,
-        -35.7
+        18.5,
+        -35.6
        ],
        "ease": "linear"
       }
@@ -25593,22 +25548,23 @@
         "shape": "plate",
         "pos": [
          0,
-         18.6,
-         -35.720000000000006
+         17.9,
+         -35.620000000000005
         ],
         "size": [
-         3.6,
-         1.7,
+         6,
+         2.7,
          0.18
         ],
-        "color": "#f6f2ea",
+        "color": "#c8202c",
         "text": "31 XII",
-        "bg": "#fffaf0",
-        "ink": "#e2262e",
+        "textSize": 158,
+        "bg": "#a8141f",
+        "ink": "#ffe9a0",
         "pivot": [
          0,
-         19.450000000000003,
-         -35.580000000000005
+         19.25,
+         -35.15
         ],
         "wobble": {
          "axis": "x",
@@ -25617,38 +25573,15 @@
         }
        },
        {
-        "shape": "plate",
-        "pos": [
-         0,
-         18.6,
-         -35.580000000000005
-        ],
-        "size": [
-         3.6,
-         1.7,
-         0.18
-        ],
-        "color": "#f6f2ea",
-        "text": "30 XII",
-        "bg": "#fffaf0",
-        "ink": "#20242c",
-        "pivot": [
-         0,
-         19.450000000000003,
-         -35.580000000000005
-        ],
-        "rotX": -100
-       },
-       {
         "shape": "box",
         "pos": [
          0,
-         19.55,
-         -35.650000000000006
+         19.349999999999998,
+         -35.550000000000004
         ],
         "size": [
-         3.9,
-         0.22,
+         6.3,
+         0.24,
          0.3
         ],
         "color": "#20242c"
@@ -25854,22 +25787,22 @@
        -9
       ],
       "to": [
-       0,
-       18.6,
-       -35.7
+       3.4,
+       17.299999999999997,
+       -34.800000000000004
       ],
       "r": 0.2,
       "pal": "gold",
       "on": 4,
       "grow": 6,
-      "gain": 1.8
+      "gain": 1.1
      },
      {
       "type": "flare",
       "pos": [
        0,
-       18.6,
-       -35.7
+       17.9,
+       -35.6
       ],
       "size": 5,
       "color": "#ffc070",
@@ -25887,30 +25820,30 @@
     ],
     "lookOverrides": {
      "sky": {
-      "top": "#3a5ac0",
-      "horizon": "#ffc078",
+      "top": "#3a3a98",
+      "horizon": "#ffb060",
       "gradientHeight": 0.5,
-      "haze": "#ffd8a0",
+      "haze": "#ffc078",
       "hazeHeight": 0.06,
-      "cloudLight": "#fff0d8",
-      "cloudDark": "#a08ab8",
-      "cloudCover": 0.25,
+      "cloudLight": "#ffe0a8",
+      "cloudDark": "#7a5a90",
+      "cloudCover": 0.3,
       "cloudScale": 1.3,
       "cloudSeed": 5
      },
      "fog": {
-      "color": "#e0c0b0",
+      "color": "#c08a80",
       "density": 0.0022
      },
      "lights": {
       "hemi": {
-       "sky": "#c8d4ff",
-       "ground": "#f8e8d4",
-       "intensity": 0.9
+       "sky": "#b8b8f8",
+       "ground": "#f0d0b0",
+       "intensity": 0.95
       },
       "key": {
-       "color": "#ffd8a0",
-       "intensity": 2.2,
+       "color": "#ffcc80",
+       "intensity": 1.75,
        "from": [
         -0.5,
         0.42,
@@ -25923,9 +25856,9 @@
       "toneMapping": "none",
       "exposure": 1,
       "bloom": {
-       "strength": 0.1,
+       "strength": 0.36,
        "radius": 0.75,
-       "threshold": 1
+       "threshold": 0.9
       },
       "ao": {
        "radius": 1.4,
@@ -25940,9 +25873,9 @@
         0
        ],
        "gain": [
-        1.04,
+        1.06,
         1.01,
-        0.97
+        0.95
        ],
        "gamma": 1,
        "vignette": 0.2
@@ -26022,7 +25955,7 @@
      "torso": {
       "kind": "apron",
       "color": "#7ab8e8",
-      "apron": "#ffffff"
+      "apron": "#e6d2c0"
      },
      "sleeves": {
       "color": "#7ab8e8",

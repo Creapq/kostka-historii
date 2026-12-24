@@ -456,13 +456,13 @@ vfx.add("cloud", (p, seed) => {
 // ---------------------------------------------------------------- props (simple matte primitives)
 // items: [{ shape: "box" | "cyl", pos: [x, y, z] (centre), size: [w, h, d] or [radius, height], color, rotY, rotZ, glow }]
 /** a plate with writing on its front face (dust 0..1 hides the letters under grime) */
-const plateTexture = (text: string, dust: number, bg: string, ink: string) => {
+const plateTexture = (text: string, dust: number, bg: string, ink: string, size?: number) => {
   const c = document.createElement("canvas"); c.width = 512; c.height = 256;
   const g = c.getContext("2d")!;
   g.fillStyle = bg; g.fillRect(0, 0, 512, 256);
   g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(10, 10, 492, 236);
   g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "middle";
-  const lines = text.split("|"); const fs = lines.length > 1 ? 70 : 84;
+  const lines = text.split("|"); const fs = size ?? (lines.length > 1 ? 70 : 84);
   g.font = `bold ${fs}px sans-serif`;
   lines.forEach((l, i) => g.fillText(l, 256, 128 + (i - (lines.length - 1) / 2) * (fs + 10), 470));
   if (dust > 0) {
@@ -477,7 +477,7 @@ const smooth = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x 
 
 // props: boxes and cylinders. Optional per item: pivot [x,y,z] (rotation centre), to [x,y,z] + f0/f1 (slide there between those frames),
 // mrotX/Y/Z (the item's own turn, about its centre; rotX/Y/Z turn it about the pivot), rotX1/rotY1/rotZ1 (turn to that angle between f0 and f1), wobble {axis, amp, period} (sway around the pivot, degrees),
-// shape "plate" with text ("|" splits lines) and dust 0..1.
+// shape "plate" with text ("|" splits lines), textSize (px on a 512x256 face, default 84) and dust 0..1.
 vfx.add("props", (p) => {
   const g = new THREE.Group();
   const anim: { grp: THREE.Group; base: THREE.Vector3; it: any }[] = [];
@@ -487,7 +487,7 @@ vfx.add("props", (p) => {
     const mk = (color: string, map?: THREE.Texture) => new THREE.MeshStandardMaterial({ color: map ? "#ffffff" : color, map, roughness: 0.9, emissive: it.glow ? new THREE.Color(color) : new THREE.Color(0), emissiveIntensity: it.glow ?? 0 });
     const col = it.color ?? "#8a7a6a";
     const mat: THREE.Material | THREE.Material[] = it.shape === "plate"
-      ? [mk(col), mk(col), mk(col), mk(col), mk(col, plateTexture(it.text ?? "", it.dust ?? 0, it.bg ?? "#d8c8a0", it.ink ?? "#3a2a1a")), mk(col)]
+      ? [mk(col), mk(col), mk(col), mk(col), mk(col, plateTexture(it.text ?? "", it.dust ?? 0, it.bg ?? "#d8c8a0", it.ink ?? "#3a2a1a", it.textSize)), mk(col)]
       : mk(col);
     const m = new THREE.Mesh(geo, mat);
     const pos = (it.pos ?? [0, 0, 0]) as [number, number, number], pv = (it.pivot ?? pos) as [number, number, number];

@@ -5,7 +5,7 @@ WOLNE: wesołe miasteczko, plaża, las z namiotami, klasa w szkole, sklep, ulica
 
 ZAJĘTE (6 ostatnich filmów, od najnowszego):
 - jutro: rynek z ratuszem
-- lampka: dom/kuchnia (poza tym: ulica miasteczka)
+- lampka: dom/kuchnia (poza tym: zimowy jarmark)
 - pierwszy: arena
 - gwiazdka: zimowy jarmark (poza tym: pole nocą)
 - nikt: arena

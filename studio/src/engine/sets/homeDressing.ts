@@ -11,7 +11,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { makeCanvas, toTexture } from "../tex/textures";
 
 export type HomeDressing = "full" | "none";
-export type DressingParams = {
+export type DressingParams = { clock?: number;
   width: number; depth: number; height: number;
   window: { z: number; width: number; y0: number; y1: number };
   /** x ranges on the back wall to keep empty (a story's own door, hook, sign), e.g. [[3, 8.5], [-0.5, 1.7]] */
@@ -35,11 +35,18 @@ const framedPicture = (seed: number) => {
   return toTexture(canvas);
 };
 
-const clockFace = () => {
+/** at = the hour shown (19 = seven o'clock, 7.5 = half past seven); without it the plain clock of the earlier films */
+const clockFace = (at?: number) => {
   const { canvas, ctx } = makeCanvas(128);
   ctx.fillStyle = "#fffaf0"; ctx.beginPath(); ctx.arc(64, 64, 62, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "#2a2a30";
   for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; ctx.beginPath(); ctx.arc(64 + Math.sin(a) * 50, 64 - Math.cos(a) * 50, k % 3 ? 3 : 6, 0, Math.PI * 2); ctx.fill(); }
+  if (at !== undefined) {
+    ctx.strokeStyle = "#2a2a30"; ctx.lineCap = "round";
+    for (const [h, len, w] of [[(at % 1) * 2 * Math.PI, 42, 5], [((at % 12) / 12) * 2 * Math.PI, 26, 8]]) { const a = h - Math.PI / 2; // the cap of the turned cylinder shows the picture a quarter turn on
+      ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(64, 64); ctx.lineTo(64 + Math.sin(a) * len, 64 - Math.cos(a) * len); ctx.stroke(); }
+    return toTexture(canvas);
+  }
   ctx.strokeStyle = "#2a2a30"; ctx.lineCap = "round"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(64, 64); ctx.lineTo(64, 30); ctx.stroke();
   ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(64, 64); ctx.lineTo(92, 74); ctx.stroke();
   return toTexture(canvas);
@@ -121,7 +128,7 @@ export const buildHomeDressing = (scene: THREE.Scene, p: DressingParams) => {
   });
   if (free(-0.6, 0.6)) {
     add(new THREE.CylinderGeometry(0.62, 0.62, 0.16, 28).rotateX(Math.PI / 2), glossy("#3a8ae0"), 0, 9.4, BZ + 0.08);
-    add(new THREE.CylinderGeometry(0.54, 0.54, 0.02, 28).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ map: clockFace(), roughness: 0.5 }), 0, 9.4, BZ + 0.16 + 0.01 + GAP);
+    add(new THREE.CylinderGeometry(0.54, 0.54, 0.02, 28).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ map: clockFace(p.clock), roughness: 0.5 }), 0, 9.4, BZ + 0.16 + 0.01 + GAP);
   }
 
   // 4. right part of the back wall: a sideboard with a plant, a lamp and books
