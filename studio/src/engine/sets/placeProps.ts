@@ -40,7 +40,7 @@ const flowerTub: Prop = (k, s) => {
   for (let i = 0; i < 12; i++) { const a = i * 2.4, r = 0.2 + 0.5 * h(i, s); k.ball(0.15, TOY[i % 6], [Math.cos(a) * r, 1.55 + 0.2 * (1 - r), Math.sin(a) * r]); }
 };
 /** a counter under a striped roof: funfair stand or Christmas booth */
-const STALLS = ["LODY", "WATA CUKROWA", "GOFRY", "NAGRODY", "LEMONIADA", "RZUTKI"], XMAS = ["PIERNIKI", "KAKAO", "BOMBKI", "PREZENTY", "CZAPKI"];
+const STALLS = ["LODY", "WATA CUKROWA", "GOFRY", "NAGRODY", "LEMONIADA", "RZUTKI"], XMAS = ["PIERNIKI", "KAKAO", "BOMBKI", "PREZENTY", "CZAPKI"], RYNEK = ["PĄCZKI", "CZAPKI", "JABŁKA", "KAKAO", "LAMPIONY", "SZALIKI"];
 const goods = (k: Kit, s: number, kind: number, y: number, z: number) => {
   for (let i = 0; i < 6; i++) {
     const x = -1.85 + i * 0.74, c = TOY[(i + s) % 8];
@@ -49,7 +49,7 @@ const goods = (k: Kit, s: number, kind: number, y: number, z: number) => {
     else k.ball(0.28, c, [x, y + 0.28, z]).ball(0.19, c, [x, y + 0.65, z]).ball(0.08, c, [x - 0.14, y + 0.82, z]).ball(0.08, c, [x + 0.14, y + 0.82, z]);
   }
 };
-const stall = (xmas: boolean): Prop => (k, s) => {
+const stall = (xmas: boolean, names?: string[]): Prop => (k, s) => {
   const c = xmas ? ["#d8283c", "#1f8a50", "#c8862a"][s % 3] : TOY[s % 8], w = xmas ? DARKWOOD : CREAM, y = 4.75;
   k.box([4.6, 1.5, 1.0], xmas ? WOOD : c, [0, 0.76, 0.85]).box([4.8, 0.16, 1.25], CREAM, [0, 1.6, 0.85]);
   for (let i = 0; i < 7; i++) k.box([0.3, 1.2, 0.06], xmas ? "#dca066" : i % 2 ? CREAM : c, [-1.95 + i * 0.65, 0.76, 1.38], undefined, 0.02);
@@ -63,7 +63,7 @@ const stall = (xmas: boolean): Prop => (k, s) => {
     for (let i = 0; i < 8; i++) k.box([0.66, 0.1, 3.9], i % 2 ? CREAM : c, [-2.31 + i * 0.66, y + 0.55, 0.3], [0.3, 0, 0], 0.03).cyl(0.33, 0.33, 0.1, i % 2 ? CREAM : c, [-2.31 + i * 0.66, y - 0.05, 2.14], [PI / 2 + 0.05, 0, 0], 16);
     k.surface("glow"); for (let i = 0; i < 9; i++) k.ball(0.1, "#fff0b0", [-2.4 + i * 0.6, y - 0.44, 2.2]); k.surface("gloss");
   }
-  k.board(3.6, 0.85, [0, y + (xmas ? -0.62 : 1.65), xmas ? 1.42 : 1.6], label((xmas ? XMAS : STALLS)[s % (xmas ? 5 : 6)], c)).box([3.8, 1.0, 0.12], CREAM, [0, y + (xmas ? -0.62 : 1.65), xmas ? 1.33 : 1.5], undefined, 0.05);
+  k.board(3.6, 0.85, [0, y + (xmas ? -0.62 : 1.65), xmas ? 1.42 : 1.6], label((names ?? (xmas ? XMAS : STALLS))[s % (names ? names.length : xmas ? 5 : 6)], c)).box([3.8, 1.0, 0.12], CREAM, [0, y + (xmas ? -0.62 : 1.65), xmas ? 1.33 : 1.5], undefined, 0.05);
 };
 const hut: Prop = (k, s) => {
   const c = TOY[s % 8];
@@ -102,7 +102,32 @@ const packets = (k: Kit, s: number, y: number, z: number, w: number) => {
 };
 
 export const PROPS: Record<string, Prop> = {
-  stall: stall(false), xmasStall: stall(true), bench, flowerTub, beachHut: hut,
+
+  // --- rynek (town square in winter): a town hall with a clock tower, small Christmas trees in pots
+  townHall: (k, s) => {
+    const wall = ["#f2c46a", "#e88a6a", "#8ec4e0"][s % 3], H = 13;
+    k.box([18, H, 8], wall, [0, H / 2, 0]).box([18.6, 0.6, 8.6], CREAM, [0, H + 0.3, 0]).box([18.4, 1.2, 8.4], "#c8b8a0", [0, 0.6, 0]);
+    for (const x of [-6.6, -3.3, 3.3, 6.6]) for (const y of [4.2, 9.2]) { k.box([2.0, 2.8, 0.2], CREAM, [x, y, 4.04]); k.surface("glow").box([1.6, 2.4, 0.12], "#ffdf90", [x, y, 4.12], undefined, 0.02).surface("gloss").box([0.12, 2.4, 0.1], CREAM, [x, y, 4.2], undefined, 0.02).box([2.3, 0.26, 0.5], "#ffffff", [x, y - 1.5, 4.3], undefined, 0.12); }
+    k.box([3.4, 5.2, 0.3], "#7a4a2e", [0, 2.6, 4.1]).box([4.2, 0.5, 0.5], CREAM, [0, 5.4, 4.2]).ball(0.15, "#ffd24a", [0.9, 2.6, 4.3]);
+    for (const d of [-1, 1]) k.box([19.6, 0.45, 5.6], "#b04a3a", [0, H + 2.0, d * 2.15], [d * 0.62, 0, 0]).box([19.8, 0.55, 5.4], "#fbfdff", [0, H + 2.35, d * 2.2], [d * 0.62, 0, 0], 0.22);
+    // the tower: from the roof up, the clock face looks at the square (+z)
+    k.box([6, 14, 6], wall, [0, H + 7, 0.6]).box([6.6, 0.6, 6.6], CREAM, [0, H + 14.3, 0.6]).box([6.4, 0.6, 6.4], CREAM, [0, H + 3.2, 0.6]);
+    k.cyl(0.01, 4.8, 6.5, "#2f7d5a", [0, H + 17.9, 0.6], undefined, 4).ball(0.45, "#ffd24a", [0, H + 21.4, 0.6]);
+    k.cyl(2.45, 2.45, 0.3, "#20242c", [0, H + 8.6, 3.66], [Math.PI / 2, 0, 0], 40);
+    k.board(4.6, 4.6, [0, H + 8.6, 3.84], (g, W, Hh) => {
+      g.fillStyle = "#fffaf0"; g.beginPath(); g.arc(W / 2, Hh / 2, W * 0.49, 0, 7); g.fill(); g.strokeStyle = "#20242c"; g.lineWidth = W * 0.03; g.stroke();
+      g.fillStyle = "#20242c"; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; g.beginPath(); g.arc(W / 2 + Math.sin(a) * W * 0.4, Hh / 2 - Math.cos(a) * W * 0.4, i % 3 ? W * 0.018 : W * 0.035, 0, 7); g.fill(); }
+      g.lineCap = "round"; g.lineWidth = W * 0.045; g.beginPath(); g.moveTo(W / 2, Hh / 2); g.lineTo(W / 2, Hh * 0.17); g.stroke(); g.lineWidth = W * 0.055; g.beginPath(); g.moveTo(W / 2, Hh / 2); g.lineTo(W * 0.72, Hh * 0.38); g.stroke();
+      g.fillStyle = "#e8303c"; g.beginPath(); g.arc(W / 2, Hh / 2, W * 0.04, 0, 7); g.fill();
+    });
+    void s;
+  },
+  potPine: (k, s) => {
+    k.cyl(0.85, 0.65, 1.1, pick(s), [0, 0.55, 0]).cyl(0.78, 0.78, 0.1, "#fbfdff", [0, 1.1, 0]);
+    for (let i = 0; i < 3; i++) { const r = 1.25 - i * 0.33, y = 1.9 + i * 1.0; k.cyl(0.02 + 0.12 * (2 - i), r, 1.4, i % 2 ? "#2f8a52" : "#267a48", [0, y, 0], [0, i, 0], 14).cyl(0.02 + 0.1 * (2 - i), r * 0.62, 0.8, "#f7fbff", [0, y + 0.35, 0], [0, i, 0], 14); for (let j = 0; j < 5; j++) { const a = j * 1.257 + i; k.ball(0.13, TOY[(j + i + s) % 8], [Math.cos(a) * r * 0.85, y - 0.55, Math.sin(a) * r * 0.85]); } }
+    k.ball(0.22, "#ffd24a", [0, 4.45, 0]);
+  },
+  stall: stall(false), xmasStall: stall(true), squareStall: stall(false, RYNEK), bench, flowerTub, beachHut: hut,
   bulbLamp: (k) => lamp(k, false), snowLamp: (k) => lamp(k, true),
   pine: (k, s) => pine(k, s, false), snowPine: (k, s) => pine(k, s, true),
   tree: (k, s) => tree(k, s, s % 5 === 0 ? ["#f0a030", "#e8882a"] : ["#58b848", "#48a53e", "#6cc858"]),

@@ -2,10 +2,24 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
-      if (prop === "gift") { // potrzasanie (22.12.2026): a small wrapped present (green by default) with a gold ribbon and bow
+      if (prop === "donut") { // film „jutro”: a round doughnut with pink icing and sprinkles, held up by the side
+        const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.4, clearcoat: 0.5 });
+        const dough = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 16), shiny("#d8924a")); dough.scale.set(1, 0.62, 1);
+        const icing = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2.3), shiny(color0 ?? "#ff8ac0")); icing.scale.set(1, 0.62, 1); icing.position.y = 0.04;
+        g.add(dough, icing);
+        for (let i = 0; i < 10; i++) { const a = i * 2.4, r = 0.15 + 0.3 * ((i * 7) % 10) / 10, sp = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, 0.05), std(["#ffffff", "#ffd24a", "#3fcf7a", "#2fa8ff"][i % 4])); sp.position.set(Math.cos(a) * r, 0.37 - r * 0.25, Math.sin(a) * r); sp.rotation.y = a; g.add(sp); }
+        g.rotation.x = 1.0; g.position.set(0, -0.2, 0.75);
+      } else if (prop === "lantern") { // film „jutro”: a sat-on paper lantern, flat as a pancake: crumpled gold disc with red bands and a bent hook
+        const paper = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.55, clearcoat: 0.3, side: THREE.DoubleSide });
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.0, 0.26, 12, 1), paper(color0 ?? "#ffc23a")); body.rotation.set(Math.PI / 2, 0, 0.2);
+        for (const [y, sc] of [[0.15, 0.82], [-0.15, 0.84]] as const) { const band = new THREE.Mesh(new THREE.TorusGeometry(sc, 0.06, 6, 20), paper("#e8303c")); band.position.z = y; band.scale.set(1, 0.92, 1); g.add(band); }
+        for (let i = 0; i < 5; i++) { const fold = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.7 - Math.abs(i - 2) * 0.3, 0.3), paper("#e0a020")); fold.position.set(-0.6 + i * 0.3, 0, 0); fold.rotation.z = 0.25 * Math.sin(i * 2.1); g.add(fold); }
+        const hook = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.04, 6, 12, Math.PI * 1.3), paper("#3a3a44")); hook.position.set(0.15, 1.1, 0); hook.rotation.z = 0.6; g.add(hook, body);
+        g.position.set(0, -0.6, 0.7); g.rotation.set(0.1, 0, 0);
+      } else if (prop === "gift") { // potrzasanie (22.12.2026): a small wrapped present (green by default) with a gold ribbon and bow
         const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.35, clearcoat: 0.6 });
         const box = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.85, 0.85), shiny(color0 ?? "#2fae5a")); g.add(box);
         for (const [sx, sz] of [[1.03, 0.2], [0.2, 0.88]] as const) { const r = new THREE.Mesh(new THREE.BoxGeometry(sx, 0.88, sz), shiny("#f2c230")); g.add(r); }

@@ -1,0 +1,36 @@
+{
+ "kuba": {
+  "skin": "#f6d2b2",
+  "hair": { "style": "sidePart", "color": "#8a4a22", "hat": "#2f6ae8" },
+  "gear": { "freckles": "#c07a4a" },
+  "outfit": {
+   "torso": { "kind": "coat", "color": "#e2262e", "trim": "#ffffff" },
+   "sleeves": { "color": "#e2262e", "cuff": "#ffffff" },
+   "legs": { "color": "#2c3a6a", "shoes": "#3a2a22" }
+  },
+  "scale": 0.72
+ },
+ "zosia": {
+  "skin": "#f8dcc6",
+  "hair": { "style": "pigtails", "color": "#d8621e" },
+  "gear": { "lashes": true, "scarf": "#2fae5a" },
+  "outfit": {
+   "torso": { "kind": "coat", "color": "#ffc928", "trim": "#fff6e4" },
+   "sleeves": { "color": "#ffc928", "cuff": "#fff6e4" },
+   "legs": { "color": "#6a3a8a", "shoes": "#ffffff" }
+  },
+  "scale": 0.86
+ },
+ "piekarz": {
+  "skin": "#eec29e",
+  "hair": { "style": "bald", "color": "#2a1a14" },
+  "gear": { "moustache": "#1a1210" },
+  "width": 1.45,
+  "outfit": {
+   "torso": { "kind": "apron", "color": "#7ab8e8", "apron": "#ffffff" },
+   "sleeves": { "color": "#7ab8e8", "length": 0.6 },
+   "legs": { "color": "#4a4a58", "shoes": "#2a2420" }
+  },
+  "scale": 1.05
+ }
+}

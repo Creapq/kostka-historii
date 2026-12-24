@@ -193,6 +193,14 @@ const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: nu
     k.place(0, -14.2); for (let r = 0; r < 5; r++) for (let i = 0; i < 5 - r; i++) { const x = (i - (4 - r) / 2) * 0.86, y = 0.45 + r * 0.9; k.cyl(0.4, 0.4, 0.86, r % 2 ? "#ffc928" : "#ff4d5e", [x, y, 0], undefined, 22).cyl(0.405, 0.405, 0.36, "#fff6e4", [x, y, 0], undefined, 22).cyl(0.36, 0.36, 0.03, "#d8e0e8", [x, y + 0.44, 0], undefined, 22); }
     return [];
   },
+  rynek: (scene, k, items, seed, giants) => {
+    // a snowy town square on a winter afternoon: snow with a trodden cobble path to the town hall, snowbanks along the houses, flag and lamp garlands
+    floor(scene, relief("#d4e2f2", "#f6faff", 70, 0.9)); hills(scene, items, ["#f4f9ff", "#e6f0fc", "#ffffff"]);
+    k.place().surface("matte"); for (let i = 0; i < 170; i++) { const z = 14 - 48 * hash01(i, 41), x = -4.5 + 9 * hash01(i, 42); k.add(new THREE.CylinderGeometry(0.45 + 0.25 * hash01(i, 43), 0.6, 0.05, 7), ["#c8b8a8", "#b8a898", "#d0c0ae"][i % 3], [x, 0.012 + i * 0.0001, z], [0, i, 0], [1.2, 1, 0.9]); } k.surface("gloss");
+    for (let i = 0; i < 30; i++) { const sd = i % 2 ? 1 : -1; k.place(sd * (17.2 + 1.2 * hash01(i, 51)), 10 - i * 1.6, 0, 1).surface("matte").ball(1, "#fbfdff", [0, 0, 0], [1.5, 0.5 + 0.35 * hash01(i, 52), 1.2]); } k.surface("gloss");
+    for (let z = -2.5, i = 0; z > -30; z -= 9, i++) if (!giants.some(([, gz, r]) => gz - z < r)) garland(k, 9.6, 9.4, z, i % 2 === 1, i);
+    return [snowfall(scene, seed), gulls(scene, seed, "#2a2e3a")];
+  },
   winter: (scene, k, items, seed, giants) => {
     floor(scene, relief("#cfdff2", "#f4f9ff", 70, 0.9)); hills(scene, items, ["#f4f9ff", "#e6f0fc", "#ffffff"]);
     k.place().surface("matte"); for (let i = 0; i < 150; i++) { const z = 14 - 50 * hash01(i, 21), x = -5.5 + 11 * hash01(i, 22); k.add(new THREE.CylinderGeometry(0.5 + 0.3 * hash01(i, 23), 0.7, 0.05, 9), ["#c8d2de", "#d8c8b8", "#bcc8d8"][i % 3], [x, 0.012 + i * 0.0001, z], [0, i, 0], [1.2, 1, 0.8]); } k.surface("gloss"); // trodden stones showing through
