@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
       if (prop === "gift") { // potrzasanie (22.12.2026): a small wrapped present (green by default) with a gold ribbon and bow
@@ -56,6 +56,13 @@ export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" 
         const foot = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.55, 1.5), std(col)); foot.position.set(0, -1.0, 0.4);
         const snow = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.14, 1.56), std("#f2f6fc")); snow.position.set(0, -1.32, 0.4);
         g.add(shaft, foot, snow); g.position.set(0, 0.1, 0.55);
+      } else if (prop === "pawn") { // a chess pawn held up between the fingers (film „lampka”): foot, body, collar, round head
+        const m = new THREE.MeshPhysicalMaterial({ color: color0 ?? "#f6f0e2", roughness: 0.3, clearcoat: 0.7 });
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.4, 0.16, 20), m);
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.28, 0.55, 20), m); body.position.y = 0.35;
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.07, 20), m); collar.position.y = 0.64;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14), m); head.position.y = 0.86;
+        g.add(foot, body, collar, head); g.position.set(0, -0.2, 0.55);
       } else if (prop === "ball") { // a red play ball held in the hand
         const b = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 16), new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.35, clearcoat: 0.6 }));
         const band = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.06, 8, 28), std("#f6f2ea")); band.rotation.y = Math.PI / 2;

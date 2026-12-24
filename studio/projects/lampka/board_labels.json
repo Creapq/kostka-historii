@@ -1,0 +1,462 @@
+[
+ {
+  "n": 1,
+  "id": "01_wybuch",
+  "t": 0,
+  "dur": 2.93,
+  "line": "W moim mieście twoja lampka świeci tylko wtedy,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 4 %, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_mocno",
+  "t": 2.93,
+  "dur": 1.8,
+  "line": "gdy ktoś mocno o tobie myśli.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %, shake"
+ },
+ {
+  "n": 3,
+  "id": "03_talerze",
+  "t": 4.73,
+  "dur": 1.1,
+  "line": "Moja na przykład oszalała,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in"
+ },
+ {
+  "n": 4,
+  "id": "04_tupie",
+  "t": 5.83,
+  "dur": 1.83,
+  "line": "gdy mama zobaczyła brudne talerze.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 11 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05_pozmywac",
+  "t": 7.67,
+  "dur": 1.43,
+  "line": "„Ola, miałaś pozmywać!”",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, whip-in, push-in 20 %, shake"
+ },
+ {
+  "n": 6,
+  "id": "06_trzask",
+  "t": 9.1,
+  "dur": 2.67,
+  "line": "Trzask, i serwetkę miałam na nosie.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 7,
+  "id": "07_czekam",
+  "t": 11.77,
+  "dur": 2.27,
+  "line": "Ale ja czekałam na błysk od Kacpra,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 8,
+  "id": "08_kumpel",
+  "t": 14.03,
+  "dur": 1.4,
+  "line": "mojego najlepszego kumpla.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 9,
+  "id": "09_kanapka",
+  "t": 15.43,
+  "dur": 0.77,
+  "line": "Zeżarł mi kanapkę,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 5 %"
+ },
+ {
+  "n": 10,
+  "id": "10_zaPozno",
+  "t": 16.2,
+  "dur": 1.8,
+  "line": "więc to on miał przeprosić, nie ja.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 11,
+  "id": "11_pionek",
+  "t": 18,
+  "dur": 1.4,
+  "line": "Walnęłam pionkiem o szachownicę",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 12,
+  "id": "12_twojRuch",
+  "t": 19.4,
+  "dur": 2.6,
+  "line": "i syknęłam do lampki: „Twój ruch, Kacper.”",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 11 %"
+ },
+ {
+  "n": 13,
+  "id": "13_zegar",
+  "t": 22,
+  "dur": 0.83,
+  "line": "Równo o dziewiętnastej",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, pull-back x1.4, shake"
+ },
+ {
+  "n": 14,
+  "id": "14_mruga",
+  "t": 22.83,
+  "dur": 2.77,
+  "line": "mrugnęła: stuk, stuk, stuk.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 15,
+  "id": "15_ha",
+  "t": 25.6,
+  "dur": 1.43,
+  "line": "Ha, czyli sumienie go gryzie,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 11 %"
+ },
+ {
+  "n": 16,
+  "id": "16_obrot",
+  "t": 27.03,
+  "dur": 1.67,
+  "line": "i to punktualnie!",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 17,
+  "id": "17_kubek",
+  "t": 28.7,
+  "dur": 0.8,
+  "line": "Mrugała tak co",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 18,
+  "id": "18_pizama",
+  "t": 29.5,
+  "dur": 0.8,
+  "line": "wieczór,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 19,
+  "id": "19_aniSlowa",
+  "t": 30.3,
+  "dur": 1.63,
+  "line": "a Kacper dalej ani słowa.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 20,
+  "id": "20_okno",
+  "t": 31.93,
+  "dur": 2.2,
+  "line": "Naprzeciwko jedna lampka nie świeciła ani razu,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 21,
+  "id": "21_wazniejsze",
+  "t": 34.13,
+  "dur": 1.37,
+  "line": "ale miałam ważniejsze sprawy.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 22,
+  "id": "22_przylazl",
+  "t": 35.5,
+  "dur": 2.33,
+  "line": "Po tygodniu przylazł sam, wpatrzony w buty,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 23,
+  "id": "23_przeprosiny",
+  "t": 37.83,
+  "dur": 0.53,
+  "line": "i wymamrotał",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 24,
+  "id": "24_satysfakcja",
+  "t": 38.37,
+  "dur": 0.83,
+  "line": "przeprosiny.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 25,
+  "id": "25_wybila",
+  "t": 39.2,
+  "dur": 1.2,
+  "line": "Akurat wybiła dziewiętnasta i",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 26,
+  "id": "26_stukx3",
+  "t": 40.4,
+  "dur": 1.73,
+  "line": "znowu: stuk, stuk, stuk!",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 12 %, shake"
+ },
+ {
+  "n": 27,
+  "id": "27_pauza",
+  "t": 42.13,
+  "dur": 1.97,
+  "line": "Nie oddychać, pauza.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 28,
+  "id": "28_lajk",
+  "t": 44.1,
+  "dur": 2.13,
+  "line": "Chcecie szybciej następny film? Dajcie lajka.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 29,
+  "id": "29_graj",
+  "t": 46.23,
+  "dur": 1.3,
+  "line": "Dobra, gadaj, Kacper.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 30,
+  "id": "30_wielkieOczy",
+  "t": 47.53,
+  "dur": 1.87,
+  "line": "A Kacper zrobił wielkie oczy:",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 24 %, shake"
+ },
+ {
+  "n": 31,
+  "id": "31_kanapce",
+  "t": 49.4,
+  "dur": 2.57,
+  "line": "„To nie ja. Ja cały tydzień myślałem o kanapce.”",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 32,
+  "id": "32_ktoStukal",
+  "t": 51.97,
+  "dur": 1.93,
+  "line": "To kto, do licha, tak do mnie stukał?",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 33,
+  "id": "33_zdmuchuje",
+  "t": 53.9,
+  "dur": 2.03,
+  "line": "Spojrzałam na szachy pod lampką:",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 34,
+  "id": "34_kartka",
+  "t": 55.93,
+  "dur": 1.03,
+  "line": "dziewiętnasta,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 35,
+  "id": "35_dziadek",
+  "t": 56.97,
+  "dur": 1.8,
+  "line": "nasza partia z dziadkiem przez podwórko.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 8 %, shake"
+ },
+ {
+  "n": 36,
+  "id": "36_poganial",
+  "t": 58.77,
+  "dur": 1.4,
+  "line": "Zawsze poganiał mnie pionkiem:",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 37,
+  "id": "37_iskierki",
+  "t": 60.17,
+  "dur": 1.27,
+  "line": "stuk, stuk, stuk,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 38,
+  "id": "38_rzednie",
+  "t": 61.43,
+  "dur": 2.2,
+  "line": "a ja od tygodnia czekałam na Kacpra.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 39,
+  "id": "39_myslal",
+  "t": 63.63,
+  "dur": 1.53,
+  "line": "Myślał o mnie co wieczór,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 40,
+  "id": "40_aniRazu",
+  "t": 65.17,
+  "dur": 1.33,
+  "line": "a ja o nim ani razu.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 41,
+  "id": "41_mysle",
+  "t": 66.5,
+  "dur": 1.37,
+  "line": "No to teraz ja pomyślałam o nim",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_promien",
+  "t": 67.87,
+  "dur": 1.4,
+  "line": "mocno, z całej siły!",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "wide, push-in 8 %, shake"
+ },
+ {
+  "n": 43,
+  "id": "43_kapcie",
+  "t": 69.27,
+  "dur": 1.77,
+  "line": "Dziadek wybiegł na śnieg w kapciach,",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 44,
+  "id": "44_zPionkiem",
+  "t": 71.03,
+  "dur": 1.23,
+  "line": "z pionkiem w ręku.",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 45,
+  "id": "45_stuka",
+  "t": 72.27,
+  "dur": 1.5,
+  "line": "I mówi, jakby nigdy nic:",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 46,
+  "id": "46_twojRuchOla",
+  "t": 73.77,
+  "dur": 2.57,
+  "line": "„Twój ruch, Ola.”",
+  "look": "SUNNY_TOY",
+  "set": "sunnyStreet",
+  "camera": "close-up, push-in 8 %"
+ }
+]
