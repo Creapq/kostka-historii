@@ -54,6 +54,13 @@ Silnik (`src/engine/avatar/crowdMotion.ts`) sam pilnuje: idący statysta ma jede
 
 ## Open
 
+From "jutro" (2026-12-24, issue #55, New Year's Eve, new set `rynek`):
+- **A beam that runs along the camera's line of sight is invisible**: Kuba's beam goes from the square back to the town-hall clock (mostly -z), so every front shot showed only a glow at the clock. Film the target from the side (`clockC(side=13..15)` in projects/jutro/make_story.py) and give day-time beams `gain` 2-2.6 (additive light disappears on a blue sky).
+- **New place `rynek`** (params/places.json + `DRESS.rynek` in sets/places.ts): snowy town square in daylight with a town hall and clock tower (`townHall`, face at y 21.6, z -36.2), striped `squareStall`s (PĄCZKI, CZAPKI...), `potPine`, lamps, flag/lamp garlands. Close views of the tower fill the frame yellow below ~30 studs: use dist 24-34 with the camera 8-12 lower than the face.
+- **Engine pieces**: `gear.freckles`, held props `donut` and `lantern`, clips `bow`, `munch`, `capDown`, `fingerUp`, `offer`, sound `sfx/psss.wav`. A 0.72 kid close-up reads with `kC` target y 2.5 from h 2.95; with y 2.85 the caption sat on his mouth (5 storyboard tiles).
+- **No flash on frame 0**: a `flash` at f 0 washed the whole first frame (thumbnail) white; start hits at f 3-4. Check frame 0 with `npx remotion still ... --frame=0` after every change to shot 1.
+- **Storyboard renders need `--timeout=240000`** for a busy place (first try died on the 33 s timeout); 48 frames take ~5 min at concurrency 4.
+
 From "lampka" (2026-12-24, issue #54, kitchen at night, 76 s, render 51575095417 passed first time):
 - **The kitchen window can show a story's own view**: lower it (`setParams.window` y0 4.4, y1 8.6) and put a dark facade (box at x -15.43) with glowing window boxes at x -15.38 in the opening, in front of the sky pane at -15.5. At the default y0 6.0 the window sat above a 0.72 kid's head and her close-ups showed only wallpaper (storyboard 2, shots 38-41).
 - **Keep the set table clear of the window corner**: with `table.x` -8 it stood between the camera and Ola at the window in every close-up (only her head showed). `table.x` -4 (x -6.7..-1.3) left the corner x -15..-7 free for the camera.
