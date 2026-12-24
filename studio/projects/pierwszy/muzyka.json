@@ -1,0 +1,8 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {"nazwa": "walka_a", "sekundy": 75, "prompt": "Extremely aggressive drift phonk instrumental, 150 BPM, F sharp minor. Overdriven distorted 808 slides, clipped punchy kick and snare, screaming gritty Memphis cowbell lead playing a menacing hook, dark tape saturation, sinister pitched-down vocal chops with no words. Full power drop from the very first second, relentless, no intro, no breakdown. Evil, unstoppable, titan battle energy. Not happy, not bouncy, not cheerful."},
+  {"nazwa": "walka_b", "sekundy": 80, "prompt": "Epic cinematic phonk for the final fight of a giant fused monster, 140 BPM, D minor, heavy distorted cowbell melody, colossal sliding 808, huge taiko drums, full dark choir chanting without words, brutal orchestral brass hits, hard sidechain. Starts at full power immediately and keeps climbing. Triumphant but evil, enormous, chilling. Instrumental, not cheerful."},
+  {"nazwa": "tlo", "sekundy": 100, "prompt": "Dark ominous Memphis phonk background, 115 BPM, deep rolling 808, muffled lo-fi drums, sparse eerie bell motif in a minor key, distant low choir pad, rumbling earth, tape hiss, slowed and reverbed, tense, something ancient waking up. Steady, no drops, no vocals, leaves room for a narrator. Not happy, not bouncy."}
+ ]
+}
