@@ -1,0 +1,15 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "jutro_a",
+   "sekundy": 85,
+   "prompt": "Punchy cinematic winter phonk instrumental, 132 BPM, E minor. Hard clipped kick and snare from the very first second, distorted sliding 808 bass, a sly mischievous original melody on pizzicato strings and bright glockenspiel, a ticking clock percussion layer, icy chimes, deep brass stabs, tape saturation, heavy sidechain. New Year's Eve countdown tension, playful but dark and cinematic. Starts at full power immediately, no intro. Original melody, no known song. Not cheerful, not bouncy, not childish."
+  },
+  {
+   "nazwa": "tlo",
+   "sekundy": 90,
+   "prompt": "Mysterious winter background groove, 118 BPM, muffled lo-fi drums, deep rolling 808, sparse ticking clock and celesta motif in a minor key, soft wind texture, tape hiss, tense and curious mood. Steady, no drops, no vocals, leaves room for a narrator. Original melody. Not happy, not bouncy, not childish."
+  }
+ ]
+}
