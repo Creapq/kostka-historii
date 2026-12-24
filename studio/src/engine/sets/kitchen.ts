@@ -29,6 +29,8 @@ export type KitchenParams = {
   floorKind: "planks" | "concrete";
   /** "wallpaper" (default, pastel with a soft pattern) or "brick" */
   wallKind: "wallpaper" | "brick";
+  /** the hour on the wall clock (19 = seven o'clock) */
+  clock?: number;
   cabinets: string; counter: string; fridge: string; accent: string;
 };
 export const KITCHEN_DEFAULTS: KitchenParams = {
@@ -169,5 +171,5 @@ export const buildKitchen = (scene: THREE.Scene, p: KitchenParams) => {
     furniture.push(chair);
   }
   for (const g of furniture) { g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); scene.add(g); }
-  if (p.dressing !== "none") buildHomeDressing(scene, { width: W, depth: D, height: H, window: p.window, clear: p.clear ?? [], cabinets: p.cabinets, counter: p.counter, fridge: p.fridge, accent: p.accent });
+  if (p.dressing !== "none") buildHomeDressing(scene, { width: W, depth: D, height: H, window: p.window, clear: p.clear ?? [], clock: p.clock, cabinets: p.cabinets, counter: p.counter, fridge: p.fridge, accent: p.accent });
 };
