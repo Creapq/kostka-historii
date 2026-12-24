@@ -8,6 +8,9 @@
 //              camera-bound flash and speedlines; drain (sparks sucked from one place to another), skystars (stars that go out),
 //              groundeye (an eye that opens in the ground), blast (a billowing explosion), slash (the arc of a blow), flare (a lens streak),
 //              invert (a frame or two in negative, on the hardest hits).
+//              Kinds of 24.12.2026 (film "pierwszy"): "pierwszy" (the First: the colossus the town stands on; brown strata, gold cracks,
+//              woods and whole streets on its head and shoulders; `domy` = a house on every fingertip, best with the arm raised) and
+//              "trojca" (gora, nikt and krol fused: antlers, mask, halo; blue, violet and red cracks at once). More effects: kosmos.ts.
 // Everything is a pure function of the frame, like the rest of the library.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -48,44 +51,51 @@ const crackCanvas = (seed: number, count = 26) => {
   return c;
 };
 type Layer = "rock" | "bone" | "glow";
-type Part = { group: THREE.Group; geos: Record<Layer, THREE.BufferGeometry[]> };
+type Part = { group: THREE.Group; geos: Record<Layer, THREE.BufferGeometry[]>; tint: [number, number, number] };
 type BoxOpts = { l?: Layer; c: string; rot?: V3; top?: [number, number]; sh?: [number, number] };
 
-const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) => {
-  const r = rng(seed + 77), king = kind === "krol", nikt = kind === "nikt";
+const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, domy = false) => {
+  const r = rng(seed + 77), king = kind === "krol", nikt = kind === "nikt", tro = kind === "trojca", old = kind === "pierwszy", UV = old ? 0.62 : 0.24;
+  let tint: [number, number, number] = [1, 1, 1];      // colour of the cracks and light of the parts made from here on (trojca has three)
+  const TB: [number, number, number] = [0.16, 0.5, 1], TR: [number, number, number] = [1, 0.13, 0.05], TV: [number, number, number] = [0.62, 0.2, 1]; if (tro) tint = TV;
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const parts: Part[] = [];
-  const part = (parent: THREE.Object3D, x: number, y: number, z: number): Part => { const group = new THREE.Group(); group.position.set(x, y, z); parent.add(group); const p: Part = { group, geos: { rock: [], bone: [], glow: [] } }; parts.push(p); return p; };
+  const part = (parent: THREE.Object3D, x: number, y: number, z: number): Part => { const group = new THREE.Group(); group.position.set(x, y, z); parent.add(group); const p: Part = { group, geos: { rock: [], bone: [], glow: [] }, tint }; parts.push(p); return p; };
   /** a block whose top may be narrower (`top`) or pushed aside (`sh`): plates, wedges, spikes */
   const box = (p: Part, x: number, y: number, z: number, w: number, hh: number, d: number, o: BoxOpts) => {
     const g = new THREE.BoxGeometry(w, hh, d).toNonIndexed(), pos = g.getAttribute("position") as THREE.BufferAttribute, uv = g.getAttribute("uv") as THREE.BufferAttribute;
     const [tw, td] = o.top ?? [1, 1], [sx, sz] = o.sh ?? [0, 0], nor = g.getAttribute("normal"), ou = r() * 4, ov = r() * 4;
     for (let i = 0; i < pos.count; i++) {
       const up = pos.getY(i) > 0, ax = Math.abs(nor.getX(i)), ay = Math.abs(nor.getY(i));
-      const u = ax > 0.5 ? pos.getZ(i) : pos.getX(i), v = ay > 0.5 ? pos.getZ(i) : pos.getY(i); uv.setXY(i, ou + u * 0.24, ov + v * 0.24);
+      const u = ax > 0.5 ? pos.getZ(i) : pos.getX(i), v = ay > 0.5 ? pos.getZ(i) : pos.getY(i); uv.setXY(i, ou + u * UV, ov + v * UV);
       if (up) pos.setXYZ(i, pos.getX(i) * tw + sx, pos.getY(i), pos.getZ(i) * td + sz);
     }
     g.computeVertexNormals();
     const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(o.rot ?? [0, 0, 0]))), new THREE.Vector3(1, 1, 1)); g.applyMatrix4(m);
-    const c = new THREE.Color(o.c).multiplyScalar(0.8 + r() * 0.42), n = pos.count, col = new Float32Array(n * 3), cen = new Float32Array(n * 4), k = r();
-    for (let i = 0; i < n; i++) { col.set([c.r, c.g, c.b], i * 3); cen.set([x, y, z, k], i * 4); }
-    g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.setAttribute("aCen", new THREE.BufferAttribute(cen, 4));
+    const c = new THREE.Color(o.c).multiplyScalar(0.8 + r() * 0.42), n = pos.count, col = new Float32Array(n * 3), cen = new Float32Array(n * 4), tin = new Float32Array(n * 3), k = r();
+    for (let i = 0; i < n; i++) { col.set([c.r, c.g, c.b], i * 3); cen.set([x, y, z, k], i * 4); tin.set(p.tint, i * 3); }
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.setAttribute("aCen", new THREE.BufferAttribute(cen, 4)); g.setAttribute("aTint", new THREE.BufferAttribute(tin, 3));
     p.geos[o.l ?? "rock"].push(g);
   };
   const both = (fn: (s: number) => void) => { fn(1); fn(-1); };
-  const D = king ? "#1b1218" : nikt ? "#0e0a1a" : "#2b3142", M = king ? "#3a141c" : nikt ? "#1c1433" : "#414a60", L = king ? "#6e1c22" : nikt ? "#33255c" : "#5d6985", B = king ? "#cdbb96" : nikt ? "#d9cfee" : "#dfe9f6", GOLD = "#b8862e";
+  const D = king ? "#1b1218" : nikt ? "#0e0a1a" : tro ? "#15121f" : old ? "#2a2018" : "#2b3142", M = king ? "#3a141c" : nikt ? "#1c1433" : tro ? "#2b2444" : old ? "#4a3a28" : "#414a60", L = king ? "#6e1c22" : nikt ? "#33255c" : tro ? "#4c4570" : old ? "#6f5a3e" : "#5d6985", B = king ? "#cdbb96" : nikt ? "#d9cfee" : tro ? "#efe6ff" : old ? "#a08e6c" : "#dfe9f6", GOLD = "#b8862e";
   /** a horn: a chain of narrowing blocks along a bend */
-  const horn = (p: Part, from: V3, a0: number, bend: number, len: number, w: number, n: number, side: number, tilt = 0): V3[] => {
+  const horn = (p: Part, from: V3, a0: number, bend: number, len: number, w: number, n: number, side: number, tilt = 0, limb = false): V3[] => {
     let [x, y, z] = from, a = a0; const at: V3[] = [];
-    for (let i = 0; i < n; i++) { const k = 1 - i / n, seg = len / n; x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; z += tilt * seg; box(p, x, y, z, w * k + 0.05, seg * 1.22, w * k + 0.05, { l: nikt ? "rock" : "bone", c: nikt ? (i % 2 ? M : L) : i % 2 ? "#a8926a" : B, rot: [0, 0, -a * side], top: [0.82, 0.82] }); x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; at.push([x, y, z]); a += bend / n; }
+    for (let i = 0; i < n; i++) { const k = 1 - i / n, seg = len / n; x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; z += tilt * seg; box(p, x, y, z, w * k + 0.05, seg * 1.22, w * k + 0.05, { l: nikt || limb ? "rock" : "bone", c: nikt || limb ? (i % 2 ? M : L) : i % 2 ? "#a8926a" : B, rot: [0, 0, -a * side], top: [0.82, 0.82] }); x += (Math.sin(a) * seg) / 2 * side; y += (Math.cos(a) * seg) / 2; at.push([x, y, z]); a += bend / n; }
     return at;
+  };
+  /** a bit of town (tiny lit houses) and wood on a shelf of the First: centre, half sizes, how many */
+  const town = (p: Part, x: number, y: number, z: number, w: number, d: number, houses: number, pines: number) => {
+    for (let i = 0; i < houses; i++) { const hx = x + (r() - 0.5) * 2 * w, hz = z + (r() - 0.5) * 2 * d, hh = 0.08 + r() * 0.13, q = 0.07 + r() * 0.045, a = r() * 0.6 - 0.3; box(p, hx, y + hh / 2, hz, q, hh, q, { l: "bone", c: ["#6a6296", "#56648e", "#86708e", "#8a6480"][i % 4], rot: [0, a, 0] }); box(p, hx, y + hh + q * 0.4, hz, q * 1.25, q * 0.9, q * 1.25, { l: "bone", c: ["#3a3070", "#7a2f52", "#2c4a78"][i % 3], top: [0.05, 0.05], rot: [0, a, 0] }); for (let j = 0; j < 2; j++) box(p, hx + (j - 0.5) * q * 0.45, y + hh * (0.4 + 0.3 * ((i + j) % 2)), hz + q * 0.52, q * 0.2, q * 0.28, 0.02, { l: "glow", c: "#fff", rot: [0, a, 0] }); }
+    for (let i = 0; i < pines; i++) { const hx = x + (r() - 0.5) * 2.2 * w, hz = z + (r() - 0.5) * 2.2 * d, k = 0.1 + r() * 0.1; box(p, hx, y + k / 2, hz, k * 0.55, k, k * 0.55, { l: "bone", c: ["#2f7a4c", "#23603f", "#4a8a3c"][i % 3], top: [0.05, 0.05], rot: [0, r() * 3, 0] }); }
   };
 
   // hips and belly
   const hips = part(body, 0, 3.6, 0);
   box(hips, 0, 0, 0, 2.3, 0.9, 1.5, { c: D }); box(hips, 0, -0.45, 0.72, 0.9, 1.3, 0.3, { c: L, top: [1.35, 1] });
   if (nikt) for (let i = 0; i < 13; i++) { const a = (i / 13) * 6.283, q = 2.3 + (i * 7 % 5) * 0.34; box(hips, Math.sin(a) * 1.15, -0.2 - q / 2, Math.cos(a) * 0.85, 0.62, q, 0.16, { c: i % 3 ? D : M, top: [1.3, 1], rot: [-Math.cos(a) * 0.2, a, 0] }); } // the torn robe
-  both((s) => { box(hips, s * 1.05, -0.3, 0.45, 0.85, 1.2, 0.9, { c: M, top: [1.15, 1.1], rot: [0, 0, s * 0.18] }); if (king) box(hips, s * 0.75, 0.32, 0.8, 0.7, 0.24, 0.16, { l: "bone", c: GOLD }); });
+  both((s) => { box(hips, s * 1.05, -0.3, 0.45, 0.85, 1.2, 0.9, { c: M, top: [1.15, 1.1], rot: [0, 0, s * 0.18] }); if (king || tro) box(hips, s * 0.75, 0.32, 0.8, 0.7, 0.24, 0.16, { l: "bone", c: GOLD }); });
   const chest = part(hips.group, 0, 0.4, 0);
   if (nikt) {
     // ribs round a hole: there is nobody inside
@@ -106,7 +116,8 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
   both((s) => { box(chest, s * 0.62, 2.12, 1.27, 0.62, 0.07, 0.1, { l: "glow", c: "#ffffff", rot: [0, 0, s * 0.45] }); box(chest, s * 0.5, 1.4, 1.22, 0.5, 0.07, 0.1, { l: "glow", c: "#ffffff", rot: [0, 0, -s * 0.6] }); });
   }
   // spine spikes, seen on the silhouette
-  for (let i = 0; i < 5; i++) box(chest, 0, 0.6 + i * 0.62, -1.15 - 0.1 * i, 0.34, 1.0 + i * 0.12, 0.5, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [0.1, 0.1], rot: [-0.9, 0, 0] });
+  for (let i = 0; i < 5; i++) box(chest, 0, 0.6 + i * 0.62, -1.15 - 0.1 * i, 0.34, 1.0 + i * 0.12, 0.5, { l: king || nikt || tro ? "bone" : "rock", c: king || nikt || tro ? B : M, top: [0.1, 0.1], rot: [-0.9, 0, 0] });
+  if (old) for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1, y = 0.2 + r() * 2.6, w = 0.3 + r() * 0.5; box(chest, s * r() * 1.8, y, 0.95 + r() * 0.3, w, 0.12 + r() * 0.2, 0.3, { c: [L, M, "#3f5a34"][i % 3], rot: [0, s * 0.15, (r() - 0.5) * 0.3] }); }   // strata and moss
 
   // head
   const head = part(chest.group, 0, 3.15, 0.55), jaw = part(head.group, 0, 0.32, 0.15), eyes: THREE.Group[] = [];
@@ -135,7 +146,21 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     for (let i = -2; i <= 2; i++) box(head, i * 0.34, 2.05 - Math.abs(i) * 0.1, 0.1, 0.24, 0.95 - Math.abs(i) * 0.2, 0.24, { l: "bone", c: GOLD, top: [0.1, 0.1], rot: [0, 0, -i * 0.14] });
     box(jaw, 0, -0.14, 0.22, 1.25, 0.32, 1.0, { l: "bone", c: "#8d7c62", top: [1.1, 1.05] }); box(jaw, 0, -0.3, 0.6, 0.5, 0.42, 0.35, { l: "bone", c: "#a8926a", rot: [Math.PI, 0, 0], top: [0.4, 0.5] });
     box(head, 0, 0.36, 0.2, 1.0, 0.3, 0.8, { l: "glow", c: "#ffffff" });                                                                // fire in the throat
-  } else if (nikt) {
+  } else if (old) {
+    // the First: a long stone face, deep sockets, a beard of roots; on its crown stands a piece of the town
+    box(head, 0, 1.05, 0, 2.0, 1.7, 1.7, { c: D, top: [0.94, 0.94] }); box(head, 0, 1.72, 0.3, 2.35, 0.62, 1.75, { c: L, top: [0.92, 0.86], rot: [-0.1, 0, 0] }); box(head, 0, 1.95, 0.05, 2.9, 0.34, 2.3, { c: M }); box(head, 0, 2.14, 0, 2.7, 0.14, 2.1, { l: "bone", c: "#3f6a38" });
+    town(head, 0, 2.2, 0, 1.2, 0.9, 110, 60); box(head, 0.15, 2.65, -0.2, 0.22, 0.95, 0.22, { l: "bone", c: "#6a6296" }); box(head, 0.15, 3.25, -0.2, 0.3, 0.42, 0.3, { l: "bone", c: "#2b2152", top: [0.05, 0.05] }); box(head, 0.15, 2.95, -0.08, 0.13, 0.13, 0.03, { l: "glow", c: "#fff" });
+    box(head, 0, 1.0, 0.98, 0.42, 1.0, 0.5, { c: L, top: [0.62, 0.7], rot: [-0.12, 0, 0] }); box(head, 0, 0.58, 1.12, 0.62, 0.28, 0.42, { c: M });
+    both((s) => {
+      box(head, s * 0.55, 1.5, 0.95, 1.05, 0.34, 0.55, { c: M, rot: [0.18, 0, s * 0.24], top: [1, 0.6] });
+      box(head, s * 0.54, 1.12, 0.83, 0.86, 0.5, 0.12, { c: "#080502" }); eye(s * 0.54, 1.14, 0.92, 0.82, 0.36, s * 0.22);
+      box(head, s * 0.8, 0.66, 0.62, 0.62, 0.62, 0.7, { c: L, rot: [0, s * 0.3, -s * 0.16], top: [1.2, 1] }); box(head, s * 1.12, 1.0, -0.1, 0.4, 1.5, 1.2, { c: M, top: [0.8, 0.8] });
+      box(jaw, s * 0.42, -0.08, 0.62, 0.8, 0.5, 0.8, { c: M, rot: [0, s * 0.16, s * 0.06] });
+      for (let i = 0; i < 9; i++) { const x = 0.08 + i * 0.125, q = 1.9 - i * 0.12 + (i % 3) * 0.35; box(jaw, s * x, -0.3 - q / 2, 0.95 - i * 0.06, 0.15, q, 0.15, { c: i % 3 ? "#4a3a28" : "#3f5a34", top: [1.5, 1.5], rot: [0.08 * (i % 3), 0, s * (0.03 + i * 0.016)] }); }
+      for (let i = 0; i < 4; i++) box(head, s * (0.14 + i * 0.2), 0.34, 0.92 - i * 0.05, 0.17, 0.2, 0.14, { l: "bone", c: B });
+    });
+    box(head, 0, 0.24, 0.4, 1.2, 0.3, 0.8, { l: "glow", c: "#ffffff" }); box(head, 0, 1.78, 1.16, 0.12, 0.42, 0.08, { l: "glow", c: "#fff", rot: [-0.1, 0, 0.5] }); box(head, -0.5, 1.84, 1.1, 0.07, 0.4, 0.08, { l: "glow", c: "#fff", rot: [0, 0, -0.6] });
+  } else if (nikt || tro) {
     box(head, 0, 1.15, -0.2, 1.3, 2.0, 1.3, { c: D, top: [0.75, 0.7] });
     // a long cracked mask with a frown, narrow at the bottom; the jaws are far too big for it
     box(head, 0, 2.02, 0.5, 1.5, 0.9, 0.5, { l: "bone", c: B, top: [0.42, 0.5], rot: [-0.2, 0, 0] }); box(head, 0, 1.08, 0.72, 0.3, 1.2, 0.44, { l: "bone", c: B, top: [1.3, 0.9] }); box(head, 0, 0.62, 0.95, 0.2, 0.34, 0.1, { c: "#05030a", top: [0.2, 1] });
@@ -151,8 +176,11 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     });
     box(jaw, 0, -0.3, 0.55, 1.1, 0.4, 0.7, { c: M, top: [1.2, 1.1] }); box(head, 0, -0.05, 0.25, 1.15, 1.3, 0.5, { l: "glow", c: "#ffffff" });
     box(head, 0.34, 1.95, 0.8, 0.05, 0.9, 0.06, { l: "glow", c: "#fff", rot: [-0.2, 0, 0.5] }); box(head, -0.12, 0.98, 0.95, 0.04, 0.6, 0.05, { l: "glow", c: "#fff", rot: [0, 0, -0.35] });
+    if (tro) both((s) => { const keep = head.tint; head.tint = TR;                       // the king's antlers and his gold crown
+      const at = horn(head, [s * 0.8, 1.9, -0.1], 1.2, -1.3, 4.9, 0.6, 9, s, -0.04); horn(head, at[2], 0.05, -0.3, 1.8, 0.34, 4, s, 0.14); horn(head, at[4], 0.95, -0.7, 1.9, 0.3, 4, s, 0.05); horn(head, at[6], -0.7, 0.3, 1.2, 0.22, 3, s, 0.1);
+      for (let i = 0; i < 3; i++) box(head, s * (0.12 + i * 0.3), 2.5 - i * 0.16, 0.45, 0.24, 0.9 - i * 0.18, 0.24, { l: "bone", c: "#e0a83a", top: [0.1, 0.1], rot: [0, 0, -s * (0.1 + i * 0.16)] }); head.tint = keep; });
     // six long limbs like a spider's, growing out of the back
-    both((s) => { for (const [y, a0, bend, len, z] of [[2.9, 0.5, 1.9, 8.4, 0.03], [2.2, 1.0, 1.7, 7.6, 0.07], [1.4, 1.5, 1.5, 6.6, 0.11]] as const) horn(chest, [s * 0.9, y, -1.1], a0, bend, len, 0.5, 9, s, z); });
+    both((s) => { for (const [y, a0, bend, len, z] of [[2.9, 0.5, 1.9, 8.4, 0.03], [2.2, 1.0, 1.7, 7.6, 0.07], [1.4, 1.5, 1.5, 6.6, 0.11]] as const) horn(chest, [s * 0.9, y, -1.1], a0, bend, len, 0.5, 9, s, z, true); });
     // the broken halo: shards hanging in a ring behind the head, two of them missing
     for (let i = 0; i < 13; i++) { if (i === 4 || i === 9) continue; const a = (i / 13) * 6.283 + 0.2, k = 0.95 + (i * 5 % 4) * 0.3; box(head, Math.sin(a) * 2.35, 1.5 + Math.cos(a) * 2.35, -0.95, 0.42, k, 0.22, { l: "bone", c: i % 2 ? B : "#a89cc8", top: [0.12, 0.6], rot: [0, 0, -a] }); box(head, Math.sin(a) * 1.72, 1.5 + Math.cos(a) * 1.72, -0.95, 0.5, 0.09, 0.09, { l: "glow", c: "#fff", rot: [0, 0, -a] }); }
   } else {
@@ -173,13 +201,19 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     }
   }
 
+  /** a house standing on a fingertip: it grows down the finger's own axis, so it is upright when the arm points up */
+  const house = (p: Part, x: number, y: number, i: number) => { const c = ["#9a86b8", "#7a90c0", "#c09070", "#b07a96", "#8aa07a"][i], q = 0.24; box(p, x, y - 0.03, 0.02, 0.36, 0.08, 0.34, { l: "bone", c: "#3f6a38" }); box(p, x, y - 0.22, 0.02, q, 0.32, q, { l: "bone", c }); box(p, x, y - 0.47, 0.02, q * 1.3, 0.2, q * 1.3, { l: "bone", c: ["#7a2f52", "#2c4a78", "#3a3070"][i % 3], rot: [Math.PI, 0, 0], top: [0.05, 0.05] }); for (const [wx, wy] of [[-0.05, -0.16], [0.06, -0.27]]) for (const wz of [1, -1]) { box(p, x + wx, y + wy, 0.02 + wz * (q / 2 + 0.006), 0.05, 0.08, 0.02, { l: "glow", c: "#fff" }); box(p, x + wz * (q / 2 + 0.006), y + wy, 0.02 + wx, 0.02, 0.08, 0.05, { l: "glow", c: "#fff" }); } };
   // arms, hands with fingers that close
   const arms = {} as Record<"L" | "R", { sh: THREE.Group; el: THREE.Group; fingers: THREE.Group[]; hand: THREE.Group }>;
   const legs = {} as Record<"L" | "R", { hip: THREE.Group; knee: THREE.Group }>;
   for (const S of ["L", "R"] as const) {
+    if (tro) tint = S === "L" ? TB : TR;
     const s = S === "L" ? 1 : -1, up = part(chest.group, s * 2.15, 2.6, 0); up.group.rotation.order = "ZXY";
     box(up, s * 0.35, -0.75, 0, 1.05, 1.9, 1.05, { c: D }); box(up, s * 0.5, -0.8, 0.12, 0.95, 1.1, 1.1, { c: M, top: [1.1, 1.1] });
-    if (king) {
+    if (old) {
+      // a shelf of land on each shoulder, with a street and a wood
+      box(up, s * 0.35, 0.3, 0, 2.3, 0.95, 2.1, { c: L, top: [0.85, 0.85], rot: [0, 0, -s * 0.06] }); box(up, s * 0.4, 0.78, 0, 2.1, 0.2, 1.9, { l: "bone", c: "#3f6a38" }); town(up, s * 0.4, 0.88, 0, 0.95, 0.85, 45, 45); for (let i = 0; i < 6; i++) box(up, s * (0.2 + i * 0.16), -0.35 - (i % 3) * 0.2, 1.0, 0.1, 0.9, 0.1, { c: "#3f5a34", rot: [Math.PI, 0, 0], top: [0.2, 0.2] });
+    } else if (king || (tro && S === "R")) {
       box(up, s * 0.4, 0.35, 0, 1.75, 0.85, 1.75, { c: L, top: [0.7, 0.75], rot: [0, 0, -s * 0.22] }); box(up, s * 0.62, -0.06, 0, 1.75, 0.5, 1.6, { c: M, rot: [0, 0, -s * 0.34] }); box(up, s * 0.42, 0.05, 0.86, 1.5, 0.14, 0.1, { l: "bone", c: GOLD, rot: [0, 0, -s * 0.24] });
       for (const [x, z, k] of [[0.1, 0.1, 1.5], [0.75, 0.2, 1.75], [0.5, -0.5, 1.3]] as const) box(up, s * x, 0.7 + k / 2, z, 0.4, k, 0.4, { l: "bone", c: B, top: [0.08, 0.08], rot: [0, 0, -s * (0.25 + x * 0.5)] });
     } else if (nikt) {
@@ -190,35 +224,39 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
     }
     const el = part(up.group, s * 0.38, -1.75, 0);
     box(el, 0, -0.95, 0.03, 1.05, 1.9, 1.05, { c: D, top: [0.9, 0.9] }); box(el, s * 0.16, -0.95, 0.12, 1.1, 1.5, 1.15, { c: L, top: [1.2, 1.15] }); box(el, 0, -0.05, -0.25, 0.8, 0.8, 0.9, { c: M });
-    for (let i = 0; i < 3; i++) box(el, s * (0.72 + 0.03 * i), -0.4 - i * 0.5, 0, 0.3, 0.85 - i * 0.14, 0.42, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [0.1, 0.1], rot: [0, 0, -s * 1.1] });
+    for (let i = 0; i < 3; i++) box(el, s * (0.72 + 0.03 * i), -0.4 - i * 0.5, 0, 0.3, 0.85 - i * 0.14, 0.42, { l: king || nikt || tro ? "bone" : "rock", c: king || nikt || tro ? B : M, top: [0.1, 0.1], rot: [0, 0, -s * 1.1] });
     box(el, s * 0.1, -0.95, 0.72, 0.12, 1.1, 0.08, { l: "glow", c: "#fff" });
     const hand = part(el.group, 0, -2.0, 0.02), fingers: THREE.Group[] = [];
     box(hand, 0, -0.35, 0, 1.0, 0.8, 0.95, { c: M }); box(hand, s * 0.22, -0.3, 0, 0.75, 0.66, 1.02, { c: L });
     for (let i = 0; i < 4; i++) { // along z, curling toward the body
       const k1 = part(hand.group, s * 0.1, -0.72, -0.36 + i * 0.25); box(k1, 0, -0.24, 0, 0.3, 0.56, 0.22, { c: D }); box(k1, s * 0.1, -0.2, 0, 0.2, 0.4, 0.23, { c: L });
-      const k2 = part(k1.group, 0, -0.5, 0); box(k2, 0, -0.26, 0, 0.26, 0.6, 0.2, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [1, 1], rot: nikt ? [0, 0, Math.PI] : [0, 0, 0] }); if (nikt) box(k2, 0, -0.75, 0, 0.24, 0.7, 0.18, { l: "bone", c: B, rot: [Math.PI, 0, 0], top: [0.1, 0.1] }); fingers.push(k1.group, k2.group);
+      const k2 = part(k1.group, 0, -0.5, 0); box(k2, 0, -0.26, 0, 0.26, 0.6, 0.2, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [1, 1], rot: nikt ? [0, 0, Math.PI] : [0, 0, 0] }); if (nikt || tro) box(k2, 0, -0.75, 0, 0.24, 0.7, 0.18, { l: "bone", c: B, rot: [Math.PI, 0, 0], top: [0.1, 0.1] }); if (domy) house(k2, 0, -0.56, i); fingers.push(k1.group, k2.group);
     }
-    const th = part(hand.group, -s * 0.3, -0.35, 0.5); box(th, 0, -0.22, 0.05, 0.3, 0.66, 0.28, { c: M }); fingers.push(th.group);
+    const th = part(hand.group, -s * 0.3, -0.35, 0.5); box(th, 0, -0.22, 0.05, 0.3, 0.66, 0.28, { c: M }); fingers.push(th.group); if (domy) house(th, 0, -0.55, 4);
     if (nikt) { up.group.scale.set(0.86, 1.14, 0.86); hand.group.scale.setScalar(1.22); }   // long thin arms, big claws
     arms[S] = { sh: up.group, el: el.group, fingers, hand: hand.group };
     const hip = part(body, s * 0.85, 3.4, 0); box(hip, 0, -0.75, 0, 1.15, 1.9, 1.2, { c: D }); box(hip, s * 0.12, -0.7, 0.28, 1.15, 1.35, 1.0, { c: M, top: [1.15, 1.1] });
-    const kn = part(hip.group, 0, -1.65, 0); box(kn, 0, -0.8, 0, 1.15, 1.75, 1.2, { c: D, top: [0.85, 0.85] }); box(kn, 0, -0.75, 0.32, 1.1, 1.35, 0.85, { c: L, top: [1.0, 1.0] }); box(kn, 0, 0.1, 0.55, 0.8, 0.85, 0.5, { l: king ? "bone" : "rock", c: king ? B : L, top: [0.4, 0.4] }); box(kn, 0, -1.55, 0.35, 1.5, 0.45, 2.0, { c: M, top: [0.8, 0.7] });
+    const kn = part(hip.group, 0, -1.65, 0); box(kn, 0, -0.8, 0, 1.15, 1.75, 1.2, { c: D, top: [0.85, 0.85] }); box(kn, 0, -0.75, 0.32, 1.1, 1.35, 0.85, { c: L, top: [1.0, 1.0] }); box(kn, 0, 0.1, 0.55, 0.8, 0.85, 0.5, { l: king || tro ? "bone" : "rock", c: king || tro ? B : L, top: [0.4, 0.4] }); box(kn, 0, -1.55, 0.35, 1.5, 0.45, 2.0, { c: M, top: [0.8, 0.7] });
     legs[S] = { hip: hip.group, knee: kn.group };
   }
 
   // materials: rock with bump and glowing fractures, horn, light; all of them can blow apart (uBurst)
   const burst = { value: 0 };
+  let light: THREE.MeshBasicMaterial | null = null;
   const canBurst = (m: THREE.Material) => { m.onBeforeCompile = (s) => {
     s.uniforms.uBurst = burst;
-    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aCen; uniform float uBurst;")
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aCen; attribute vec3 aTint; varying vec3 vTint; uniform float uBurst;")
       .replace("#include <begin_vertex>", `#include <begin_vertex>
+        vTint = aTint;
         if (uBurst > 0.0) { float k = clamp(uBurst * 1.5 - aCen.w * 0.5, 0.0, 1.0); vec3 dir = normalize(vec3(sin(aCen.w * 91.0), 0.35 + sin(aCen.w * 37.0), cos(aCen.w * 63.0)));
           transformed = (transformed - aCen.xyz) * (1.0 - k) + aCen.xyz + dir * k * (2.0 + aCen.w * 5.0) + vec3(0.0, k * k * 2.0, 0.0); }`);
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vTint;").replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance *= vTint;");
+    if (m === light) s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb *= mix(vec3(1.0), vTint * 1.4, step(0.001, 3.0 - dot(vTint, vec3(1.0))));");
   }; return m; };
   const bump = toTexture(noiseCanvas({ size: 256, seed: 31, dark: "#707070", light: "#d8d8d8", baseCells: 8, octaves: 4, contrast: 1.5, grain: 0.3 }));
   const rock = canBurst(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: king ? 0.35 : 0.05, bumpMap: bump, bumpScale: 1.4, map: bump, emissive: new THREE.Color(glowHex), emissiveMap: toTexture(crackCanvas(seed % 7 + 3)), emissiveIntensity: 1 })) as THREE.MeshStandardMaterial;
   const bone = canBurst(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, bumpMap: bump, bumpScale: 0.8 }));
-  const light = canBurst(glowM.clone()) as THREE.MeshBasicMaterial; light.fog = false;
+  light = glowM.clone(); light.fog = false; canBurst(light);
   const mats: Record<Layer, THREE.Material> = { rock, bone, glow: light };
   for (const p of parts) for (const l of ["rock", "bone", "glow"] as Layer[]) if (p.geos[l].length) { const m = new THREE.Mesh(mergeGeometries(p.geos[l]), mats[l]); m.castShadow = m.receiveShadow = l !== "glow"; m.frustumCulled = false; p.group.add(m); }
   return { root, body, hips: hips.group, chest: chest.group, head: head.group, jaw: jaw.group, eyes, arms, legs, rock, light, glowM, hotM, burst, halos: eyes.map((e) => (e.children[2] as THREE.Sprite).material) };
@@ -226,10 +264,10 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number) =
 
 export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   vfx.add("titan", (p, seed) => {
-    const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : p.kind === "nikt" ? "#b03cff" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
-    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : 23, gain), at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
+    const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : p.kind === "nikt" ? "#b03cff" : p.kind === "trojca" ? "#f2e8ff" : p.kind === "pierwszy" ? "#ffab2e" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
+    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : p.kind === "pierwszy" ? 52 : 23, gain, p.domy), at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
     t.root.scale.setScalar(scale);
-    const lamp = new THREE.PointLight(glow, 0, scale * 9, 1.4); lamp.position.set(0, p.kind === "nikt" ? 5 : 6.5, p.kind === "nikt" ? 5 : 2.6); t.root.add(lamp);
+    const lamp = new THREE.PointLight(p.kind === "trojca" ? "#b890ff" : glow, 0, scale * 9, 1.4); lamp.position.set(0, p.kind === "nikt" ? 5 : 6.5, p.kind === "nikt" ? 5 : 2.6); t.root.add(lamp);
     const eyeC = t.glowM.color.clone(), hotC = t.hotM.color.clone(), litC = t.light.color.clone();
     const other = p.glow2 ? new THREE.Color(p.glow2) : null, first = new THREE.Color(glow), white = new THREE.Color("#ffffff"), now = new THREE.Color();
     return { object: t.root, update: (f) => {
