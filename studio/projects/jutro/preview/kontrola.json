@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "51585679105",
+  "project": "jutro",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 2511,
+    "speech_end": 81.71,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 83.700011,
+    "frames": 2511,
+    "min_frame_std": 28.63,
+    "longest_still_s": 0.03,
+    "audio_s": 83.69,
+    "last_sound_s": 83.4,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.64,
+    "clip_frac": 4.978651542187102e-07,
+    "clip_runs": 0,
+    "sheet_tiles": 48
+  },
+  "video_sha256": "de410bc9b843da8ef247c204bd5145cc9a9bbc0f9ea11aa7e428b2bab62e27fa"
+}
