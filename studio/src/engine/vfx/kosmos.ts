@@ -1,9 +1,9 @@
 // Film "pierwszy" (24.12.2026, third part of "zero"): what the fight needs outside the square.
 //   ksiezyc:   the moon as a shaded disc turned to the camera, and the eye in it: pos, size (diameter), open [{f, v}] 0..1, look [{f, v}] -1..1
 //              (the pupil slides), iris (color), gain, halo (0 = none).
-//   planeta:   a globe: pos (centre), r, kind "ziemia" (seas, land, city lights, a rim of air) or "luna" (grey, cratered), spin, sun [x,y,z], lights.
+//   planeta:   a globe: pos (centre), r, kind "ziemia" (seas, land, city lights, a rim of air) or "luna" (grey, cratered), spin, sun [x,y,z], lights, gain, detail (larger = finer land, for a camera near the ground), air (thickness of the air, share of r).
 //   dzielnica: a block of town torn out of the ground, a slab of rock with houses: pos, w, d, n (houses), seed, keys { x y z tipX tipZ yaw: [{f, v, ease}] },
-//              hole [x0, z0, x1, z1] (kept free of houses).
+//              hole [x0, z0, x1, z1] (kept free of houses), lit [{f, v}] (the windows, default 1).
 //   wanna:     a bathtub full of foam: pos, yaw, bubbles; a figure stands in it (scale it with `s`), pos y = the ground it stands on.
 import * as THREE from "three";
 import { evalTrack, type Key } from "../core/ease";
@@ -35,7 +35,7 @@ export const registerKosmos = (vfx: Registry<VfxBuilder>) => {
           c *= 1.0 - 0.75 * smoothstep(0.20, 0.0, abs(d)) * step(0.001, arch) * smoothstep(0.0, 0.08, uO);
           float open = smoothstep(0.0, 0.015, d) * step(0.004, uO);
           vec2 ev = vec2(n.x - uL * 0.26, n.y); float er = length(ev), a = atan(ev.y, ev.x);
-          vec3 white = vec3(0.92, 0.86, 0.80) * (0.35 + 0.65 * lit); float vein = smoothstep(0.62, 0.72, n3(vec3(a * 7.0, er * 9.0, 3.0))) * smoothstep(0.3, 0.7, er); white = mix(white, vec3(0.75, 0.08, 0.06), vein * 0.8);
+          vec3 white = vec3(0.92, 0.86, 0.80) * (0.35 + 0.65 * clamp(dot(n, normalize(vec3(-0.45, 0.45, 0.8))), 0.0, 1.0)); float vein = smoothstep(0.62, 0.72, n3(vec3(a * 7.0, er * 9.0, 3.0))) * smoothstep(0.3, 0.7, er); white = mix(white, vec3(0.75, 0.08, 0.06), vein * 0.8);
           float rays = 0.35 + 0.65 * n3(vec3(a * 11.0, er * 7.0 - uT, 1.0)); vec3 iris = uI * (0.35 + 1.25 * rays) + vec3(1.0, 0.75, 0.3) * smoothstep(0.24, 0.14, er) * 0.9;
           vec3 eye = mix(white, iris, smoothstep(0.40, 0.375, er)); eye *= 1.0 - 0.85 * smoothstep(0.035, 0.0, abs(er - 0.39));
           float slit = smoothstep(0.0, 0.02, abs(ev.x) - 0.06 * sqrt(max(0.0, 1.0 - pow(ev.y / 0.36, 2.0)))); eye *= mix(slit, 1.0, step(0.36, abs(ev.y))); eye += vec3(1.0) * smoothstep(0.05, 0.02, length(ev - vec2(-0.13, 0.15)));
@@ -49,10 +49,10 @@ export const registerKosmos = (vfx: Registry<VfxBuilder>) => {
   vfx.add("planeta", (p) => {
     const luna = p.kind === "luna", R = p.r ?? 1000, g = new THREE.Group(), sun = new THREE.Vector3(...((p.sun ?? [-0.5, 0.45, 0.75]) as V3)).normalize(); g.position.set(...((p.pos ?? [0, 0, 0]) as V3));
     const vert = `varying vec3 vO, vN, vV; void main() { vO = normalize(position); vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`;
-    const m = new THREE.ShaderMaterial({ fog: false, uniforms: { uS: { value: sun }, uD: { value: p.detail ?? 1 }, uC: { value: p.lights ?? 1 } }, vertexShader: vert, fragmentShader: `varying vec3 vO, vN, vV; uniform vec3 uS; uniform float uD, uC; ${NOISE3} void main() { ${luna
+    const m = new THREE.ShaderMaterial({ fog: false, uniforms: { uS: { value: sun }, uD: { value: p.detail ?? 1 }, uC: { value: p.lights ?? 1 }, uX: { value: p.gain ?? 1 } }, vertexShader: vert, fragmentShader: `varying vec3 vO, vN, vV; uniform vec3 uS; uniform float uD, uC, uX; ${NOISE3} void main() { ${luna
       ? `vec3 q = vO * 6.0 * uD + 5.0; float e = 0.02, h = moonH(q); vec3 gr = vec3(moonH(q + vec3(e, 0, 0)) - h, moonH(q + vec3(0, e, 0)) - h, moonH(q + vec3(0, 0, e)) - h) / e; float l = clamp(dot(normalize(vN - gr * 0.16), uS), 0.0, 1.0); gl_FragColor = vec4(mix(vec3(0.34, 0.35, 0.44), vec3(0.82, 0.81, 0.80), fbm(vO * 5.0)) * (0.07 + l), 1.0);`
-      : `vec3 q = vO * 2.4 * uD + 3.0; float land = smoothstep(0.50, 0.54, fbm(q)); float l = dot(vN, uS), day = smoothstep(-0.12, 0.35, l); vec3 c = mix(vec3(0.02, 0.09, 0.30), mix(vec3(0.08, 0.32, 0.12), vec3(0.42, 0.34, 0.17), fbm(q * 3.0)), land) * (0.10 + 1.1 * day); c = mix(c, vec3(0.95, 0.97, 1.0) * (0.12 + day), smoothstep(0.52, 0.72, fbm(vO * 5.0 * uD + 20.0)) * 0.75);
-         float town = smoothstep(0.70, 0.86, n3(vO * 90.0 * uD)) * smoothstep(0.45, 0.7, fbm(q * 4.0)) * land; c += vec3(1.0, 0.72, 0.30) * town * (1.0 - day) * 1.6 * uC; float rim = pow(1.0 - max(0.0, dot(vN, vV)), 3.0); c += vec3(0.25, 0.55, 1.0) * rim * (0.35 + 0.9 * day); gl_FragColor = vec4(c, 1.0);`} }` });
+      : `vec3 q = vO * 2.4 * uD + 3.0; float land = smoothstep(0.50, 0.54, fbm(q)); float l = dot(vN, uS), day = smoothstep(-0.12, 0.35, l); vec3 c = mix(vec3(0.02, 0.09, 0.30), mix(vec3(0.08, 0.32, 0.12), vec3(0.42, 0.34, 0.17), fbm(q * 3.0)), land) * (0.10 + 1.1 * day); c = mix(c, vec3(0.95, 0.97, 1.0) * (0.12 + day), smoothstep(0.54, 0.74, fbm(vO * 5.0 * uD + 20.0)) * 0.6);
+         float town = smoothstep(0.70, 0.86, n3(vO * 90.0 * uD)) * smoothstep(0.45, 0.7, fbm(q * 4.0)) * land; c += vec3(1.0, 0.72, 0.30) * town * (1.0 - day) * 1.6 * uC; float rim = pow(1.0 - max(0.0, dot(vN, vV)), 3.0); c += vec3(0.25, 0.55, 1.0) * rim * (0.35 + 0.9 * day); gl_FragColor = vec4(c * uX, 1.0);`} }` });
     const ball = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 100), m); ball.rotation.set(...((p.rot ?? [0, 0, 0]) as V3)); g.add(ball);
     if (!luna) { const air = new THREE.Mesh(new THREE.SphereGeometry(R * (1 + (p.air ?? 0.05)), 120, 80), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.BackSide, blending: THREE.AdditiveBlending, uniforms: { uS: { value: sun } }, vertexShader: vert, fragmentShader: `varying vec3 vO, vN, vV; uniform vec3 uS; void main() { float k = pow(clamp(-dot(vN, vV) * 3.2, 0.0, 1.0), 2.4); gl_FragColor = vec4(vec3(0.28, 0.58, 1.0) * k * (0.35 + 0.9 * smoothstep(-0.3, 0.5, dot(vN, uS))), 1.0); }` })); g.add(air); }
     return { object: g, update: (f) => { ball.rotation.y = ((p.rot ?? [0, 0, 0]) as V3)[1] + f * (p.spin ?? 0); } };
@@ -68,7 +68,7 @@ export const registerKosmos = (vfx: Registry<VfxBuilder>) => {
     for (let t = 0; t < 400 && spots.length < n; t++) { const w = 5.5 + r() * 2.5, x = (r() - 0.5) * (W - w), z = (r() - 0.5) * (D - w); if ((hole && x > hole[0] - w / 2 && x < hole[2] + w / 2 && z > hole[1] - w / 2 && z < hole[3] + w / 2) || spots.some(([a, b, c]) => Math.max(Math.abs(a - x), Math.abs(b - z)) < (c + w) / 2 + 0.3)) continue; spots.push([x, z, w]);
       const h = 7 + r() * 9, i = spots.length; add(new THREE.BoxGeometry(w, h, w), walls[i % 5], x, h / 2, z); add(new THREE.ConeGeometry(w * 0.78, w * 0.95, 4).rotateY(Math.PI / 4), roofs[i % 4], x, h + w * 0.47, z);
       for (let q = 0; q < 6; q++) if (r() < 0.75) for (const [ox, oz, ry] of [[((q % 2) - 0.5) * w * 0.46, w / 2 + 0.05, 0], [w / 2 + 0.05, ((q % 2) - 0.5) * w * 0.46, Math.PI / 2]] as const) { const o = add(new THREE.BoxGeometry(1.0, 1.6, 0.1), win, x + ox, h * (0.25 + Math.floor(q / 2) * 0.26), z + oz, ry); o.castShadow = false; } }
-    return { object: g, update: (f) => { const v = (c: string) => (k?.[c]?.length ? evalTrack(k[c], f) : 0), q = Math.PI / 180; g.position.set(at[0] + v("x"), at[1] + v("y"), at[2] + v("z")); g.rotation.set(v("tipX") * q, ((p.yaw ?? 0) + v("yaw")) * q, v("tipZ") * q); } };
+    return { object: g, update: (f) => { if (p.lit) win.color.set("#ffb648").multiplyScalar(1.15 * evalTrack(p.lit as Key[], f) + 0.02); const v = (c: string) => (k?.[c]?.length ? evalTrack(k[c], f) : 0), q = Math.PI / 180; g.position.set(at[0] + v("x"), at[1] + v("y"), at[2] + v("z")); g.rotation.set(v("tipX") * q, ((p.yaw ?? 0) + v("yaw")) * q, v("tipZ") * q); } };
   });
 
   vfx.add("wanna", (p, seed) => {

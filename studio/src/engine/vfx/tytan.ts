@@ -3,7 +3,7 @@
 //              "gora" (the mountain: slate, snowy peaks, pines on the shoulders) or "nikt" (nobody's monster, 23.12.2026: a gaunt
 //              black body with a hole where the heart should be, a cracked bone mask, a broken halo). Joints are driven by `keys`:
 //              { channel: [{ f, v, ease }] }; angles in degrees. Channels: x y z yaw lean twist headPitch headYaw jaw eyes glow
-//              grow (times the scale), turn (0..1 the light changes from `glow` to `glow2`), burst (0..1 falls to dust), L./R. arm (0 hangs, 90 forward, 180 up) roll elbow grip (0 open, 1 fist) hip knee.
+//              grow (times the scale), turn (0..1 the light changes from `glow` to `glow2`), burst (0..1 falls to dust), L./R. arm (0 hangs, 90 forward, 180 up) roll elbow grip (0 open, 1 fist) point (1 = the index finger stays straight) hip knee.
 //   aura:      a burning energy shell round a figure; beam, shockwave, rift (torn sky), bolts, debris, crystal, counter, and the
 //              camera-bound flash and speedlines; drain (sparks sucked from one place to another), skystars (stars that go out),
 //              groundeye (an eye that opens in the ground), blast (a billowing explosion), slash (the arc of a blow), flare (a lens streak),
@@ -280,7 +280,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
       for (const S of ["L", "R"] as const) {
         const s = S === "L" ? 1 : -1, a = t.arms[S], arm = v(`${S}.arm`, 8), roll = v(`${S}.roll`, 14) + br * 0.7;
         a.sh.rotation.set(-arm * d2r, 0, s * roll * d2r * (Math.cos(arm * d2r) >= 0 ? 1 : -1)); a.el.rotation.x = -v(`${S}.elbow`, 18) * d2r; a.hand.rotation.set(v(`${S}.wristX`) * d2r, v(`${S}.wrist`) * d2r, 0);
-        const g = v(`${S}.grip`, 0.35); a.fingers.forEach((q, i) => (i < 8 ? (q.rotation.z = -s * g * (i % 2 ? 1.75 : 1.5)) : (q.rotation.x = -g * 0.8)));
+        const g = v(`${S}.grip`, 0.35), pt = 1 - v(`${S}.point`); a.fingers.forEach((q, i) => (i < 8 ? (q.rotation.z = -s * g * (i > 5 ? pt : 1) * (i % 2 ? 1.75 : 1.5)) : (q.rotation.x = -g * 0.8)));
         t.legs[S].hip.rotation.set(-v(`${S}.hip`) * d2r, 0, s * v("stance", 5) * d2r); t.legs[S].knee.rotation.x = v(`${S}.knee`) * d2r;
       }
       const open = v("eyes", 1), lit = v("glow", 1), fl = 0.92 + 0.08 * Math.sin(f * 0.9 + seed);
@@ -461,7 +461,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); const o = new THREE.Points(geo, m); o.frustumCulled = false; o.renderOrder = -6;
     return { object: o, update: (f) => { q.forEach((s, i) => { const d = f - (p.out ?? 1e9) - s.h * (p.sweep ?? 24), k = d < 0 ? 1 : d < 3 ? 1.8 : 0, b = s.b * k * (0.85 + 0.15 * Math.sin(f * 0.3 + i * 2)); col.set([s.c.r * b, s.c.g * b, s.c.b * b], i * 3); }); geo.attributes.color.needsUpdate = true; } };
   });
-  /** an eye that opens in the ground: pos, w (width), yaw (degrees), on, grow, color; the pupil slides by look [{f,v}] (-1..1) */
+  /** an eye that opens in the ground: pos, w (width), yaw (degrees), on, grow, color; the pupil slides by look [{f,v}] (-1..1), the lids by open [{f,v}] (0..1) */
   vfx.add("groundeye", (p, seed) => {
     const W = p.w ?? 90, on = p.on ?? 0, grow = p.grow ?? 8, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, uniforms: { uO: { value: 0 }, uT: { value: 0 }, uL: { value: 0 }, uK: { value: 1 }, uC: { value: hdr(p.color ?? "#ffb21e", p.gain ?? 1.5) } }, vertexShader: `varying vec2 vP; void main() { vP = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: `varying vec2 vP; uniform float uO, uT, uL, uK; uniform vec3 uC; ${NOISE} void main() { vec2 q = vP * vec2(1.25, 0.85); float ax = abs(q.x); q.y -= q.x * 0.16 * uK; float lid = ax < 1.0 ? pow(1.0 - ax * ax, 0.85) * 0.52 * uO : 0.0; float d = lid - abs(q.y); float edge = n(q * 14.0) * 0.03;
@@ -470,7 +470,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
         gl_FragColor = vec4(mix(uC * 0.8, c, in_), max(in_, halo * 0.75)); }` });
     const g = new THREE.Group(), o = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, W * 1.2), m), lamp = new THREE.PointLight(p.color ?? "#ffb21e", 0, W * 3, 1.2); g.position.set(...((p.pos ?? [0, 0.2, 0]) as V3)); g.rotation.y = (p.yaw ?? 0) * d2r; o.rotation.x = -Math.PI / 2; lamp.position.y = W * 0.12; g.add(o, lamp); void seed;
     m.uniforms.uK.value = p.side ?? 1;
-    return { object: g, update: (f) => { const u = Math.max(0, Math.min(1, (f - on) / grow)), e = u < 1 ? 1 - (1 - u) ** 3 : 1; m.uniforms.uO.value = e; m.uniforms.uT.value = f / 30; m.uniforms.uL.value = p.look ? evalTrack(p.look, f) : 0; lamp.intensity = e * (p.lamp ?? W * 22); g.visible = u > 0; } };
+    return { object: g, update: (f) => { const u = Math.max(0, Math.min(1, (f - on) / grow)), e = (u < 1 ? 1 - (1 - u) ** 3 : 1) * (p.open ? evalTrack(p.open, f) : 1); m.uniforms.uO.value = e; m.uniforms.uT.value = f / 30; m.uniforms.uL.value = p.look ? evalTrack(p.look, f) : 0; lamp.intensity = e * (p.lamp ?? W * 22); g.visible = u > 0; } };
   });
 
   /** a billowing explosion: pos, size, pal, on, life; the fire cools into smoke */
