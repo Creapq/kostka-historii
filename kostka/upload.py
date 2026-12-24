@@ -41,6 +41,19 @@ def set_privacy(video_id, privacy="public"):
     return resp["status"]["privacyStatus"]
 
 
+def delete(video_id):
+    """Usuwa film z kanału NA ZAWSZE (wyświetlenia i komentarze przepadają). Tylko na wyraźne słowo Michała."""
+    yt = youtube()
+    items = yt.videos().list(part="snippet,statistics", id=video_id).execute().get("items", [])
+    if not items:
+        sys.exit(f"Nie ma filmu {video_id} na kanale")
+    print(f"Usuwam {video_id}: „{items[0]['snippet']['title']}”, statystyki {items[0].get('statistics')}")
+    yt.videos().delete(id=video_id).execute()
+    if yt.videos().list(part="id", id=video_id).execute().get("items"):
+        sys.exit(f"{video_id} nadal jest na kanale")
+    print(f"DELETED={video_id}")
+
+
 WARSAW = ZoneInfo("Europe/Warsaw")
 SLOT_HOUR = 17  # strategia z 15.12.2026: max 1 Short dziennie, publikacja o 17:00 czasu polskiego
 MIN_GAP = timedelta(hours=23)  # dwa filmy publiczne nie bliżej niż ~doba
@@ -224,11 +237,14 @@ if __name__ == "__main__":
     ap.add_argument("--day", help="z --schedule: konkretny dzień RRRR-MM-DD")
     ap.add_argument("--hour", help="z --schedule i --day: dokładna godzina GG:MM czasu polskiego (domyślnie 17:00)")
     ap.add_argument("--hashtags", nargs=2, metavar=("VIDEO_ID", "HASHTAGI"), help="podmień hashtagi w opisie wrzuconego filmu (bez #shorts)")
+    ap.add_argument("--delete", metavar="VIDEO_ID", help="usuń film na zawsze (tylko na słowo Michała)")
     a = ap.parse_args()
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
         if not os.environ.get(k):
             sys.exit(f"Brak sekretu {k}")
-    if a.hashtags:
+    if a.delete:
+        delete(a.delete)
+    elif a.hashtags:
         set_hashtags(*a.hashtags)
     elif a.schedule:
         print("SCHEDULED=" + schedule(a.schedule, a.day, a.hour))

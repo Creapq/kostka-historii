@@ -13,7 +13,7 @@ on:
       privacy:
         description: "zaplanuj = publikacja o 17:00 (najbliższy wolny dzień); public = od razu"
         type: choice
-        options: [zaplanuj, public, unlisted, private]
+        options: [zaplanuj, public, unlisted, private, usun]
         default: zaplanuj
       dzien:
         description: "Opcjonalnie przy zaplanuj: konkretny dzień RRRR-MM-DD (17:00 czasu polskiego)"
@@ -21,6 +21,11 @@ on:
         default: ""
       godzina:
         description: "Opcjonalnie razem z dzien: dokładna godzina GG:MM czasu polskiego (np. 15:00)"
+        required: false
+        default: ""
+
+      usun_id:
+        description: "Tylko przy usun: ID starego filmu do usunięcia NA ZAWSZE (nie może to być film z uploaded.json)"
         required: false
         default: ""
 
@@ -48,6 +53,7 @@ jobs:
           PRIVACY: ${{ inputs.privacy }}
           DZIEN: ${{ inputs.dzien }}
           GODZINA: ${{ inputs.godzina }}
+          USUN_ID: ${{ inputs.usun_id }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -57,7 +63,11 @@ jobs:
           [ -f "$f" ] || { echo "::error::Brak uploaded.json dla $PROJECT"; exit 1; }
           vid=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['video_id'])" "$f")
           [[ "$vid" =~ ^[A-Za-z0-9_-]{11}$ ]] || { echo "::error::Złe ID filmu"; exit 1; }
-          if [ "$PRIVACY" = zaplanuj ]; then
+          if [ "$PRIVACY" = usun ]; then
+            [[ "$USUN_ID" =~ ^[A-Za-z0-9_-]{11}$ ]] || { echo "::error::Podaj usun_id"; exit 1; }
+            [ "$USUN_ID" != "$vid" ] || { echo "::error::To aktualny film projektu $PROJECT"; exit 1; }
+            python -m kostka.upload --delete "$USUN_ID"
+          elif [ "$PRIVACY" = zaplanuj ]; then
             args=(--schedule "$vid")
             if [ -n "$DZIEN" ]; then
               [[ "$DZIEN" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Zła data (RRRR-MM-DD)"; exit 1; }

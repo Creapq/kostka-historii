@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "51575095417",
+  "project": "lampka",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 2290,
+    "speech_end": 74.835,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 76.333344,
+    "frames": 2290,
+    "min_frame_std": 24.05,
+    "longest_still_s": 1.03,
+    "audio_s": 76.33,
+    "last_sound_s": 76.3,
+    "longest_silence_s": 0.0,
+    "peak_db": 2.36,
+    "clip_frac": 0.00015257083216880938,
+    "clip_runs": 38,
+    "sheet_tiles": 46
+  },
+  "video_sha256": "4c89a647928781f621063d2a6620e1764561dd3c0652197e40eb91d8a0a74e72"
+}

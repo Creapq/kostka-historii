@@ -1,0 +1,150 @@
+{
+ "ola": {
+  "skin": "#f6d2b6",
+  "hair": {
+   "style": "pigtails",
+   "color": "#e0602a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#f2b81e"
+   },
+   "sleeves": {
+    "color": "#f2b81e"
+   },
+   "legs": {
+    "color": "#3a5ab8",
+    "shoes": "#c8402a"
+   }
+  },
+  "gear": {
+   "lashes": true
+  },
+  "scale": 0.72
+ },
+ "olaSzal": {
+  "skin": "#f6d2b6",
+  "hair": {
+   "style": "pigtails",
+   "color": "#e0602a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#f2b81e"
+   },
+   "sleeves": {
+    "color": "#f2b81e"
+   },
+   "legs": {
+    "color": "#3a5ab8",
+    "shoes": "#c8402a"
+   }
+  },
+  "gear": {
+   "lashes": true,
+   "scarf": "#d83a5a"
+  },
+  "scale": 0.72
+ },
+ "mama": {
+  "skin": "#eec4a2",
+  "hair": {
+   "style": "bun",
+   "color": "#1e1a22"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "apron",
+    "color": "#5a8ad8",
+    "apron": "#e23a3a"
+   },
+   "sleeves": {
+    "color": "#5a8ad8"
+   },
+   "legs": {
+    "color": "#3a3a4a",
+    "shoes": "#2a2a2a"
+   }
+  },
+  "gear": {
+   "lashes": true
+  }
+ },
+ "kacper": {
+  "skin": "#e8b48a",
+  "hair": {
+   "style": "capVisor",
+   "color": "#2fa84a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#f4f0e6",
+    "color2": "#e8783a",
+    "bands": 4
+   },
+   "sleeves": {
+    "color": "#f4f0e6"
+   },
+   "legs": {
+    "color": "#5a4a3a",
+    "shoes": "#3a2a22"
+   }
+  },
+  "scale": 0.64
+ },
+ "dziadek": {
+  "skin": "#eebe9a",
+  "hair": {
+   "style": "sidePart",
+   "color": "#d8d8dc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "varsity",
+    "color": "#2a5ac8",
+    "strip": "#f6f2ea",
+    "trim": "#f6f2ea"
+   },
+   "sleeves": {
+    "color": "#f6f2ea"
+   },
+   "legs": {
+    "color": "#6a5a4a",
+    "shoes": "#c8506a"
+   }
+  },
+  "gear": {
+   "moustache": "#e8e8ec"
+  },
+  "scale": 1.1
+ },
+ "olaPiz": {
+  "skin": "#f6d2b6",
+  "hair": {
+   "style": "pigtailsWild",
+   "color": "#e0602a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#8ab8f0",
+    "color2": "#f6f2ea",
+    "bands": 5
+   },
+   "sleeves": {
+    "color": "#8ab8f0"
+   },
+   "legs": {
+    "color": "#8ab8f0",
+    "shoes": "#f0a0b8"
+   }
+  },
+  "gear": {
+   "lashes": true
+  },
+  "scale": 0.72
+ }
+}
