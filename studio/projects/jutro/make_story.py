@@ -23,7 +23,7 @@ KX, KZ = -2.4, -1.0            # Kuba (0.72)
 BX, BZ = 3.6, -9.0             # piekarz (1.05) przy swojej tacy
 ZX, ZZ = 0.4, -1.8             # Zosia (0.86), gdy przychodzi do Kuby
 HX, HZ = -3.0, -12.2           # Zosia pod pustym haczykiem
-CLK = (0.0, 18.6, -35.7)       # kartka kalendarza pod tarczą zegara ratusza
+CLK = (0.0, 17.9, -35.6)       # kartka kalendarza pod tarczą zegara ratusza
 CAP = lambda x, z: (x, 4.75, z)  # czubek czapki Kuby
 
 # ---------------------------------------------------------------- aktorzy i kamera
@@ -62,7 +62,7 @@ def sph(pos, r, color, **kw): return dict(shape="sphere", pos=list(pos), size=[r
 def props(*items): return V("props", items=[dict(i) for i in items])
 def aura(x, z, on=-999, r=1.9, h=6.2, gain=0.5, y=0, pal="gold", **k): return V("aura", pos=[x, y, z], r=r, h=h, pal=pal, on=on, gain=round(gain * 0.55, 3), front=0.08, **k)
 def hit(p, f, size, pal="blue", inv=False, flash="#d8ecff"):
-    out = [V("shockwave", pos=list(p), size=size, on=f, life=22, pal=pal, tilt=[0, 0, 0]), V("flash", on=f + 1, life=5, k=0.22, color=flash),
+    out = [V("shockwave", pos=list(p), size=size, on=f, life=22, pal=pal, tilt=[0, 0, 0]), V("flash", on=f + 1, life=5, k=0.12, color=flash),
            V("flare", pos=list(p), size=size * 0.6, color="#a8d8ff" if pal == "blue" else "#ffc070", lit=[{"f": f, "v": 0}, {"f": f + 2, "v": 0.6}, {"f": f + 12, "v": 0, "ease": "easeOutCubic"}])]
     if inv: out.append(V("invert", at=[f, f + 1]))
     return out
@@ -70,11 +70,11 @@ def lerp(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
 def kbeam(x=KX, z=KZ, hidden=True, on=-30, r=0.4, off=None, grow=5):
     """niebieski promień Kuby do zegara; przed odkryciem zaczyna się wysoko nad placem (źródła nie widać)"""
     a = CAP(x, z); src = lerp(a, CLK, 0.5) if hidden else a
-    b = V("beam", **{"from": list(src), "to": list(CLK)}, r=r, pal="blue", on=on, grow=grow, gain=2.6)
+    b = V("beam", **{"from": list(src), "to": [CLK[0] - 3.4, CLK[1] - 0.6, CLK[2] + 0.8]}, r=r, pal="blue", on=on, grow=grow, gain=1.35)
     if off is not None: b["off"] = off
     return b
 def bbeam(on=-30, off=None, grow=6, r=0.24):
-    b = V("beam", **{"from": [BX + 0.2, 6.6, BZ], "to": list(CLK)}, r=r, pal="gold", on=on, grow=grow, gain=1.8)
+    b = V("beam", **{"from": [BX + 0.2, 6.6, BZ], "to": [CLK[0] + 3.4, CLK[1] - 0.6, CLK[2] + 0.8]}, r=r, pal="gold", on=on, grow=grow, gain=1.1)
     if off is not None: b["off"] = off
     return b
 def baura(on=-999, off=None, gain=0.45, r=2.2, h=7.0):
@@ -85,16 +85,16 @@ def snow_up(cx=0, cz=-6, n=220): return V("embers", count=n, box=[22, 14, 22], c
 def snow(cx=0, cz=-6, n=420, wind=0.0, size=0.08): return V("snow", count=n, box=[34, 18, 30], centre=[cx, 9, cz], size=size, speed=0.06, wind=wind)
 
 # kartka kalendarza: „30 XII” z przodu (obraca się do góry na zawiasie), „31 XII” tuż za nią
-CARD_PIV = [CLK[0], CLK[1] + 0.85, CLK[2] + 0.12]
+CARD_PIV = [CLK[0], CLK[1] + 1.35, CLK[2] + 0.45]
 def CARD(flip=None, wob=None, gone=False):
     """flip = (f0, f1): kartka 30 odskakuje do góry i odsłania 31; wob = amplituda drgania (stopnie); gone = od początku widać 31"""
-    back = dict(shape="plate", pos=[CLK[0], CLK[1], CLK[2] - 0.02], size=[3.6, 1.7, 0.18], color="#f6f2ea", text="31 XII", bg="#fffaf0", ink="#e2262e")
-    front = dict(shape="plate", pos=[CLK[0], CLK[1], CLK[2] + 0.12], size=[3.6, 1.7, 0.18], color="#f6f2ea", text="30 XII", bg="#fffaf0", ink="#20242c", pivot=list(CARD_PIV))
-    if gone: front.update(rotX=-100)
+    back = dict(shape="plate", pos=[CLK[0], CLK[1], CLK[2] - 0.02], size=[6.0, 2.7, 0.18], color="#c8202c", text="31 XII", textSize=158, bg="#a8141f", ink="#ffe9a0")
+    front = dict(shape="plate", pos=[CLK[0], CLK[1], CLK[2] + 0.45], size=[6.0, 2.7, 0.18], color="#1a2050", text="30 XII", textSize=158, bg="#141a44", ink="#ffe27a", pivot=list(CARD_PIV))
+    if gone: front = None
     elif flip: front.update(rotX=0, rotX1=-100, f0=flip[0], f1=flip[1])
-    elif wob: front.update(wobble={"axis": "x", "amp": wob, "period": 7})
+    elif wob: front.update(wobble={"axis": "x", "amp": min(wob, 6), "period": 7})
     if gone and wob: back.update(pivot=list(CARD_PIV), wobble={"axis": "x", "amp": wob, "period": 6})
-    return props(back, front, box([CLK[0], CLK[1] + 0.95, CLK[2] + 0.05], [3.9, 0.22, 0.3], "#20242c"))
+    return props(back, *([front] if front else []), box([CLK[0], CLK[1] + 1.45, CLK[2] + 0.05], [6.3, 0.24, 0.3], "#20242c"))
 # taca z pączkami przy piekarzu (9 brył)
 TRAY = [cyl([BX + 2.6, 1.1, BZ + 0.2], 0.22, 2.2, "#8a5a34"), cyl([BX + 2.6, 2.25, BZ + 0.2], 1.15, 0.14, "#d8dce4")]
 for _k, (_dx, _dz) in enumerate([(-0.45, -0.3), (0.45, -0.3), (0.0, 0.4)]):
@@ -229,11 +229,11 @@ S("zgasl", cu, "z", [B(face="worried", clips=[("wave", 6)], faces=[(c(10, 3), "n
   BACK(21, "calm", z1=-16), [("pisk", L(c(10, 3), cu), -8), ("gasnie", zg, 0)])
 cu = c(10, 6); dr = L(c(10, 10), cu)
 S("drgnela", cu, "r", [], clockC(dist=32.0, side=-3.0, h=-12.0, push=0.08), [kbeam(r=0.18)], [], [("clock_tick", 0, -4), ("click", dr, 0)],
-  card=CARD(flip=(dr, dr + 6)), still=True)
+  card=CARD(wob=6), still=True)
 # ================================================================ 11. ukłony, a tu łup
 cu = c(11)
 S("uklon", cu, "f", [K(face="bigHappy", clips=[("bow", 0)], faces=[(c(11, 3), "happyArcs")])], kC(side=1.4, dist=6.4, ty=2.4, h=1.7, push=0.05),
-  [kbeam(r=0.12)], [crowd([-8, -16, 8, -9], 14, "cheer", 22, cheer=0.8, facing=0)], [("oklaski", 0, -6)], card=CARD(gone=True))
+  [kbeam(r=0.12)], [crowd([-8, -16, 8, -9], 14, "cheer", 22, cheer=0.8, facing=0)], [("oklaski", 0, -6)], card=CARD(wob=1.5))
 cu = c(11, 7)
 S("lup", cu, "r", [], clockC(dist=24.0, side=15.0, h=-10.0, push=0.05, shake=SH(0, 1.4, 18) + RUMBLE(0.2, 40)),
   [kbeam(r=0.5, on=-3, grow=3), V("debris", pos=list(CLK), n=30, power=0.5, size=0.25, colors=["#ffffff", "#d8ecff"], on=2, spread=0.9), snow_up(0, -30, 320)] + hit(CLK, 0, 20, inv=True),
@@ -243,16 +243,16 @@ S("szok", cu, "r", [K(face="hollowShock", clips=[("flail", 0)], look=[0.0, 0.1])
   [kbeam(r=0.5)], BACK(24, "panic"), [("riser", 0, -10)])
 # ================================================================ 12. PAUZA z prośbą o lajka
 cu = c(12)
-S("pauza", cu, "p", [K(face="worried", yaw=0, life=0)], cam([KX, 2.9, KZ], [KX + 0.4, 3.2, KZ + 6.4], to=[KX + 0.4, 3.2, KZ + 6.4], fov=52),
-  [kbeam(r=0.5), V("counter", pos=[KX - 1.6, 5.8, KZ], size=1.6, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 3, "t": "pauza"}])], [crowd([-8, -26, 8, -14], 14, "panic", 25)],
+S("pauza", cu, "p", [K(face="worried", yaw=0, life=0)], cam([KX, 3.4, KZ], [KX + 0.4, 3.4, KZ + 7.4], to=[KX + 0.4, 3.4, KZ + 7.4], fov=52),
+  [kbeam(r=0.5), V("counter", pos=[KX, 5.35, KZ], size=1.5, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 3, "t": "pauza"}])], [crowd([-8, -26, 8, -14], 14, "panic", 25)],
   [("click", 2, 4)], still=True, energy=False)
 cu = c(12, 2); h_ = L(c(12, 7), cu)
 S("lajk", cu, "p", [K(face="dotSmile", yaw=0, clips=[("holdUp", max(0, h_ - 4))], faces=[(c(12, 6), "happyArcs")], talk=[[0, L(c(12, 8), cu)]])],
-  kC(side=0.6, dist=6.0, ty=2.7, h=3.1, push=0.04), [kbeam(r=0.5), V("counter", pos=[KX - 1.4, 5.2, KZ], size=1.1, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 0, "t": "pauza"}, {"f": h_, "t": "lajk"}])],
+  kC(side=0.6, dist=7.2, ty=3.3, h=3.3, push=0.04), [kbeam(r=0.5), V("counter", pos=[KX, 4.95, KZ], size=1.3, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 0, "t": "pauza"}, {"f": h_, "t": "lajk"}])],
   [crowd([-8, -26, 8, -14], 14, "panic", 26)], [("dzyn", h_, 2)], energy=False)
 cu = c(12, 8)
-S("graj", cu, "p", [K(face="dotSmile", yaw=0, faces=[(c(12, 9), "bigHappy")])], cam([KX, 2.9, KZ], [KX + 0.6, 3.2, KZ + 6.2], push=0.05, fov=52),
-  [kbeam(r=0.5), V("counter", pos=[KX - 1.6, 5.8, KZ], size=1.6, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 0, "t": "graj"}])], [crowd([-8, -26, 8, -14], 14, "panic", 27)],
+S("graj", cu, "p", [K(face="dotSmile", yaw=0, faces=[(c(12, 9), "bigHappy")])], cam([KX, 3.4, KZ], [KX + 0.6, 3.4, KZ + 7.2], push=0.05, fov=52),
+  [kbeam(r=0.5), V("counter", pos=[KX, 5.35, KZ], size=1.5, color="#ffffff", gain=0.82, solid=True, keys=[{"f": 0, "t": "graj"}])], [crowd([-8, -26, 8, -14], 14, "panic", 27)],
   [("click", 0, 4), ("whoosh_air", L(c(12, 9), cu), 2)], still=True, energy=False)
 # ================================================================ 13. piekarz zgasł, to kto świeci na niebiesko?
 cu = c(13)
@@ -275,7 +275,7 @@ S("czapka", cu, "z", [K(face="hollowShock", look=[0.0, 0.25], faces=[(c(14, 8), 
   + hit(CAP(KX, KZ), 4, 5),
   BACK(31, "stunned", facing=0), [("promien", 4, 0), ("bzyk", 0, -4), ("pisk", 8, -6), ("riser_burst", 0, -8)])
 cu = c(14, 8)
-S("luk", cu, "z", [K(face="scream", look=[0.0, 0.2])], cam([-1.8, 5.5, -6.0], [5.2, 5.0, 8.5], push=0.06),
+S("luk", cu, "z", [K(face="scream", look=[0.0, 0.2])], cam([-1.6, 5.2, -4.0], [3.4, 4.0, 11.0], push=0.06),
   [kbeam(hidden=False, r=0.42), aura(KX, KZ, gain=0.35, r=1.2, h=1.6, y=4.1, pal="blue")], BACK(32, "stunned"), [("dudnienie", 0, -4)], still=True)
 # ================================================================ 15. czyli szeptem też się liczy
 cu = c(15); py = 8
@@ -311,14 +311,14 @@ S("bierze", cu, "z", [Z(HX, HZ, "dotSmile", yaw=0, clips=[("presentPlate", 0)], 
 # ================================================================ 18. I jak nie huknie: 31 grudnia, mamy jutro!
 cu = c(18); bm = L(c(18, 3), cu)
 S("huk", cu, "f", [K(KH[0], KH[1], "hollowShock", yaw=0, clips=[("flail", bm)], faces=[(c(18, 3), "scream")]), Z(HX, HZ, "bigHappy", yaw=10)],
-  cam([-1.5, 9.0, -14.0], [4.5, 5.0, 8.5], push=0.08, shake=SH(bm, 1.6, 24) + RUMBLE(0.25, 70)),
-  [ROPE(lit=1.0), V("flare", pos=[0, 14, -14], size=6, color="#6ab8ff", lit=[{"f": 0, "v": 0.8}, {"f": bm, "v": 0}]), V("blast", pos=[0, 14, -14], size=6, pal="blue", on=bm, life=24, n=6),
+  cam([-1.6, 7.0, -13.0], [1.2, 4.4, 6.0], push=0.08, shake=SH(bm, 1.6, 24) + RUMBLE(0.25, 70)),
+  [ROPE(lit=1.0), V("flare", pos=[0, 14, -14], size=6, color="#6ab8ff", lit=[{"f": 0, "v": 0.8}, {"f": bm, "v": 0}]), V("blast", pos=[0, 17, -24], size=3.2, pal="blue", on=bm, life=24, n=6),
    V("debris", pos=[0, 14, -14], n=60, power=0.7, size=0.3, colors=["#ffffff", "#d8ecff"], on=bm, spread=1.0), V("speedlines", at=[0.5, 0.45], color="#cfe6ff", k=0.4, on=bm + 1, off=bm + 20)]
-  + [V("shockwave", pos=[0, 14, -14], size=40, on=bm, life=24, pal="blue", tilt=[0, 0, 0]), V("flash", on=bm + 1, life=4, k=0.14, color="#d8ecff")] + LANT_GLOW(0.6), [crowd([-9, -34, 9, -17], 18, "panic", 39, cheer=0.6)],
+  + [V("shockwave", pos=[0, 14, -20], size=26, on=bm, life=24, pal="blue", tilt=[0, 0, 0]), V("flash", on=bm + 1, life=4, k=0.14, color="#d8ecff")] + LANT_GLOW(0.6), [crowd([-9, -34, 9, -17], 18, "panic", 39, cheer=0.6)],
   [("riser", 0, -6), ("grzmot", bm, 2), ("bum", bm, 0), ("cios", bm, -2), ("wiatr", bm + 2, -4)])
 cu = c(18, 4); fl = 4
 S("trzydziesty", cu, "f", [], clockC(dist=30.0, side=-2.5, h=-11.0, push=0.1, shake=SH(fl, 0.8, 12)),
-  [V("shockwave", pos=list(CLK), size=16, on=fl + 4, life=24, pal="gold", tilt=[0, 0, 0]), V("flare", pos=[CLK[0], CLK[1], CLK[2] + 0.5], size=7, color="#ffd890", lit=[{"f": fl + 3, "v": 0}, {"f": fl + 6, "v": 0.6}, {"f": fl + 22, "v": 0.15}]),
+  [V("shockwave", pos=list(CLK), size=16, on=fl + 4, life=24, pal="gold", tilt=[0, 0, 0]), V("flare", pos=[CLK[0], CLK[1] + 5.0, CLK[2] + 0.5], size=7, color="#ffd890", lit=[{"f": fl + 3, "v": 0}, {"f": fl + 6, "v": 0.6}, {"f": fl + 22, "v": 0.15}]),
    V("embers", count=200, box=[10, 8, 4], centre=[CLK[0], CLK[1], CLK[2] + 1.5], color="#ffd24a", size=0.1, speed=0.12)],
   [], [("bim", fl + 4, 0), ("bim", fl + 14, -3), ("bim", fl + 22, -5), ("krysztal", fl + 4, -4), ("click", fl, 0)], card=CARD(flip=(fl, fl + 5)), still=True)
 cu = c(18, 7)
