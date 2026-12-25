@@ -1,0 +1,8 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {"nazwa": "tlo", "sekundy": 100, "prompt": "Dark ominous Memphis phonk background, 112 BPM, deep rolling 808, muffled lo-fi drums, sparse eerie music-box and glass bell motif in a minor key, distant female choir pad like moonlight, low tape rumble, slowed and reverbed, tense, something huge watching from the sky. Steady, no drops, no words, leaves room for a narrator. Not happy, not bouncy."},
+  {"nazwa": "walka_a", "sekundy": 60, "prompt": "Extremely aggressive drift phonk instrumental, 155 BPM, E minor. Overdriven distorted 808 slides, clipped punchy kick and snare, screaming gritty Memphis cowbell lead with a menacing hook, wide space synth risers, taiko hits, dark choir stabs without words. Full power drop from the very first second, relentless, no intro, no breakdown. Titans fighting on the moon, cinematic. Not happy, not bouncy, not cheerful."},
+  {"nazwa": "strata", "sekundy": 50, "prompt": "Dark cinematic slowed phonk, 80 BPM, D minor, lonely detuned piano and low cello over deep soft 808, distant wordless choir, heartbreak and dread, a guardian turning to stone, slowly building tension with rising low brass toward a threatening end. Instrumental, no words, not cheerful, room for a narrator."}
+ ]
+}
