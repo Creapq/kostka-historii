@@ -180,5 +180,30 @@
    }
   },
   "scale": 0.9
+ },
+ "zeroBrud": {
+  "skin": "#f3d3b8",
+  "gear": {
+   "iris": "#4aa3ff"
+  },
+  "hair": {
+   "style": "messy",
+   "color": "#15131c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#1d2233",
+    "trim": "#3f8dff"
+   },
+   "sleeves": {
+    "color": "#1d2233",
+    "cuff": "#3f8dff"
+   },
+   "legs": {
+    "color": "#a8927c",
+    "shoes": "#2f6dff"
+   }
+  }
  }
 }
