@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "51774125124",
+  "project": "ostatni",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 3299,
+    "speech_end": 107.175,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 109.966,
+    "frames": 3299,
+    "min_frame_std": 11.93,
+    "longest_still_s": 0.1,
+    "audio_s": 109.95,
+    "last_sound_s": 109.9,
+    "longest_silence_s": 0.1,
+    "peak_db": -0.4,
+    "clip_frac": 0.0,
+    "clip_runs": 0,
+    "sheet_tiles": 55
+  },
+  "video_sha256": "6c369bb2b017a4910b6f4196e71eca8f7a3b8f98a18bf68525c7263c2938434d"
+}
