@@ -79,7 +79,7 @@ jobs:
             echo "== próba --gl=$gl"
             if npx remotion render src/index.ts Final $out \
                 --props=projects/${{ inputs.project }}/final.json \
-                --frames=${{ matrix.r.a }}-${{ matrix.r.b }} --gl=$gl --concurrency=1 --muted --crf=16; then exit 0; fi
+                --frames=${{ matrix.r.a }}-${{ matrix.r.b }} --gl=$gl --concurrency=1 --timeout=240000 --muted --crf=16; then exit 0; fi
           done
           exit 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
