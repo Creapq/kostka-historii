@@ -19,6 +19,7 @@ import { evalTrack, type Key } from "../core/ease";
 import { hash01, rng } from "../core/rng";
 import { noiseCanvas, softDiscTexture, toTexture } from "../tex/textures";
 import type { VfxBuilder } from "./index";
+import { moonBall } from "./kosmos";
 
 type V3 = [number, number, number];
 const d2r = Math.PI / 180;
@@ -37,6 +38,13 @@ const NOISE = /* glsl */ `
     return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }`;
 
 // ---------------------------------------------------------------- titan
+/** turning to stone: a line of embers crosses the body (uStY = feet and crown in the world, uStD 1 = from the crown down), behind it everything is dead rock */
+const STONE = /* glsl */ `#include <color_fragment>
+  float stH = (vSt.x - uStY.x) / (uStY.y - uStY.x); stH = mix(stH, 1.0 - stH, uStD); float stG = uStone * 1.3 - 0.12 - stH - (vSt.y - 0.5) * 0.10;
+  float stK = smoothstep(0.0, 0.03, stG) * step(0.001, uStone), stE = exp(-abs(stG - 0.005) * 42.0) * step(0.001, uStone) * step(uStone, 0.995);
+  //LIGHT
+  float stL = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(diffuseColor.rgb, uStC * (0.35 + 1.5 * sqrt(max(0.0, stL))) , stK);
+`;
 /** glowing fractures: branching broken lines on black */
 const crackCanvas = (seed: number, count = 26) => {
   const S = 512, c = document.createElement("canvas"); c.width = c.height = S;
@@ -54,7 +62,8 @@ type Layer = "rock" | "bone" | "glow";
 type Part = { group: THREE.Group; geos: Record<Layer, THREE.BufferGeometry[]>; tint: [number, number, number] };
 type BoxOpts = { l?: Layer; c: string; rot?: V3; top?: [number, number]; sh?: [number, number] };
 
-const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, domy = false) => {
+const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, domy = false, skin?: string[]) => {
+  const last = kind === "ostatni"; let moon: ReturnType<typeof moonBall> | null = null;
   const r = rng(seed + 77), king = kind === "krol", nikt = kind === "nikt", tro = kind === "trojca", old = kind === "pierwszy", UV = old ? 0.62 : 0.24;
   let tint: [number, number, number] = [1, 1, 1];      // colour of the cracks and light of the parts made from here on (trojca has three)
   const TB: [number, number, number] = [0.16, 0.5, 1], TR: [number, number, number] = [1, 0.13, 0.05], TV: [number, number, number] = [0.62, 0.2, 1]; if (tro) tint = TV;
@@ -78,7 +87,7 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
     p.geos[o.l ?? "rock"].push(g);
   };
   const both = (fn: (s: number) => void) => { fn(1); fn(-1); };
-  const D = king ? "#1b1218" : nikt ? "#0e0a1a" : tro ? "#15121f" : old ? "#2a2018" : "#2b3142", M = king ? "#3a141c" : nikt ? "#1c1433" : tro ? "#2b2444" : old ? "#4a3a28" : "#414a60", L = king ? "#6e1c22" : nikt ? "#33255c" : tro ? "#4c4570" : old ? "#6f5a3e" : "#5d6985", B = king ? "#cdbb96" : nikt ? "#d9cfee" : tro ? "#efe6ff" : old ? "#a08e6c" : "#dfe9f6", GOLD = "#b8862e";
+  const [D, M, L, B] = skin ?? (last ? ["#23242f", "#5b5e70", "#8f93a6", "#dfe2ee"] : [king ? "#1b1218" : nikt ? "#0e0a1a" : tro ? "#15121f" : old ? "#2a2018" : "#2b3142", king ? "#3a141c" : nikt ? "#1c1433" : tro ? "#2b2444" : old ? "#4a3a28" : "#414a60", king ? "#6e1c22" : nikt ? "#33255c" : tro ? "#4c4570" : old ? "#6f5a3e" : "#5d6985", king ? "#cdbb96" : nikt ? "#d9cfee" : tro ? "#efe6ff" : old ? "#a08e6c" : "#dfe9f6"]), GOLD = "#b8862e";
   /** a horn: a chain of narrowing blocks along a bend */
   const horn = (p: Part, from: V3, a0: number, bend: number, len: number, w: number, n: number, side: number, tilt = 0, limb = false): V3[] => {
     let [x, y, z] = from, a = a0; const at: V3[] = [];
@@ -87,8 +96,9 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
   };
   /** a bit of town (tiny lit houses) and wood on a shelf of the First: centre, half sizes, how many */
   const town = (p: Part, x: number, y: number, z: number, w: number, d: number, houses: number, pines: number) => {
-    for (let i = 0; i < houses; i++) { const hx = x + (r() - 0.5) * 2 * w, hz = z + (r() - 0.5) * 2 * d, hh = 0.08 + r() * 0.13, q = 0.07 + r() * 0.045, a = r() * 0.6 - 0.3; box(p, hx, y + hh / 2, hz, q, hh, q, { l: "bone", c: ["#6a6296", "#56648e", "#86708e", "#8a6480"][i % 4], rot: [0, a, 0] }); box(p, hx, y + hh + q * 0.4, hz, q * 1.25, q * 0.9, q * 1.25, { l: "bone", c: ["#3a3070", "#7a2f52", "#2c4a78"][i % 3], top: [0.05, 0.05], rot: [0, a, 0] }); for (let j = 0; j < 2; j++) box(p, hx + (j - 0.5) * q * 0.45, y + hh * (0.4 + 0.3 * ((i + j) % 2)), hz + q * 0.52, q * 0.2, q * 0.28, 0.02, { l: "glow", c: "#fff", rot: [0, a, 0] }); }
-    for (let i = 0; i < pines; i++) { const hx = x + (r() - 0.5) * 2.2 * w, hz = z + (r() - 0.5) * 2.2 * d, k = 0.1 + r() * 0.1; box(p, hx, y + k / 2, hz, k * 0.55, k, k * 0.55, { l: "bone", c: ["#2f7a4c", "#23603f", "#4a8a3c"][i % 3], top: [0.05, 0.05], rot: [0, r() * 3, 0] }); }
+    const plots: [number, number][] = [], free = (q: number) => { for (let t = 0; t < 60; t++) { const px = x + (r() - 0.5) * 2 * w, pz = z + (r() - 0.5) * 2 * d; if (plots.every(([a, b]) => Math.max(Math.abs(a - px), Math.abs(b - pz)) > q)) { plots.push([px, pz]); return true; } } return false; };
+    for (let i = 0; i < houses; i++) { if (!free(0.15)) break; const [hx, hz] = plots[plots.length - 1], hh = 0.08 + r() * 0.13, q = 0.07 + r() * 0.045, a = r() * 0.6 - 0.3; box(p, hx, y + hh / 2, hz, q, hh, q, { l: "bone", c: ["#6a6296", "#56648e", "#86708e", "#8a6480"][i % 4], rot: [0, a, 0] }); box(p, hx, y + hh + q * 0.4, hz, q * 1.25, q * 0.9, q * 1.25, { l: "bone", c: ["#3a3070", "#7a2f52", "#2c4a78"][i % 3], top: [0.05, 0.05], rot: [0, a, 0] }); for (let j = 0; j < 2; j++) box(p, hx + (j - 0.5) * q * 0.45, y + hh * (0.4 + 0.3 * ((i + j) % 2)), hz + q * 0.52, q * 0.2, q * 0.28, 0.02, { l: "glow", c: "#fff", rot: [0, a, 0] }); }
+    for (let i = 0; i < pines; i++) { if (!free(0.1)) break; const [hx, hz] = plots[plots.length - 1], k = 0.1 + r() * 0.1; box(p, hx, y + k / 2, hz, k * 0.55, k, k * 0.55, { l: "bone", c: ["#2f7a4c", "#23603f", "#4a8a3c"][i % 3], top: [0.05, 0.05], rot: [0, r() * 3, 0] }); }
   };
 
   // hips and belly
@@ -116,7 +126,7 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
   both((s) => { box(chest, s * 0.62, 2.12, 1.27, 0.62, 0.07, 0.1, { l: "glow", c: "#ffffff", rot: [0, 0, s * 0.45] }); box(chest, s * 0.5, 1.4, 1.22, 0.5, 0.07, 0.1, { l: "glow", c: "#ffffff", rot: [0, 0, -s * 0.6] }); });
   }
   // spine spikes, seen on the silhouette
-  for (let i = 0; i < 5; i++) box(chest, 0, 0.6 + i * 0.62, -1.15 - 0.1 * i, 0.34, 1.0 + i * 0.12, 0.5, { l: king || nikt || tro ? "bone" : "rock", c: king || nikt || tro ? B : M, top: [0.1, 0.1], rot: [-0.9, 0, 0] });
+  for (let i = 0; i < 5; i++) box(chest, 0, 0.6 + i * 0.62, -1.15 - 0.1 * i, 0.34, 1.0 + i * 0.12, 0.5, { l: king || nikt || tro || last ? "bone" : "rock", c: king || nikt || tro || last ? B : M, top: [0.1, 0.1], rot: [-0.9, 0, 0] });
   if (old) for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1, y = 0.2 + r() * 2.6, w = 0.3 + r() * 0.5; box(chest, s * r() * 1.8, y, 0.95 + r() * 0.3, w, 0.12 + r() * 0.2, 0.3, { c: [L, M, "#3f5a34"][i % 3], rot: [0, s * 0.15, (r() - 0.5) * 0.3] }); }   // strata and moss
 
   // head
@@ -146,6 +156,12 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
     for (let i = -2; i <= 2; i++) box(head, i * 0.34, 2.05 - Math.abs(i) * 0.1, 0.1, 0.24, 0.95 - Math.abs(i) * 0.2, 0.24, { l: "bone", c: GOLD, top: [0.1, 0.1], rot: [0, 0, -i * 0.14] });
     box(jaw, 0, -0.14, 0.22, 1.25, 0.32, 1.0, { l: "bone", c: "#8d7c62", top: [1.1, 1.05] }); box(jaw, 0, -0.3, 0.6, 0.5, 0.42, 0.35, { l: "bone", c: "#a8926a", rot: [Math.PI, 0, 0], top: [0.4, 0.5] });
     box(head, 0, 0.36, 0.2, 1.0, 0.3, 0.8, { l: "glow", c: "#ffffff" });                                                                // fire in the throat
+  } else if (last) {
+    // the Last: the moon itself for a head, hanging over a broken collar; behind the shoulders a crescent of shards
+    moon = moonBall({ r: 2.0, iris: glowHex }); moon.object.position.set(0, 2.0, 0.1); head.group.add(moon.object);
+    for (let i = 0; i < 9; i++) { const a = (i / 9) * 6.283; box(head, Math.sin(a) * 1.15, -0.05 + (i % 2) * 0.14, Math.cos(a) * 0.95 - 0.1, 0.62, 0.75 + (i % 3) * 0.2, 0.3, { l: "bone", c: i % 2 ? B : L, top: [0.4, 0.6], rot: [Math.cos(a) * 0.45, 0, -Math.sin(a) * 0.45] }); }
+    box(head, 0, -0.1, -0.1, 1.3, 0.35, 1.1, { l: "glow", c: "#ffffff" });
+    for (let i = 0; i < 25; i++) { const a = -2.3 + (i / 24) * 4.6, k = Math.cos(a / 1.55) ** 0.7, q = 4.6; box(chest, Math.sin(a) * q, 2.9 + Math.cos(a) * q, -1.7, 0.28 + 1.25 * k, 0.95, 0.35 + 0.5 * k, { l: "bone", c: i % 3 ? B : L, rot: [0, 0, -a + Math.PI / 2], top: [0.92, 1] }); if (i > 3 && i < 21 && i % 2) box(chest, Math.sin(a) * (q - 0.75 * k), 2.9 + Math.cos(a) * (q - 0.75 * k), -1.5, 0.5, 0.09, 0.12, { l: "glow", c: "#fff", rot: [0, 0, -a] }); }
   } else if (old) {
     // the First: a long stone face, deep sockets, a beard of roots; on its crown stands a piece of the town
     box(head, 0, 1.05, 0, 2.0, 1.7, 1.7, { c: D, top: [0.94, 0.94] }); box(head, 0, 1.72, 0.3, 2.35, 0.62, 1.75, { c: L, top: [0.92, 0.86], rot: [-0.1, 0, 0] }); box(head, 0, 1.95, 0.05, 2.9, 0.34, 2.3, { c: M }); box(head, 0, 2.14, 0, 2.7, 0.14, 2.1, { l: "bone", c: "#3f6a38" });
@@ -216,6 +232,9 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
     } else if (king || (tro && S === "R")) {
       box(up, s * 0.4, 0.35, 0, 1.75, 0.85, 1.75, { c: L, top: [0.7, 0.75], rot: [0, 0, -s * 0.22] }); box(up, s * 0.62, -0.06, 0, 1.75, 0.5, 1.6, { c: M, rot: [0, 0, -s * 0.34] }); box(up, s * 0.42, 0.05, 0.86, 1.5, 0.14, 0.1, { l: "bone", c: GOLD, rot: [0, 0, -s * 0.24] });
       for (const [x, z, k] of [[0.1, 0.1, 1.5], [0.75, 0.2, 1.75], [0.5, -0.5, 1.3]] as const) box(up, s * x, 0.7 + k / 2, z, 0.4, k, 0.4, { l: "bone", c: B, top: [0.08, 0.08], rot: [0, 0, -s * (0.25 + x * 0.5)] });
+    } else if (last) {
+      for (const [x, y, z, w, h, t] of [[0.15, 0.55, 0, 1.9, 0.75, 0.25], [0.6, 0.18, 0.1, 1.9, 0.65, 0.5], [0.85, -0.25, 0, 1.6, 0.6, 0.75]] as const) { box(up, s * x, y, z, w, h, 1.95, { l: "bone", c: y > 0.4 ? B : L, top: [0.75, 0.8], rot: [0, 0, -s * t] }); box(up, s * (x + 0.05), y - h * 0.42, 0.95, w * 0.8, 0.09, 0.1, { l: "glow", c: "#fff", rot: [0, 0, -s * t] }); }
+      for (const [x, z, k] of [[0.25, 0.3, 1.5], [0.8, 0, 2.0], [0.45, -0.55, 1.3]] as const) box(up, s * x, 0.8 + k / 2, z, 0.5, k, 0.5, { l: "bone", c: B, top: [0.06, 0.06], sh: [s * 0.3, -0.1], rot: [0, 0, -s * (0.2 + x * 0.4)] });
     } else if (nikt) {
       box(up, s * 0.3, 0.3, 0, 1.3, 0.7, 1.3, { c: L, top: [0.6, 0.7], rot: [0, 0, -s * 0.3] }); for (const [x, z, k] of [[0.2, 0, 2.3], [0.7, 0.15, 1.7], [0.95, -0.3, 1.1]] as const) box(up, s * x, 0.5 + k / 2, z - 0.2, 0.36, k, 0.36, { l: "bone", c: B, top: [0.06, 0.06], sh: [s * 0.35, -0.3], rot: [0, 0, -s * (0.2 + x * 0.6)] });
     } else {
@@ -224,34 +243,35 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
     }
     const el = part(up.group, s * 0.38, -1.75, 0);
     box(el, 0, -0.95, 0.03, 1.05, 1.9, 1.05, { c: D, top: [0.9, 0.9] }); box(el, s * 0.16, -0.95, 0.12, 1.1, 1.5, 1.15, { c: L, top: [1.2, 1.15] }); box(el, 0, -0.05, -0.25, 0.8, 0.8, 0.9, { c: M });
-    for (let i = 0; i < 3; i++) box(el, s * (0.72 + 0.03 * i), -0.4 - i * 0.5, 0, 0.3, 0.85 - i * 0.14, 0.42, { l: king || nikt || tro ? "bone" : "rock", c: king || nikt || tro ? B : M, top: [0.1, 0.1], rot: [0, 0, -s * 1.1] });
+    for (let i = 0; i < 3; i++) box(el, s * (0.72 + 0.03 * i), -0.4 - i * 0.5, 0, 0.3, 0.85 - i * 0.14, 0.42, { l: king || nikt || tro || last ? "bone" : "rock", c: king || nikt || tro || last ? B : M, top: [0.1, 0.1], rot: [0, 0, -s * 1.1] });
     box(el, s * 0.1, -0.95, 0.72, 0.12, 1.1, 0.08, { l: "glow", c: "#fff" });
     const hand = part(el.group, 0, -2.0, 0.02), fingers: THREE.Group[] = [];
     box(hand, 0, -0.35, 0, 1.0, 0.8, 0.95, { c: M }); box(hand, s * 0.22, -0.3, 0, 0.75, 0.66, 1.02, { c: L });
     for (let i = 0; i < 4; i++) { // along z, curling toward the body
       const k1 = part(hand.group, s * 0.1, -0.72, -0.36 + i * 0.25); box(k1, 0, -0.24, 0, 0.3, 0.56, 0.22, { c: D }); box(k1, s * 0.1, -0.2, 0, 0.2, 0.4, 0.23, { c: L });
-      const k2 = part(k1.group, 0, -0.5, 0); box(k2, 0, -0.26, 0, 0.26, 0.6, 0.2, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [1, 1], rot: nikt ? [0, 0, Math.PI] : [0, 0, 0] }); if (nikt || tro) box(k2, 0, -0.75, 0, 0.24, 0.7, 0.18, { l: "bone", c: B, rot: [Math.PI, 0, 0], top: [0.1, 0.1] }); if (domy) house(k2, 0, -0.56, i); fingers.push(k1.group, k2.group);
+      const k2 = part(k1.group, 0, -0.5, 0); box(k2, 0, -0.26, 0, 0.26, 0.6, 0.2, { l: king || nikt ? "bone" : "rock", c: king || nikt ? B : M, top: [1, 1], rot: nikt ? [0, 0, Math.PI] : [0, 0, 0] }); if (nikt || tro || last) box(k2, 0, -0.75, 0, 0.24, 0.7, 0.18, { l: "bone", c: B, rot: [Math.PI, 0, 0], top: [0.1, 0.1] }); if (domy) house(k2, 0, -0.56, i); fingers.push(k1.group, k2.group);
     }
     const th = part(hand.group, -s * 0.3, -0.35, 0.5); box(th, 0, -0.22, 0.05, 0.3, 0.66, 0.28, { c: M }); fingers.push(th.group); if (domy) house(th, 0, -0.55, 4);
     if (nikt) { up.group.scale.set(0.86, 1.14, 0.86); hand.group.scale.setScalar(1.22); }   // long thin arms, big claws
     arms[S] = { sh: up.group, el: el.group, fingers, hand: hand.group };
     const hip = part(body, s * 0.85, 3.4, 0); box(hip, 0, -0.75, 0, 1.15, 1.9, 1.2, { c: D }); box(hip, s * 0.12, -0.7, 0.28, 1.15, 1.35, 1.0, { c: M, top: [1.15, 1.1] });
-    const kn = part(hip.group, 0, -1.65, 0); box(kn, 0, -0.8, 0, 1.15, 1.75, 1.2, { c: D, top: [0.85, 0.85] }); box(kn, 0, -0.75, 0.32, 1.1, 1.35, 0.85, { c: L, top: [1.0, 1.0] }); box(kn, 0, 0.1, 0.55, 0.8, 0.85, 0.5, { l: king || tro ? "bone" : "rock", c: king || tro ? B : L, top: [0.4, 0.4] }); box(kn, 0, -1.55, 0.35, 1.5, 0.45, 2.0, { c: M, top: [0.8, 0.7] });
+    const kn = part(hip.group, 0, -1.65, 0); box(kn, 0, -0.8, 0, 1.15, 1.75, 1.2, { c: D, top: [0.85, 0.85] }); box(kn, 0, -0.75, 0.32, 1.1, 1.35, 0.85, { c: L, top: [1.0, 1.0] }); box(kn, 0, 0.1, 0.55, 0.8, 0.85, 0.5, { l: king || tro || last ? "bone" : "rock", c: king || tro || last ? B : L, top: [0.4, 0.4] }); box(kn, 0, -1.55, 0.35, 1.5, 0.45, 2.0, { c: M, top: [0.8, 0.7] });
     legs[S] = { hip: hip.group, knee: kn.group };
   }
 
   // materials: rock with bump and glowing fractures, horn, light; all of them can blow apart (uBurst)
-  const burst = { value: 0 };
+  const burst = { value: 0 }, stone = { value: 0 }, stoneY = { value: new THREE.Vector2(0, 1) }, stoneDown = { value: 0 }, stoneC = { value: new THREE.Color("#6d7078") }, stoneE = { value: new THREE.Color("#ff5a3a") };
   let light: THREE.MeshBasicMaterial | null = null;
   const canBurst = (m: THREE.Material) => { m.onBeforeCompile = (s) => {
-    s.uniforms.uBurst = burst;
-    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aCen; attribute vec3 aTint; varying vec3 vTint; uniform float uBurst;")
+    s.uniforms.uBurst = burst; Object.assign(s.uniforms, { uStone: stone, uStY: stoneY, uStD: stoneDown, uStC: stoneC, uStE: stoneE });
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aCen; attribute vec3 aTint; varying vec3 vTint; varying vec2 vSt; uniform float uBurst;")
       .replace("#include <begin_vertex>", `#include <begin_vertex>
         vTint = aTint;
         if (uBurst > 0.0) { float k = clamp(uBurst * 1.5 - aCen.w * 0.5, 0.0, 1.0); vec3 dir = normalize(vec3(sin(aCen.w * 91.0), 0.35 + sin(aCen.w * 37.0), cos(aCen.w * 63.0)));
-          transformed = (transformed - aCen.xyz) * (1.0 - k) + aCen.xyz + dir * k * (2.0 + aCen.w * 5.0) + vec3(0.0, k * k * 2.0, 0.0); }`);
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vTint;").replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance *= vTint;");
-    if (m === light) s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb *= mix(vec3(1.0), vTint * 1.4, step(0.001, 3.0 - dot(vTint, vec3(1.0))));");
+          transformed = (transformed - aCen.xyz) * (1.0 - k) + aCen.xyz + dir * k * (2.0 + aCen.w * 5.0) + vec3(0.0, k * k * 2.0, 0.0); }
+        vSt = vec2((modelMatrix * vec4(transformed, 1.0)).y, aCen.w);`);
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vTint; varying vec2 vSt; uniform float uStone, uStD; uniform vec2 uStY; uniform vec3 uStC, uStE;").replace("#include <color_fragment>", STONE).replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance = totalEmissiveRadiance * vTint * (1.0 - stK) + uStE * stE * 2.0;");
+    if (m === light) s.fragmentShader = s.fragmentShader.replace("//LIGHT", "diffuseColor.rgb *= mix(vec3(1.0), vTint * 1.4, step(0.001, 3.0 - dot(vTint, vec3(1.0)))); diffuseColor.rgb = mix(diffuseColor.rgb, uStC * 0.12, stK) + uStE * stE;");
   }; return m; };
   const bump = toTexture(noiseCanvas({ size: 256, seed: 31, dark: "#707070", light: "#d8d8d8", baseCells: 8, octaves: 4, contrast: 1.5, grain: 0.3 }));
   const rock = canBurst(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: king ? 0.35 : 0.05, bumpMap: bump, bumpScale: 1.4, map: bump, emissive: new THREE.Color(glowHex), emissiveMap: toTexture(crackCanvas(seed % 7 + 3)), emissiveIntensity: 1 })) as THREE.MeshStandardMaterial;
@@ -259,13 +279,13 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
   light = glowM.clone(); light.fog = false; canBurst(light);
   const mats: Record<Layer, THREE.Material> = { rock, bone, glow: light };
   for (const p of parts) for (const l of ["rock", "bone", "glow"] as Layer[]) if (p.geos[l].length) { const m = new THREE.Mesh(mergeGeometries(p.geos[l]), mats[l]); m.castShadow = m.receiveShadow = l !== "glow"; m.frustumCulled = false; p.group.add(m); }
-  return { root, body, hips: hips.group, chest: chest.group, head: head.group, jaw: jaw.group, eyes, arms, legs, rock, light, glowM, hotM, burst, halos: eyes.map((e) => (e.children[2] as THREE.Sprite).material) };
+  return { moon, stone, stoneY, stoneDown, stoneC, stoneE, root, body, hips: hips.group, chest: chest.group, head: head.group, jaw: jaw.group, eyes, arms, legs, rock, light, glowM, hotM, burst, halos: eyes.map((e) => (e.children[2] as THREE.Sprite).material) };
 };
 
 export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   vfx.add("titan", (p, seed) => {
-    const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : p.kind === "nikt" ? "#b03cff" : p.kind === "trojca" ? "#f2e8ff" : p.kind === "pierwszy" ? "#ffab2e" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
-    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : p.kind === "pierwszy" ? 52 : 23, gain, p.domy), at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
+    const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : p.kind === "nikt" ? "#b03cff" : p.kind === "trojca" ? "#f2e8ff" : p.kind === "ostatni" ? "#ff2a1a" : p.kind === "pierwszy" ? "#ffab2e" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
+    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : p.kind === "pierwszy" ? 52 : p.kind === "ostatni" ? 71 : p.look ?? 23, gain, p.domy, p.skin); if (p.stoneColor) t.stoneC.value.set(p.stoneColor); if (p.stoneEdge) t.stoneE.value.set(p.stoneEdge); t.stoneDown.value = p.stoneDown ? 1 : 0; const at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
     t.root.scale.setScalar(scale);
     const lamp = new THREE.PointLight(p.kind === "trojca" ? "#b890ff" : glow, 0, scale * 9, 1.4); lamp.position.set(0, p.kind === "nikt" ? 5 : 6.5, p.kind === "nikt" ? 5 : 2.6); t.root.add(lamp);
     const eyeC = t.glowM.color.clone(), hotC = t.hotM.color.clone(), litC = t.light.color.clone();
@@ -287,6 +307,8 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
       for (const e of t.eyes) { e.scale.set(1, Math.max(0.001, open), 1); e.visible = open > 0.01; }
       t.glowM.color.copy(eyeC).multiplyScalar(0.35 + 0.65 * open); t.hotM.color.copy(hotC);
       t.light.color.copy(litC).multiplyScalar(lit * fl + 0.02); t.rock.emissiveIntensity = lit * fl * (p.cracks ?? 1.5); lamp.intensity = lit * (p.lamp ?? scale * (p.kind === "nikt" ? 26 : 60));
+      const st = v("stone"), top = scale * v("grow", 1) * (p.stoneTop ?? (p.kind === "ostatni" ? 13 : 11)); t.stone.value = st; t.stoneY.value.set(t.root.position.y, t.root.position.y + top); lamp.intensity *= 1 - Math.min(1, st * 1.3);
+      if (t.moon) t.moon.set(f, open * (1 - Math.min(1, st * 6)), v("look"), Math.min(1, st * 3), lit);
       t.burst.value = v("burst"); lamp.visible = t.burst.value < 0.6; for (const e of t.eyes) e.visible &&= t.burst.value < 0.05;
     } };
   });

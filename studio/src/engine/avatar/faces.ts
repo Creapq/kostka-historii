@@ -33,6 +33,10 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   cool: { eyes: "sharp", brows: "angry", mouth: "dash" }, // calm and sure of himself (zero, 22.12)
   coolSmirk: { eyes: "sharp", brows: "angry", mouth: "smirk" },
   coolAngry: { eyes: "sharp", brows: "angry", mouth: "grit" },
+  sad: { eyes: "open", brows: "worried", mouth: "dash", look: [0, 0.045] }, // grief, eyes down (ostatni)
+  brave: { eyes: "open", brows: "angry", mouth: "dash" }, // made up his mind (wszystkie)
+  awe: { eyes: "open", brows: "raised", mouth: "smallD", look: [0, -0.045] }, // looking up at something huge
+  softSmile: { eyes: "open", brows: "soft", mouth: "smileU" },
   yawn: { eyes: "lines", brows: "soft", mouth: "scream" }, // wide sleepy yawn (wulkan)
 };
 
