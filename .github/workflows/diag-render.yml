@@ -1,0 +1,38 @@
+name: Diagnoza renderu (tymczasowa)
+on:
+  push:
+    branches: ["claude/project-thread-4tpwig"]
+    paths: [".github/workflows/diag-render.yml"]
+permissions:
+  contents: read
+jobs:
+  probka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [1, 2, 3, 4, 5, 6, 7, 8]
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: |
+          rm -f sfx && ln -s ../sfx sfx
+          npm ci --no-audit --no-fund >/dev/null
+          npx remotion browser ensure >/dev/null
+      - run: |
+          export CHROME=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -1)
+          echo "DIAG cpu $(lscpu | grep -E 'Model name' | cut -d: -f2 | xargs) avx512=$(grep -c avx512f /proc/cpuinfo)"
+          echo "DIAG chrome $($CHROME --version)"
+          for gl in swangle angle swiftshader; do
+            s=$(date +%s); GL=$gl SC=0.2 N=2 timeout 500 node scripts/kadry.mjs ostatni /tmp/k_$gl 669 760 1656 2680 || true
+            echo "DIAG $gl $(( $(date +%s) - s ))s"
+            for f in /tmp/k_$gl/*.jpeg; do echo "OBRAZ $gl $(basename $f) $(base64 -w0 $f)"; done
+          done
