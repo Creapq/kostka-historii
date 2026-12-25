@@ -62,7 +62,7 @@ type Layer = "rock" | "bone" | "glow";
 type Part = { group: THREE.Group; geos: Record<Layer, THREE.BufferGeometry[]>; tint: [number, number, number] };
 type BoxOpts = { l?: Layer; c: string; rot?: V3; top?: [number, number]; sh?: [number, number] };
 
-const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, domy = false, skin?: string[]) => {
+const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, domy = false, skin?: string[], bare = false) => {
   const last = kind === "ostatni"; let moon: ReturnType<typeof moonBall> | null = null;
   const r = rng(seed + 77), king = kind === "krol", nikt = kind === "nikt", tro = kind === "trojca", old = kind === "pierwszy", UV = old ? 0.62 : 0.24;
   let tint: [number, number, number] = [1, 1, 1];      // colour of the cracks and light of the parts made from here on (trojca has three)
@@ -158,14 +158,16 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
     box(head, 0, 0.36, 0.2, 1.0, 0.3, 0.8, { l: "glow", c: "#ffffff" });                                                                // fire in the throat
   } else if (last) {
     // the Last: the moon itself for a head, hanging over a broken collar; behind the shoulders a crescent of shards
+    if (!bare) {
     moon = moonBall({ r: 2.0, iris: glowHex }); moon.object.position.set(0, 2.0, 0.1); head.group.add(moon.object);
     for (let i = 0; i < 9; i++) { const a = (i / 9) * 6.283; box(head, Math.sin(a) * 1.15, -0.05 + (i % 2) * 0.14, Math.cos(a) * 0.95 - 0.1, 0.62, 0.75 + (i % 3) * 0.2, 0.3, { l: "bone", c: i % 2 ? B : L, top: [0.4, 0.6], rot: [Math.cos(a) * 0.45, 0, -Math.sin(a) * 0.45] }); }
     box(head, 0, -0.1, -0.1, 1.3, 0.35, 1.1, { l: "glow", c: "#ffffff" });
     for (let i = 0; i < 25; i++) { const a = -2.3 + (i / 24) * 4.6, k = Math.cos(a / 1.55) ** 0.7, q = 4.6; box(chest, Math.sin(a) * q, 2.9 + Math.cos(a) * q, -1.7, 0.28 + 1.25 * k, 0.95, 0.35 + 0.5 * k, { l: "bone", c: i % 3 ? B : L, rot: [0, 0, -a + Math.PI / 2], top: [0.92, 1] }); if (i > 3 && i < 21 && i % 2) box(chest, Math.sin(a) * (q - 0.75 * k), 2.9 + Math.cos(a) * (q - 0.75 * k), -1.5, 0.5, 0.09, 0.12, { l: "glow", c: "#fff", rot: [0, 0, -a] }); }
+    }
   } else if (old) {
     // the First: a long stone face, deep sockets, a beard of roots; on its crown stands a piece of the town
     box(head, 0, 1.05, 0, 2.0, 1.7, 1.7, { c: D, top: [0.94, 0.94] }); box(head, 0, 1.72, 0.3, 2.35, 0.62, 1.75, { c: L, top: [0.92, 0.86], rot: [-0.1, 0, 0] }); box(head, 0, 1.95, 0.05, 2.9, 0.34, 2.3, { c: M }); box(head, 0, 2.14, 0, 2.7, 0.14, 2.1, { l: "bone", c: "#3f6a38" });
-    town(head, 0, 2.2, 0, 1.2, 0.9, 110, 60); box(head, 0.15, 2.65, -0.2, 0.22, 0.95, 0.22, { l: "bone", c: "#6a6296" }); box(head, 0.15, 3.25, -0.2, 0.3, 0.42, 0.3, { l: "bone", c: "#2b2152", top: [0.05, 0.05] }); box(head, 0.15, 2.95, -0.08, 0.13, 0.13, 0.03, { l: "glow", c: "#fff" });
+    if (!bare) { town(head, 0, 2.2, 0, 1.2, 0.9, 110, 60); box(head, 0.15, 2.65, -0.2, 0.22, 0.95, 0.22, { l: "bone", c: "#6a6296" }); box(head, 0.15, 3.25, -0.2, 0.3, 0.42, 0.3, { l: "bone", c: "#2b2152", top: [0.05, 0.05] }); box(head, 0.15, 2.95, -0.08, 0.13, 0.13, 0.03, { l: "glow", c: "#fff" }); }
     box(head, 0, 1.0, 0.98, 0.42, 1.0, 0.5, { c: L, top: [0.62, 0.7], rot: [-0.12, 0, 0] }); box(head, 0, 0.58, 1.12, 0.62, 0.28, 0.42, { c: M });
     both((s) => {
       box(head, s * 0.55, 1.5, 0.95, 1.05, 0.34, 0.55, { c: M, rot: [0.18, 0, s * 0.24], top: [1, 0.6] });
@@ -285,7 +287,7 @@ const buildTitan = (kind: string, glowHex: string, seed: number, gain: number, d
 export const registerTytan = (vfx: Registry<VfxBuilder>) => {
   vfx.add("titan", (p, seed) => {
     const king = p.kind === "krol", glow = p.glow ?? (king ? "#ff2a12" : p.kind === "nikt" ? "#b03cff" : p.kind === "trojca" ? "#f2e8ff" : p.kind === "ostatni" ? "#ff2a1a" : p.kind === "pierwszy" ? "#ffab2e" : "#3f9bff"), gain = p.gain ?? 1.9, k = p.keys as Tracks | undefined, scale = p.scale ?? 6;
-    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : p.kind === "pierwszy" ? 52 : p.kind === "ostatni" ? 71 : p.look ?? 23, gain, p.domy, p.skin); if (p.stoneColor) t.stoneC.value.set(p.stoneColor); if (p.stoneEdge) t.stoneE.value.set(p.stoneEdge); t.stoneDown.value = p.stoneDown ? 1 : 0; const at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
+    const t = buildTitan(p.kind ?? "krol", glow, king ? 11 : p.kind === "nikt" ? 38 : p.kind === "pierwszy" ? 52 : p.kind === "ostatni" ? 71 : p.look ?? 23, gain, p.domy, p.skin, p.bare); if (p.stoneColor) t.stoneC.value.set(p.stoneColor); if (p.stoneEdge) t.stoneE.value.set(p.stoneEdge); t.stoneDown.value = p.stoneDown ? 1 : 0; const at: V3 = p.pos ?? [0, 0, -40], yaw0 = p.yaw ?? 0;
     t.root.scale.setScalar(scale);
     const lamp = new THREE.PointLight(p.kind === "trojca" ? "#b890ff" : glow, 0, scale * 9, 1.4); lamp.position.set(0, p.kind === "nikt" ? 5 : 6.5, p.kind === "nikt" ? 5 : 2.6); t.root.add(lamp);
     const eyeC = t.glowM.color.clone(), hotC = t.hotM.color.clone(), litC = t.light.color.clone();
