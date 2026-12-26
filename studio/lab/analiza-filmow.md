@@ -44,7 +44,7 @@ Kolumny jak w stanie z 23.12. „Aura” = seria z walką potworów, reszta to f
 **Pauza z lajkiem (§17)** w dwóch filmach, w których wykres jest czytelny:
 - gwiazdka, 34–38 s: 30 → 17 punktów, czyli odchodzi ok. 43 % osób, które jeszcze oglądały. Studio samo oznacza to miejsce jako „Spadki”.
 - pierwszy, 49–57 s: 39 → 31 punktów, czyli ok. 20 % oglądających.
-- To dwa filmy i część osób odeszłaby i tak. Zmiana §17 to decyzja Michała.
+- To dwa filmy i część osób odeszłaby i tak. Michał wybrał 26.12: lajk bez zatrzymania filmu (nowy §17).
 
 Gdzie uciekali na początku (potwierdza §18):
 - potrzasanie: „Jeden grzechot, czerwony wykrzyknik…” 98 → 67, „Przy karuzeli leży rząd czapek…” 67 → 53.

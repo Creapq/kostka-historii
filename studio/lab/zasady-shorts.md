@@ -44,7 +44,7 @@ się psuje → 2 nieudane próby, stawka rośnie → zwrot → krótki finał.
 
 ## 6. Koniec
 - Short po prostu się kończy: ostatnie zdanie krótkie (≤ 10 słów), zmienia sens początku, potem cięcie.
-- (Wyjątek od 23.12.2026: pauza z prośbą o lajka w środku filmu, §17.)
+- (Od 26.12.2026 lajk tylko jako znak na ekranie, bez prośby lektora, §17.)
 - Bez „dzięki za obejrzenie”, „subskrybuj”, „daj łapkę”, „część 2 wkrótce” w lektorze. Wezwanie najwyżej jako
   przypięty komentarz.
 - Dobrze, gdy ostatni obraz/zdanie łączy się z pierwszym (pętla = dodatkowe odtworzenia), ale nie na siłę.
@@ -185,14 +185,14 @@ Michał: „żeby każdy film dział się gdzie indziej, inna lokacja”, „pos
   - Słaba pierwsza liczba: popraw klatkę 0 i 1. zdanie. Słaba druga: wytnij zdania, przy których wykres spada.
 - Kontrola w `shorts_check.py`: „1.–2. zdanie mówi do widza”, „koniec bez pytania do widza”. Filmy z nagranym już lektorem (`words.json`) dostają przy tym tylko „info”.
 
-## 17. Pauza z prośbą o lajka w każdym filmie (decyzja Michała 23.12.2026)
-Michał: „Od teraz każdy film niech ma pauzę, w której lektor prosi o lajka w zamian za szybszą publikację nowego materiału”. Obowiązuje każdy nowy film i jest ważniejsza niż zakaz wezwań z §6. Zakaz pytania na końcu (§16) zostaje.
-- **Gdzie:** raz, około połowy filmu (35–65 % słów), w chwili największego napięcia, tuż przed rozwiązaniem. Nigdy w pierwszych sekundach ani na końcu.
-- **Co mówi lektor:** krótko (do ok. 12 słów, 5–6 s): zatrzymanie, prośba o lajka za szybszy następny film, powrót. Wzór: „Stop, pauza. Chcecie szybciej część trzecią? Zostawcie lajka. Dobra, lecimy dalej.” Gdy historia nie ma dalszego ciągu: „Chcecie szybciej następny film?”. Słowo „lajk” musi paść. Zmieniaj brzmienie między filmami.
-- **Obraz:** świat zamiera i szarzeje (`lookOverrides` z `grade.saturation` 0.1, zero ruchu i drgań kamery), nad bohaterem znak pauzy, bohater odwraca się do widza i mówi, przy „lajka” pojawia się kciuk, przy powrocie znak „play”, potem wraca kolor. Znaki: vfx `counter` z `solid: true` i `t` = `pauza` | `lajk` | `graj`.
-- **Dźwięk:** muzyka i efekty urywają się jak zatrzymana taśma, pod prośbą gra cicho, wraca z uderzeniem w pierwszym ujęciu po pauzie.
-- Gotowy przykład: `projects/nikt` (ujęcia `pauza`, `lajk`, `graj` w `make_story.py`, dźwięk w `dzwiek.py`).
-- Kontrola w `shorts_check.py`: „pauza z prośbą o lajka w środku”. Filmy z nagranym już lektorem dostają tylko „info”.
+## 17. Lajk bez zatrzymania filmu (decyzja Michała 26.12.2026)
+Michał wybrał: „Lajk bez zatrzymania filmu”. Zastępuje pauzę z prośbą lektora z 23.12.2026, bo na niej wychodziło ok. 43 % oglądających w „gwiazdce” i ok. 20 % w „pierwszym” (`analiza-filmow.md`, „Stan 26.12.2026”).
+- **Lektor nie prosi o lajka** ani o nic innego. Historia leci bez przerwy: bez „stop, pauza”, bez szarzenia, bez znaków `pauza` i `graj`, bez urwanej muzyki. Bohater nie odwraca się do widza.
+- **Obraz:** raz w filmie, około połowy (35–65 %), na 1,5–2 s pojawia się biały kciuk z małym napisem „ZOSTAW LAJKA”. Spokojne ujęcie w ruchu, nigdy zwrot ani najmocniejszy efekt. Znak stoi z boku albo u góry i nie zasłania twarzy, napisów z lektorem ani ważnego przedmiotu.
+- **Jak:** w jednym ujęciu dwa vfx `counter` z `solid: true` w tym samym miejscu, napis pod kciukiem: `t` = `lajk` i `t` = `ZOSTAW LAJKA`. Trzeci klucz z pustym `t` ("") chowa znak po 1,5–2 s, gdy ujęcie trwa dłużej.
+- **Dźwięk:** najwyżej cichy `dzyn`, muzyka i efekty grają dalej.
+- Filmy z 23–26.12 (`nikt`, `pierwszy`, `gwiazdka`, `lampka`, `jutro`, `ostatni`, `wszystkie`) mają starą pauzę. Nie bierz z nich ujęć `pauza`, `lajk`, `graj`.
+- Kontrola w `shorts_check.py`: „lektor nie prosi o lajka” i „znak lajka na ekranie”. Po pierwszym takim filmie sprawdź na wykresie, czy w tym miejscu nie ma spadku.
 
 ## 18. Sekundy 5–10 i widownia rodzinna (dane z YouTube Studio, 23.12.2026)
 Pierwsze prawdziwe dane z Analytics (wcześniej były tylko publiczne wyświetlenia). Tabela i wykresy zdanie po zdaniu: `analiza-filmow.md`, wpis „Stan 23.12.2026”. To 8 filmów i jeden duży hit, więc wnioski są mocną wskazówką, a nie dowodem.
@@ -202,7 +202,7 @@ Pierwsze prawdziwe dane z Analytics (wcześniej były tylko publiczne wyświetle
 - **Ostatnie zdanie to finał, nie epilog.** „Drzwi” tracą 9 punktów w ostatnich 10 s, już po rozwiązaniu; „wulkan” i „echo” podobnie. Po zwrocie najwyżej 2 krótkie zdania.
 - **Oglądają nas głównie dorośli, często w domu przed telewizorem.** 25–44 lata to 63 % wyświetleń, telewizor to 36 % czasu oglądania (przy „drzwiach” 41 %), średnio 1,55 osoby przed ekranem. Pewnie rodzice z dziećmi (wniosek, nie pomiar). Najbezpieczniejszy temat: dom, rodzina, tęsknota, ktoś wraca, dziecko kontra dziwna zasada. Motyw od Michała ma pierwszeństwo, a serię „aura” oceniamy osobno, po jej własnych liczbach.
 - **Cel z §16 potwierdza się u nas:** „drzwi” 79,1 % kontynuowało i 71 % średniego obejrzenia = 43 tys. wyświetleń; reszta 51–72 % i 30–68 % = 0,4–1,7 tys.
-- **Pauza z lajkiem (§17, wchodzi razem z filmem „nikt”):** po pierwszym filmie z pauzą sprawdź na wykresie, ile punktów spada dokładnie w tym miejscu, i pokaż to Michałowi.
+- **Pauza z lajkiem:** sprawdzona 26.12, widzowie na niej wychodzili, Michał ją zniósł (§17).
 - **Podobny film** (§7): przy „drzwiach” pole było puste (23.12). Przy każdym nowym filmie ustaw je od razu po publikacji.
 
 ## 19. Efekty jak w „aurach”, mocny lektor, dźwięk od klatki 0 (decyzja Michała 23.12.2026)
