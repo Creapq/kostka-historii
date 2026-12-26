@@ -54,6 +54,13 @@ Silnik (`src/engine/avatar/crowdMotion.ts`) sam pilnuje: idący statysta ma jede
 
 ## Open
 
+From "polnoc" (2026-12-26, issue #59, New Year's Eve night, new set `podworko`, render 51997625314 passed first time):
+- **A vortex beam on the person washes the frame white at night**: the first storyboard had 6 white tiles (shots 1, 33-39) with `beam` r 1.1-1.4 and gain 1.1-1.3. What worked: `beam` r 0.35-0.5, gain 0.3-0.38, and no beam at all when the camera is within ~10 studs of it (rift + `drain` + a flat glowing ring instead); `VORTEX(...)` in projects/polnoc/make_story.py.
+- **Two-person shots longer than ~1 s need `still: true`**: the automatic punch-in from build-video.ts zooms on actor 0 and pushed Iga off the frame edge in 41_polnoc and 47_jeden (camera 15 studs away, she stood only 1.8 off the axis).
+- **New engine pieces**: set `podworko` (params/places.json + `DRESS.podworko`; props `kamienica`, `zegarDom` with a hand-less clock face at y 16.6, z -41.7, draw the hands as `props` boxes with `pivot` + `rotZ`), held prop `mug`, actor `rise` [{f, v}] + `spin` (deg/frame) for a figure pulled into the sky, clips `earsCover` and `doze`; a `counter` with `follow` now rises with its owner.
+- **A floating figure's close-up must aim below the face**: with the target on the head (y 9.4) the face of the lifted neighbour sat under the caption three storyboard rounds in a row; target y 6.8 from a camera at y 4.4 put it in the upper half.
+- **Mug steam and a flare at the hand covered faces** in every two-shot (10_ziewa, 13_kubek, 46_specjalnie); drop `steam` near heads and keep flares at least 2 studs behind the face.
+
 From "jutro" (2026-12-24, issue #55, New Year's Eve, new set `rynek`):
 - **A beam that runs along the camera's line of sight is invisible**: Kuba's beam goes from the square back to the town-hall clock (mostly -z), so every front shot showed only a glow at the clock. Film the target from the side (`clockC(side=13..15)` in projects/jutro/make_story.py) and give day-time beams `gain` 2-2.6 (additive light disappears on a blue sky).
 - **New place `rynek`** (params/places.json + `DRESS.rynek` in sets/places.ts): snowy town square in daylight with a town hall and clock tower (`townHall`, face at y 21.6, z -36.2), striped `squareStall`s (PĄCZKI, CZAPKI...), `potPine`, lamps, flag/lamp garlands. Close views of the tower fill the frame yellow below ~30 studs: use dist 24-34 with the camera 8-12 lower than the face.
