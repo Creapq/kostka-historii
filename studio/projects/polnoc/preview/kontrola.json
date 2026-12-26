@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "51997625314",
+  "project": "polnoc",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 2307,
+    "speech_end": 75.415,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 76.9,
+    "frames": 2307,
+    "min_frame_std": 30.13,
+    "longest_still_s": 0.03,
+    "audio_s": 76.89,
+    "last_sound_s": 76.8,
+    "longest_silence_s": 0.0,
+    "peak_db": 2.1,
+    "clip_frac": 4.7419100305216425e-05,
+    "clip_runs": 7,
+    "sheet_tiles": 47
+  },
+  "video_sha256": "3fc0d4351f212ceaecf464a62af21b9d4b21fe67752cb71b3bcec5a5e9717347"
+}
