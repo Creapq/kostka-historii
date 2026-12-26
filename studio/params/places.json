@@ -45,6 +45,8 @@
   "snowPine": [2.6, 2.6, 12, "choinkę w śniegu"],
   "xmasTree": [8, 8, 22, "wielką choinkę"],
   "snowman": [2.4, 2.4, 5, "bałwana"],
+  "kamienica": [10, 8, 18, "kamienicę"],
+  "zegarDom": [10, 8, 22, "kamienicę z zegarem"],
   "xmasStall": [5.4, 3.4, 7.4, "budkę świąteczną"],
   "sled": [1.6, 3.2, 1.2, "sanki"],
   "snowLamp": [0.8, 0.8, 7, "latarnię"],
@@ -139,6 +141,16 @@
    ["crates", 9.6, -3.4, -90, 1], ["crates", 9.6, 1.6, -90, 1], ["checkout", 11.6, 8, 0, 1], ["cart", -9, 5, 20, 1], ["fridge", 16.3, -13, -90, 1],
    ["fridge", 16.3, -8, -90, 1], ["fridge", 16.3, -3, -90, 1], ["fridge", 16.3, 2, -90, 1], ["wallShelf", -12.0, 16.9, 180, 1], ["wallShelf", -4.4, 16.9, 180, 1],
    ["wallShelf", 3.1999999999999993, 16.9, 180, 1], ["wallShelf", 10.799999999999997, 16.9, 180, 1]
+  ] },
+  "podworko": { "indoor": false, "nazwa": "podwórko kamienic nocą", "items": [
+   ["kamienica", -22, -46, 0, 1], ["kamienica", -11, -46, 0, 1], ["kamienica", 11, -46, 0, 1], ["kamienica", 22, -46, 0, 1], ["zegarDom", 0, -46, 0, 1],
+   ["kamienica", -23, 8, 90, 1], ["kamienica", 23, 8, -90, 1], ["kamienica", -23, -4, 90, 1], ["kamienica", 23, -4, -90, 1], ["kamienica", -23, -16, 90, 1],
+   ["kamienica", 23, -16, -90, 1], ["kamienica", -23, -28, 90, 1], ["kamienica", 23, -28, -90, 1], ["kamienica", -23, -40, 90, 1], ["kamienica", 23, -40, -90, 1],
+   ["kamienica", -22, 30, 180, 1], ["kamienica", -11, 30, 180, 1], ["kamienica", 0, 30, 180, 1], ["kamienica", 11, 30, 180, 1], ["kamienica", 22, 30, 180, 1],
+   ["xmasTree", 0, -27, 0, 1], ["snowLamp", -5.6, -8.4, 0, 1], ["snowLamp", 9.6, -3, 0, 1], ["snowLamp", -9.6, -17, 0, 1], ["snowLamp", 9.6, -17, 0, 1],
+   ["snowLamp", -9.6, -37, 0, 1], ["snowLamp", 9.6, -37, 0, 1], ["bench", 5.8, -10.6, 0, 1], ["bench", -11.5, -25, 90, 1], ["bench", 11.5, -25, -90, 1],
+   ["snowman", -10.5, 3.5, 30, 1], ["sled", 10.2, 3.0, -25, 1], ["gifts", -5.4, -32.5, 20, 1], ["gifts", 5.6, -32.8, -30, 1], ["snowPine", -14.5, -33, 0, 0.8],
+   ["snowPine", 14.5, -33, 0, 0.8], ["snowPine", -15, 6, 0, 0.9], ["snowPine", 15, 7, 0, 1.0], ["potPine", -13.5, -8, 0, 1], ["potPine", 13.5, -10, 0, 1]
   ] },
   "rynek": { "indoor": false, "nazwa": "rynek z ratuszem", "items": [
    ["squareStall", -12.2, 2, 90, 1], ["squareStall", 12.2, 2, -90, 1], ["squareStall", -12.2, -7, 90, 1], ["squareStall", 12.2, -7, -90, 1], ["squareStall", -12.2, -16, 90, 1],

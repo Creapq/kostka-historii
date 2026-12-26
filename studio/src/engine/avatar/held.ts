@@ -2,10 +2,19 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern" | "trousers", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern" | "trousers" | "mug", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
-      if (prop === "donut") { // film „jutro”: a round doughnut with pink icing and sprinkles, held up by the side
+      if (prop === "mug") { // film „polnoc” (26.12.2026): a big red mug of cocoa with a handle, held upright by the side
+        const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.35, clearcoat: 0.6 });
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.44, 0.95, 24, 1, true), shiny(color0 ?? "#e2262e")); (cup.material as THREE.Material).side = THREE.DoubleSide;
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.06, 24), shiny(color0 ?? "#e2262e")); base.position.y = -0.45;
+        const cocoa = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.04, 24), new THREE.MeshStandardMaterial({ color: "#7a4a2a", roughness: 0.5 })); cocoa.position.y = 0.36;
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.045, 8, 28), shiny("#ffffff")); rim.rotation.x = Math.PI / 2; rim.position.y = 0.475;
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.07, 8, 16, Math.PI * 1.2), shiny(color0 ?? "#e2262e")); handle.position.set(0, 0.02, -0.52); handle.rotation.set(0, Math.PI / 2, -Math.PI * 0.6);
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), shiny("#ffffff")); dot.position.set(0, 0.05, 0.47); dot.scale.set(1, 1, 0.35);
+        g.add(cup, base, cocoa, rim, handle, dot); g.position.set(0, -0.55, 0.45);
+      } else if (prop === "donut") { // film „jutro”: a round doughnut with pink icing and sprinkles, held up by the side
         const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.4, clearcoat: 0.5 });
         const dough = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 16), shiny("#d8924a")); dough.scale.set(1, 0.62, 1);
         const icing = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2.3), shiny(color0 ?? "#ff8ac0")); icing.scale.set(1, 0.62, 1); icing.position.y = 0.04;

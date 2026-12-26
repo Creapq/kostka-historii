@@ -201,6 +201,19 @@ const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: nu
     for (let z = -2.5, i = 0; z > -30; z -= 9, i++) if (!giants.some(([, gz, r]) => gz - z < r)) garland(k, 9.6, 9.4, z, i % 2 === 1, i);
     return [snowfall(scene, seed), gulls(scene, seed, "#2a2e3a")];
   },
+  podworko: (scene, k, items, seed, giants) => {
+    // polnoc (26.12.2026): a snowy courtyard of tenements on New Year's Eve: trodden paths round the big tree, snowbanks along the walls,
+    // strings of little lamps hung between the houses, snow falling
+    floor(scene, relief("#c8d6ea", "#f2f7ff", 70, 0.9));
+    k.place().surface("matte"); for (let i = 0; i < 160; i++) { const a = (i / 160) * Math.PI * 2, r = 7.2 + 0.8 * hash01(i, 61); k.add(new THREE.CylinderGeometry(0.5 + 0.3 * hash01(i, 62), 0.7, 0.05, 9), ["#b8c4d4", "#c8d0dc", "#aebccc"][i % 3], [Math.cos(a) * r, 0.012 + 0.0001 * i, -27 + Math.sin(a) * r], [0, i, 0], [1, 1, 0.8]); }
+    for (let i = 0; i < 90; i++) { const z = 14 - 36 * hash01(i, 63), x = -3 + 6 * hash01(i, 64); k.add(new THREE.CylinderGeometry(0.45 + 0.25 * hash01(i, 65), 0.6, 0.05, 8), ["#bcc8d8", "#c8d2de"][i % 2], [x, 0.014 + 0.0001 * i, z], [0, i, 0], [1, 1, 0.8]); }
+    for (let i = 0; i < 40; i++) { const sd = i % 2 ? 1 : -1; k.place(sd * (17.4 + 1.0 * hash01(i, 66)), 12 - i * 1.4, 0, 1).surface("matte").ball(1, "#fbfdff", [0, 0, 0], [1.5, 0.5 + 0.35 * hash01(i, 67), 1.2]); }
+    for (let i = 0; i < 14; i++) k.place(-20 + i * 3.1, -40.6 - 0.6 * hash01(i, 68), 0, 1).surface("matte").ball(1, "#fbfdff", [0, 0, 0], [1.6, 0.55, 1.1]);
+    k.surface("gloss");
+    for (const [z, y, i] of [[-4.5, 10.4, 0], [-15.5, 11.2, 1], [-38.5, 11.6, 2]] as const) if (!giants.some(([, gz, r]) => gz - z < r)) garland(k, 17.6, y, z, true, i);
+    void items;
+    return [snowfall(scene, seed)];
+  },
   winter: (scene, k, items, seed, giants) => {
     floor(scene, relief("#cfdff2", "#f4f9ff", 70, 0.9)); hills(scene, items, ["#f4f9ff", "#e6f0fc", "#ffffff"]);
     k.place().surface("matte"); for (let i = 0; i < 150; i++) { const z = 14 - 50 * hash01(i, 21), x = -5.5 + 11 * hash01(i, 22); k.add(new THREE.CylinderGeometry(0.5 + 0.3 * hash01(i, 23), 0.7, 0.05, 9), ["#c8d2de", "#d8c8b8", "#bcc8d8"][i % 3], [x, 0.012 + i * 0.0001, z], [0, i, 0], [1.2, 1, 0.8]); } k.surface("gloss"); // trodden stones showing through

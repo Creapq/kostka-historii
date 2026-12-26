@@ -101,6 +101,32 @@ const packets = (k: Kit, s: number, y: number, z: number, w: number) => {
   }
 };
 
+/** a three-storey tenement 10 wide and 8 deep: coloured plaster, cream cornices with snow, 3 x 3 lit windows with curtains and sills,
+ *  a door with a wreath; `clock` = an attic over the cornice with a big round clock face (no hands: a story draws its own, centre x 0, y 16.6, z 4.36) */
+const tenement = (k: Kit, s: number, clock: boolean) => {
+  const c = ["#f2a65a", "#e8705a", "#7ab8d8", "#8ac48a", "#f0cf7a", "#d88ab0", "#b49ae8"][s % 7], H = 13.2, D = 4;
+  k.box([10, H, 8], c, [0, H / 2, 0]).box([10.4, 0.5, 8.4], CREAM, [0, H + 0.25, 0]).box([10.3, 0.4, 8.3], "#fbfdff", [0, H + 0.7, 0], undefined, 0.16).box([10.2, 1.0, 8.2], "#c8b8a8", [0, 0.5, 0]);
+  for (const y of [4.6, 8.9]) k.box([10.2, 0.25, 8.2], CREAM, [0, y, 0]);
+  const curtain = ["#e8303c", "#2fa8ff", "#3fcf7a", "#ff7ac0", "#ffc928"][s % 5];
+  for (const [x, y] of [[-3.2, 2.6], [3.2, 2.6], [-3.2, 6.7], [0, 6.7], [3.2, 6.7], [-3.2, 11], [0, 11], [3.2, 11]] as [number, number][]) {
+    const lit = h(Math.round(x * 3 + y * 7), s) > 0.18;
+    k.box([2.0, 2.5, 0.2], CREAM, [x, y, D + 0.05]);
+    k.surface("glow").box([1.6, 2.1, 0.12], lit ? (h(Math.round(x + y), s + 3) > 0.5 ? "#ffdf90" : "#ffc878") : "#3a4a78", [x, y, D + 0.12], undefined, 0.02).surface("gloss");
+    if (lit) for (const d of [-1, 1]) k.box([0.42, 2.0, 0.08], curtain, [x + d * 0.6, y, D + 0.22], undefined, 0.02);
+    k.box([0.1, 2.1, 0.08], CREAM, [x, y + 0.0, D + 0.24], undefined, 0.02).box([2.3, 0.26, 0.55], "#ffffff", [x, y - 1.32, D + 0.3], undefined, 0.12);
+  }
+  k.box([2.2, 3.6, 0.3], ["#3a6a8a", "#8a3a3a", "#3a7a5a"][s % 3], [0, 2.0, D + 0.1]).box([2.7, 4.0, 0.2], CREAM, [0, 2.1, D + 0.02]).ball(0.13, "#ffd24a", [0.7, 1.9, D + 0.32]).add(new THREE.TorusGeometry(0.5, 0.16, 10, 20), "#2f8a52", [0, 3.0, D + 0.36]).ball(0.13, "#e8303c", [0, 2.52, D + 0.5]);
+  if (clock) {
+    k.box([6, 5.6, 1.2], c, [0, H + 3.4, D - 0.7]).box([6.4, 0.45, 1.5], CREAM, [0, H + 6.3, D - 0.7]).box([6.3, 0.35, 1.45], "#fbfdff", [0, H + 6.65, D - 0.7], undefined, 0.14);
+    k.cyl(2.35, 2.35, 0.24, "#20242c", [0, 16.6, D + 0.0], [PI / 2, 0, 0], 40);
+    k.board(4.4, 4.4, [0, 16.6, D + 0.16], (g, W, Hh) => {
+      g.fillStyle = "#fffaf0"; g.beginPath(); g.arc(W / 2, Hh / 2, W * 0.49, 0, 7); g.fill(); g.strokeStyle = "#c89a3a"; g.lineWidth = W * 0.03; g.stroke();
+      g.fillStyle = "#20242c"; for (let i = 0; i < 12; i++) { const a = (i * PI) / 6; g.beginPath(); g.arc(W / 2 + Math.sin(a) * W * 0.4, Hh / 2 - Math.cos(a) * W * 0.4, i % 3 ? W * 0.02 : W * 0.04, 0, 7); g.fill(); }
+      g.fillStyle = "#c89a3a"; g.font = `700 ${W * 0.09}px Arial, sans-serif`; g.textAlign = "center"; g.fillText("XII", W / 2, Hh * 0.27);
+    });
+  }
+};
+
 export const PROPS: Record<string, Prop> = {
 
   // --- rynek (town square in winter): a town hall with a clock tower, small Christmas trees in pots
@@ -197,6 +223,9 @@ export const PROPS: Record<string, Prop> = {
   snowman: (k, s) => { const w = "#fbfdff", c = pick(s); k.ball(1.2, w, [0, 1.05, 0]).ball(0.88, w, [0, 2.65, 0]).ball(0.64, w, [0, 3.85, 0]).cyl(0.01, 0.12, 0.7, "#ff8a2a", [0, 3.85, 0.9], [PI / 2, 0, 0]); for (const x of [-0.22, 0.22]) k.ball(0.09, "#20242c", [x, 4.05, 0.58]); for (let i = 0; i < 5; i++) k.ball(0.055, "#20242c", [-0.24 + i * 0.12, 3.6 + 0.04 * (i - 2) ** 2, 0.59]); for (let i = 0; i < 3; i++) k.ball(0.09, "#20242c", [0, 3.05 - i * 0.35, 0.8 + i * 0.05]); k.add(new THREE.TorusGeometry(0.6, 0.17, 10, 24), c, [0, 3.3, 0], [PI / 2, 0, 0]).box([0.3, 1.0, 0.14], c, [0.35, 2.85, 0.82], [0.2, 0, 0.1]).cyl(0.72, 0.72, 0.09, "#2a2e3a", [0, 4.35, 0]).cyl(0.46, 0.46, 0.75, "#2a2e3a", [0, 4.75, 0]).cyl(0.47, 0.47, 0.16, c, [0, 4.5, 0]); for (const d of [-1, 1]) k.cyl(0.05, 0.07, 1.5, DARKWOOD, [d * 1.3, 3.0, 0], [0, 0, -d * 1.05], 6); },
   sled: (k) => { for (const x of [-0.6, 0.6]) k.box([0.12, 0.16, 3], "#e8303c", [x, 0.12, 0]).add(new THREE.TorusGeometry(0.4, 0.07, 8, 12, PI / 2), "#e8303c", [x, 0.5, 1.45], [0, -PI / 2, -PI / 2]).box([0.1, 0.6, 0.1], IRON, [x, 0.4, -0.9]).box([0.1, 0.6, 0.1], IRON, [x, 0.4, 0.9]); for (let i = 0; i < 4; i++) k.box([0.36, 0.12, 2.6], WOOD, [-0.6 + i * 0.4, 0.75, 0]); },
   gifts: (k, s) => { for (const [x, z, a, y0, i] of [[-0.55, 0, 1.1, 0, 0], [0.65, 0.2, 0.9, 0, 1], [0, -0.5, 1.0, 0, 2], [-0.35, 0, 0.7, 1.1, 3]] as const) { const c = TOY[(s + i * 2) % 8], d = TOY[(s + i * 2 + 1) % 8]; k.box([a, a, a], c, [x, y0 + a / 2, z]).box([a + 0.04, a + 0.03, 0.2], d, [x, y0 + a / 2, z], undefined, 0.02).box([0.2, a + 0.03, a + 0.04], d, [x, y0 + a / 2, z], undefined, 0.02).ball(0.17, d, [x - 0.15, y0 + a + 0.1, z]).ball(0.17, d, [x + 0.15, y0 + a + 0.1, z]); } },
+  // --- podworko (polnoc, 26.12.2026): a courtyard of tall tenements at night, snow on the cornices, warm lit windows with curtains
+  kamienica: (k, s) => tenement(k, s, false),
+  zegarDom: (k, s) => tenement(k, s, true),
   snowHouse: (k, s) => {
     const c = ["#f2a65a", "#e8705a", "#7ab8d8", "#8ac48a", "#f0cf7a", "#d88ab0"][s % 6], hh = 8.5;
     k.box([9.4, hh, 8.4], c, [0, hh / 2, 0]).box([2, 3.8, 0.3], ["#3a6a8a", "#8a3a3a", "#3a7a5a"][s % 3], [0, 1.95, 4.25]).box([2.5, 4.2, 0.2], CREAM, [0, 2.1, 4.2]).ball(0.13, "#ffd24a", [0.65, 1.95, 4.45]).add(new THREE.TorusGeometry(0.5, 0.16, 10, 20), "#2f8a52", [0, 2.9, 4.45]).ball(0.13, "#e8303c", [0, 2.42, 4.6]);

@@ -7,6 +7,13 @@ import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { Avatar } from "../avatar/build";
 import { attachHeld } from "../avatar/held";
+/** polnoc: feet height at local frame f from keys [{f, v}] (linear, held before the first and after the last key) */
+const riseAt = (keys: { f: number; v: number }[] | undefined, f: number, base: number) => {
+  if (!keys?.length) return base;
+  if (f <= keys[0].f) return keys[0].v;
+  for (let i = 1; i < keys.length; i++) if (f <= keys[i].f) { const a = keys[i - 1], b = keys[i], u = (f - a.f) / Math.max(1e-6, b.f - a.f); return a.v + (b.v - a.v) * u; }
+  return keys[keys.length - 1].v;
+};
 import { attachGlow } from "../avatar/glow";
 import { attachDial } from "../avatar/dial";
 import { EXPRESSIONS } from "../avatar/faces";
@@ -72,7 +79,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball" || a.prop === "jar" || a.prop === "jarOpen" || a.prop === "bags" || a.prop === "fries" || a.prop === "gift" || a.prop === "pawn" || a.prop === "donut" || a.prop === "lantern" || a.prop === "trousers") attachHeld(av, a.prop, a.propColor);
+    if (a.prop === "umbrella" || a.prop === "notebook" || a.prop === "blocks" || a.prop === "cookie" || a.prop === "keys" || a.prop === "jacket" || a.prop === "tray" || a.prop === "boot" || a.prop === "paper" || a.prop === "suitcase" || a.prop === "ball" || a.prop === "jar" || a.prop === "jarOpen" || a.prop === "bags" || a.prop === "fries" || a.prop === "gift" || a.prop === "pawn" || a.prop === "donut" || a.prop === "lantern" || a.prop === "trousers" || a.prop === "mug") attachHeld(av, a.prop, a.propColor);
     const glow0 = a.glow ? attachGlow(av, a.glow) : null, dial = a.dial ? attachDial(av, a.dial) : null;
     const glow = glow0 || dial ? (f: number) => { glow0?.(f); dial?.(f); } : null;
     // speed trail: see-through copies of the figure that follow it a fraction of a frame later (no shadows, no depth writes)
@@ -129,7 +136,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     actors.forEach(({ av, a, at, blob, path, glow, ghosts, life, size }, ai) => {
       glow?.(local);
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, a.lift ?? 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      const ry = riseAt(a.rise, local, a.lift ?? 0);
+      av.root.position.set(x, ry, z); av.root.rotation.y = heading + THREE.MathUtils.degToRad((a.spin ?? 0) * local); blob.position.set(x, 0.02, z); blob.visible = ry < 1.5;
       const poseAt = (lf: number, d: number) => {
         const p: Pose = {};
         for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (lf >= c.at) {
@@ -165,7 +173,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     for (const v of fx) {
       if (v.follow >= 0 && actors[v.follow]) {
         const who = actors[v.follow], [x, z] = who.at(local - v.lag);
-        v.object.position.set(x - who.a.pos[0], 0, z - who.a.pos[1]);
+        v.object.position.set(x - who.a.pos[0], riseAt(who.a.rise, local - v.lag, who.a.lift ?? 0) - (who.a.lift ?? 0), z - who.a.pos[1]);   // polnoc: rises with a figure pulled into the sky
       }
       v.update(local, camera);
     }
