@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "51793183245",
+  "project": "wszystkie",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 4251,
+    "speech_end": 137.365,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 141.7,
+    "frames": 4251,
+    "min_frame_std": 16.35,
+    "longest_still_s": 0.13,
+    "audio_s": 141.7,
+    "last_sound_s": 141.6,
+    "longest_silence_s": 0.2,
+    "peak_db": -0.93,
+    "clip_frac": 0.0,
+    "clip_runs": 0,
+    "sheet_tiles": 54
+  },
+  "video_sha256": "c317e7d041a0257e74c86a1ae9ec1416de6ce30fec496b449dd6e07b050e5b96"
+}

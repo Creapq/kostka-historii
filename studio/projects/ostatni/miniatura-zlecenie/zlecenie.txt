@@ -1,0 +1,22 @@
+ZLECENIE MINIATURKI (od Michała, 25.12.2026)
+PROJEKT: ostatni
+TYTUŁ: Księżyc chodzi za tobą. Wczoraj mrugnął 👁️
+JĘZYK: PL
+KADRY Z FILMU: C:\Users\Micha\OpenBot\Shared\Miniaturki\ostatni\kadry.jpg (wygląd postaci i kolory; napisów z kadrów nie przenoś)
+ZAPISZ: C:\Users\Micha\OpenBot\Shared\Miniaturki\ostatni\miniaturka.png oraz prompt.txt
+
+ZASADA ŚWIATA: aura każdego człowieka budzi potwora. Tej nocy księżyc nad miastem otwiera oko i mruga. To część czwarta po filmach „zero”, „nikt” i „pierwszy” (te same postacie i miasto).
+
+KLIMAT: mroczny, epicki, kinowy, dla nieco starszych. Nie słodko i nie humorystycznie. Efekty potężne. Bez krwi i broni.
+
+BOHATER „Zero”: nastolatek, czarne nastroszone włosy, granatowo-czarny płaszcz z niebieskimi lamówkami i niebieską klamrą, białe spodnie.
+MINA: szeroko otwarte oczy, zaskoczenie i strach
+POTWÓR „Ostatni”: udaje księżyc. Szara kula z kraterami, a na niej ogromne otwarte oko: białko z czerwonymi żyłkami, czerwona tęczówka, wąska pionowa źrenica, żółty blask.
+MIEJSCE: noc, stare miasto z ciepłymi oknami, czerwony wir na niebie.
+
+PROPOZYCJA KADRU: księżyc z okiem na pół kadru, tuż nad dachami, patrzy prosto na widza. Zero z przodu, twarzą do nas, oświetlony od tyłu czerwonym światłem.
+NAPIS (propozycja, najwyżej 3 słowa): „KSIĘŻYC MRUGNĄŁ”
+Napis, twarz i oko między 300. a 1620. pikselem wysokości (1080x1920).
+NIE ZDRADZAJ: że księżyc ma ciało, i zamieniania potworów w góry.
+
+NA YOUTUBE NIE USTAWIAJ: ustawi ją Claude i sam dopisze ustawiona.txt.

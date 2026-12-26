@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern" | "trousers", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
       if (prop === "donut") { // film „jutro”: a round doughnut with pink icing and sprinkles, held up by the side
@@ -51,6 +51,10 @@ export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" 
         const collar = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.3, 0.55), std("#2a2a30")); collar.position.y = 0.15;
         for (const sx of [-1, 1]) { const sl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.7, 0.42), std(col)); sl.position.set(sx * 0.98, -0.95, 0); sl.rotation.z = sx * 0.12; g.add(sl); }
         g.add(body, zip, collar); g.position.set(0, -0.1, 0.62);
+      } else if (prop === "trousers") { // a folded-over pair of trousers held by the waistband (film „wszystkie”)
+        const cloth = std(col), belt = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.28, 0.5), std("#3a3f52")); belt.position.y = -0.05; g.add(belt);
+        for (const sx of [-1, 1]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.9, 0.42), cloth); leg.position.set(sx * 0.38, -1.1, 0); leg.rotation.z = sx * 0.07; const hem = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.16, 0.46), std("#2f6dff")); hem.position.set(sx * 0.45, -2.0, 0); g.add(leg, hem); }
+        g.position.set(0, -0.1, 0.62);
       } else if (prop === "tray") { // a tray held in front with three steaming mugs
         const tr = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 1.3), std(col)); g.add(tr);
         [-0.75, 0, 0.75].forEach((x, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.24, 0.55, 14), std(["#e84a3a", "#3a7ae8", "#f2c230"][i])); m.position.set(x, 0.34, 0); const t = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 12), std("#7a4a22")); t.position.set(x, 0.6, 0); g.add(m, t); });

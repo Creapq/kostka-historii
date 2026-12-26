@@ -1,0 +1,22 @@
+ZLECENIE MINIATURKI (od Michała, 25.12.2026)
+PROJEKT: wszystkie
+TYTUŁ: Księżyc spadał na miasto, a ja miałem zero 🌕
+JĘZYK: PL
+KADRY Z FILMU: C:\Users\Micha\OpenBot\Shared\Miniaturki\wszystkie\kadry.jpg (wygląd postaci i kolory; napisów z kadrów nie przenoś)
+ZAPISZ: C:\Users\Micha\OpenBot\Shared\Miniaturki\wszystkie\miniaturka.png oraz prompt.txt
+
+ZASADA ŚWIATA: aura każdego człowieka budzi potwora. Największy z nich ma księżyc zamiast głowy i schyla się nad miasto. To część piąta i finał całej serii po filmach „zero”, „nikt”, „pierwszy” i „ostatni”.
+
+KLIMAT: finałowa walka jak na plakacie filmowym. Mroczny, epicki, dla nieco starszych. Nie humorystycznie. Efekty potężne. Bez krwi i broni.
+
+BOHATER „Zero”: nastolatek, czarne nastroszone włosy, granatowo-czarny płaszcz z niebieskimi lamówkami i niebieską klamrą, jasne spodnie ubrudzone na kolanach.
+MINA: pewny siebie uśmiech, zmarszczone brwi, jasnoniebieskie oczy
+POTWÓR „Ostatni”: kolos z ciemnych skał w czerwonych pęknięciach, zamiast głowy ma księżyc z kraterami i jednym ogromnym czerwonym okiem z pionową źrenicą.
+MIEJSCE: noc, czerwony wir na niebie nad miastem.
+
+PROPOZYCJA KADRU: księżycowa głowa potwora spada z góry na miasto, a Zero stoi z przodu w słupie niebieskiej aury. Czerwień u góry, błękit na dole. Ma się wyraźnie różnić od miniaturki projektu „ostatni”.
+NAPIS (propozycja, najwyżej 3 słowa): „MIAŁEM ZERO”
+Napis, twarz i oko między 300. a 1620. pikselem wysokości (1080x1920).
+NIE ZDRADZAJ: wanny burmistrza, odbicia oka w wodzie ani tego, kto wygrywa.
+
+NA YOUTUBE NIE USTAWIAJ: ustawi ją Claude i sam dopisze ustawiona.txt.

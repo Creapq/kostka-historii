@@ -1,0 +1,8 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {"nazwa": "tlo", "sekundy": 80, "prompt": "Dark cinematic slowed phonk, 90 BPM, D minor, giant slow footstep drums, deep 808, low cello, distant wordless choir, despair in front of a colossal enemy, then slowly gathering hope and power. Instrumental, no words, no drops, room for a narrator. Not happy, not bouncy."},
+  {"nazwa": "walka_b", "sekundy": 90, "prompt": "Epic cinematic phonk for the last battle of all titans in the world, 145 BPM, D minor, heavy distorted cowbell melody, colossal sliding 808, huge taiko drums, full dark choir chanting without words, brutal orchestral brass, hard sidechain. Starts at full power immediately and keeps climbing. Triumphant, enormous, chilling, final. Instrumental, not cheerful, not bouncy."},
+  {"nazwa": "koniec", "sekundy": 60, "prompt": "Emotional cinematic outro with a warm slowed phonk beat, 95 BPM, D major, soft 808, gentle lo-fi drums, noble strings and horns, wordless choir rising, sunrise after the battle, bittersweet and proud, growing to one big majestic final chord. Instrumental, no words, not childish, not bouncy."}
+ ]
+}
