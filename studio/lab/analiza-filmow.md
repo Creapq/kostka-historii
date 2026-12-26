@@ -22,6 +22,39 @@ Dane: wyświetlenia/polubienia publiczne, a jeśli są, z YouTube Studio „Obej
 
 ## Wpisy
 
+### Stan 26.12.2026 ok. 19:20 (YouTube Studio, od publikacji)
+Kolumny jak w stanie z 23.12. „Aura” = seria z walką potworów, reszta to filmy o codziennej rzeczy z dziwną zasadą.
+
+| Film | Wyśw. | Kontynuowało | Śr. obejrzenie | 5 s | 10 s | 15 s | 30 s | koniec |
+|---|---|---|---|---|---|---|---|---|
+| drzwi (121 s) | 138,5 tys. | 77,8 % | 70 % | 105 | 97 | 91 | 77 | 50 |
+| zero, aura 1 (88 s, 3 dni) | 2,8 tys. | 66,1 % | 66 % | 95 | 85 | 78 | 68 | 18 |
+| nikt, aura 2 | 37 | 54,6 % | za mało danych (12 zamierzonych wyświetleń) | | | | | |
+| pierwszy, aura 3 (116 s, 2 dni) | 1,0 tys. | 60,6 % | 38 % | 108 | 74 | 61 | 52 | 23 |
+| aura 4 (110 s, 7 h) | 156 | 39,0 % | ok. 38 % | za wcześnie | | | | |
+| aura 5 (142 s, 2 h) | 401 | 69,2 % | ok. 37 % | za wcześnie | | | | |
+| potrzasanie (83 s, 3 dni) | 1,5 tys. | 61,3 % | 37 % | 98 | 63 | 51 | 33 | 14 |
+| pokretlo (119 s, 4 dni) | 1,6 tys. | 65,6 % | 52 % | 106 | 79 | 72 | 59 | 33 |
+| gwiazdka (70 s, 2 dni) | 1,1 tys. | 42,9 % | 34 % | 99 | 69 | 55 | 32 | 8 |
+| lampka (77 s, 32 h) | 1,3 tys. | 57,4 % | ok. 51 % | wykres jeszcze niegotowy | | | | |
+| jutro (84 s, 28 h) | 1,5 tys. | 74,4 % | ok. 50 % | wykres jeszcze niegotowy | | | | |
+
+**Aury czy filmy rodzinne: nierozstrzygnięte.** „zero” jest drugie po „drzwiach”, ale „pierwszy” wypadł wyraźnie słabiej, a części 2, 4 i 5 mają za mało danych. „jutro” ma drugi najlepszy wynik „kontynuowało”. Poza „drzwiami” żaden film nie przekroczył 3 tys., więc sam gatunek nie tłumaczy wyniku.
+
+**Pauza z lajkiem (§17)** w dwóch filmach, w których wykres jest czytelny:
+- gwiazdka, 34–38 s: 30 → 17 punktów, czyli odchodzi ok. 43 % osób, które jeszcze oglądały. Studio samo oznacza to miejsce jako „Spadki”.
+- pierwszy, 49–57 s: 39 → 31 punktów, czyli ok. 20 % oglądających.
+- To dwa filmy i część osób odeszłaby i tak. Zmiana §17 to decyzja Michała.
+
+Gdzie uciekali na początku (potwierdza §18):
+- potrzasanie: „Jeden grzechot, czerwony wykrzyknik…” 98 → 67, „Przy karuzeli leży rząd czapek…” 67 → 53.
+- gwiazdka: drugie zdanie 99 → 76.
+- pokretlo: „Moje od urodzenia utknęło na jedynce…” 109 → 84.
+- zero traci w tym miejscu najmniej z filmów poza „drzwiami”: 100 → 90 → 85.
+- zero, koniec: po „Chcesz drugą część?” 47 → ok. 18, czyli widzowie wychodzą na pytaniu.
+
+Do sprawdzenia od 29.12: części 4 i 5 po 72 h, wykresy „lampka” i „jutro” razem ze spadkiem na pauzie.
+
 ### Stan 23.12.2026 ok. 12:00 (YouTube Studio, od publikacji)
 Kanał: 40,0 tys. wyświetleń (28 dni), 122 suby, z tego +100 z „drzwi”. 96 % ruchu z karty Shorts. Powracających widzów prawie nie ma (nowi 99,7 %).
 „Kontynuowało” = Zaangażowanie widzów na karcie Shorts. Kolumny 5/10/15/30 s to odczyt z wykresu utrzymania (ok. ±1 punkt; ponad 100 % = powtórki).
