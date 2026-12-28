@@ -50,3 +50,11 @@ Nowe miejsce filmu: `MIEJSCA.nazwa=(m,i,o)=>[{k:.5,rys:g=>…,zywe:(g,t,T)=>…}
 - Najpierw obejrzyj środki ujęć, potem początki i końce: tam widać ucięte głowy i rzeczy, które jeszcze nie weszły.
 - Postać w łodzi, łóżku lub za stołem: przytnij ją (`g.clip()`), inaczej wystają nogi.
 - Cienie ludzi rób zwykłą postacią w ciemnych kolorach (`zbir1` w tristan), nie powiększoną z przezroczystością.
+
+## Pauza na globusie (styl `mrok`)
+Obraz zamiera i szarzeje, a muzyka na chwilę robi się dramatyczna. Działa w każdym filmie serii:
+1. `python studio/scripts/pauza_lektora.py <p> 2 1.7` wstawia 1,7 s ciszy po słowie nr 2 („The globe stops.”) i przesuwa `words.json`. Uruchom raz na nagranie.
+2. Ujęcie `globus`: `pauza:[1.35,1.7]` (kiedy, ile sekund); po pauzie ujęcie rusza dalej w kolorze.
+3. `muzyka`: `[['a_globus',0],['dramat',1.35,4],['a_globus',3.05],…]`; trzecia liczba to głośność w dB. `dramat` leży w `kreska/muzyka`, wspólnym dla wszystkich filmów.
+
+Sprawdzone tylko na pojedynczych klatkach, bez miksu i pełnego renderu. Wzoru Michała (vm.tiktok.com/YNWKXJ79G) nie udało się otworzyć.
