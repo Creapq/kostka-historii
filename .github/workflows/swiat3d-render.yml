@@ -129,7 +129,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q numpy
           npm install --prefix studio/swiat3d --no-save --no-audit --no-fund playwright-core@1.56.1
-          node studio/swiat3d/node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+          echo "CHROME=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
       - name: Klatki
         env:
           CZESC: ${{ matrix.czesc }}/4
