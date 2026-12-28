@@ -16,8 +16,10 @@ export async function loadPlate(n){ if(plates[n])return plates[n];
   const tex=await new THREE.TextureLoader().loadAsync(`/pl/${n}.png`);tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;tex.colorSpace=THREE.NoColorSpace;
   const zw=621,zh=1104,tan=Math.tan(j.fov*Math.PI/360),asp=9/16,far=n.startsWith('aerial')?400:n.match(/street|front|mine/)?150:40;
   for(let i=0;i<z.length;i++)if(z[i]<.45)z[i]=i>=zw?z[i-zw]:far; // szczeliny: głębia z sąsiada
+  // pierwszy plan poszerzony o 2 px: krawędzie nie ząbkują przy ruchu kamery
+  {const q=z.slice();for(let y=0;y<zh;y++)for(let x=0;x<zw;x++){let m=1e9;for(let k=-2;k<=2;k++){const X=x+k;if(X>=0&&X<zw&&q[y*zw+X]<m)m=q[y*zw+X];}z[y*zw+x]=m;}q.set(z);for(let y=0;y<zh;y++)for(let x=0;x<zw;x++){let m=1e9;for(let k=-2;k<=2;k++){const Y=y+k;if(Y>=0&&Y<zh&&q[Y*zw+x]<m)m=q[Y*zw+x];}z[y*zw+x]=m;}}
   const st=1,nx=Math.floor((zw-1)/st)+1,ny=Math.floor((zh-1)/st)+1,pos=new Float32Array(nx*ny*3),uv=new Float32Array(nx*ny*2),idx=new Uint32Array((nx-1)*(ny-1)*6);let k=0;
-  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const i=y*nx+x,px=Math.min(zw-1,x*st),py=Math.min(zh-1,y*st),d=Math.min(far,z[py*zw+px]);const u=px/(zw-1),v=py/(zh-1);pos.set([(2*u-1)*tan*asp*d,(1-2*v)*tan*d,-d],i*3);uv.set([u,1-v],i*2);
+  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const i=y*nx+x,px=Math.min(zw-1,x*st),py=Math.min(zh-1,y*st),d=Math.min(far,z[py*zw+px]);const u=px/(zw-1),v=py/(zh-1),ex=x===0||x===nx-1?1.3:1,ey=y===0||y===ny-1?1.3:1;/* brzeg wyciągnięty poza kadr */pos.set([(2*u-1)*tan*asp*d*ex,(1-2*v)*tan*d*ey,-d],i*3);uv.set([u,1-v],i*2);
     if(x<nx-1&&y<ny-1){idx.set([i,i+nx,i+1,i+1,i+nx,i+nx+1],k);k+=6;}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(new THREE.BufferAttribute(idx,1));
   const at=(u,v)=>Math.min(far,z[Math.round(Math.min(.999,Math.max(0,v))*(zh-1))*zw+Math.round(Math.min(.999,Math.max(0,u))*(zw-1))]);
