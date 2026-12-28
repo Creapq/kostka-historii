@@ -54,6 +54,13 @@ Silnik (`src/engine/avatar/crowdMotion.ts`) sam pilnuje: idący statysta ma jede
 
 ## Open
 
+From "kac" (2026-12-28, issue #61, giants on a new set `zimowaUlica`, render 52285901951 passed first time):
+- **ElevenLabs Music can run out of credits right after the narration** (muzyka.yml failed: 460 credits left, 1062 needed). Then drop `--music` in the project's dzwiek.py: mix_audio.py uses music_bed.py with the moods from `story.music`. Order the music first, before the narration, when both are needed.
+- **Giants (actor scale 3-4.2) work as plain cast members**: face height ≈ 4.6 × scale, close-up from ≈ 6.5 × scale in front (`close()` in projects/kac/make_story.py). scene_check wants ~9 studs between a 4.2 giant and anyone else, so a figure jumping from its pocket must start its path 9+ studs in front, not at the pocket.
+- **New engine pieces**: set `zimowaUlica` (two rows of `snowHouse` with doors facing the street at x ±12.6, door z = house z), gear `eyeBags`, `stubble`, `bowtie`, `pocket`, `pocketCuke`, held props `cucumber`/`cucumberBit`/`cucumberTiny`(Bit), vfx palettes `green` and `pink`. A prop on a facade has to stand 0.18+ in front of the house front: the footprint circle reaches 0.1 past it (36 „BRYŁA W MEBLACH SETU” at x -12.5).
+- **A camera within ~7 studs of a two-shot hides one face behind the other's arm** (przysięgam, obiecałem, first storyboard): shoot over the listener's shoulder with the speaker facing the camera, or drop the second person from the shot.
+- **`spin` on a hero in a close-up turns the face away** (29_leb showed the back of Marek's head); use it only on wide shots.
+
 From "polnoc" (2026-12-26, issue #59, New Year's Eve night, new set `podworko`, render 51997625314 passed first time):
 - **A vortex beam on the person washes the frame white at night**: the first storyboard had 6 white tiles (shots 1, 33-39) with `beam` r 1.1-1.4 and gain 1.1-1.3. What worked: `beam` r 0.35-0.5, gain 0.3-0.38, and no beam at all when the camera is within ~10 studs of it (rift + `drain` + a flat glowing ring instead); `VORTEX(...)` in projects/polnoc/make_story.py.
 - **Two-person shots longer than ~1 s need `still: true`**: the automatic punch-in from build-video.ts zooms on actor 0 and pushed Iga off the frame edge in 41_polnoc and 47_jeden (camera 15 studs away, she stood only 1.8 off the axis).
