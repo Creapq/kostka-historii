@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "52285901951",
+  "project": "kac",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 2203,
+    "speech_end": 71.945,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 73.433,
+    "frames": 2203,
+    "min_frame_std": 21.78,
+    "longest_still_s": 0.03,
+    "audio_s": 73.43,
+    "last_sound_s": 73.4,
+    "longest_silence_s": 0.0,
+    "peak_db": 1.27,
+    "clip_frac": 3.291146135967461e-05,
+    "clip_runs": 7,
+    "sheet_tiles": 43
+  },
+  "video_sha256": "4debf0d64d04ec3fb32f27a712399e8b65246273fa2e1a21924c4bacd5c5b1d9"
+}
