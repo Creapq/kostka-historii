@@ -42,8 +42,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q numpy pillow
-          npm install --prefix studio/kreska --no-save --no-audit --no-fund playwright@1.56.1
-          npx --prefix studio/kreska playwright install --with-deps chromium-headless-shell
+          npm install --prefix studio/kreska --no-save --no-audit --no-fund playwright-core@1.56.1
+          echo "CHROME=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"   # przeglądarka z maszyny GitHuba
       - name: Ujęcia i dźwięk
         env:
           PROJECT: ${{ inputs.project || 'tristan' }}
@@ -70,6 +70,7 @@ jobs:
           git config user.name "kostka-bot"
           git config user.email "kostka-bot@users.noreply.github.com"
           git add -f studio/projects/${{ inputs.project || 'tristan' }}/preview/kontrola.json
+          git add -f studio/projects/${{ inputs.project || 'tristan' }}/final.json
           git add -f studio/projects/${{ inputs.project || 'tristan' }}/preview/kontrola.jpg 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Kontrola filmu ${{ inputs.project || 'tristan' }} (run ${{ github.run_id }}) [skip ci]"
