@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "run_id": "52338657246",
+  "project": "tristan",
+  "errors": [
+    "Kontrola nie zadziałała: FileNotFoundError: [Errno 2] No such file or directory: 'studio/projects/tristan/final.json'"
+  ],
+  "warnings": [],
+  "metrics": {},
+  "video_sha256": null
+}
