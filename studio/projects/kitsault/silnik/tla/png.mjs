@@ -1,0 +1,4 @@
+import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');let pw;try{pw=require('playwright')}catch{pw=createRequire(import.meta.url)('playwright')}
+import fs from 'fs';const b=await pw.chromium.launch();const p=await b.newPage();
+for(const f of process.argv.slice(2)){const s=fs.readFileSync(`svg/${f}.svg`,'utf8');const m=s.match(/viewBox="0 0 (\d+) (\d+)"/);await p.setViewportSize({width:+m[1],height:+m[2]});await p.setContent(`<style>@font-face{font-family:Poppins;font-weight:900;src:url(data:font/ttf;base64,${fs.readFileSync('/home/user/kostka-historii/studio/public/fonts/Poppins-Bold.ttf').toString('base64')})}body{margin:0}svg{display:block}</style>${s}`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`tex/${f}.png`,omitBackground:true});}
+await b.close();
