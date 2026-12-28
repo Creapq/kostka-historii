@@ -38,6 +38,7 @@ Ujęcie:
 **Wygląd:** `wlosy` loki krotkie przedzialek dlugie bob kok lysy (`boki`), `gora` kurtka sweter sukienka marynarka mundur plaszcz, `czapka` kaszkiet welniana chustka kapelusz helm, `broda wasy okulary szalik fartuch rzesy zmarszczki bezReki`, `skora kolorWlosow kolorGory kolorGory2 dol buty kolorCzapki`, `nogi` (wzrost: dziecko 0–10, dorosły 25–60), `tusza` (0.9–1.2). `TY` = chłopiec w żółtej kurtce, czyli widz.
 **Miejsca:** wybrzeze (`wulkan` 0–2, `lawaPlaza`, `duzo`), laka (`dom`, `drzewo`), morze (`wyspa`, `sztorm`), ulica (`kolory`, `latX`), pokoj (`sciana okno oknoX obraz obrazX regal regalX dywan podloga firanka lampa`), fabryka, las, pustynia, mapa (z `globus`, `pinezka`, `trasa`).
 **Rekwizyty:** chata lodz statek auto autobus latarnia telewizor kartka koperta stozek wulkanZywy blaskLampy fala.
+**Stałe elementy serii:** `szyldMiejsca(g,t,nazwa,podpis)` na globusie i `wyszukiwarka(g,t,hasło,od,sekundy)` na końcu, oba w polu `ekran`. Pierwsze ujęcia `globus` i `tytul` oraz ostatnie `sprawdz` weź z tristan i zmień miejsce.
 **Rysowanie:** `pr` prostokąt, `el` elipsa, `pk` wielokąt, `ln` linia, `blob`+`st` miękki kształt, `napis` tekst. Wszystko z konturem `LN`.
 
 Nowe miejsce filmu: `MIEJSCA.nazwa=(m,i,o)=>[{k:.5,rys:g=>…,zywe:(g,t,T)=>…}]` w `film.js` (k = głębia, 1 = plan postaci). `rys` maluje się raz, `zywe` w każdej klatce. Rzecz, która przyda się w następnych filmach, przenieś do `tlo.js`.
