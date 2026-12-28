@@ -214,3 +214,12 @@ Michał: jak już są efekty, to takie jak w aurach; lektor i efekty na najwyżs
 - **Lektor zawsze najlepiej słyszalny.** Muzyka 13 dB pod głosem, mocniejsza tylko w chwilach bez słów. `lektor.txt` zmienia ton co 1–2 zdania: szept przed zwrotem, krzyk w uderzeniu, kpina w żarcie.
 - **Muzyka** z `muzyka.json` (workflow `muzyka.yml` z `project`), prawdziwy utwór pasujący do tematu, uderza od pierwszej sekundy. Wzór miksu: `projects/nikt/dzwiek.py`. Nie skoczna i nie dziecinna.
 - Bez krwi i broni. Efekty nie zasłaniają twarzy ani napisów i nie migają szybciej niż 3 razy na sekundę.
+
+## 20. Sens ponad wszystko (decyzja Michała 28.12.2026, PRIORYTET)
+Michał po filmie „północ”: „pomysł git, ale po co ten kubek, to nie miało żadnego sensu i ludzie to w komentarzach pisali, niech historia ma ręce i nogi i spójną całość”. Zwrot i ostatnie zdanie wisiały na kubku, który nie miał nic wspólnego z zasadą świata. Ta sekcja wygrywa z §1–§19.
+- **Łańcuch.** Między kolejnymi zdarzeniami da się wstawić „więc” albo „ale”. Gdy pasuje tylko „a potem”, zdarzenie jest zbędne.
+- **Przedmiot tylko z zasady.** Rzecz jest w historii, gdy bez niej fabuła się rozpada i widz od razu wie, po co ona jest. „Szczegół z początku wraca w finale” nie zmusza do wymyślania rekwizytu: najlepiej wraca sama zasada, cecha bohatera albo jego błąd.
+- **Jeden zwrot**, z zasady z pierwszego zdania, zrozumiały po jednym obejrzeniu.
+- **Stawka i powody** są prawdziwe: co bohater straci i czemu każda postać robi to, co robi.
+- **Finał odpowiada na pytanie z początku.** Po ostatnim zdaniu widz nie pyta „ale po co było to…?”.
+- **Kontrola przed nagraniem lektora:** opowiedz film w 4 zdaniach komuś, kto go nie widział, i przy każdym przedmiocie odpowiedz jednym zdaniem „po co jest?”. Bez odpowiedzi: usuń go z tekstu i z obrazu. Głupia może być sytuacja, nie logika.
