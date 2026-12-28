@@ -54,6 +54,13 @@ Silnik (`src/engine/avatar/crowdMotion.ts`) sam pilnuje: idący statysta ma jede
 
 ## Open
 
+From "ogorek" (2026-12-28, issue #62, night shop, set `shop`, render 52288149040 passed first time):
+- **ElevenLabs credits can run out mid-day** (two films on 28.12): eleven_v4 costs about 0.4 credit per character of lektor.txt, tags and newlines included (1716 characters = 686 credits). Before lektor.yml, count `len(lektor.txt) * 0.4` against what is left; cut tags first (`[panicked, shouting]` -> `[shouts]`), then sentences. Without credits use the studio music generator (`story.music` moods, `mix_audio.py` without `--music`) instead of muzyka.yml.
+- **New engine pieces**: creatures `cucumber` and `pizza` (avatar/creature.ts, shared `limbs()` helper), gear `shades` + `shadesLow` (sunglasses slid down the nose, eyes free) and `redEyes`, held props `bottle` and `pizzaHeld`; vfx palettes `green` and `pink`. A creature standing on a crate = actor `lift` equal to the crate height (scene_check: 0 errors).
+- **Gesture arms cover faces in close-ups**: auto gestures from `dotSmile`/`happyArcs` and a held `bottle` put Darek's arm in front of his face (storyboard shots 13, 16, 19). Drop the prop in close-ups and give `life` 0.15 there.
+- **A character facing a side shelf shows the back of the head**: yaw has to turn toward the camera side (`makaron`: yaw -35 -> +30 with the camera to his right-front); same for walkers (`dumny`: yaw 200 -> -25, camera ahead).
+- **style_check counted INTERIOR_BRIGHT as night** ("INTERIOR" in the night list), so a film only in a shop got "0 % dziennych"; fixed (`not day or ...`). Text in the frame that must be readable (the sign) is a props `plate` with `text` "A|B" and `textSize`, not a `counter` (counters draw on top of everything).
+
 From "kac" (2026-12-28, issue #61, giants on a new set `zimowaUlica`, render 52285901951 passed first time):
 - **ElevenLabs Music can run out of credits right after the narration** (muzyka.yml failed: 460 credits left, 1062 needed). Then drop `--music` in the project's dzwiek.py: mix_audio.py uses music_bed.py with the moods from `story.music`. Order the music first, before the narration, when both are needed.
 - **Giants (actor scale 3-4.2) work as plain cast members**: face height ≈ 4.6 × scale, close-up from ≈ 6.5 × scale in front (`close()` in projects/kac/make_story.py). scene_check wants ~9 studs between a 4.2 giant and anyone else, so a figure jumping from its pocket must start its path 9+ studs in front, not at the pocket.
