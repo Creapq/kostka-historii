@@ -10,9 +10,9 @@ on:
         description: "ID uruchomienia „Studio - render i wrzutka”, z którego brać film"
         required: true
       privacy:
-        description: "Tylko po OK Michała: zaplanuj = wrzutka i publikacja o najbliższej wolnej 17:00 (brak = odmowa)"
+        description: "Tylko po OK Michała: zaplanuj = publikacja o najbliższej wolnej 17:00, publiczny = od razu (brak = odmowa)"
         type: choice
-        options: [brak, zaplanuj]
+        options: [brak, zaplanuj, publiczny]
         default: brak
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
         run: |
           # Zasada Michała (15.12.2026): nic nie trafia na YouTube (nawet niepublicznie) przed jego OK.
           # OK daje komentarz „OK” w zgłoszeniu (studio-zatwierdz.yml) albo sesja Claude na jego słowo w czacie.
-          [ "$PRIVACY" = zaplanuj ] || { echo "::error::Odmowa: wrzutka na YouTube tylko po OK Michała (privacy=zaplanuj, zwykle przez studio-zatwierdz.yml). Daj mu podgląd z preview/podglad.json."; exit 1; }
+          [ "$PRIVACY" = zaplanuj ] || [ "$PRIVACY" = publiczny ] || { echo "::error::Odmowa: wrzutka na YouTube tylko po OK Michała (privacy=zaplanuj, zwykle przez studio-zatwierdz.yml). Daj mu podgląd z preview/podglad.json."; exit 1; }
       - name: Czy wolno publikować?
         env:
           PROJECT: ${{ inputs.project }}
@@ -111,12 +111,31 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Zaplanowano publikację ${PROJECT}: $when [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - name: Opublikuj od razu
+        id: teraz
+        if: inputs.privacy == 'publiczny'
+        env:
+          PROJECT: ${{ inputs.project }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          f=studio/projects/$PROJECT/uploaded.json
+          vid=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['video_id'])" "$f")
+          [[ "$vid" =~ ^[A-Za-z0-9_-]{11}$ ]] || { echo "::error::Złe ID filmu"; exit 1; }
+          python -m kostka.upload --set-privacy "$vid" public
+          python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d['privacy']='public';d.pop('publish_at',None);open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=2)+'\n')" "$f"
+          git add "$f"
+          git diff --cached --quiet && exit 0
+          git commit -m "Opublikowano ${PROJECT} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done; exit 1
       - name: Sprzątanie podglądu i komentarz w zgłoszeniu
-        if: always() && steps.plan.outcome != 'failure'
+        if: always() && steps.plan.outcome != 'failure' && steps.teraz.outcome != 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
           PROJECT: ${{ inputs.project }}
           WHEN: ${{ steps.plan.outputs.when }}
+          PRIVACY: ${{ inputs.privacy }}
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -127,5 +146,5 @@ jobs:
           [ -n "$tag" ] && gh release delete "$tag" --yes 2>/dev/null || true
           issue=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('issue',''))" "$d/youtube.json" 2>/dev/null || true)
           [[ "$issue" =~ ^[0-9]+$ ]] || exit 0
-          if [ -n "$WHEN" ]; then msg="Film wrzucony: $url. Opublikuje się sam $WHEN czasu polskiego (do tej pory prywatny)."; else msg="Film wrzucony jako niepubliczny: $url"; fi
+          if [ -n "$WHEN" ]; then msg="Film wrzucony: $url. Opublikuje się sam $WHEN czasu polskiego (do tej pory prywatny)."; elif [ "$PRIVACY" = publiczny ]; then msg="Film jest już publiczny na YouTube: $url"; else msg="Film wrzucony jako niepubliczny: $url"; fi
           gh api "repos/$REPO/issues/$issue/comments" -f body="$msg ([uruchomienie]($RUN_URL))" > /dev/null

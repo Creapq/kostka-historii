@@ -3,3 +3,6 @@ voices/
 __pycache__/
 *.pyc
 studio/node_modules
+studio/kreska/node_modules
+studio/projects/*/audio/mix.wav
+studio/public/*/mix.wav
