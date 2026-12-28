@@ -7,128 +7,128 @@
   "height": 1920,
   "shots": [
    {
+    "id": "globus",
+    "frames": 96,
+    "miejsce": "mapa"
+   },
+   {
+    "id": "tytul",
+    "frames": 105,
+    "miejsce": "mapa"
+   },
+   {
+    "id": "daleko",
+    "frames": 91,
+    "miejsce": "mapa"
+   },
+   {
+    "id": "znajomi",
+    "frames": 106,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "lozko",
+    "frames": 99,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "spokoj",
+    "frames": 39,
+    "miejsce": "wybrzeze"
+   },
+   {
     "id": "wulkan",
-    "frames": 60,
+    "frames": 81,
     "miejsce": "wybrzeze"
    },
    {
     "id": "wyrasta",
-    "frames": 62,
-    "miejsce": "wybrzeze"
-   },
-   {
-    "id": "wyspa",
-    "frames": 39,
-    "miejsce": "morze"
-   },
-   {
-    "id": "daleko",
-    "frames": 88,
-    "miejsce": "mapa"
-   },
-   {
-    "id": "tristan",
-    "frames": 107,
+    "frames": 60,
     "miejsce": "wybrzeze"
    },
    {
     "id": "wszyscy",
-    "frames": 76,
+    "frames": 24,
     "miejsce": "wybrzeze"
    },
    {
     "id": "lodzie",
-    "frames": 52,
+    "frames": 36,
     "miejsce": "morze"
    },
    {
     "id": "trasa",
-    "frames": 42,
+    "frames": 41,
     "miejsce": "mapa"
    },
    {
     "id": "anglia",
-    "frames": 76,
+    "frames": 71,
     "miejsce": "ulica"
    },
    {
     "id": "telewizory",
-    "frames": 20,
+    "frames": 26,
     "miejsce": "pokoj"
    },
    {
     "id": "autobusy",
-    "frames": 28,
+    "frames": 26,
     "miejsce": "ulica"
    },
    {
     "id": "fabryka",
-    "frames": 40,
+    "frames": 33,
     "miejsce": "fabryka"
    },
    {
     "id": "urzednicy",
-    "frames": 80,
+    "frames": 81,
     "miejsce": "pokoj"
    },
    {
     "id": "list",
-    "frames": 40,
+    "frames": 76,
     "miejsce": "pokoj"
    },
    {
     "id": "cisza",
-    "frames": 65,
-    "miejsce": "pokoj"
-   },
-   {
-    "id": "auta",
-    "frames": 66,
-    "miejsce": "ulica"
-   },
-   {
-    "id": "lozko",
-    "frames": 114,
+    "frames": 42,
     "miejsce": "pokoj"
    },
    {
     "id": "zaulek",
-    "frames": 59,
+    "frames": 52,
     "miejsce": "ulica"
    },
    {
     "id": "gordon",
-    "frames": 66,
+    "frames": 87,
     "miejsce": "ulica"
    },
    {
     "id": "bija",
-    "frames": 25,
+    "frames": 18,
     "miejsce": "ulica"
    },
    {
     "id": "zegarek",
-    "frames": 61,
+    "frames": 58,
     "miejsce": "ulica"
    },
    {
     "id": "dosc",
-    "frames": 51,
-    "miejsce": "pokoj"
-   },
-   {
-    "id": "skladka",
-    "frames": 32,
+    "frames": 54,
     "miejsce": "pokoj"
    },
    {
     "id": "dwunastu",
-    "frames": 108,
+    "frames": 100,
     "miejsce": "morze"
    },
    {
     "id": "dymi",
-    "frames": 42,
+    "frames": 40,
     "miejsce": "wybrzeze"
    },
    {
@@ -138,42 +138,42 @@
    },
    {
     "id": "stoja",
-    "frames": 48,
+    "frames": 43,
     "miejsce": "wybrzeze"
    },
    {
     "id": "glosuja",
-    "frames": 53,
+    "frames": 51,
     "miejsce": "pokoj"
    },
    {
     "id": "wybor",
-    "frames": 74,
+    "frames": 69,
     "miejsce": "pokoj"
    },
    {
     "id": "piec",
-    "frames": 61,
+    "frames": 58,
     "miejsce": "pokoj"
    },
    {
     "id": "stoczterdziesci",
-    "frames": 72,
+    "frames": 70,
     "miejsce": "pokoj"
    },
    {
     "id": "powrot",
-    "frames": 79,
-    "miejsce": "wybrzeze"
-   },
-   {
-    "id": "dzis",
     "frames": 42,
     "miejsce": "wybrzeze"
    },
    {
-    "id": "final",
-    "frames": 94,
+    "id": "dzis",
+    "frames": 49,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "sprawdz",
+    "frames": 142,
     "miejsce": "wybrzeze"
    }
   ]
