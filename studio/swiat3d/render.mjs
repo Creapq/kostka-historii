@@ -1,7 +1,7 @@
 // Silnik swiat3d. Pliki robocze (tła, lektor z pauzami, info) leżą w /tmp/swiat3d/<projekt>/.
 //   node studio/swiat3d/render.mjs info  <p>                              czasy ujęć, lista teł, final.json
 //   node studio/swiat3d/render.mjs kadry <p> <folder> [ujęcie:0..1,…]      kadry próbne (bez listy: środek każdego ujęcia)
-//   node studio/swiat3d/render.mjs film  <p> <folder> [procesy]           wszystkie klatki 00000.jpg
+//   node studio/swiat3d/render.mjs film  <p> <folder> [procesy]           wszystkie klatki 00000.jpg; CZESC=1/4 = tylko druga z czterech części
 import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';import os from 'os';
 const TU=import.meta.dirname,req=createRequire(import.meta.url);let pw;
 for(const p of ['playwright','playwright-core','/opt/node22/lib/node_modules/playwright'])try{pw=req(p);break;}catch{}
@@ -20,7 +20,7 @@ if(tryb==='info'){fs.writeFileSync(ROB+'/info.json',JSON.stringify(I));
   fs.writeFileSync(P+'/tla.json',JSON.stringify(I.tla)+'\n');console.log(I.N,'klatek',I.END.toFixed(2)+' s');I.shots.forEach((s,k)=>console.log(k,s[3],s[0].toFixed(2),s[1].toFixed(2)+' s',s[2]));
   const brak=I.tla.filter(n=>!fs.existsSync(`${ROB}/pl/${n}.z`));console.log('tła:',I.tla.join(' '));if(brak.length)console.log('do policzenia:',brak.join(' '));await b0.close();}
 else{fs.mkdirSync(dir,{recursive:true});const q=[];
-  if(tryb==='film')for(let f=0;f<I.N;f++)q.push([f,String(f).padStart(5,'0')]);
+  if(tryb==='film'){const[cz,z]=(process.env.CZESC||'0/1').split('/').map(Number);for(let f=Math.floor(I.N*cz/z);f<Math.floor(I.N*(cz+1)/z);f++)q.push([f,String(f).padStart(5,'0')]);}
   else for(const a of rest.length?rest:I.shots.map((_,i)=>i+':.5')){const[s,u='.5']=a.split(':'),h=I.shots[+s];if(!h)throw Error('nie ma ujęcia '+s);for(const v of u.split(','))q.push([Math.min(I.N-1,Math.round((h[0]+h[1]*+v)*30+.5)),`${s.padStart(2,'0')}_${v}`]);}
   const n=Math.min(q.length,tryb==='film'?+(rest[0]||os.cpus().length):3),ile=Math.ceil(q.length/n),T0=Date.now();let gotowe=0;
   await Promise.all(Array.from({length:n},async(_,i)=>{const[b,p]=i?await otworz():[b0,p0];for(const[f,nm]of q.slice(i*ile,(i+1)*ile)){try{const s=await p.evaluate(([f,k])=>F.frame(f,k),[f,tryb==='film'?.95:.88]);fs.writeFileSync(`${dir}/${nm}.jpg`,Buffer.from(s.split(',')[1],'base64'));}catch(e){blad(nm,String(e).slice(0,400));}if(++gotowe%200===0)console.log(gotowe,'/',q.length,((Date.now()-T0)/gotowe).toFixed(0)+' ms/kl.');}await b.close();}));
