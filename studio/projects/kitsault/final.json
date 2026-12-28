@@ -1,0 +1,186 @@
+{
+ "silnik": "rysunek3d",
+ "audio": "kitsault/narration.wav",
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "u01",
+    "frames": 83,
+    "miejsce": "street_night"
+   },
+   {
+    "id": "u02",
+    "frames": 44,
+    "miejsce": "front_night"
+   },
+   {
+    "id": "u03",
+    "frames": 50,
+    "miejsce": "front_night"
+   },
+   {
+    "id": "u04",
+    "frames": 78,
+    "miejsce": "store"
+   },
+   {
+    "id": "u05",
+    "frames": 55,
+    "miejsce": "library"
+   },
+   {
+    "id": "u06",
+    "frames": 78,
+    "miejsce": "living"
+   },
+   {
+    "id": "u07",
+    "frames": 51,
+    "miejsce": "mapdesk"
+   },
+   {
+    "id": "u08",
+    "frames": 88,
+    "miejsce": "aerial_day"
+   },
+   {
+    "id": "u09",
+    "frames": 59,
+    "miejsce": "street_day"
+   },
+   {
+    "id": "u10",
+    "frames": 19,
+    "miejsce": "pool"
+   },
+   {
+    "id": "u11",
+    "frames": 25,
+    "miejsce": "hospital"
+   },
+   {
+    "id": "u12",
+    "frames": 41,
+    "miejsce": "mall"
+   },
+   {
+    "id": "u13",
+    "frames": 35,
+    "miejsce": "front_day"
+   },
+   {
+    "id": "u14",
+    "frames": 49,
+    "miejsce": "street_day"
+   },
+   {
+    "id": "u15",
+    "frames": 81,
+    "miejsce": "mine"
+   },
+   {
+    "id": "u16",
+    "frames": 43,
+    "miejsce": "mine"
+   },
+   {
+    "id": "u17",
+    "frames": 37,
+    "miejsce": "street_dusk"
+   },
+   {
+    "id": "u18",
+    "frames": 65,
+    "miejsce": "street_dusk"
+   },
+   {
+    "id": "u19",
+    "frames": 117,
+    "miejsce": "street_dusk"
+   },
+   {
+    "id": "u20",
+    "frames": 60,
+    "miejsce": "aerial_night"
+   },
+   {
+    "id": "u21",
+    "frames": 51,
+    "miejsce": "front_day"
+   },
+   {
+    "id": "u22",
+    "frames": 80,
+    "miejsce": "aerial_day"
+   },
+   {
+    "id": "u23",
+    "frames": 44,
+    "miejsce": "aerial_day"
+   },
+   {
+    "id": "u24",
+    "frames": 31,
+    "miejsce": "living"
+   },
+   {
+    "id": "u25",
+    "frames": 34,
+    "miejsce": "street_day"
+   },
+   {
+    "id": "u26",
+    "frames": 19,
+    "miejsce": "front_day"
+   },
+   {
+    "id": "u27",
+    "frames": 30,
+    "miejsce": "front_day"
+   },
+   {
+    "id": "u28",
+    "frames": 69,
+    "miejsce": "living"
+   },
+   {
+    "id": "u29",
+    "frames": 75,
+    "miejsce": "living"
+   },
+   {
+    "id": "u30",
+    "frames": 59,
+    "miejsce": "living"
+   },
+   {
+    "id": "u31",
+    "frames": 47,
+    "miejsce": "living"
+   },
+   {
+    "id": "u32",
+    "frames": 48,
+    "miejsce": "living"
+   },
+   {
+    "id": "u33",
+    "frames": 57,
+    "miejsce": "living"
+   },
+   {
+    "id": "u34",
+    "frames": 66,
+    "miejsce": "living"
+   },
+   {
+    "id": "u35",
+    "frames": 121,
+    "miejsce": "street_night"
+   }
+  ]
+ }
+}

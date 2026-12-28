@@ -1,0 +1,52 @@
+name: Film z renderu lokalnego - kontrola
+
+# Film wyrenderowany poza GitHubem (styl „rysunek w świecie 3D”), zapisany jako studio/projects/<p>/preview/<p>.mp4.
+# Robi to samo co koniec studio-render.yml: kontrola gate.py, kontrola.json i artefakt video-<p>.
+# Niczego nie wrzuca na YouTube. Publikuje dopiero studio-publish.yml po OK Michała.
+on:
+  push:
+    branches: [claude/project-thread-1ywnv1]
+    paths: [.github/workflows/film-lokalny.yml]
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder projektu w studio/projects (np. kitsault)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  kontrola:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT: ${{ inputs.project || 'kitsault' }}
+    steps:
+      - name: Sprawdź nazwę projektu
+        run: '[[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu"; exit 1; }'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy pillow
+      - name: Kontrola filmu
+        id: gate
+        run: |
+          cp "studio/projects/$PROJECT/preview/$PROJECT.mp4" video.mp4
+          python studio/scripts/gate.py "studio/projects/$PROJECT" video.mp4 --run-id ${{ github.run_id }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: video-${{ inputs.project || 'kitsault' }}
+          path: video.mp4
+          retention-days: 14
+      - name: Zapisz wynik kontroli
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -f "studio/projects/$PROJECT/preview/kontrola.json" "studio/projects/$PROJECT/preview/kontrola.jpg"
+          git diff --cached --quiet && exit 0
+          git commit -m "Kontrola filmu $PROJECT (run ${{ github.run_id }}) [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - name: Wynik kontroli
+        if: steps.gate.outputs.ok != 'true'
+        run: echo "::error::Kontrola filmu nie przeszła"; exit 1
