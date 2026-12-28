@@ -4,9 +4,6 @@ name: Kreska - render i podgląd
 # Wynik jest taki sam jak w studio-render.yml (kontrola.json, podglad.json, artefakt video-<p>),
 # więc OK Michała i publikacja działają bez zmian (studio-zatwierdz.yml, studio-publish.yml).
 on:
-  push:
-    branches: [claude/project-thread-8kjouj]
-    paths: [.github/workflows/kreska-render.yml]
   workflow_dispatch:
     inputs:
       project:
@@ -17,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: studio-render-${{ inputs.project || 'tristan' }}
+  group: studio-render-${{ inputs.project }}
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +26,7 @@ jobs:
     steps:
       - name: Sprawdź nazwę projektu
         env:
-          PROJECT: ${{ inputs.project || 'tristan' }}
+          PROJECT: ${{ inputs.project }}
         run: '[[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu"; exit 1; }'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -46,13 +43,13 @@ jobs:
           echo "CHROME=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"   # przeglądarka z maszyny GitHuba
       - name: Ujęcia i dźwięk
         env:
-          PROJECT: ${{ inputs.project || 'tristan' }}
+          PROJECT: ${{ inputs.project }}
         run: |
           node studio/kreska/render.mjs info "$PROJECT"
           python studio/kreska/dzwiek.py "$PROJECT"
       - name: Render i montaż
         env:
-          PROJECT: ${{ inputs.project || 'tristan' }}
+          PROJECT: ${{ inputs.project }}
         run: |
           node studio/kreska/render.mjs film "$PROJECT" /tmp/klatki
           ffmpeg -hide_banner -loglevel error -framerate 30 -i /tmp/klatki/%05d.jpg -i "studio/projects/$PROJECT/audio/mix.wav" \
@@ -63,29 +60,29 @@ jobs:
       - name: Kontrola filmu
         id: gate
         if: always()
-        run: python studio/scripts/gate.py studio/projects/${{ inputs.project || 'tristan' }} video.mp4 --run-id ${{ github.run_id }}
+        run: python studio/scripts/gate.py studio/projects/${{ inputs.project }} video.mp4 --run-id ${{ github.run_id }}
       - name: Zapisz wynik kontroli
         if: always() && steps.gate.outcome == 'success'
         run: |
           git config user.name "kostka-bot"
           git config user.email "kostka-bot@users.noreply.github.com"
-          git add -f studio/projects/${{ inputs.project || 'tristan' }}/preview/kontrola.json
-          git add -f studio/projects/${{ inputs.project || 'tristan' }}/final.json
-          git add -f studio/projects/${{ inputs.project || 'tristan' }}/preview/kontrola.jpg 2>/dev/null || true
+          git add -f studio/projects/${{ inputs.project }}/preview/kontrola.json
+          git add -f studio/projects/${{ inputs.project }}/final.json
+          git add -f studio/projects/${{ inputs.project }}/preview/kontrola.jpg 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -m "Kontrola filmu ${{ inputs.project || 'tristan' }} (run ${{ github.run_id }}) [skip ci]"
+          git commit -m "Kontrola filmu ${{ inputs.project }} (run ${{ github.run_id }}) [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i * 5)); done; exit 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && hashFiles('video.mp4') != ''
         with:
-          name: video-${{ inputs.project || 'tristan' }}
+          name: video-${{ inputs.project }}
           path: video.mp4
           retention-days: 14
       - name: Podgląd dla Michała (szkic wydania na GitHubie, widoczny tylko dla właściciela)
         if: steps.gate.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          PROJECT: ${{ inputs.project || 'tristan' }}
+          PROJECT: ${{ inputs.project }}
           RUN_ID: ${{ github.run_id }}
         run: |
           tag="podglad-$PROJECT-$RUN_ID"
@@ -112,6 +109,6 @@ jobs:
         if: always()
         run: |
           if [ "${{ steps.gate.outputs.ok }}" != "true" ]; then
-            echo "::error::Kontrola filmu nie przeszła, film NIE został wrzucony. Szczegóły: studio/projects/${{ inputs.project || 'tristan' }}/preview/kontrola.json"
+            echo "::error::Kontrola filmu nie przeszła, film NIE został wrzucony. Szczegóły: studio/projects/${{ inputs.project }}/preview/kontrola.json"
             exit 1
           fi
