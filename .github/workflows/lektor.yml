@@ -6,7 +6,7 @@ on:
         description: "projekt w studio/projects, np. echo"
         required: true
       voice:
-        description: "auto (PL: kolejka Hubert, Karolina, Jakub, Mateusz, Vincent; EN: Liam/Brian na zmianę) / nazwa / ID"
+        description: "auto (PL: kolejka Hubert, Jakub, Mateusz, Vincent; EN: Liam/Brian na zmianę) / nazwa / ID"
         default: "auto"
 permissions:
   contents: write
@@ -47,9 +47,9 @@ jobs:
             echo "::notice::voice=auto ($LANG_): teraz $VOICE"
           fi
           ASKED="$VOICE"
-          # Polski: stare nazwy z promptów (Liam -> Hubert, Brian -> Karolina).
+          # Polski: stare nazwy z promptów (Liam -> Hubert, Brian -> Jakub; głos Karoliny usunięty z ElevenLabs).
           # Angielski: Liam i Brian to rodzimi angielscy lektorzy ElevenLabs, więc zostają sobą.
-          if [[ "$LANG_" == pl ]]; then case "$VOICE" in Liam) VOICE=Hubert ;; Brian) VOICE=Karolina ;; esac; fi
+          if [[ "$LANG_" == pl ]]; then case "$VOICE" in Liam) VOICE=Hubert ;; Brian) VOICE=Jakub ;; esac; fi
           # Głos na stałe dla projektu (ustawiony przez jednorazowy głos przy pierwszym nagraniu): ponowne nagrania tym samym głosem.
           if [[ -f "$P/glos.txt" ]]; then
             VOICE=$(tr -dc 'A-Za-z0-9_-' < "$P/glos.txt")
@@ -71,7 +71,7 @@ jobs:
           git add -f $P/audio/narration.wav $P/words.json
           [[ -f $P/glos.txt ]] && git add $P/glos.txt
           git diff --cached --quiet && exit 0
-          if [[ ( "$VOICE_ASKED" == Liam && "$VOICE_USED" == Hubert ) || ( "$VOICE_ASKED" == Brian && "$VOICE_USED" == Karolina ) ]]; then
+          if [[ ( "$VOICE_ASKED" == Liam && "$VOICE_USED" == Hubert ) || ( "$VOICE_ASKED" == Brian && "$VOICE_USED" == Jakub ) ]]; then
             # Kolejka automatu (Liam/Brian) idzie dalej; w nawiasie głos, który naprawdę nagrał.
             MSG="Lektor $VOICE_ASKED (głos $VOICE_USED): ${{ inputs.project }} [skip ci]"
           elif [[ "$VOICE_USED" != "$VOICE_ASKED" ]]; then

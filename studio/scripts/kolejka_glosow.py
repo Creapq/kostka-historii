@@ -1,11 +1,11 @@
 """Który polski lektor nagrywa teraz (lektor.yml, voice=auto).
-Kolejka (Michał 22.12.2026): Hubert, Karolina, Jakub, Mateusz, Vincent; każdy nowy film bierze następny głos.
+Kolejka (Michał 22.12.2026): Hubert, Jakub, Mateusz, Vincent (Karolina wypadła 28.12.2026: autor usunął głos z ElevenLabs); każdy nowy film bierze następny głos.
 Ponowne nagranie tego samego filmu zostaje przy głosie, który już go czyta.
 usage: git log -n 300 --format=%s | python kolejka_glosow.py <projekt>   (commity od najnowszego)
 Nowy głos w kolejce: dopisz nazwę tutaj i jej ID w PREMADE (eleven_narration.py)."""
 import re, sys
 
-KOLEJKA = ["Hubert", "Karolina", "Jakub", "Mateusz", "Vincent"]
+KOLEJKA = ["Hubert", "Jakub", "Mateusz", "Vincent"]
 COMMIT = re.compile(r"^Lektor (\S+)(?: \((jednorazowo )?głos (\S+)\))?: (\S+)")
 
 
