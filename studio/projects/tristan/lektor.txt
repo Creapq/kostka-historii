@@ -1,24 +1,21 @@
-[suspenseful] Ziemia PĘKA niecałe dwieście metrów od twojego domu.
-[scared] I wyrasta z niej… WULKAN.
-[urgent] Uciekać nie ma dokąd. Najbliżsi sąsiedzi są ponad dwa TYSIĄCE kilometrów stąd.
-[calm] To Tristan da CUNHA, najdalsza zamieszkana wyspa świata.
-[warmly] Mieszkają tu dwieście sześćdziesiąt cztery osoby. [chuckles] Wszyscy się ZNAJĄ.
-[serious] W październiku sześćdziesiątego pierwszego wsiadają do łodzi.
-[sad] WSZYSCY. Zostają puste domy… i krowy.
-[calm] Statki wiozą ich aż do ANGLII.
-[excited] Dostają mieszkania, pracę i TELEWIZJĘ.
-[curious] Brzmi jak RAJ?
-[annoyed] Auta RYCZĄ im w głowach jak grzmoty.
-[amused] Na wyspie, jak nie chciałeś wstać, to po prostu… NIE wstawałeś.
-[whispers] A pewnej nocy dwóch chłopaków bije GORDONA, stróża bez jednej ręki.
-[sad] Rozbijają mu rodzinny ZEGAREK.
-[serious] Od tej pory wyspiarze się BOJĄ.
-[determined] Więc dwunastu płynie sprawdzić, co zostało z DOMU.
-[suspenseful] Wulkan jeszcze dymi. [relieved] Ale domy… STOJĄ.
-[serious] W Anglii wyciągają kartki i GŁOSUJĄ.
-[suspenseful] Nowy świat… czy WULKAN za płotem?
+[suspenseful] Dwieście metrów od twojego domu… PĘKA ziemia i wyrasta z niej WULKAN.
+[urgent] A ty jesteś na WYSPIE. Do najbliższych sąsiadów masz ponad dwa TYSIĄCE kilometrów.
+[calm] To się stało NAPRAWDĘ, na Tristan da Cunha, w sześćdziesiątym pierwszym.
+[serious] CAŁA wyspa, dwieście sześćdziesiąt cztery osoby, ucieka łodziami na OCEAN.
+[warmly] Statek zabiera ich do Anglii i tam dostają WSZYSTKO, czego na wyspie nie było.
+[excited] Telewizory. Autobusy. [amused] Pracę w FABRYCE.
+[calm] Urzędnicy już myślą, żeby zostali tu na ZAWSZE.
+[sad] Wyspiarze piszą, że chcą do DOMU. [whispers] Nikt nie odpowiada.
+[annoyed] Auta HUCZĄ im w głowach jak grzmoty.
+[amused] U siebie, jak nie chciałeś rano wstać, to po prostu… NIE wstawałeś.
+[whispers] Aż pewnej nocy dwóch chłopaków napada na GORDONA, stróża bez jednej ręki.
+[sad] Biją go… i rozwalają mu rodzinny ZEGAREK.
+[determined] Wtedy wyspiarze mają DOŚĆ.
+[serious] Składają się na podróż i wysyłają DWUNASTU ludzi, żeby sprawdzili, czy jest do czego WRACAĆ.
+[suspenseful] Wulkan dalej dymi. Plaża zniknęła pod LAWĄ. [relieved] Ale domy… STOJĄ.
+[calm] Więc w Anglii robią GŁOSOWANIE. [curious] Zostajemy tutaj… czy wracamy pod WULKAN?
 [calm] Za Anglią jest… PIĘĆ głosów.
 [amazed] Za wulkanem… STO CZTERDZIEŚCI OSIEM.
-[happy] Dwa lata po ucieczce wracają do DOMU.
-[warmly] Mieszkają tam do dziś.
-[deadpan] Niecałe dwieście metrów… od WULKANU.
+[happy] Dwa lata po ucieczce wysiadają na SWOJEJ wyspie.
+[warmly] I mieszkają tam do DZIŚ.
+[deadpan] Dwieście metrów… od WULKANU.
