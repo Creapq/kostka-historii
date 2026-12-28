@@ -52,9 +52,8 @@ Nowe miejsce filmu: `MIEJSCA.nazwa=(m,i,o)=>[{k:.5,rys:g=>…,zywe:(g,t,T)=>…}
 - Cienie ludzi rób zwykłą postacią w ciemnych kolorach (`zbir1` w tristan), nie powiększoną z przezroczystością.
 
 ## Pauza na globusie (styl `mrok`)
-Obraz zamiera i szarzeje, a muzyka na chwilę robi się dramatyczna. Działa w każdym filmie serii:
-1. `python studio/scripts/pauza_lektora.py <p> 2 1.7` wstawia 1,7 s ciszy po słowie nr 2 („The globe stops.”) i przesuwa `words.json`. Uruchom raz na nagranie.
-2. Ujęcie `globus`: `pauza:[1.35,1.7]` (kiedy, ile sekund); po pauzie ujęcie rusza dalej w kolorze.
-3. `muzyka`: `[['a_globus',0],['dramat',1.35,4],['a_globus',3.05],…]`; trzecia liczba to głośność w dB. `dramat` leży w `kreska/muzyka`, wspólnym dla wszystkich filmów.
-
-Sprawdzone tylko na pojedynczych klatkach, bez miksu i pełnego renderu. Wzoru Michała (vm.tiktok.com/YNWKXJ79G) nie udało się otworzyć.
+Zmierzone na nagraniu wzoru od Michała (28.12.2026): globus kręci się ok. 3,9 s i zwalnia z tykaniem, kraj się zapala, pada nazwa, potem miejsce; po chwili muzyka cichnie, twarde cięcie na szary, nieruchomy obraz (0,9 s, prawie bez ściemnienia) z dramatycznym dźwiękiem i 0,45 s płynnego przejścia do pierwszej sceny.
+Gotowy wzór w kodzie: ujęcia `globus` i `szkocja` w `projects/stac/film.js`.
+1. Cisza przed lektorem (ok. 2 s) i po nazwie kraju: `python studio/scripts/pauza_lektora.py <p> <nr słowa> <sekundy>`; raz na nagranie.
+2. Ujęcie globusa: `pauza:[STOP,99]` (szare do końca ujęcia); następne ujęcie: `przenik:.45`.
+3. `muzyka`: `['a_globus',0],['a_globus',STOP-.3,-60],['dramat',STOP,6],…`; trzecia liczba to głośność w dB. `dramat` leży w `kreska/muzyka`, wspólnym dla wszystkich filmów.
