@@ -329,7 +329,7 @@ export const registerTytan = (vfx: Registry<VfxBuilder>) => {
       vec3 c = mix(uEdge, uMid, smoothstep(0.26, 0.5, e)); c = mix(c, uCore, hot); c = c * body * (0.35 + 0.65 * b) + uMid * line;
       gl_FragColor = vec4(c * uGain * smoothstep(0.0, 0.25, vF) * smoothstep(1.0, 0.7, y), 1.0);
     }`;
-  const PAL: Record<string, [string, string, string]> = { red: ["#ffe6a8", "#ff3a12", "#8a0412"], blue: ["#f0fbff", "#3f9bff", "#1f22c8"], violet: ["#fbeaff", "#a44bff", "#3a0cae"], gold: ["#fffbe0", "#ffb21e", "#b84a00"] };
+  const PAL: Record<string, [string, string, string]> = { red: ["#ffe6a8", "#ff3a12", "#8a0412"], blue: ["#f0fbff", "#3f9bff", "#1f22c8"], violet: ["#fbeaff", "#a44bff", "#3a0cae"], gold: ["#fffbe0", "#ffb21e", "#b84a00"], green: ["#f0ffe0", "#6ae83a", "#1a8a2a"], pink: ["#fff0f8", "#ff7ac8", "#c02a80"] };
   /** pos, r (radius at the feet), h, pal, on (frame it ignites), off, gain; `front` 0..1 = how much burns in front of the figure */
   vfx.add("aura", (p, seed) => {
     const [c0, c1, c2] = PAL[p.pal ?? "blue"], g = new THREE.Group(), R = p.r ?? 2.2, H = p.h ?? 9, on = p.on ?? -999, off = p.off ?? 1e9, gain = p.gain ?? 0.72;

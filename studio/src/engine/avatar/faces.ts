@@ -210,6 +210,16 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
       g.fillStyle = col;
       for (const cx of [0.27, 0.73]) for (const [dx, dy, r] of [[-0.05, 0.0, 0.012], [0.0, -0.02, 0.011], [0.05, 0.005, 0.012], [-0.02, 0.035, 0.01], [0.03, 0.04, 0.011]]) { g.beginPath(); g.arc(P(cx + dx), P(0.66 + dy), P(r), 0, Math.PI * 2); g.fill(); }
     }
+    if (part[0] === "b") { // eye bags (kac): two soft dark crescents under the eyes
+      g.strokeStyle = col; g.lineCap = "round";
+      for (const cx of [0.33, 0.67]) for (const [dy, w, a] of [[0.12, 0.03, 0.85], [0.165, 0.02, 0.55]] as const) { g.globalAlpha = a; g.lineWidth = w * S; g.beginPath(); g.arc(P(cx), P(0.41 + dy), P(0.115), Math.PI * 0.22, Math.PI * 0.78); g.stroke(); }
+      g.globalAlpha = 1;
+    }
+    if (part[0] === "s") { // stubble: fine dots along the jaw and chin, below the mouth
+      g.fillStyle = col; g.globalAlpha = 0.55;
+      for (let i = 0; i < 90; i++) { const a = Math.PI * (0.12 + 0.76 * ((i * 0.618) % 1)), r = 0.3 + 0.12 * ((i * 0.37) % 1), x = 0.5 + Math.cos(a) * r * 0.95, y = 0.62 + Math.sin(a) * r * 0.75; if (y < 0.8 && Math.abs(x - 0.5) < 0.2) continue; g.beginPath(); g.arc(P(x), P(Math.min(y, 0.97)), P(0.008), 0, Math.PI * 2); g.fill(); }
+      g.globalAlpha = 1;
+    }
     if (part[0] === "g") {
       g.strokeStyle = col; g.lineWidth = 0.028 * S;
       for (const cx of [0.33, 0.67]) { g.beginPath(); g.arc(P(cx), P(0.44), P(0.17), 0, Math.PI * 2); g.stroke(); }

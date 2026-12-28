@@ -1,0 +1,432 @@
+[
+ {
+  "n": 1,
+  "id": "01_lup",
+  "t": 0,
+  "dur": 2.63,
+  "line": "W moim mieście kac puka do ciebie osobiście,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 5 %, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_rosnie",
+  "t": 2.63,
+  "dur": 3.07,
+  "line": "a im więcej wypijesz, tym większy.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, pull-back x1.3, pan/whip, shake"
+ },
+ {
+  "n": 3,
+  "id": "03_zbyszek",
+  "t": 5.7,
+  "dur": 1.9,
+  "line": "Zbyszek mówi: „Tylko jedno”,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 4,
+  "id": "04_puka",
+  "t": 7.6,
+  "dur": 1.27,
+  "line": "i nie kłamie, bo jego",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 11 %"
+ },
+ {
+  "n": 5,
+  "id": "05_kot",
+  "t": 8.87,
+  "dur": 1.9,
+  "line": "Kac jest wielkości kota.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up"
+ },
+ {
+  "n": 6,
+  "id": "06_lup2",
+  "t": 10.77,
+  "dur": 0.93,
+  "line": "Łup!",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, whip-in, shake"
+ },
+ {
+  "n": 7,
+  "id": "07_henka",
+  "t": 11.7,
+  "dur": 1.07,
+  "line": "A to Kac Heńka,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 8,
+  "id": "08_wesele",
+  "t": 12.77,
+  "dur": 2.07,
+  "line": "bo Heniek był na weselu.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 9,
+  "id": "09_wojna",
+  "t": 14.83,
+  "dur": 0.87,
+  "line": "Ja pierdolę,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 10,
+  "id": "10_czka",
+  "t": 15.7,
+  "dur": 2.03,
+  "line": "to było wesele czy wojna?",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 11,
+  "id": "11_moj",
+  "t": 17.73,
+  "dur": 0.77,
+  "line": "A mój jest taki,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 7 %, shake"
+ },
+ {
+  "n": 12,
+  "id": "12_pacha",
+  "t": 18.5,
+  "dur": 2.37,
+  "line": "że Heńkowy sięga mu do pachy.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "very wide, push-in 7 %"
+ },
+ {
+  "n": 13,
+  "id": "13_obiecalem",
+  "t": 20.87,
+  "dur": 2.53,
+  "line": "Tylko że obiecałem Zbyszkowi skończyć na jednym,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "medium, push-in 3 %"
+ },
+ {
+  "n": 14,
+  "id": "14_sylwester",
+  "t": 23.4,
+  "dur": 1.8,
+  "line": "inaczej nie wpuści mnie na sylwestra.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 15,
+  "id": "15_przysiegam",
+  "t": 25.2,
+  "dur": 1.77,
+  "line": "Więc przysięgam mu prosto w oczy:",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 16,
+  "id": "16_honoru",
+  "t": 26.97,
+  "dur": 1.7,
+  "line": "„Jedno piwo, słowo honoru!”",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide"
+ },
+ {
+  "n": 17,
+  "id": "17_krok",
+  "t": 28.67,
+  "dur": 1.7,
+  "line": "Na to mój Kac robi krok",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 4 %, shake"
+ },
+ {
+  "n": 18,
+  "id": "18_cien",
+  "t": 30.37,
+  "dur": 2.57,
+  "line": "i zasłania całej ulicy słońce.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 19,
+  "id": "19_przymyka",
+  "t": 32.93,
+  "dur": 1,
+  "line": "Zbyszek przymyka drzwi",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "medium"
+ },
+ {
+  "n": 20,
+  "id": "20_bydlak",
+  "t": 33.93,
+  "dur": 0.8,
+  "line": "i mówi, że z takim",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 21,
+  "id": "21_wpusci",
+  "t": 34.73,
+  "dur": 1.5,
+  "line": "bydlakiem mnie nie wpuści.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 22,
+  "id": "22_pozbyc",
+  "t": 36.23,
+  "dur": 1.3,
+  "line": "Więc muszę się go szybko pozbyć,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 23,
+  "id": "23_ogorek",
+  "t": 37.53,
+  "dur": 2.07,
+  "line": "a na kaca najlepszy jest ogórek.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 24,
+  "id": "24_daje",
+  "t": 39.6,
+  "dur": 0.8,
+  "line": "Daję mu ogórka",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide"
+ },
+ {
+  "n": 25,
+  "id": "25_szepcze",
+  "t": 40.4,
+  "dur": 2.07,
+  "line": "i szepczę, żeby sobie z nim poszedł.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 26,
+  "id": "26_zostaje",
+  "t": 42.47,
+  "dur": 0.73,
+  "line": "A ten bierze i",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 27,
+  "id": "27_sniadanie",
+  "t": 43.2,
+  "dur": 2.17,
+  "line": "zostaje, kurwa, na śniadanie.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide"
+ },
+ {
+  "n": 28,
+  "id": "28_chrup",
+  "t": 45.37,
+  "dur": 0.73,
+  "line": "Chrup!",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 6 %, shake"
+ },
+ {
+  "n": 29,
+  "id": "29_leb",
+  "t": 46.1,
+  "dur": 2,
+  "line": "On gryzie, a mnie łeb pęka.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 5 %, shake"
+ },
+ {
+  "n": 30,
+  "id": "30_blagam",
+  "t": 48.1,
+  "dur": 1.6,
+  "line": "Błagam, żeby gryzł ciszej,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, pull-back x1.4, pan/whip"
+ },
+ {
+  "n": 31,
+  "id": "31_kieszen",
+  "t": 49.7,
+  "dur": 2.57,
+  "line": "a w kieszeni szlafroka coś mu puka.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 6 %, shake"
+ },
+ {
+  "n": 32,
+  "id": "32_krzywi",
+  "t": 52.27,
+  "dur": 1.83,
+  "line": "Kac krzywi się i łapie za głowę,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 6 %, shake"
+ },
+ {
+  "n": 33,
+  "id": "33_takjakja",
+  "t": 54.1,
+  "dur": 1.77,
+  "line": "dokładnie tak jak ja.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, shake"
+ },
+ {
+  "n": 34,
+  "id": "34_zaraz",
+  "t": 55.87,
+  "dur": 1.83,
+  "line": "Zaraz, po co Kacowi ogórek",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 35,
+  "id": "35_nakaca",
+  "t": 57.7,
+  "dur": 1.03,
+  "line": "na kaca?",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 36,
+  "id": "36_wyskok",
+  "t": 58.73,
+  "dur": 1.73,
+  "line": "Wtedy z kieszeni wyskakuje drugi Kac,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 7 %, shake"
+ },
+ {
+  "n": 37,
+  "id": "37_wiekszy",
+  "t": 60.47,
+  "dur": 0.83,
+  "line": "większy od kota,",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 38,
+  "id": "38_ciszej",
+  "t": 61.3,
+  "dur": 2,
+  "line": "i wrzeszczy: „Ciszej, kurwa!”",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 5 %, shake"
+ },
+ {
+  "n": 39,
+  "id": "39_teznma",
+  "t": 63.3,
+  "dur": 2.17,
+  "line": "Czyli mój Kac też ma kaca!",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 40,
+  "id": "40_mamrocze",
+  "t": 65.47,
+  "dur": 1.67,
+  "line": "A duży mamrocze pod nosem:",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 41,
+  "id": "41_jedno",
+  "t": 67.13,
+  "dur": 1.9,
+  "line": "„Miałem tylko jedno.”",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 42,
+  "id": "42_zajebiscie",
+  "t": 69.03,
+  "dur": 1.2,
+  "line": "No zajebiście, kłamie",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 43,
+  "id": "43_jakja",
+  "t": 70.23,
+  "dur": 3.2,
+  "line": "dokładnie tak jak ja.",
+  "look": "SUNNY_TOY",
+  "set": "zimowaUlica",
+  "camera": "medium, push-in 6 %, shake"
+ }
+]

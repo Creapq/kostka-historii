@@ -2,10 +2,16 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern" | "trousers" | "mug", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern" | "trousers" | "mug" | "cucumber" | "cucumberBit" | "cucumberTiny" | "cucumberTinyBit", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
-      if (prop === "mug") { // film „polnoc” (26.12.2026): a big red mug of cocoa with a handle, held upright by the side
+      if (prop.startsWith("cucumber")) { // film „kac” (28.12.2026): a pickled cucumber held up like a torch; Bit = one end bitten off; Tiny = in a giant's fingers
+        const bit = prop.endsWith("Bit"), skin = new THREE.MeshPhysicalMaterial({ color: "#4a8a2a", roughness: 0.45, clearcoat: 0.5 });
+        const L = bit ? 0.75 : 1.3, c = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, L, 6, 14), skin); c.position.y = bit ? -0.18 : 0; g.add(c);
+        for (let i = 0; i < 14; i++) { const a = i * 2.4, y = -L / 2 + (L * ((i * 5) % 14)) / 14 - (bit ? 0.18 : 0); const w = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 4), std("#2f6a1a")); w.position.set(Math.cos(a) * 0.235, y, Math.sin(a) * 0.235); g.add(w); }
+        if (bit) { const cut = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 16), std("#cfe8a0")); cut.position.y = L / 2 - 0.16; g.add(cut); }
+        g.position.set(0, -0.45, 0.55); g.rotation.x = 0.35; if (prop.includes("Tiny")) g.scale.setScalar(0.45);
+      } else if (prop === "mug") { // film „polnoc” (26.12.2026): a big red mug of cocoa with a handle, held upright by the side
         const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.35, clearcoat: 0.6 });
         const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.44, 0.95, 24, 1, true), shiny(color0 ?? "#e2262e")); (cup.material as THREE.Material).side = THREE.DoubleSide;
         const base = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.06, 24), shiny(color0 ?? "#e2262e")); base.position.y = -0.45;

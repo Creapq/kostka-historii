@@ -62,7 +62,7 @@ export class Avatar {
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
     const W = def.width ?? 1;
-    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : "", def.gear?.lashes ? "l1" : "", def.gear?.iris ? "i" + def.gear.iris : "", def.gear?.freckles ? "f" + def.gear.freckles : ""].filter(Boolean).join("|");
+    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : "", def.gear?.lashes ? "l1" : "", def.gear?.iris ? "i" + def.gear.iris : "", def.gear?.freckles ? "f" + def.gear.freckles : "", def.gear?.eyeBags ? "b" + def.gear.eyeBags : "", def.gear?.stubble ? "s" + def.gear.stubble : ""].filter(Boolean).join("|");
     this.root.add(this.lean);
     this.waist.position.y = 2; this.waist.rotation.order = "YXZ"; this.upper.position.y = -2;
     this.waist.add(this.upper); this.lean.add(this.waist);
@@ -130,6 +130,22 @@ export class Avatar {
       const pocket = shadow(new THREE.Mesh(new RoundedBoxGeometry(1.1 * W, 0.8, 0.3, 3, 0.1), dk)); pocket.position.set(0, 2.55, -1.5); this.upper.add(pocket);
       const roll = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.9 * W, 16), mat({ color: "#e2a23a", roughness: 0.8 }))); roll.rotation.z = Math.PI / 2; roll.position.set(0, 4.22, -1.0); this.upper.add(roll);
       for (const sx of [-1, 1]) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.7, 0.06), dk); st.position.set(sx * 0.55 * W, 3.15, 0.53); this.upper.add(st); const top = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 1.08), dk); top.position.set(sx * 0.55 * W, 4.03, 0); this.upper.add(top); }
+    }
+    if (def.gear?.bowtie) { // kac (28.12.2026): a bow tie under the chin, tilted like after a wedding
+      const bm = mat({ color: def.gear.bowtie, roughness: 0.45 }), bow = new THREE.Group();
+      for (const sx of [-1, 1]) { const w = shadow(new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.5, 4), bm)); w.rotation.z = sx * Math.PI / 2; w.position.x = sx * 0.25; bow.add(w); }
+      const knot = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.22, 0.16, 2, 0.05), bm)); bow.add(knot);
+      bow.position.set(0, 3.82, 0.6); bow.rotation.z = 0.32; bow.scale.z = 0.6; this.upper.add(bow);
+    }
+    if (def.gear?.pocket) { // a patch pocket on the right hip (bathrobe), its top edge a shade darker
+      const pm = mat({ color: def.gear.pocket, roughness: 0.8 });
+      const pk = shadow(new THREE.Mesh(new RoundedBoxGeometry(0.72 * W, 0.62, 0.1, 2, 0.04), pm)); pk.position.set(-0.5 * W, 2.42, 0.53); this.upper.add(pk);
+      const lip = new THREE.Mesh(new THREE.BoxGeometry(0.74 * W, 0.08, 0.12), mat({ color: new THREE.Color(def.gear.pocket).multiplyScalar(0.7) })); lip.position.set(-0.5 * W, 2.71, 0.545); this.upper.add(lip);
+    }
+    if (def.gear?.pocketCuke) { // a pickled cucumber sticking out of the coat's right hip pocket
+      const cm = mat({ color: "#4a8a2a", roughness: 0.5 });
+      const c = shadow(new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.6, 4, 10), cm)); c.position.set(-0.55 * W, 2.75, 0.56); c.rotation.z = -0.35; this.upper.add(c);
+      for (let k = 0; k < 4; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 4), mat({ color: "#2f6a1a" })); d.position.set(-0.55 * W + 0.05 * Math.sin(k * 2), 2.62 + k * 0.14, 0.69); c.parent!.add(d); }
     }
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 }); // skin: softer sheen so the face never blows out

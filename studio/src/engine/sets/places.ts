@@ -214,6 +214,17 @@ const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: nu
     void items;
     return [snowfall(scene, seed)];
   },
+  zimowaUlica: (scene, k, items, seed, giants) => {
+    // kac (28.12.2026): a sunny winter morning on a street of colourful little houses, doors facing the street; a trodden brick lane
+    // down the middle, snowbanks along the houses between the doors, flag garlands over the road, white hills at both ends
+    floor(scene, relief("#d4e2f2", "#f8fbff", 70, 0.9)); hills(scene, items, ["#f4f9ff", "#e6f0fc", "#ffffff"]);
+    k.place().surface("matte"); for (let i = 0; i < 220; i++) { const z = 30 - 85 * hash01(i, 71), x = -5 + 10 * hash01(i, 72); k.add(new THREE.CylinderGeometry(0.45 + 0.25 * hash01(i, 73), 0.6, 0.05, 7), ["#c89a86", "#b88a76", "#d0aa94"][i % 3], [x, 0.012 + i * 0.0001, z], [0, i, 0], [1.2, 1, 0.9]); }
+    const doors = items.filter((it) => it[0] === "snowHouse" && Math.abs(it[1]) === 17).map((it) => it[2]);
+    for (let i = 0; i < 44; i++) { const sd = i % 2 ? 1 : -1, z = 22 - Math.floor(i / 2) * 3.2 - 1.1 * hash01(i, 74); if (doors.some((dz) => Math.abs(dz - z) < 2.6)) continue; k.place(sd * (12.0 + 0.4 * hash01(i, 75)), z, 0, 1).ball(1, "#fbfdff", [0, 0, 0], [0.9, 0.45 + 0.3 * hash01(i, 76), 1.3]); }
+    k.surface("gloss");
+    for (let z = 3.5, i = 0; z > -45; z -= 10, i++) if (!giants.some(([, gz, r]) => Math.abs(gz - z) < r)) garland(k, 11.8, 9.2, z, i % 2 === 1, i);
+    return [snowfall(scene, seed), gulls(scene, seed, "#2a2e3a")];
+  },
   winter: (scene, k, items, seed, giants) => {
     floor(scene, relief("#cfdff2", "#f4f9ff", 70, 0.9)); hills(scene, items, ["#f4f9ff", "#e6f0fc", "#ffffff"]);
     k.place().surface("matte"); for (let i = 0; i < 150; i++) { const z = 14 - 50 * hash01(i, 21), x = -5.5 + 11 * hash01(i, 22); k.add(new THREE.CylinderGeometry(0.5 + 0.3 * hash01(i, 23), 0.7, 0.05, 9), ["#c8d2de", "#d8c8b8", "#bcc8d8"][i % 3], [x, 0.012 + i * 0.0001, z], [0, i, 0], [1.2, 1, 0.8]); } k.surface("gloss"); // trodden stones showing through
