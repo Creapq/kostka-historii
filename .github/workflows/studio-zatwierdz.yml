@@ -4,7 +4,7 @@ name: Studio - zatwierdzenie (OK Michała)
 # OK = komentarz w zgłoszeniu filmu, którego cała treść to „OK” (albo „publikuj”), napisany przez właściciela repo,
 # albo ręczne uruchomienie tego workflowu z nazwą projektu. Wtedy studio-publish.yml wrzuca sprawdzony plik
 # i planuje publikację na najbliższą wolną 17:00 czasu polskiego.
-# Filmy z silnika „kreska” (prawdziwe historie, od 28.12.2026) po OK są od razu publiczne.
+# Filmy z silników „kreska” i „swiat3d” (prawdziwe historie, od 28.12.2026) po OK są od razu publiczne.
 on:
   issue_comment:
     types: [created]
@@ -70,7 +70,7 @@ jobs:
           if kon.get("ok") is not True or str(kon.get("run_id")) != str(pod.get("run_id")):
               sys.exit("::error::Podgląd nie zgadza się z kontrolą (inny render albo kontrola nie przeszła)")
           fin = json.loads((d / "final.json").read_text(encoding="utf-8")) if (d / "final.json").exists() else {}
-          tryb = "publiczny" if fin.get("silnik") == "kreska" else "zaplanuj"
+          tryb = "publiczny" if fin.get("silnik") in ("kreska", "swiat3d") else "zaplanuj"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"project={d.name}\nrun_id={pod['run_id']}\ntryb={tryb}\n")
           print(f"Zatwierdzam {d.name}, render {pod['run_id']}")
