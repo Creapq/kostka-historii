@@ -1,7 +1,8 @@
 // Mrok: drugi styl silnika kreska (TikToki po angielsku). Film włącza go polem styl:'mrok'.
 // Ujęcie: {id,t,rys(g,t,u,T), swiatlo(g,t,u,T), kam:[[x,y,z],[x,y,z]], wstrzas, barwa, ekran, bezNapisow, pauza:[kiedy,ile]}
 // rys maluje w szarej zieleni, swiatlo dokłada jedyny żywy kolor (już po przygaszeniu barw).
-const TUSZ='#0b0e0b',KOSC='#cfd0bd',ZIELEN='#7dff5a';
+// TUSZ (kontur) i KOSC (skóra dłoni) film może podmienić na początku film.js, żeby każdy film miał własne kolory
+let TUSZ='#0b0e0b',KOSC='#cfd0bd';const ZIELEN='#7dff5a';
 let _drg=0; // ziarno drgania kreski: zmienia się 8 razy na sekundę
 const szum=(n,s=0)=>{const v=Math.sin(n*91.7+(s+_drg)*47.3)*43758.5453;return v-Math.floor(v)};
 const dr=(p,a=2.2)=>p.map(([x,y],i)=>[x+(szum(i,1)-.5)*a*2,y+(szum(i,2)-.5)*a*2]);
@@ -84,8 +85,8 @@ function promienie(g,x,y,r,a,t,c='150,255,110'){g.save();g.globalCompositeOperat
 function zazielen(g,f,a=.8){g.save();g.globalCompositeOperation='color';g.globalAlpha=a;f();g.restore();g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=a;f();g.restore()}
 // ---------- klatka
 let NAPM;
-function napisyM(g,T){if(!NAPM){NAPM=[];const konce=new Set();let k=0;for(let i=0;i<SLOWA.length;){const zdanie=[SLOWA[i]];let j=i+1;while(j<SLOWA.length&&zdanie.length<3&&!/[.,…!?:]$/.test(SLOWA[j-1].w)&&zdanie.map(q=>q.w).join(' ').length+SLOWA[j].w.length<17){zdanie.push(SLOWA[j]);j++}NAPM.push({t:zdanie[0].t,e:zdanie.at(-1).end,s:zdanie.map(q=>q.w).join(' ')});i=j}NAPM.forEach((c,i)=>c.e=Math.min(NAPM[i+1]?.t-.03||9e9,c.e+.5))}
- const c=NAPM.find(c=>T>=c.t-.03&&T<c.e);if(!c)return;const k=ss((T-c.t+.03)/.09);g.save();g.globalAlpha=k;g.font='76px Szeryf';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const y=FILMOWE.napisyY||1090;g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=18;g.strokeStyle='rgba(4,6,4,.92)';g.lineWidth=13;g.strokeText(c.s,540,y);g.shadowBlur=0;g.fillStyle='#fbfaf0';g.fillText(c.s,540,y);g.restore()}
+function napisyM(g,T,Y){if(!NAPM){NAPM=[];const konce=new Set();let k=0;for(let i=0;i<SLOWA.length;){const zdanie=[SLOWA[i]];let j=i+1;while(j<SLOWA.length&&zdanie.length<3&&!/[.,…!?:]$/.test(SLOWA[j-1].w)&&zdanie.map(q=>q.w).join(' ').length+SLOWA[j].w.length<17){zdanie.push(SLOWA[j]);j++}NAPM.push({t:zdanie[0].t,e:zdanie.at(-1).end,s:zdanie.map(q=>q.w).join(' ')});i=j}NAPM.forEach((c,i)=>c.e=Math.min(NAPM[i+1]?.t-.03||9e9,c.e+.5))}
+ const c=NAPM.find(c=>T>=c.t-.03&&T<c.e);if(!c)return;const k=ss((T-c.t+.03)/.09);g.save();g.globalAlpha=k;g.font='76px Szeryf';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const y=Y||FILMOWE.napisyY||1090;g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=18;g.strokeStyle='rgba(4,6,4,.92)';g.lineWidth=13;g.strokeText(c.s,540,y);g.shadowBlur=0;g.fillStyle='#fbfaf0';g.fillText(c.s,540,y);g.restore()}
 // pauza:[kiedy,ile] = obraz zamiera i szarzeje (np. gdy globus trafi w miejsce); ile:99 = szare do końca ujęcia. przenik:s w następnym ujęciu = płynne przejście z poprzedniego
 let _prz;
 function klatkaMrok(g,s,t,u,T,f,typ){const pop=s.przenik&&t<s.przenik&&typ!==0?FILMOWE.ujecia[FILMOWE.ujecia.indexOf(s)-1]:0;if(pop){const q=pop.dur-1/CZAS;klatkaMrok(g,pop,q,q/pop.dur,pop.t+q,Math.round((pop.t+q)*CZAS),0);_prz=_prz||mk(W,H);_prz.getContext('2d').drawImage(g.canvas,0,0);g.setTransform(1,0,0,1,0,0)}
@@ -93,12 +94,12 @@ function klatkaMrok(g,s,t,u,T,f,typ){const pop=s.przenik&&t<s.przenik&&typ!==0?F
  _drg=Math.floor(T*8)%6;const[a,b]=s.kam||[[0,0,1.02],[0,0,1.10]],e=u*(2-u)*.4+u*.6;let x=lp(a[0],b[0],e)+3*Math.sin(t*1.1),y=lp(a[1],b[1],e)+3*Math.sin(t*1.4+1),z=lp(a[2],b[2],e);for(const[t0,m=1]of s.wstrzas||[]){const q=t-t0;if(q>0){const k=Math.exp(-q*3.2)*m;x+=24*k*Math.sin(q*83);y+=20*k*Math.sin(q*71)}}
  const cam=fn=>{g.save();g.translate(540,960);g.scale(z,z);g.translate(-540-x,-960-y);fn();g.restore()};
  g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#151914';g.fillRect(0,0,W,H);cam(()=>{g.lineCap=g.lineJoin='round';s.rys(g,t,u,T)});
- if(!s.kolor){g.globalCompositeOperation='color';g.globalAlpha=s.barwa??.72;g.fillStyle='#6f7a5c';g.fillRect(0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='soft-light';g.fillStyle='rgba(20,26,14,.35)';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
+ if(!s.kolor){g.globalCompositeOperation='color';g.globalAlpha=s.barwa??FILMOWE.barwa??.72;g.fillStyle=s.odcien||FILMOWE.odcien||'#6f7a5c';g.fillRect(0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='soft-light';g.fillStyle=FILMOWE.przygaszenie||'rgba(20,26,14,.35)';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
  if(s.swiatlo)cam(()=>s.swiatlo(g,t,u,T));
- const vg=s.winieta??.86,q=g.createRadialGradient(W/2,H*.5,H*.20,W/2,H*.5,H*.60);q.addColorStop(0,'rgba(3,5,3,0)');q.addColorStop(.6,`rgba(3,5,3,${vg*.45})`);q.addColorStop(1,`rgba(3,5,3,${vg})`);g.fillStyle=q;g.fillRect(0,0,W,H);
+ const vg=s.winieta??FILMOWE.winieta??.86,q=g.createRadialGradient(W/2,H*.5,H*.20,W/2,H*.5,H*.60);q.addColorStop(0,'rgba(3,5,3,0)');q.addColorStop(.6,`rgba(3,5,3,${vg*.45})`);q.addColorStop(1,`rgba(3,5,3,${vg})`);g.fillStyle=q;g.fillRect(0,0,W,H);
  {const A=q6.getContext('2d'),B=q6b.getContext('2d');A.filter='none';A.globalCompositeOperation='source-over';A.drawImage(g.canvas,0,0,180,320);A.globalCompositeOperation='multiply';A.drawImage(q6,0,0);B.globalCompositeOperation='copy';B.filter='blur(5px)';B.drawImage(q6,0,0);g.save();g.globalCompositeOperation='screen';g.globalAlpha=.30;g.drawImage(q6b,0,0,W,H);g.globalCompositeOperation='overlay';g.globalAlpha=.15;g.drawImage(ziarno[f%3],0,0,W,H);g.restore()}
  // stara taśma: kurz i rysy
  const n=Math.floor(T*12);for(let i=0;i<5;i++){const a=szum0(n*7+i,1);if(a>.45)continue;g.fillStyle=g.strokeStyle=`rgba(230,232,212,${.10+.25*szum0(n+i,2)})`;const X=szum0(n*3+i,3)*W,Y=szum0(n*5+i,4)*H;g.beginPath();if(i<3)g.arc(X,Y,1.5+3*szum0(n+i,5),0,7),g.fill();else{g.lineWidth=2;g.moveTo(X,Y);g.quadraticCurveTo(X+20,Y+30,X+8,Y+70);g.stroke()}}
  g.fillStyle=`rgba(0,0,0,${.05*szum0(n,9)})`;g.fillRect(0,0,W,H);
  if(s.ekran)s.ekran(g,t,u);if(s.przejscie=='ciemno'&&t<.35){g.fillStyle=`rgba(0,0,0,${.86*(1-ss(t/.35))})`;g.fillRect(0,0,W,H)}if(s.gasnie&&u>1-s.gasnie/s.dur){g.fillStyle=`rgba(0,0,0,${ss((u-1+s.gasnie/s.dur)*s.dur/s.gasnie)})`;g.fillRect(0,0,W,H)}
- if(szary){g.save();g.globalAlpha=szary;g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,W,H);g.globalCompositeOperation='multiply';g.fillStyle='#ececec';g.fillRect(0,0,W,H);g.restore()}if(typ===0)return;if(pop){g.save();g.globalAlpha=1-ss(t/s.przenik);g.drawImage(_prz,0,0);g.restore()}if(!s.bezNapisow)napisyM(g,TN);return g.canvas.toDataURL('image/jpeg',typ)}
+ if(szary){g.save();g.globalAlpha=szary;g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,W,H);g.globalCompositeOperation='multiply';g.fillStyle='#ececec';g.fillRect(0,0,W,H);g.restore()}if(typ===0)return;if(pop){g.save();g.globalAlpha=1-ss(t/s.przenik);g.drawImage(_prz,0,0);g.restore()}if(!s.bezNapisow)napisyM(g,TN,s.napisyY);return g.canvas.toDataURL('image/jpeg',typ)}
