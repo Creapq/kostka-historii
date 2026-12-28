@@ -41,7 +41,7 @@ a) Plan: wypisz zdania i do każdego co najmniej jedno ujęcie, długie zdania d
 b) Miejsca: 10–16 różnych, z prawdziwej epoki i kraju. Prawie zawsze piszesz własne w `projects/<p>/miejsca.py`, a gotowych używasz tylko, gdy naprawdę pasują (`gabinet` z globusem jest w każdym filmie). Obejrzyj zdjęcia tego miejsca, zanim je zbudujesz. Każde obejrzyj najpierw w małym podglądzie (`40 8`) i popraw: pusty pas, płaska ściana, rzecz ucięta, za ciemno, brak miejsca dla postaci.
 c) Postacie: każda osoba ma własny wygląd przez cały film, stroje z epoki. Widz („ty”) to `C.hero` w stroju z tego miejsca.
 d) `ujecia.js`. Przemoc tylko cieniem lub dymkiem, bez krwi. Dźwięk od klatki 0 i przy każdym zdarzeniu. Znak lajka raz, około połowy, w spokojnym ujęciu, w miejscu bez twarzy.
-e) `node swiat3d/render.mjs info <p>` (robi `tla.json`), wypchnij, uruchom `swiat3d-render.yml` z `etap=tla`, pobierz artefakt `tla-<p>` do `/tmp/swiat3d/<p>/pl`.
+e) `node swiat3d/render.mjs info <p>` (robi `tla.json`), wypchnij, uruchom `swiat3d-render.yml` z `etap=tla`, poczekaj na koniec i pobierz tła: `python3 swiat3d/pobierz_tla.py <p>`.
 f) Obejrzyj SAM każde ujęcie w trzech chwilach (`kadry <p> /tmp/kadry 0:.05,.5,.95 …`). Szukaj: uciętych głów i stóp, zasłoniętych twarzy, rzeczy na napisach, postaci wiszących w powietrzu albo wtopionych w meble, pustych kadrów, odwróconych napisów, dłoni obok rzeczy, którą mają trzymać. Poprawiaj, aż każdy kadr da się pokazać jako obrazek. Na końcu obejrzyj cały zestaw jeszcze raz jak widz.
 
 ## 6. YouTube

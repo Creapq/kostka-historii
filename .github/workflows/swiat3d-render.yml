@@ -90,6 +90,8 @@ jobs:
     needs: tlo
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
@@ -101,10 +103,20 @@ jobs:
           name: tla-${{ inputs.project || 'proba' }}
           path: pl
           retention-days: 7
+      - name: Tła do pobrania (szkic wydania tla-<projekt>)
+        if: inputs.etap != 'film'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PROJECT: ${{ inputs.project || 'proba' }}
+        run: |
+          tar -cf tla.tar -C pl .
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[]|select(.draft and .name==\"Tła: $PROJECT\")|.id" | while read -r id; do gh api -X DELETE "repos/$GH_REPO/releases/$id"; done
+          gh release create "tla-$PROJECT" tla.tar --draft --title "Tła: $PROJECT" --notes "Tła 3D do kadrów próbnych. Można usunąć po filmie."
 
   klatki:
     needs: zbior
-    if: inputs.etap != 'tla'
+    if: inputs.etap == 'film'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

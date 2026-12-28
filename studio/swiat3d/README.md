@@ -24,7 +24,7 @@ node swiat3d/render.mjs kadry <p> /tmp/kadry 0:.05,.5,.95 1:.5
 python3 swiat3d/dzwiek.py <p>                        # miks: lektor, muzyka, efekty
 ```
 Potrzebne: `npm install --prefix swiat3d --no-save`, zmienna `CHROME` ze ścieżką Chrome, ffmpeg i Blender w osobnym środowisku Pythona 3.13: `python3.13 -m venv /tmp/bv && /tmp/bv/bin/pip install bpy==5.3.1 numpy`, potem w komendach zamiast `python3.13` wpisujesz `/tmp/bv/bin/python`. Tła leżą w `/tmp/swiat3d/<p>/pl/` jako `<nazwa>.png`, `.z`, `.json`.
-Pełne tło liczy się 1–8 minut na 4 rdzeniach, więc wszystkie naraz liczy GitHub: `swiat3d-render.yml` z `etap=tla` (artefakt `tla-<p>`), a cały film `etap=film`. Tła, które się nie zmieniły, biorą się z pamięci podręcznej.
+Pełne tło liczy się 1–8 minut na 4 rdzeniach, więc wszystkie naraz liczy GitHub: `swiat3d-render.yml` z `etap=tla`, a cały film `etap=film`. Po `etap=tla` tła pobierasz komendą `python3 swiat3d/pobierz_tla.py <p>` (artefaktów GitHuba nie da się pobrać z kontenera automatu). Tła, które się nie zmieniły, biorą się z pamięci podręcznej.
 
 ## `ujecia.js`
 Wzór całego filmu: `wzor/kitsault_ujecia.js` (tekst do niego: `wzor/kitsault_lektor.txt`). Eksporty:
