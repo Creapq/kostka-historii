@@ -2,9 +2,29 @@
  "plik": "audio/muzyka",
  "utwory": [
   {
-   "nazwa": "kitsault",
-   "sekundy": 80,
-   "prompt": "Dark mysterious documentary storytelling instrumental, 92 BPM, D minor. Starts immediately with a low heartbeat pulse, soft deep sub bass, ticking muted percussion and a lonely, slightly detuned 1970s electric piano motif. Eerie analog synth pads, tape wobble, distant bell. After 20 seconds a warmer nostalgic section with light drums, after 40 seconds it empties out and becomes melancholic, near the end suspense builds and resolves softly. Leaves space for a narrator. Original melody, no vocals. Not cheerful, not childish."
+   "nazwa": "a_tajemnica",
+   "sekundy": 24,
+   "prompt": "Mysterious, eerie, hushed documentary cue. Low heartbeat pulse, ticking muted percussion, lonely electric piano motif, uneasy high pad, slowly growing dread, like waking up alone in an empty town at night. Same instrument family across the set: detuned 1970s electric piano, warm analog synth, soft deep sub bass, upright piano, tape texture. Key of D minor / F major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "b_zycie",
+   "sekundy": 22,
+   "prompt": "Warm, bright, hopeful 1980s small-town cue in F major. Bouncy electric piano, light live drums, handclaps, happy family moving into a new home, optimistic and lively, the electric piano motif turned joyful. Same instrument family across the set: detuned 1970s electric piano, warm analog synth, soft deep sub bass, upright piano, tape texture. Key of D minor / F major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "c_smutek",
+   "sekundy": 30,
+   "prompt": "Deeply sad, slow, empty cue in D minor. Solo upright piano and a single cello, long reverb, no drums, everyone is leaving home forever, heartbreaking and quiet. Same instrument family across the set: detuned 1970s electric piano, warm analog synth, soft deep sub bass, upright piano, tape texture. Key of D minor / F major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "d_kupiec",
+   "sekundy": 24,
+   "prompt": "Curious, quirky, slightly absurd cue. Plucky pizzicato strings, sly bass clarinet, light brushed drums, tick-tock percussion, a rich stranger buys a whole ghost town and keeps vacuuming empty carpets, dry humour. Same instrument family across the set: detuned 1970s electric piano, warm analog synth, soft deep sub bass, upright piano, tape texture. Key of D minor / F major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "e_final",
+   "sekundy": 34,
+   "prompt": "First ten seconds: almost silent suspense, low drone, sparse creaking pizzicato and held breath. Then a tender bittersweet, melancholic resolution with upright piano and soft cello, lonely but warm, ends on an unresolved soft note. Same instrument family across the set: detuned 1970s electric piano, warm analog synth, soft deep sub bass, upright piano, tape texture. Key of D minor / F major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
   }
  ]
 }
