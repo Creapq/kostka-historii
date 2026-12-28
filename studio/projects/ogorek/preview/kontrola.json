@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "52288149040",
+  "project": "ogorek",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 1821,
+    "speech_end": 59.205,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 60.7,
+    "frames": 1821,
+    "min_frame_std": 37.87,
+    "longest_still_s": 0.03,
+    "audio_s": 60.69,
+    "last_sound_s": 60.4,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.3,
+    "clip_frac": 1.0640927065026362e-05,
+    "clip_runs": 3,
+    "sheet_tiles": 70
+  },
+  "video_sha256": "9f928bac3db28de5971f754323c0a8a6acaed7831f3ce555304ff44d39bc4b47"
+}
