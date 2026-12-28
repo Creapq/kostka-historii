@@ -5,9 +5,6 @@ name: Świat 3D - tła, render i podgląd
 # etap=tla: same tła (artefakt tla-<p>), do obejrzenia kadrów próbnych. etap=film: cały film z kontrolą.
 # Wynik jest taki sam jak w studio-render.yml, więc OK Michała i publikacja działają bez zmian.
 on:
-  push:
-    branches: [claude/project-thread-8kjouj]
-    paths: ['.github/workflows/swiat3d-render.yml']
   workflow_dispatch:
     inputs:
       project:
@@ -23,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: studio-render-${{ inputs.project || 'proba' }}
+  group: studio-render-${{ inputs.project }}
   cancel-in-progress: false
 
 jobs:
@@ -36,7 +33,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - id: l
         env:
-          PROJECT: ${{ inputs.project || 'proba' }}
+          PROJECT: ${{ inputs.project }}
         run: |
           [[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu"; exit 1; }
           python3 - "$PROJECT" >> "$GITHUB_OUTPUT" <<'PY'
@@ -56,15 +53,15 @@ jobs:
       matrix:
         nazwa: ${{ fromJSON(needs.lista.outputs.tla) }}
     env:
-      PROJECT: ${{ inputs.project || 'proba' }}
+      PROJECT: ${{ inputs.project }}
       NAZWA: ${{ matrix.nazwa }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - id: cache
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
-          path: /tmp/swiat3d/${{ inputs.project || 'proba' }}/pl
-          key: tlo-${{ inputs.project || 'proba' }}-${{ matrix.nazwa }}-${{ hashFiles('studio/swiat3d/tla/**', format('studio/projects/{0}/miejsca.py', inputs.project || 'proba'), format('studio/projects/{0}/tekstury/**', inputs.project || 'proba')) }}
+          path: /tmp/swiat3d/${{ inputs.project }}/pl
+          key: tlo-${{ inputs.project }}-${{ matrix.nazwa }}-${{ hashFiles('studio/swiat3d/tla/**', format('studio/projects/{0}/miejsca.py', inputs.project), format('studio/projects/{0}/tekstury/**', inputs.project)) }}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         if: steps.cache.outputs.cache-hit != 'true'
         with:
@@ -83,7 +80,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tlo-${{ matrix.nazwa }}
-          path: /tmp/swiat3d/${{ inputs.project || 'proba' }}/pl
+          path: /tmp/swiat3d/${{ inputs.project }}/pl
           retention-days: 3
 
   zbior:
@@ -100,15 +97,15 @@ jobs:
           merge-multiple: true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: tla-${{ inputs.project || 'proba' }}
+          name: tla-${{ inputs.project }}
           path: pl
           retention-days: 7
       - name: Tła do pobrania (szkic wydania tla-<projekt>)
-        if: inputs.etap != 'film'
+        if: inputs.etap == 'tla'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PROJECT: ${{ inputs.project || 'proba' }}
+          PROJECT: ${{ inputs.project }}
         run: |
           tar -cf tla.tar -C pl .
           gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[]|select(.draft and .name==\"Tła: $PROJECT\")|.id" | while read -r id; do gh api -X DELETE "repos/$GH_REPO/releases/$id"; done
@@ -123,7 +120,7 @@ jobs:
       matrix:
         czesc: [0, 1, 2, 3]
     env:
-      PROJECT: ${{ inputs.project || 'proba' }}
+      PROJECT: ${{ inputs.project }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -134,8 +131,8 @@ jobs:
           python-version: "3.13"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: tla-${{ inputs.project || 'proba' }}
-          path: /tmp/swiat3d/${{ inputs.project || 'proba' }}/pl
+          name: tla-${{ inputs.project }}
+          path: /tmp/swiat3d/${{ inputs.project }}/pl
       - name: Narzędzia
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -174,8 +171,8 @@ jobs:
           python-version: "3.13"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: tla-${{ inputs.project || 'proba' }}
-          path: /tmp/swiat3d/${{ inputs.project || 'proba' }}/pl
+          name: tla-${{ inputs.project }}
+          path: /tmp/swiat3d/${{ inputs.project }}/pl
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: czesc-*
@@ -189,7 +186,7 @@ jobs:
           echo "CHROME=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
       - name: Dźwięk i montaż
         env:
-          PROJECT: ${{ inputs.project || 'proba' }}
+          PROJECT: ${{ inputs.project }}
         run: |
           python studio/swiat3d/pauzy.py "$PROJECT"
           node studio/swiat3d/render.mjs info "$PROJECT"
@@ -201,29 +198,29 @@ jobs:
       - name: Kontrola filmu
         id: gate
         if: always()
-        run: python studio/scripts/gate.py studio/projects/${{ inputs.project || 'proba' }} video.mp4 --run-id ${{ github.run_id }}
+        run: python studio/scripts/gate.py studio/projects/${{ inputs.project }} video.mp4 --run-id ${{ github.run_id }}
       - name: Zapisz wynik kontroli
         if: always() && steps.gate.outcome == 'success'
         run: |
           git config user.name "kostka-bot"
           git config user.email "kostka-bot@users.noreply.github.com"
-          git add -f studio/projects/${{ inputs.project || 'proba' }}/preview/kontrola.json
-          git add -f studio/projects/${{ inputs.project || 'proba' }}/final.json
-          git add -f studio/projects/${{ inputs.project || 'proba' }}/preview/kontrola.jpg 2>/dev/null || true
+          git add -f studio/projects/${{ inputs.project }}/preview/kontrola.json
+          git add -f studio/projects/${{ inputs.project }}/final.json
+          git add -f studio/projects/${{ inputs.project }}/preview/kontrola.jpg 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -m "Kontrola filmu ${{ inputs.project || 'proba' }} (run ${{ github.run_id }}) [skip ci]"
+          git commit -m "Kontrola filmu ${{ inputs.project }} (run ${{ github.run_id }}) [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i * 5)); done; exit 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && hashFiles('video.mp4') != ''
         with:
-          name: video-${{ inputs.project || 'proba' }}
+          name: video-${{ inputs.project }}
           path: video.mp4
           retention-days: 14
       - name: Podgląd dla Michała (szkic wydania na GitHubie, widoczny tylko dla właściciela)
         if: steps.gate.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          PROJECT: ${{ inputs.project || 'proba' }}
+          PROJECT: ${{ inputs.project }}
           RUN_ID: ${{ github.run_id }}
         run: |
           tag="podglad-$PROJECT-$RUN_ID"
@@ -250,6 +247,6 @@ jobs:
         if: always()
         run: |
           if [ "${{ steps.gate.outputs.ok }}" != "true" ]; then
-            echo "::error::Kontrola filmu nie przeszła, film NIE został wrzucony. Szczegóły: studio/projects/${{ inputs.project || 'proba' }}/preview/kontrola.json"
+            echo "::error::Kontrola filmu nie przeszła, film NIE został wrzucony. Szczegóły: studio/projects/${{ inputs.project }}/preview/kontrola.json"
             exit 1
           fi
