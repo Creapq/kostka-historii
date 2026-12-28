@@ -1,0 +1,49 @@
+{
+ "darek": {
+  "skin": "#f2c8a4",
+  "hair": {"style": "curly", "color": "#6a3a1e"},
+  "gear": {"scarf": "#ffd21e", "redEyes": true, "stubble": "#5a3420"},
+  "outfit": {
+   "torso": {"kind": "coat", "color": "#ff7a1a", "trim": "#ffe0b0"},
+   "sleeves": {"color": "#ff7a1a", "cuff": "#ffe0b0"},
+   "legs": {"color": "#2f4a8a", "shoes": "#3a2a22"}
+  },
+  "scale": 1.0
+ },
+ "halina": {
+  "skin": "#eec29e",
+  "hair": {"style": "bun", "color": "#c8c8d0"},
+  "gear": {"lashes": true, "shades": "#1c1c24"},
+  "outfit": {
+   "torso": {"kind": "apron", "color": "#f4f0e8", "apron": "#8a3ad0"},
+   "sleeves": {"color": "#f4f0e8"},
+   "legs": {"color": "#3a3a48", "shoes": "#1c1c20"}
+  },
+  "scale": 0.86
+ },
+ "halinaOczy": {
+  "skin": "#eec29e",
+  "hair": {"style": "bun", "color": "#c8c8d0"},
+  "gear": {"lashes": true, "shades": "#1c1c24", "shadesLow": true, "redEyes": true},
+  "outfit": {
+   "torso": {"kind": "apron", "color": "#f4f0e8", "apron": "#8a3ad0"},
+   "sleeves": {"color": "#f4f0e8"},
+   "legs": {"color": "#3a3a48", "shoes": "#1c1c20"}
+  },
+  "scale": 0.86
+ },
+ "ogorek": {
+  "skin": "#3fae3a",
+  "creature": "cucumber",
+  "hair": {"style": "bald", "color": "#3fae3a"},
+  "outfit": {"torso": {"kind": "plain", "color": "#3fae3a"}, "legs": {"color": "#3fae3a"}},
+  "scale": 0.6
+ },
+ "pizza": {
+  "skin": "#e8342a",
+  "creature": "pizza",
+  "hair": {"style": "bald", "color": "#e8342a"},
+  "outfit": {"torso": {"kind": "plain", "color": "#e8342a"}, "legs": {"color": "#e0a24a"}},
+  "scale": 0.55
+ }
+}

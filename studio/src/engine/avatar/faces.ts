@@ -48,6 +48,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   if (opts.mouth && !LOCKED_MOUTHS.includes(spec.mouth)) spec.mouth = opts.mouth;
   if (opts.blink && BLINKABLE.includes(spec.eyes)) spec.eyes = "lines";
   if (opts.look) spec.look = opts.look;
+  const RED = (opts.gear ?? "").split("|").includes("r1"), WHITE = RED ? "#ffd6d6" : "#fff";
   const P = (u: number) => u * S, iris = (opts.gear ?? "").split("|").find((x) => x[0] === "i")?.slice(1);
   // soft depth under the drawing: blush on the cheeks and a small nose shadow (round 3: faces read flat without them)
   for (const cx of [0.2, 0.8]) { const bl = g.createRadialGradient(P(cx), P(0.68), 0, P(cx), P(0.68), P(0.12)); bl.addColorStop(0, "rgba(232,96,96,0.30)"); bl.addColorStop(1, "rgba(232,96,96,0)"); g.fillStyle = bl; g.fillRect(P(cx - 0.13), P(0.55), P(0.26), P(0.26)); }
@@ -62,7 +63,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     const side = i === 0 ? -1 : 1; // -1 = viewer's left eye
     switch (spec.eyes) {
       case "open":
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = WHITE; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
         { // big glossy iris (thumbnail style): dark brown to black, two catch-lights
           const ix = P(cx + lx), iy = P(ey + ly), ir = P(0.079);
           const irg = g.createRadialGradient(ix, iy + ir * 0.3, ir * 0.1, ix, iy, ir);
@@ -74,7 +75,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         break;
       case "sharp": { // narrowed, slanted: a heavy upper lid, a bright iris cut by it
         const eye = () => { g.beginPath(); g.moveTo(P(cx - side * 0.125), P(ey + 0.025)); g.lineTo(P(cx + side * 0.13), P(ey - 0.065)); g.quadraticCurveTo(P(cx + side * 0.13), P(ey + 0.09), P(cx), P(ey + 0.095)); g.quadraticCurveTo(P(cx - side * 0.09), P(ey + 0.09), P(cx - side * 0.125), P(ey + 0.025)); g.closePath(); };
-        g.fillStyle = "#fff"; eye(); g.fill(); g.save(); g.clip();
+        g.fillStyle = WHITE; eye(); g.fill(); g.save(); g.clip();
         g.fillStyle = iris ?? "#5a3420"; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.025 + ly), P(0.066), 0, Math.PI * 2); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.025 + ly), P(0.03), 0, Math.PI * 2); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + lx - 0.02), P(ey + 0.005 + ly), P(0.015), 0, Math.PI * 2); g.fill(); g.restore();
         g.lineWidth = lw * 0.8; eye(); g.stroke(); g.lineWidth = lw * 1.7; line([[cx - side * 0.135, ey + 0.025], [cx + side * 0.145, ey - 0.072]]); g.lineWidth = lw; g.fillStyle = INK;
         break;
@@ -84,7 +85,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + 0.02), P(ey - 0.02), P(0.025), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         break;
       case "halfLid":
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), -0.05 * Math.PI, 1.05 * Math.PI); g.closePath(); g.fill(); g.stroke();
+        g.fillStyle = WHITE; g.beginPath(); g.arc(P(cx), P(ey), P(er), -0.05 * Math.PI, 1.05 * Math.PI); g.closePath(); g.fill(); g.stroke();
         g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.04), P(0.042), 0, Math.PI * 2); g.fill();
         break;
       case "closedWavy":
@@ -106,6 +107,11 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         g.beginPath(); g.ellipse(P(cx), P(ey), P(0.034), P(0.052), 0, 0, Math.PI * 2); g.fill();
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx - 0.01), P(ey - 0.02), P(0.011), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         break;
+    }
+    if (RED && (spec.eyes === "open" || spec.eyes === "halfLid" || spec.eyes === "sharp")) { // ogorek: bloodshot, red veins and a red rim under the eye
+      g.save(); g.strokeStyle = "rgba(220,30,40,0.9)"; g.lineWidth = 0.008 * S;
+      for (const [a, l] of [[0.2, 0.05], [2.9, 0.05], [3.5, 0.04], [-0.4, 0.04]] as const) { const x0 = cx + Math.cos(a) * er * 0.95, y0 = ey + Math.sin(a) * er * 0.95; g.beginPath(); g.moveTo(P(x0), P(y0)); g.quadraticCurveTo(P(x0 - Math.cos(a) * l * 0.5 + 0.01), P(y0 - Math.sin(a) * l * 0.5 + 0.01), P(x0 - Math.cos(a) * l), P(y0 - Math.sin(a) * l)); g.stroke(); }
+      g.strokeStyle = "rgba(230,40,50,0.75)"; g.lineWidth = 0.02 * S; g.beginPath(); g.arc(P(cx), P(ey), P(er + 0.012), 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); g.restore(); g.strokeStyle = INK; g.fillStyle = INK;
     }
     g.lineWidth = lw * 1.8;
     switch (spec.brows ?? "soft") {
@@ -219,6 +225,11 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
       g.fillStyle = col; g.globalAlpha = 0.55;
       for (let i = 0; i < 90; i++) { const a = Math.PI * (0.12 + 0.76 * ((i * 0.618) % 1)), r = 0.3 + 0.12 * ((i * 0.37) % 1), x = 0.5 + Math.cos(a) * r * 0.95, y = 0.62 + Math.sin(a) * r * 0.75; if (y < 0.8 && Math.abs(x - 0.5) < 0.2) continue; g.beginPath(); g.arc(P(x), P(Math.min(y, 0.97)), P(0.008), 0, Math.PI * 2); g.fill(); }
       g.globalAlpha = 1;
+    }
+    if (part[0] === "d" || part[0] === "k") { // sunglasses: dark round lenses with a shine; "k" = slid down to the tip of the nose
+      const y = part[0] === "d" ? 0.44 : 0.6, r = part[0] === "d" ? 0.165 : 0.12;
+      for (const cx of [0.33, 0.67]) { g.fillStyle = col; g.beginPath(); g.ellipse(P(cx), P(y), P(r), P(r * 0.86), 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = "#1a1a1a"; g.lineWidth = 0.026 * S; g.stroke(); g.fillStyle = "rgba(255,255,255,0.55)"; g.beginPath(); g.ellipse(P(cx - r * 0.35), P(y - r * 0.35), P(r * 0.28), P(r * 0.14), -0.6, 0, Math.PI * 2); g.fill(); }
+      g.strokeStyle = "#1a1a1a"; g.lineWidth = 0.026 * S; g.beginPath(); g.moveTo(P(0.33 + r), P(y - 0.02)); g.quadraticCurveTo(P(0.5), P(y - 0.06), P(0.67 - r), P(y - 0.02)); g.stroke();
     }
     if (part[0] === "g") {
       g.strokeStyle = col; g.lineWidth = 0.028 * S;

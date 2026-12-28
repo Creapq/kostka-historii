@@ -62,7 +62,7 @@ export class Avatar {
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
     const W = def.width ?? 1;
-    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : "", def.gear?.lashes ? "l1" : "", def.gear?.iris ? "i" + def.gear.iris : "", def.gear?.freckles ? "f" + def.gear.freckles : "", def.gear?.eyeBags ? "b" + def.gear.eyeBags : "", def.gear?.stubble ? "s" + def.gear.stubble : ""].filter(Boolean).join("|");
+    this.gear = [def.gear?.moustache ? "m" + def.gear.moustache : "", def.gear?.glasses ? "g" + def.gear.glasses : "", def.gear?.lashes ? "l1" : "", def.gear?.iris ? "i" + def.gear.iris : "", def.gear?.freckles ? "f" + def.gear.freckles : "", def.gear?.eyeBags ? "b" + def.gear.eyeBags : "", def.gear?.stubble ? "s" + def.gear.stubble : "", def.gear?.redEyes ? "r1" : "", def.gear?.shades ? (def.gear.shadesLow ? "k" : "d") + def.gear.shades : ""].filter(Boolean).join("|");
     this.root.add(this.lean);
     this.waist.position.y = 2; this.waist.rotation.order = "YXZ"; this.upper.position.y = -2;
     this.waist.add(this.upper); this.lean.add(this.waist);

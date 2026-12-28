@@ -1,0 +1,12431 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "shots": [
+   {
+    "id": "01_drze",
+    "frames": 84,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       0.09999999999999998,
+       1
+      ],
+      "yaw": -25,
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 45,
+        "v": "hollowShock"
+       }
+      ],
+      "look": [
+       -0.06,
+       0
+      ],
+      "emote": false
+     },
+     {
+      "character": "ogorek",
+      "pos": [
+       -2.9,
+       -1.6
+      ],
+      "yaw": 50,
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 36,
+        "v": "hollowShock"
+       }
+      ],
+      "emote": false,
+      "lift": 1.32
+     }
+    ],
+    "camera": {
+     "fov": 56,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -1,
+        4.6,
+        7.4
+       ],
+       "target": [
+        -1.1,
+        4.3,
+        -0.4
+       ]
+      },
+      {
+       "f": 83,
+       "pos": [
+        -0.606,
+        4.582,
+        6.932
+       ],
+       "target": [
+        -1.1,
+        4.3,
+        -0.4
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 3,
+       "f1": 19,
+       "ampDeg": [
+        0.9,
+        0.9
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -2.6,
+       4.920000000000001,
+       -1.1
+      ],
+      "size": 5,
+      "on": 3,
+      "life": 20,
+      "pal": "green",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -2.6,
+       4.920000000000001,
+       -1.1
+      ],
+      "size": 1.75,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 3,
+        "v": 0
+       },
+       {
+        "f": 5,
+        "v": 0.45
+       },
+       {
+        "f": 15,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     },
+     {
+      "type": "flash",
+      "on": 4,
+      "life": 5,
+      "k": 0.08,
+      "color": "#d8ffd0"
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -2.6,
+       4.920000000000001,
+       -1.1
+      ],
+      "size": 6,
+      "on": 30,
+      "life": 20,
+      "pal": "green",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -2.6,
+       4.920000000000001,
+       -1.1
+      ],
+      "size": 2.0999999999999996,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 30,
+        "v": 0
+       },
+       {
+        "f": 32,
+        "v": 0.45
+       },
+       {
+        "f": 42,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         -9,
+         4.2,
+         -1
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#ff4d5e",
+        "to": [
+         -8.6,
+         0.25,
+         0.19999999999999996
+        ],
+        "f0": 4,
+        "f1": 16,
+        "rotZ": 0,
+        "rotZ1": 160
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         -8.5,
+         4.2,
+         -1
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#ffc928",
+        "to": [
+         -7.9,
+         0.25,
+         0.49999999999999994
+        ],
+        "f0": 6,
+        "f1": 18,
+        "rotZ": 0,
+        "rotZ1": 160
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         -8,
+         4.2,
+         -1
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#3f9bff",
+        "to": [
+         -7.199999999999999,
+         0.25,
+         0.7999999999999999
+        ],
+        "f0": 8,
+        "f1": 20,
+        "rotZ": 0,
+        "rotZ1": 160
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         -9,
+         2.6,
+         1.5
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#ff4d5e",
+        "to": [
+         -8.6,
+         0.25,
+         2.7
+        ],
+        "f0": 12,
+        "f1": 24,
+        "rotZ": 0,
+        "rotZ1": 160
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         -8.5,
+         2.6,
+         1.5
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#ffc928",
+        "to": [
+         -7.9,
+         0.25,
+         3
+        ],
+        "f0": 14,
+        "f1": 26,
+        "rotZ": 0,
+        "rotZ1": 160
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         -8,
+         2.6,
+         1.5
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#3f9bff",
+        "to": [
+         -7.199999999999999,
+         0.25,
+         3.3000000000000003
+        ],
+        "f0": 16,
+        "f1": 28,
+        "rotZ": 0,
+        "rotZ1": 160
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "02_ogorek",
+    "frames": 54,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "ogorek",
+      "pos": [
+       -2.9,
+       -1.6
+      ],
+      "yaw": 20,
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 24,
+        "v": "angryTalk"
+       }
+      ],
+      "lift": 1.32
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -3.5,
+        4.72,
+        4.199999999999999
+       ],
+       "target": [
+        -2.9,
+        4.32,
+        -1.6
+       ]
+      },
+      {
+       "f": 53,
+       "pos": [
+        -3.858,
+        4.692,
+        3.793999999999999
+       ],
+       "target": [
+        -2.9,
+        4.32,
+        -1.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 2,
+       "f1": 14,
+       "ampDeg": [
+        0.7,
+        0.7
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 23,
+       "z": 1
+      },
+      {
+       "f": 27,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -2.6,
+       4.920000000000001,
+       -1.1
+      ],
+      "size": 4,
+      "on": 2,
+      "life": 20,
+      "pal": "green",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -2.6,
+       4.920000000000001,
+       -1.1
+      ],
+      "size": 1.4,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 2,
+        "v": 0
+       },
+       {
+        "f": 4,
+        "v": 0.45
+       },
+       {
+        "f": 14,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     },
+     {
+      "type": "flash",
+      "on": 3,
+      "life": 5,
+      "k": 0.06,
+      "color": "#d8ffd0"
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "03_ciszej",
+    "frames": 50,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "clips": [
+       {
+        "clip": "fingerUp",
+        "at": 21
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "angryTalk"
+       },
+       {
+        "f": 25,
+        "v": "angryFrown"
+       }
+      ],
+      "look": [
+       -0.06,
+       0
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        4,
+        4.1,
+        1.2999999999999998
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ]
+      },
+      {
+       "f": 49,
+       "pos": [
+        4.470000000000001,
+        4.0649999999999995,
+        0.8099999999999998
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 25,
+       "f1": 33,
+       "ampDeg": [
+        0.4,
+        0.4
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 24,
+       "z": 1
+      },
+      {
+       "f": 28,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "04_ja",
+    "frames": 44,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       0.6,
+       1
+      ],
+      "yaw": -10,
+      "clips": [
+       {
+        "clip": "shrugOut",
+        "at": 4
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "hollowShock"
+       },
+       {
+        "f": 13,
+        "v": "worried"
+       }
+      ],
+      "look": [
+       0.05,
+       0
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.7999999999999998,
+        4.8,
+        8.6
+       ],
+       "target": [
+        0.6,
+        4.3,
+        1
+       ]
+      },
+      {
+       "f": 43,
+       "pos": [
+        1.3159999999999998,
+        4.765,
+        8.068
+       ],
+       "target": [
+        0.6,
+        4.3,
+        1
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 12,
+       "z": 1
+      },
+      {
+       "f": 16,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "05_macha",
+    "frames": 48,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       0.6,
+       1
+      ],
+      "yaw": -20,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 23,
+        "v": "deadpan"
+       }
+      ],
+      "look": [
+       0.06,
+       0
+      ],
+      "blink": false
+     },
+     {
+      "character": "ogorek",
+      "pos": [
+       -2.9,
+       -1.6
+      ],
+      "yaw": 60,
+      "clips": [
+       {
+        "clip": "wave",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "dotSmile"
+       }
+      ],
+      "lift": 1.32
+     }
+    ],
+    "camera": {
+     "fov": 48,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -1.6,
+        4.4,
+        9
+       ],
+       "target": [
+        -1,
+        3.9,
+        -0.3
+       ]
+      },
+      {
+       "f": 47,
+       "pos": [
+        -1.158,
+        4.365,
+        8.349
+       ],
+       "target": [
+        -1,
+        3.9,
+        -0.3
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "06_dowod",
+    "frames": 73,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       0.6,
+       1
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 37,
+        "v": "deadpan"
+       }
+      ],
+      "blink": false,
+      "life": 0.15
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.6,
+        4.8,
+        8
+       ],
+       "target": [
+        0.6,
+        4.3,
+        1
+       ]
+      },
+      {
+       "f": 72,
+       "pos": [
+        0.19999999999999996,
+        4.7749999999999995,
+        7.65
+       ],
+       "target": [
+        0.6,
+        4.3,
+        1
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 36,
+       "z": 1
+      },
+      {
+       "f": 40,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -0.6,
+       4.6,
+       1.6
+      ],
+      "size": 1.1,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.2
+       },
+       {
+        "f": 20,
+        "v": 0.45
+       },
+       {
+        "f": 30,
+        "v": 0.2
+       },
+       {
+        "f": 40,
+        "v": 0.5
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "07_bum",
+    "frames": 47,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       0.6,
+       1
+      ],
+      "yaw": -25,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 21,
+        "v": "deadpan"
+       }
+      ],
+      "blink": false,
+      "life": 0.2
+     },
+     {
+      "character": "ogorek",
+      "pos": [
+       -2.9,
+       -1.6
+      ],
+      "yaw": 55,
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 21,
+        "v": "hollowShock"
+       }
+      ],
+      "lift": 1.57
+     }
+    ],
+    "camera": {
+     "fov": 52,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.2,
+        4.5,
+        8.6
+       ],
+       "target": [
+        -1.1,
+        4.1,
+        -0.3
+       ]
+      },
+      {
+       "f": 46,
+       "pos": [
+        0.14600000000000002,
+        4.476,
+        8.065999999999999
+       ],
+       "target": [
+        -1.1,
+        4.1,
+        -0.3
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 1,
+       "f1": 19,
+       "ampDeg": [
+        1.2,
+        1.2
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -2.6,
+       4.920000000000001,
+       -1.1
+      ],
+      "size": 8,
+      "on": 1,
+      "life": 20,
+      "pal": "green",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -2.6,
+       4.920000000000001,
+       -1.1
+      ],
+      "size": 2.8,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 1,
+        "v": 0
+       },
+       {
+        "f": 3,
+        "v": 0.45
+       },
+       {
+        "f": 13,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     },
+     {
+      "type": "flash",
+      "on": 2,
+      "life": 5,
+      "k": 0.1,
+      "color": "#d8ffd0"
+     },
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         -9,
+         4.2,
+         -2
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#ff4d5e",
+        "to": [
+         -8.6,
+         0.25,
+         -0.8
+        ],
+        "f0": 6,
+        "f1": 18,
+        "rotZ": 0,
+        "rotZ1": 160
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         -8.5,
+         4.2,
+         -2
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#ffc928",
+        "to": [
+         -7.9,
+         0.25,
+         -0.5
+        ],
+        "f0": 8,
+        "f1": 20,
+        "rotZ": 0,
+        "rotZ1": 160
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         -8,
+         4.2,
+         -2
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#3f9bff",
+        "to": [
+         -7.199999999999999,
+         0.25,
+         -0.20000000000000007
+        ],
+        "f0": 10,
+        "f1": 22,
+        "rotZ": 0,
+        "rotZ1": 160
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         -7.5,
+         4.2,
+         -2
+        ],
+        "size": [
+         0.22,
+         0.5
+        ],
+        "color": "#ff4d5e",
+        "to": [
+         -6.5,
+         0.25,
+         0.09999999999999987
+        ],
+        "f0": 12,
+        "f1": 24,
+        "rotZ": 0,
+        "rotZ1": 160
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "08_makaron",
+    "frames": 54,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       -5.6,
+       -1
+      ],
+      "yaw": 30,
+      "clips": [
+       {
+        "clip": "nod",
+        "at": 10
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 20,
+        "v": "deadpan"
+       }
+      ],
+      "look": [
+       -0.06,
+       0.02
+      ],
+      "blink": false
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -3.2,
+        4.7,
+        6.2
+       ],
+       "target": [
+        -5.6,
+        4.3,
+        -1
+       ]
+      },
+      {
+       "f": 53,
+       "pos": [
+        -3.744,
+        4.676,
+        5.768
+       ],
+       "target": [
+        -5.6,
+        4.3,
+        -1
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 19,
+       "z": 1
+      },
+      {
+       "f": 23,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -4.2,
+       4,
+       -0.5
+      ],
+      "size": 4,
+      "on": 6,
+      "life": 20,
+      "pal": "green",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -4.2,
+       4,
+       -0.5
+      ],
+      "size": 1.4,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 6,
+        "v": 0
+       },
+       {
+        "f": 8,
+        "v": 0.45
+       },
+       {
+        "f": 18,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "09_kartka",
+    "frames": 43,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "clips": [
+       {
+        "clip": "pointDown",
+        "at": 8
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "smug"
+       },
+       {
+        "f": 13,
+        "v": "happyArcs"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        6.2,
+        4.6,
+        5.4
+       ],
+       "target": [
+        4.1,
+        2.2,
+        -2.7
+       ]
+      },
+      {
+       "f": 42,
+       "pos": [
+        4.5,
+        2.6,
+        1.4
+       ],
+       "target": [
+        4.1,
+        2.2,
+        -2.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "10_zjaranych",
+    "frames": 49,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "cool"
+       }
+      ],
+      "look": [
+       0,
+       0.04
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        4.4,
+        2.6,
+        2.9999999999999996
+       ],
+       "target": [
+        4.1,
+        2,
+        -2.67
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        3.9850000000000008,
+        2.5700000000000003,
+        2.7164999999999995
+       ],
+       "target": [
+        4.1,
+        2,
+        -2.67
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       4.1,
+       3,
+       -2.2
+      ],
+      "size": 1.6,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.15
+       },
+       {
+        "f": 6,
+        "v": 0.4
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "11_zamkniete",
+    "frames": 35,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       0.6,
+       1
+      ],
+      "yaw": 10,
+      "faces": [
+       {
+        "f": 0,
+        "v": "sad"
+       },
+       {
+        "f": 15,
+        "v": "worried"
+       }
+      ],
+      "look": [
+       0.03,
+       0.03
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.6,
+        4.8,
+        9.4
+       ],
+       "target": [
+        0.6,
+        4.3,
+        1
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        -0.11599999999999999,
+        4.765,
+        8.812000000000001
+       ],
+       "target": [
+        0.6,
+        4.3,
+        1
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 14,
+       "z": 1
+      },
+      {
+       "f": 18,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -6,
+       9.5,
+       -15
+      ],
+      "size": 1.8,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.5
+       },
+       {
+        "f": 6,
+        "v": 0.5
+       },
+       {
+        "f": 8,
+        "v": 0
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -2,
+       9.5,
+       -15
+      ],
+      "size": 1.8,
+      "color": "#ffd24a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.5
+       },
+       {
+        "f": 14,
+        "v": 0.5
+       },
+       {
+        "f": 16,
+        "v": 0
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       2,
+       9.5,
+       -15
+      ],
+      "size": 1.8,
+      "color": "#7ad8ff",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.5
+       },
+       {
+        "f": 22,
+        "v": 0.5
+       },
+       {
+        "f": 24,
+        "v": 0
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       6,
+       9.5,
+       -15
+      ],
+      "size": 1.8,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.5
+       },
+       {
+        "f": 30,
+        "v": 0.5
+       },
+       {
+        "f": 32,
+        "v": 0
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "12_wycieraczka",
+    "frames": 57,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       0.6,
+       1
+      ],
+      "yaw": 0,
+      "clips": [
+       {
+        "clip": "scratchHead",
+        "at": 6
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "disgust"
+       },
+       {
+        "f": 31,
+        "v": "worried"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.4,
+        4.8,
+        8.2
+       ],
+       "target": [
+        0.6,
+        4.3,
+        1
+       ]
+      },
+      {
+       "f": 56,
+       "pos": [
+        0.9519999999999998,
+        4.77,
+        7.767999999999999
+       ],
+       "target": [
+        0.6,
+        4.3,
+        1
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 30,
+       "z": 1
+      },
+      {
+       "f": 34,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "13_powode",
+    "frames": 64,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       3.4,
+       -0.9
+      ],
+      "yaw": -10,
+      "clips": [
+       {
+        "clip": "nod",
+        "at": 6
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "softSmile"
+       },
+       {
+        "f": 38,
+        "v": "bigHappy"
+       }
+      ],
+      "look": [
+       0.05,
+       -0.02
+      ]
+     },
+     {
+      "character": "ogorek",
+      "pos": [
+       -0.6,
+       -5.6
+      ],
+      "yaw": 20,
+      "clips": [
+       {
+        "clip": "armsUp",
+        "at": 2
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 49,
+        "v": "hollowShock"
+       }
+      ],
+      "lift": 0
+     },
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 32,
+        "v": "deadpan"
+       }
+      ],
+      "look": [
+       -0.05,
+       0
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 54,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.6,
+        4.8,
+        9
+       ],
+       "target": [
+        2.4,
+        3.8,
+        -3.4
+       ]
+      },
+      {
+       "f": 63,
+       "pos": [
+        -0.019999999999999962,
+        4.74,
+        8.256
+       ],
+       "target": [
+        2.4,
+        3.8,
+        -3.4
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "14_okulary",
+    "frames": 45,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 14,
+        "v": "deadpan"
+       }
+      ],
+      "look": [
+       -0.04,
+       0
+      ],
+      "blink": false,
+      "life": 0.1
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        5,
+        4.1,
+        0.7000000000000002
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ]
+      },
+      {
+       "f": 44,
+       "pos": [
+        4.6,
+        4.0649999999999995,
+        0.2520000000000001
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 13,
+       "z": 1
+      },
+      {
+       "f": 17,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       4.75,
+       3.95,
+       -4.9
+      ],
+      "size": 0.7,
+      "color": "#ff5a5a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0
+       },
+       {
+        "f": 20,
+        "v": 0.5
+       },
+       {
+        "f": 50,
+        "v": 0.2
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "15_poce",
+    "frames": 55,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       3.4,
+       -0.9
+      ],
+      "yaw": -15,
+      "faces": [
+       {
+        "f": 0,
+        "v": "nervous"
+       },
+       {
+        "f": 28,
+        "v": "worried"
+       }
+      ],
+      "look": [
+       0.05,
+       -0.02
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.5999999999999996,
+        4.8,
+        6.1
+       ],
+       "target": [
+        3.4,
+        4.3,
+        -0.9
+       ]
+      },
+      {
+       "f": 54,
+       "pos": [
+        3.0479999999999996,
+        4.77,
+        5.68
+       ],
+       "target": [
+        3.4,
+        4.3,
+        -0.9
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 27,
+       "z": 1
+      },
+      {
+       "f": 31,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "sphere",
+        "pos": [
+         3.65,
+         5.25,
+         -0.28
+        ],
+        "size": [
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "to": [
+         3.65,
+         4.5,
+         -0.24
+        ],
+        "f0": 4,
+        "f1": 30
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "16_woda",
+    "frames": 19,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       -1.3999999999999995,
+       -3.8000000000000003
+      ],
+      "yaw": -20,
+      "faces": [
+       {
+        "f": 0,
+        "v": "smug"
+       }
+      ],
+      "prop": "bottle"
+     }
+    ],
+    "camera": {
+     "fov": 48,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1,
+        4.4,
+        4.4
+       ],
+       "target": [
+        -1.9999999999999996,
+        3.6,
+        -4.2
+       ]
+      },
+      {
+       "f": 18,
+       "pos": [
+        0.42000000000000004,
+        4.352,
+        3.8840000000000003
+       ],
+       "target": [
+        -1.9999999999999996,
+        3.6,
+        -4.2
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "17_pizzaRyk",
+    "frames": 52,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "pizza",
+      "pos": [
+       -4.6,
+       -8.3
+      ],
+      "yaw": 10,
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 20,
+        "v": "hollowShock"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 48,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -2.9999999999999996,
+        3.4,
+        -0.10000000000000142
+       ],
+       "target": [
+        -4.6,
+        2.7,
+        -7.800000000000001
+       ]
+      },
+      {
+       "f": 51,
+       "pos": [
+        -2.7119999999999997,
+        3.351,
+        -0.6390000000000015
+       ],
+       "target": [
+        -4.6,
+        2.7,
+        -7.800000000000001
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 29,
+       "f1": 43,
+       "ampDeg": [
+        1,
+        1
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -4.6,
+       2.9,
+       -7.700000000000001
+      ],
+      "size": 6,
+      "on": 29,
+      "life": 20,
+      "pal": "red",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -4.6,
+       2.9,
+       -7.700000000000001
+      ],
+      "size": 2.0999999999999996,
+      "color": "#ff7a5a",
+      "lit": [
+       {
+        "f": 29,
+        "v": 0
+       },
+       {
+        "f": 31,
+        "v": 0.45
+       },
+       {
+        "f": 41,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     },
+     {
+      "type": "flash",
+      "on": 30,
+      "life": 5,
+      "k": 0.08,
+      "color": "#ffd0c8"
+     },
+     {
+      "type": "debris",
+      "pos": [
+       -4.6,
+       2.3,
+       -7.000000000000001
+      ],
+      "n": 60,
+      "power": 0.25,
+      "size": 0.12,
+      "colors": [
+       "#ffffff",
+       "#bfe8ff"
+      ],
+      "on": 29,
+      "spread": 1,
+      "g": 0.01
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "18_umre",
+    "frames": 62,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "pizza",
+      "pos": [
+       -4.6,
+       -8.3
+      ],
+      "yaw": 10,
+      "clips": [
+       {
+        "clip": "flail",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 32,
+        "v": "sad"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -3.9999999999999996,
+        3.2,
+        -2.700000000000001
+       ],
+       "target": [
+        -4.6,
+        2.6,
+        -8.3
+       ]
+      },
+      {
+       "f": 61,
+       "pos": [
+        -4.442,
+        3.1580000000000004,
+        -3.092000000000001
+       ],
+       "target": [
+        -4.6,
+        2.6,
+        -8.3
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 2,
+       "f1": 12,
+       "ampDeg": [
+        0.5,
+        0.5
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 31,
+       "z": 1
+      },
+      {
+       "f": 35,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       -4.6,
+       2.9,
+       -7.500000000000001
+      ],
+      "size": 2,
+      "color": "#bfe8ff",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "19_gastro",
+    "frames": 52,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       -1.1999999999999997,
+       -3.6000000000000005
+      ],
+      "yaw": -25,
+      "faces": [
+       {
+        "f": 0,
+        "v": "dotSmile"
+       },
+       {
+        "f": 23,
+        "v": "happyArcs"
+       }
+      ],
+      "life": 0.15
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.20000000000000018,
+        4.8,
+        3.8
+       ],
+       "target": [
+        -1.1999999999999997,
+        4.3,
+        -3.6000000000000005
+       ]
+      },
+      {
+       "f": 51,
+       "pos": [
+        0.5020000000000002,
+        4.765,
+        3.2819999999999996
+       ],
+       "target": [
+        -1.1999999999999997,
+        4.3,
+        -3.6000000000000005
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 22,
+       "z": 1
+      },
+      {
+       "f": 26,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "aura",
+      "pos": [
+       -1.1999999999999997,
+       0,
+       -3.6000000000000005
+      ],
+      "r": 1.6,
+      "h": 5.8,
+      "pal": "gold",
+      "on": 6,
+      "gain": 0.18,
+      "front": 0.08
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "20_gryzy",
+    "frames": 72,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "pizza",
+      "pos": [
+       -4.6,
+       -8.3
+      ],
+      "yaw": 10,
+      "clips": [
+       {
+        "clip": "flail",
+        "at": 20
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 40,
+        "v": "scream"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -5.3999999999999995,
+        3.2,
+        -2.500000000000001
+       ],
+       "target": [
+        -4.6,
+        2.6,
+        -8.3
+       ]
+      },
+      {
+       "f": 71,
+       "pos": [
+        -5.752,
+        3.164,
+        -2.8480000000000008
+       ],
+       "target": [
+        -4.6,
+        2.6,
+        -8.3
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 40,
+       "f1": 49,
+       "ampDeg": [
+        0.5,
+        0.5
+       ],
+       "mode": "alt",
+       "decay": 0.72
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "21_tylkoWoda",
+    "frames": 78,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       -0.9999999999999996,
+       -3.2
+      ],
+      "yaw": -10,
+      "faces": [
+       {
+        "f": 0,
+        "v": "brave"
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -0.9999999999999996,
+         -3.2
+        ]
+       },
+       {
+        "f": 76,
+        "pos": [
+         0,
+         -1.8000000000000007
+        ]
+       }
+      ],
+      "prop": "bottle"
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -1.5,
+        4.8,
+        5.299999999999999
+       ],
+       "target": [
+        -0.5,
+        4.3,
+        -2.5000000000000004
+       ]
+      },
+      {
+       "f": 77,
+       "pos": [
+        -1.06,
+        4.78,
+        4.987999999999999
+       ],
+       "target": [
+        -0.5,
+        4.3,
+        -2.5000000000000004
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "counter",
+      "pos": [
+       1.8000000000000007,
+       6.4,
+       -2.2
+      ],
+      "size": 0.6,
+      "keys": [
+       {
+        "f": 10,
+        "t": "lajk"
+       },
+       {
+        "f": 62,
+        "t": ""
+       }
+      ],
+      "color": "#ffffff",
+      "solid": true
+     },
+     {
+      "type": "counter",
+      "pos": [
+       1.8000000000000007,
+       5.85,
+       -2.2
+      ],
+      "size": 0.3,
+      "keys": [
+       {
+        "f": 10,
+        "t": "ZOSTAW LAJKA"
+       },
+       {
+        "f": 62,
+        "t": ""
+       }
+      ],
+      "color": "#ffffff",
+      "solid": true
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "22_skacze",
+    "frames": 67,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       -1.2,
+       1.4
+      ],
+      "yaw": 60,
+      "clips": [
+       {
+        "clip": "walk",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "brave"
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -1.2,
+         1.4
+        ]
+       },
+       {
+        "f": 65,
+        "pos": [
+         3.4,
+         -0.9
+        ]
+       }
+      ],
+      "prop": "bottle"
+     },
+     {
+      "character": "ogorek",
+      "pos": [
+       -5.2,
+       2
+      ],
+      "yaw": 70,
+      "faces": [
+       {
+        "f": 0,
+        "v": "angryFrown"
+       },
+       {
+        "f": 25,
+        "v": "angryTalk"
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -5.2,
+         2
+        ]
+       },
+       {
+        "f": 65,
+        "pos": [
+         -0.4,
+         1.8
+        ]
+       }
+      ],
+      "rise": [
+       {
+        "f": 0,
+        "v": 0
+       },
+       {
+        "f": 10,
+        "v": 1.6
+       },
+       {
+        "f": 20,
+        "v": 0
+       },
+       {
+        "f": 30,
+        "v": 1.6
+       },
+       {
+        "f": 40,
+        "v": 0
+       },
+       {
+        "f": 50,
+        "v": 1.6
+       },
+       {
+        "f": 60,
+        "v": 0
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 50,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.6,
+        5.6,
+        12.8
+       ],
+       "target": [
+        0,
+        3,
+        0.4
+       ]
+      },
+      {
+       "f": 66,
+       "pos": [
+        -0.976,
+        5.4959999999999996,
+        12.304
+       ],
+       "target": [
+        0,
+        3,
+        0.4
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -4.483582089552239,
+       0.1,
+       1.9
+      ],
+      "size": 2.6,
+      "on": 10,
+      "life": 14,
+      "pal": "green",
+      "dome": false,
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -3.0507462686567166,
+       0.1,
+       1.9
+      ],
+      "size": 2.6,
+      "on": 30,
+      "life": 14,
+      "pal": "green",
+      "dome": false,
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       -1.617910447761194,
+       0.1,
+       1.9
+      ],
+      "size": 2.6,
+      "on": 50,
+      "life": 14,
+      "pal": "green",
+      "dome": false,
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "23_slyszysz",
+    "frames": 62,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 21,
+        "v": "angryTalk"
+       }
+      ],
+      "look": [
+       0.04,
+       0.03
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        5.9,
+        4.1,
+        1.0999999999999996
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ]
+      },
+      {
+       "f": 61,
+       "pos": [
+        6.237000000000001,
+        4.0649999999999995,
+        0.6239999999999997
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 20,
+       "z": 1
+      },
+      {
+       "f": 24,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       1.5,
+       1.8,
+       -2.5
+      ],
+      "size": 1.2,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "24_nic",
+    "frames": 33,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       3.4,
+       -0.9
+      ],
+      "yaw": -20,
+      "clips": [
+       {
+        "clip": "shrugOut",
+        "at": 2
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "nervous"
+       },
+       {
+        "f": 15,
+        "v": "bigHappy"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.4,
+        4.8,
+        6.5
+       ],
+       "target": [
+        3.4,
+        4.3,
+        -0.9
+       ]
+      },
+      {
+       "f": 32,
+       "pos": [
+        2.06,
+        4.77,
+        6.056
+       ],
+       "target": [
+        3.4,
+        4.3,
+        -0.9
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 14,
+       "z": 1
+      },
+      {
+       "f": 18,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "25_glosno",
+    "frames": 49,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       3.4,
+       -0.9
+      ],
+      "yaw": -40,
+      "faces": [
+       {
+        "f": 0,
+        "v": "nervous"
+       },
+       {
+        "f": 23,
+        "v": "bigHappy"
+       }
+      ],
+      "look": [
+       0.05,
+       0
+      ]
+     },
+     {
+      "character": "ogorek",
+      "pos": [
+       0.6,
+       -0.8
+      ],
+      "yaw": 60,
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 23,
+        "v": "hollowShock"
+       }
+      ],
+      "lift": 0
+     }
+    ],
+    "camera": {
+     "fov": 52,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.2,
+        4.4,
+        8.4
+       ],
+       "target": [
+        2,
+        3.8,
+        -1.2
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        1.6400000000000001,
+        4.37,
+        7.92
+       ],
+       "target": [
+        2,
+        3.8,
+        -1.2
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 23,
+       "f1": 35,
+       "ampDeg": [
+        0.7,
+        0.7
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       1,
+       3.2,
+       -0.5
+      ],
+      "size": 5,
+      "on": 2,
+      "life": 20,
+      "pal": "green",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       1,
+       3.2,
+       -0.5
+      ],
+      "size": 1.75,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 2,
+        "v": 0
+       },
+       {
+        "f": 4,
+        "v": 0.45
+       },
+       {
+        "f": 14,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     },
+     {
+      "type": "flash",
+      "on": 3,
+      "life": 5,
+      "k": 0.06,
+      "color": "#d8ffd0"
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "26_pyta",
+    "frames": 30,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "ogorek",
+      "pos": [
+       0.6,
+       -0.8
+      ],
+      "yaw": 10,
+      "faces": [
+       {
+        "f": 0,
+        "v": "smug"
+       }
+      ],
+      "lift": 0
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.20000000000000007,
+        3.4,
+        4.8
+       ],
+       "target": [
+        0.6,
+        3,
+        -0.8
+       ]
+      },
+      {
+       "f": 29,
+       "pos": [
+        -0.552,
+        3.376,
+        4.4639999999999995
+       ],
+       "target": [
+        0.6,
+        3,
+        -0.8
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 15,
+       "z": 1
+      },
+      {
+       "f": 19,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "27_wnocy",
+    "frames": 46,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "ogorek",
+      "pos": [
+       0.6,
+       -0.8
+      ],
+      "yaw": 60,
+      "clips": [
+       {
+        "clip": "pointFwd",
+        "at": 4
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "smug"
+       },
+       {
+        "f": 18,
+        "v": "happyArcs"
+       }
+      ],
+      "lift": 0
+     },
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 18,
+        "v": "deadpan"
+       }
+      ],
+      "look": [
+       -0.05,
+       0
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 50,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -1.6,
+        4,
+        6.4
+       ],
+       "target": [
+        2.8,
+        3.4,
+        -3.6
+       ]
+      },
+      {
+       "f": 45,
+       "pos": [
+        -0.9800000000000001,
+        3.97,
+        5.9
+       ],
+       "target": [
+        2.8,
+        3.4,
+        -3.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       4.75,
+       3.95,
+       -4.8
+      ],
+      "size": 1,
+      "color": "#ffffff",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0
+       },
+       {
+        "f": 8,
+        "v": 0.6
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "28_ona",
+    "frames": 17,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       }
+      ],
+      "life": 0.1
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        5.4,
+        4.1,
+        0.5
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ]
+      },
+      {
+       "f": 16,
+       "pos": [
+        4.98,
+        4.074999999999999,
+        0.18999999999999995
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "29_zamknij",
+    "frames": 51,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halina",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "clips": [
+       {
+        "clip": "stomp",
+        "at": 2
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 29,
+        "v": "hollowShock"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        4.4,
+        4.1,
+        1.7000000000000002
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ]
+      },
+      {
+       "f": 50,
+       "pos": [
+        4.8420000000000005,
+        4.0649999999999995,
+        1.182
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 4,
+       "f1": 24,
+       "ampDeg": [
+        1.3,
+        1.3
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 28,
+       "z": 1
+      },
+      {
+       "f": 32,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       5,
+       3.6,
+       -4.5
+      ],
+      "size": 12,
+      "on": 4,
+      "life": 20,
+      "pal": "violet",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       3.6,
+       -4.5
+      ],
+      "size": 4.199999999999999,
+      "color": "#d0a8ff",
+      "lit": [
+       {
+        "f": 4,
+        "v": 0
+       },
+       {
+        "f": 6,
+        "v": 0.45
+       },
+       {
+        "f": 16,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     },
+     {
+      "type": "flash",
+      "on": 5,
+      "life": 5,
+      "k": 0.12,
+      "color": "#ecd8ff"
+     },
+     {
+      "type": "shockwave",
+      "pos": [
+       5,
+       3,
+       -4.5
+      ],
+      "size": 9,
+      "on": 8,
+      "life": 20,
+      "pal": "green",
+      "tilt": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       3,
+       -4.5
+      ],
+      "size": 3.15,
+      "color": "#9aff7a",
+      "lit": [
+       {
+        "f": 8,
+        "v": 0
+       },
+       {
+        "f": 10,
+        "v": 0.45
+       },
+       {
+        "f": 20,
+        "v": 0,
+        "ease": "easeOutCubic"
+       }
+      ]
+     },
+     {
+      "type": "debris",
+      "pos": [
+       5,
+       4,
+       -4.2
+      ],
+      "n": 70,
+      "power": 0.35,
+      "size": 0.2,
+      "colors": [
+       "#ff4d5e",
+       "#ffc928",
+       "#3f9bff",
+       "#3fcf7a"
+      ],
+      "on": 4,
+      "spread": 1,
+      "g": 0.012
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "30_zjezdzaja",
+    "frames": 49,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halinaOczy",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "hollowShock"
+       },
+       {
+        "f": 25,
+        "v": "blank"
+       }
+      ],
+      "look": [
+       0,
+       0
+      ],
+      "blink": false
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        5,
+        4.1,
+        0.09999999999999964
+       ],
+       "target": [
+        5,
+        3.75,
+        -5.7
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        4.6,
+        4.079,
+        -0.24800000000000033
+       ],
+       "target": [
+        5,
+        3.75,
+        -5.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 24,
+       "z": 1
+      },
+      {
+       "f": 28,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       3.9,
+       -4.8
+      ],
+      "size": 1,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 4,
+        "v": 0
+       },
+       {
+        "f": 14,
+        "v": 0.4
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "31_czerwiensze",
+    "frames": 56,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halinaOczy",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": -10,
+      "faces": [
+       {
+        "f": 0,
+        "v": "hollowShock"
+       },
+       {
+        "f": 29,
+        "v": "nervous"
+       }
+      ],
+      "look": [
+       0.04,
+       0
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        6.2,
+        4.1,
+        0.8999999999999995
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ]
+      },
+      {
+       "f": 55,
+       "pos": [
+        6.5280000000000005,
+        4.069999999999999,
+        0.5039999999999996
+       ],
+       "target": [
+        5,
+        3.6,
+        -5.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 28,
+       "z": 1
+      },
+      {
+       "f": 32,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         4.1,
+         1.65,
+         -2.67
+        ],
+        "size": [
+         2.9,
+         1.45,
+         0.05
+        ],
+        "color": "#ffffff",
+        "text": "ZJARANYCH|NIE OBSŁUGUJEMY",
+        "bg": "#ffffff",
+        "ink": "#e2262e",
+        "textSize": 58
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5.6,
+       4.1,
+       -4.8
+      ],
+      "size": 0.8,
+      "color": "#ff3a3a",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "32_dumny",
+    "frames": 47,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       2.6,
+       -0.6
+      ],
+      "yaw": -25,
+      "clips": [
+       {
+        "clip": "walk",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 29,
+        "v": "laugh"
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         2.6,
+         -0.6
+        ]
+       },
+       {
+        "f": 45,
+        "pos": [
+         0.4,
+         3.6
+        ]
+       }
+      ],
+      "prop": "pizzaHeld"
+     },
+     {
+      "character": "ogorek",
+      "pos": [
+       -1,
+       -1.4
+      ],
+      "yaw": -20,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 29,
+        "v": "laugh"
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -1,
+         -1.4
+        ]
+       },
+       {
+        "f": 45,
+        "pos": [
+         -2.6,
+         2.6
+        ]
+       }
+      ],
+      "rise": [
+       {
+        "f": 0,
+        "v": 0
+       },
+       {
+        "f": 9,
+        "v": 1.2
+       },
+       {
+        "f": 18,
+        "v": 0
+       },
+       {
+        "f": 27,
+        "v": 1.2
+       },
+       {
+        "f": 36,
+        "v": 0
+       },
+       {
+        "f": 45,
+        "v": 1.2
+       },
+       {
+        "f": 54,
+        "v": 0
+       }
+      ]
+     },
+     {
+      "character": "halinaOczy",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 52,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        4.8,
+        13.6
+       ],
+       "target": [
+        0.4,
+        3.8,
+        1.6
+       ]
+      },
+      {
+       "f": 46,
+       "pos": [
+        -0.2,
+        4.6,
+        11.4
+       ],
+       "target": [
+        0.4,
+        3.8,
+        1.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": 0,
+       "z": 1
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "aura",
+      "pos": [
+       1.5,
+       0,
+       1.5
+      ],
+      "r": 1.8,
+      "h": 6,
+      "pal": "gold",
+      "on": 0,
+      "off": 45,
+      "gain": 0.18,
+      "front": 0.08
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "33_gdzieWoda",
+    "frames": 61,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "ogorek",
+      "pos": [
+       -1.2,
+       1.2
+      ],
+      "yaw": 10,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 17,
+        "v": "worried"
+       }
+      ],
+      "look": [
+       0.05,
+       0.03
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.3999999999999999,
+        3.4,
+        6.8
+       ],
+       "target": [
+        -1.2,
+        3,
+        1.2
+       ]
+      },
+      {
+       "f": 60,
+       "pos": [
+        -0.047999999999999876,
+        3.376,
+        6.4639999999999995
+       ],
+       "target": [
+        -1.2,
+        3,
+        1.2
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 16,
+       "z": 1
+      },
+      {
+       "f": 20,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "34_pierdole",
+    "frames": 33,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "darek",
+      "pos": [
+       0.4,
+       3
+      ],
+      "yaw": -160,
+      "faces": [
+       {
+        "f": 0,
+        "v": "hollowShock"
+       },
+       {
+        "f": 4,
+        "v": "sad"
+       }
+      ],
+      "prop": "pizzaHeld"
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1,
+        4.8,
+        -4.4
+       ],
+       "target": [
+        0.4,
+        4.3,
+        3
+       ]
+      },
+      {
+       "f": 32,
+       "pos": [
+        0.57,
+        4.7749999999999995,
+        -4.03
+       ],
+       "target": [
+        0.4,
+        4.3,
+        3
+       ],
+       "ease": "linear"
+      }
+     ],
+     "punch": [
+      {
+       "f": -1,
+       "z": 1.09
+      },
+      {
+       "f": 5,
+       "z": 1,
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 16,
+       "z": 1
+      },
+      {
+       "f": 20,
+       "z": 1.17,
+       "ease": "backOut"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   },
+   {
+    "id": "35_pustaWoda",
+    "frames": 83,
+    "set": "shop",
+    "setParams": {},
+    "look": "INTERIOR_BRIGHT",
+    "actors": [
+     {
+      "character": "halinaOczy",
+      "pos": [
+       5,
+       -5.7
+      ],
+      "yaw": 0,
+      "clips": [
+       {
+        "clip": "pointDown",
+        "at": 4
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       }
+      ],
+      "look": [
+       0,
+       0.05
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        3,
+        4.6,
+        3.6
+       ],
+       "target": [
+        3.4,
+        3.6,
+        -3.2
+       ]
+      },
+      {
+       "f": 82,
+       "pos": [
+        3.424,
+        4.54,
+        3.192
+       ],
+       "target": [
+        3.4,
+        3.6,
+        -3.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "vivid": 1,
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 26
+    },
+    "vfx": [
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         1.4,
+         -3.6
+        ],
+        "size": [
+         5.4,
+         2.8,
+         1.8
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         5,
+         2.86,
+         -3.6
+        ],
+        "size": [
+         5.6,
+         0.12,
+         2
+        ],
+        "color": "#8a3ad0"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         3.42,
+         -3.8000000000000003
+        ],
+        "size": [
+         1.4,
+         1,
+         1
+        ],
+        "color": "#3a3f4a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         6.6,
+         4.1,
+         -3.95
+        ],
+        "size": [
+         1.1,
+         0.5,
+         0.12
+        ],
+        "color": "#7ad8ff",
+        "glow": 0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         0.65,
+         -1.6
+        ],
+        "size": [
+         1.8,
+         1.3,
+         1.6
+        ],
+        "color": "#c98a4e"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -2.9,
+         1.32,
+         -1.6
+        ],
+        "size": [
+         1.9,
+         0.06,
+         1.7
+        ],
+        "color": "#ffc83a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -6.4
+        ],
+        "size": [
+         4.2,
+         2.2,
+         2.2
+        ],
+        "color": "#f4f8ff"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         2.24,
+         -6.4
+        ],
+        "size": [
+         4,
+         0.08,
+         2
+        ],
+        "color": "#a8e4ff",
+        "glow": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -4.6,
+         1.1,
+         -5.28
+        ],
+        "size": [
+         3.6,
+         0.5,
+         0.04
+        ],
+        "color": "#3f9bff"
+       },
+       {
+        "shape": "plate",
+        "pos": [
+         5,
+         7.4,
+         -9
+        ],
+        "size": [
+         5,
+         1.6,
+         0.2
+        ],
+        "color": "#ff4ac0",
+        "text": "NOCNY 24h",
+        "bg": "#ff4ac0",
+        "ink": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.45,
+         -3.2
+        ],
+        "size": [
+         0.32,
+         1.25
+        ],
+        "color": "#cfefff"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         3.42,
+         -3.2
+        ],
+        "size": [
+         0.33,
+         0.42
+        ],
+        "color": "#2a8af0"
+       },
+       {
+        "shape": "cyl",
+        "pos": [
+         3.3,
+         4.18,
+         -3.2
+        ],
+        "size": [
+         0.16,
+         0.2
+        ],
+        "color": "#1a6ad8"
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       5,
+       7.4,
+       -8.6
+      ],
+      "size": 3.2,
+      "color": "#ff6ad0",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0.3
+       }
+      ]
+     },
+     {
+      "type": "flare",
+      "pos": [
+       3.3,
+       3.6,
+       -2.9
+      ],
+      "size": 1.6,
+      "color": "#ffffff",
+      "lit": [
+       {
+        "f": 0,
+        "v": 0
+       },
+       {
+        "f": 4,
+        "v": 0.45
+       }
+      ]
+     }
+    ],
+    "motionBlur": "off"
+   }
+  ],
+  "cast": {
+   "darek": {
+    "skin": "#f2c8a4",
+    "gear": {
+     "scarf": "#ffd21e",
+     "stubble": "#5a3420",
+     "redEyes": true
+    },
+    "scale": 1,
+    "hair": {
+     "style": "curly",
+     "color": "#6a3a1e"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "coat",
+      "color": "#ff7a1a",
+      "trim": "#ffe0b0"
+     },
+     "sleeves": {
+      "color": "#ff7a1a",
+      "cuff": "#ffe0b0"
+     },
+     "legs": {
+      "color": "#2f4a8a",
+      "shoes": "#3a2a22"
+     }
+    }
+   },
+   "halina": {
+    "skin": "#eec29e",
+    "gear": {
+     "lashes": true,
+     "shades": "#1c1c24"
+    },
+    "scale": 0.86,
+    "hair": {
+     "style": "bun",
+     "color": "#c8c8d0"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "apron",
+      "color": "#f4f0e8",
+      "apron": "#8a3ad0"
+     },
+     "sleeves": {
+      "color": "#f4f0e8"
+     },
+     "legs": {
+      "color": "#3a3a48",
+      "shoes": "#1c1c20"
+     }
+    }
+   },
+   "halinaOczy": {
+    "skin": "#eec29e",
+    "gear": {
+     "lashes": true,
+     "shades": "#1c1c24",
+     "shadesLow": true,
+     "redEyes": true
+    },
+    "scale": 0.86,
+    "hair": {
+     "style": "bun",
+     "color": "#c8c8d0"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "apron",
+      "color": "#f4f0e8",
+      "apron": "#8a3ad0"
+     },
+     "sleeves": {
+      "color": "#f4f0e8"
+     },
+     "legs": {
+      "color": "#3a3a48",
+      "shoes": "#1c1c20"
+     }
+    }
+   },
+   "ogorek": {
+    "skin": "#3fae3a",
+    "creature": "cucumber",
+    "scale": 0.6,
+    "hair": {
+     "style": "bald",
+     "color": "#3fae3a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#3fae3a"
+     },
+     "legs": {
+      "color": "#3fae3a"
+     }
+    }
+   },
+   "pizza": {
+    "skin": "#e8342a",
+    "creature": "pizza",
+    "scale": 0.55,
+    "hair": {
+     "style": "bald",
+     "color": "#e8342a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#e8342a"
+     },
+     "legs": {
+      "color": "#e0a24a"
+     }
+    }
+   }
+  }
+ },
+ "captions": [
+  {
+   "w": "w",
+   "f": 0
+  },
+  {
+   "w": "moim",
+   "f": 2
+  },
+  {
+   "w": "mieście",
+   "f": 10
+  },
+  {
+   "w": "jak",
+   "f": 32
+  },
+  {
+   "w": "wejdziesz",
+   "f": 36
+  },
+  {
+   "w": "zjarany",
+   "f": 45,
+   "e": true
+  },
+  {
+   "w": "do",
+   "f": 62
+  },
+  {
+   "w": "sklepu",
+   "f": 65
+  },
+  {
+   "w": "ogórek",
+   "f": 84
+  },
+  {
+   "w": "zaczyna",
+   "f": 95
+  },
+  {
+   "w": "się",
+   "f": 103
+  },
+  {
+   "w": "na",
+   "f": 106
+  },
+  {
+   "w": "ciebie",
+   "f": 108
+  },
+  {
+   "w": "drzeć",
+   "f": 116,
+   "e": true
+  },
+  {
+   "w": "Kasjerka",
+   "f": 138
+  },
+  {
+   "w": "woła",
+   "f": 151
+  },
+  {
+   "w": "ciszej",
+   "f": 163,
+   "e": true
+  },
+  {
+   "w": "tam",
+   "f": 176
+  },
+  {
+   "w": "a",
+   "f": 188
+  },
+  {
+   "w": "ja",
+   "f": 189
+  },
+  {
+   "w": "jeszcze",
+   "f": 192
+  },
+  {
+   "w": "nic",
+   "f": 201
+  },
+  {
+   "w": "nie",
+   "f": 205
+  },
+  {
+   "w": "powiedziałem",
+   "f": 210
+  },
+  {
+   "w": "trzeźwy",
+   "f": 232
+  },
+  {
+   "w": "by",
+   "f": 243
+  },
+  {
+   "w": "ogórka",
+   "f": 246
+  },
+  {
+   "w": "nie",
+   "f": 255
+  },
+  {
+   "w": "słyszał",
+   "f": 259
+  },
+  {
+   "w": "więc",
+   "f": 280
+  },
+  {
+   "w": "robię",
+   "f": 284
+  },
+  {
+   "w": "minę",
+   "f": 294
+  },
+  {
+   "w": "jak",
+   "f": 299
+  },
+  {
+   "w": "do",
+   "f": 306
+  },
+  {
+   "w": "dowodu",
+   "f": 317,
+   "e": true
+  },
+  {
+   "w": "BUM",
+   "f": 353,
+   "e": true
+  },
+  {
+   "w": "ryczy",
+   "f": 363
+  },
+  {
+   "w": "mi",
+   "f": 370
+  },
+  {
+   "w": "prosto",
+   "f": 374
+  },
+  {
+   "w": "w",
+   "f": 384
+  },
+  {
+   "w": "ucho",
+   "f": 386
+  },
+  {
+   "w": "a",
+   "f": 400
+  },
+  {
+   "w": "ja",
+   "f": 403
+  },
+  {
+   "w": "kurwa",
+   "f": 411
+  },
+  {
+   "w": "czytam",
+   "f": 420
+  },
+  {
+   "w": "skład",
+   "f": 428
+  },
+  {
+   "w": "makaronu",
+   "f": 436,
+   "e": true
+  },
+  {
+   "w": "bo",
+   "f": 454
+  },
+  {
+   "w": "na",
+   "f": 459
+  },
+  {
+   "w": "ladzie",
+   "f": 462
+  },
+  {
+   "w": "wisi",
+   "f": 467
+  },
+  {
+   "w": "kartka",
+   "f": 474
+  },
+  {
+   "w": "zjaranych",
+   "f": 497,
+   "e": true
+  },
+  {
+   "w": "nie",
+   "f": 513
+  },
+  {
+   "w": "obsługujemy",
+   "f": 518
+  },
+  {
+   "w": "inne",
+   "f": 546
+  },
+  {
+   "w": "sklepy",
+   "f": 552
+  },
+  {
+   "w": "zamknięte",
+   "f": 561
+  },
+  {
+   "w": "a",
+   "f": 581
+  },
+  {
+   "w": "ja",
+   "f": 583
+  },
+  {
+   "w": "mam",
+   "f": 586
+  },
+  {
+   "w": "język",
+   "f": 590
+  },
+  {
+   "w": "suchy",
+   "f": 600
+  },
+  {
+   "w": "jak",
+   "f": 608
+  },
+  {
+   "w": "wycieraczka",
+   "f": 612
+  },
+  {
+   "w": "więc",
+   "f": 638
+  },
+  {
+   "w": "mówię",
+   "f": 644
+  },
+  {
+   "w": "kasjerce",
+   "f": 651
+  },
+  {
+   "w": "że",
+   "f": 667
+  },
+  {
+   "w": "ja",
+   "f": 670
+  },
+  {
+   "w": "tylko",
+   "f": 676,
+   "e": true
+  },
+  {
+   "w": "po",
+   "f": 684
+  },
+  {
+   "w": "wodę",
+   "f": 687
+  },
+  {
+   "w": "patrzy",
+   "f": 702
+  },
+  {
+   "w": "na",
+   "f": 707
+  },
+  {
+   "w": "mnie",
+   "f": 711
+  },
+  {
+   "w": "zza",
+   "f": 716
+  },
+  {
+   "w": "ciemnych",
+   "f": 723
+  },
+  {
+   "w": "okularów",
+   "f": 732
+  },
+  {
+   "w": "tak",
+   "f": 747
+  },
+  {
+   "w": "długo",
+   "f": 753
+  },
+  {
+   "w": "że",
+   "f": 773
+  },
+  {
+   "w": "się",
+   "f": 775
+  },
+  {
+   "w": "pocę",
+   "f": 780,
+   "e": true
+  },
+  {
+   "w": "biorę",
+   "f": 802
+  },
+  {
+   "w": "wodę",
+   "f": 809
+  },
+  {
+   "w": "a",
+   "f": 821
+  },
+  {
+   "w": "z",
+   "f": 823
+  },
+  {
+   "w": "zamrażarki",
+   "f": 826
+  },
+  {
+   "w": "pizza",
+   "f": 841
+  },
+  {
+   "w": "ryczy",
+   "f": 850
+  },
+  {
+   "w": "umrę",
+   "f": 873,
+   "e": true
+  },
+  {
+   "w": "tu",
+   "f": 885
+  },
+  {
+   "w": "kurwa",
+   "f": 894
+  },
+  {
+   "w": "w",
+   "f": 905
+  },
+  {
+   "w": "mrozie",
+   "f": 908
+  },
+  {
+   "w": "a",
+   "f": 935
+  },
+  {
+   "w": "ja",
+   "f": 938
+  },
+  {
+   "w": "mam",
+   "f": 941
+  },
+  {
+   "w": "taką",
+   "f": 949
+  },
+  {
+   "w": "gastrofazę",
+   "f": 958,
+   "e": true
+  },
+  {
+   "w": "że",
+   "f": 987
+  },
+  {
+   "w": "uratowałbym",
+   "f": 991
+  },
+  {
+   "w": "ją",
+   "f": 1008
+  },
+  {
+   "w": "w",
+   "f": 1025
+  },
+  {
+   "w": "trzy",
+   "f": 1027
+  },
+  {
+   "w": "gryzy",
+   "f": 1033
+  },
+  {
+   "w": "ale",
+   "f": 1059
+  },
+  {
+   "w": "trzeźwy",
+   "f": 1065
+  },
+  {
+   "w": "nie",
+   "f": 1074
+  },
+  {
+   "w": "gada",
+   "f": 1078
+  },
+  {
+   "w": "z",
+   "f": 1083
+  },
+  {
+   "w": "pizzą",
+   "f": 1086
+  },
+  {
+   "w": "więc",
+   "f": 1097
+  },
+  {
+   "w": "tylko",
+   "f": 1109,
+   "e": true
+  },
+  {
+   "w": "woda",
+   "f": 1115
+  },
+  {
+   "w": "ogórek",
+   "f": 1137
+  },
+  {
+   "w": "się",
+   "f": 1145
+  },
+  {
+   "w": "obraża",
+   "f": 1151
+  },
+  {
+   "w": "i",
+   "f": 1159
+  },
+  {
+   "w": "skacze",
+   "f": 1162
+  },
+  {
+   "w": "za",
+   "f": 1170
+  },
+  {
+   "w": "mną",
+   "f": 1173
+  },
+  {
+   "w": "do",
+   "f": 1177
+  },
+  {
+   "w": "kasy",
+   "f": 1180
+  },
+  {
+   "w": "Kasjerka",
+   "f": 1204
+  },
+  {
+   "w": "pyta",
+   "f": 1215
+  },
+  {
+   "w": "czy",
+   "f": 1225
+  },
+  {
+   "w": "ja",
+   "f": 1228
+  },
+  {
+   "w": "coś",
+   "f": 1232
+  },
+  {
+   "w": "słyszę",
+   "f": 1245,
+   "e": true
+  },
+  {
+   "w": "mówię",
+   "f": 1266
+  },
+  {
+   "w": "że",
+   "f": 1272
+  },
+  {
+   "w": "nic",
+   "f": 1281,
+   "e": true
+  },
+  {
+   "w": "trzy",
+   "f": 1299
+  },
+  {
+   "w": "razy",
+   "f": 1308
+  },
+  {
+   "w": "i",
+   "f": 1318
+  },
+  {
+   "w": "za",
+   "f": 1322
+  },
+  {
+   "w": "głośno",
+   "f": 1326
+  },
+  {
+   "w": "wtedy",
+   "f": 1348
+  },
+  {
+   "w": "ogórek",
+   "f": 1355
+  },
+  {
+   "w": "pyta",
+   "f": 1364
+  },
+  {
+   "w": "a",
+   "f": 1378
+  },
+  {
+   "w": "ta",
+   "f": 1382
+  },
+  {
+   "w": "co",
+   "f": 1386
+  },
+  {
+   "w": "w",
+   "f": 1394
+  },
+  {
+   "w": "okularach",
+   "f": 1396,
+   "e": true
+  },
+  {
+   "w": "w",
+   "f": 1407
+  },
+  {
+   "w": "nocy",
+   "f": 1409
+  },
+  {
+   "w": "a",
+   "f": 1424
+  },
+  {
+   "w": "ona",
+   "f": 1427
+  },
+  {
+   "w": "zamknij",
+   "f": 1441
+  },
+  {
+   "w": "się",
+   "f": 1453
+  },
+  {
+   "w": "kurwa",
+   "f": 1461
+  },
+  {
+   "w": "ogórku",
+   "f": 1470,
+   "e": true
+  },
+  {
+   "w": "okulary",
+   "f": 1492
+  },
+  {
+   "w": "zjeżdżają",
+   "f": 1501
+  },
+  {
+   "w": "jej",
+   "f": 1514
+  },
+  {
+   "w": "z",
+   "f": 1517
+  },
+  {
+   "w": "nosa",
+   "f": 1520
+  },
+  {
+   "w": "a",
+   "f": 1541
+  },
+  {
+   "w": "tam",
+   "f": 1543
+  },
+  {
+   "w": "oczy",
+   "f": 1550
+  },
+  {
+   "w": "czerwieńsze",
+   "f": 1555,
+   "e": true
+  },
+  {
+   "w": "niż",
+   "f": 1570
+  },
+  {
+   "w": "moje",
+   "f": 1573
+  },
+  {
+   "w": "dumny",
+   "f": 1597
+  },
+  {
+   "w": "wynoszę",
+   "f": 1607
+  },
+  {
+   "w": "pizzę",
+   "f": 1617
+  },
+  {
+   "w": "i",
+   "f": 1626
+  },
+  {
+   "w": "ogórka",
+   "f": 1629
+  },
+  {
+   "w": "a",
+   "f": 1644
+  },
+  {
+   "w": "ten",
+   "f": 1647
+  },
+  {
+   "w": "pyta",
+   "f": 1653
+  },
+  {
+   "w": "gdzie",
+   "f": 1661
+  },
+  {
+   "w": "woda",
+   "f": 1680,
+   "e": true
+  },
+  {
+   "w": "ja",
+   "f": 1705
+  },
+  {
+   "w": "pierdolę",
+   "f": 1709
+  },
+  {
+   "w": "przecież",
+   "f": 1738
+  },
+  {
+   "w": "ja",
+   "f": 1745
+  },
+  {
+   "w": "tylko",
+   "f": 1750
+  },
+  {
+   "w": "po",
+   "f": 1759
+  },
+  {
+   "w": "wodę",
+   "f": 1762
+  }
+ ],
+ "audio": "audio/ogorek.wav"
+}

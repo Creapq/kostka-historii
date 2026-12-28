@@ -22,7 +22,7 @@ day = [s for s in shots if not any(k in s.get("look", "") for k in NIGHT)]
 sunny = sum(s["frames"] for s in day if s.get("look") in ("SUNNY_TOY", "INTERIOR_BRIGHT"))
 dayf = sum(s["frames"] for s in day) or 1
 print(f"styl: {proj}  ({len(shots)} ujęć, {frames / 30:.0f} s)")
-row(sunny / dayf >= 0.8, "ujęcia dzienne w SUNNY_TOY / INTERIOR_BRIGHT (≥ 80%)", f"{100 * sunny / dayf:.0f}%", "dzień na zewnątrz = look SUNNY_TOY")
+row(not day or sunny / dayf >= 0.8, "ujęcia dzienne w SUNNY_TOY / INTERIOR_BRIGHT (≥ 80%)", f"{100 * sunny / dayf:.0f}%", "dzień na zewnątrz = look SUNNY_TOY")
 old = [s["id"] for s in shots if s.get("set") in OLD_TOWN]
 row(not old, "ulica = sunnyStreet (nie fire/waterStreet)", old[:5] or "tak", "zamień set na sunnyStreet, chyba że historia wymaga innego miejsca")
 

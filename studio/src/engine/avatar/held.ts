@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import type { Avatar } from "./build";
 
-export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern" | "trousers" | "mug" | "cucumber" | "cucumberBit" | "cucumberTiny" | "cucumberTinyBit", color0?: string) => {
+export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" | "cookie" | "keys" | "jacket" | "tray" | "boot" | "paper" | "suitcase" | "ball" | "jar" | "jarOpen" | "bags" | "fries" | "gift" | "pawn" | "donut" | "lantern" | "trousers" | "mug" | "bottle" | "pizzaHeld" | "cucumber" | "cucumberBit" | "cucumberTiny" | "cucumberTinyBit", color0?: string) => {
       const hand = av.handAnchor("R"), g = new THREE.Group(), col = color0 ?? (prop === "umbrella" ? "#f2c230" : prop === "notebook" ? "#2f8a3a" : prop === "boot" ? "#3a2a22" : prop === "tray" ? "#b8bcc4" : "#e84a3a");
       const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
       if (prop.startsWith("cucumber")) { // film „kac” (28.12.2026): a pickled cucumber held up like a torch; Bit = one end bitten off; Tiny = in a giant's fingers
@@ -11,6 +11,20 @@ export const attachHeld = (av: Avatar, prop: "umbrella" | "notebook" | "blocks" 
         for (let i = 0; i < 14; i++) { const a = i * 2.4, y = -L / 2 + (L * ((i * 5) % 14)) / 14 - (bit ? 0.18 : 0); const w = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 4), std("#2f6a1a")); w.position.set(Math.cos(a) * 0.235, y, Math.sin(a) * 0.235); g.add(w); }
         if (bit) { const cut = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 16), std("#cfe8a0")); cut.position.y = L / 2 - 0.16; g.add(cut); }
         g.position.set(0, -0.45, 0.55); g.rotation.x = 0.35; if (prop.includes("Tiny")) g.scale.setScalar(0.45);
+      } else if (prop === "bottle") { // ogorek (28.12.2026): a small bottle of water, blue cap and a blue label
+        const shiny = (c: string, o: THREE.MeshPhysicalMaterialParameters = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.1, clearcoat: 1, ...o });
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 1.3, 20), shiny("#cfefff", { emissive: new THREE.Color("#7ac8ff"), emissiveIntensity: 0.15 }));
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.34, 0.35, 20), shiny("#cfefff")); neck.position.y = 0.82;
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.2, 16), shiny("#1a6ad8")); cap.position.y = 1.08;
+        const lab = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.45, 20), shiny("#2a8af0")); lab.position.y = -0.05;
+        g.add(body, neck, cap, lab); g.position.set(0, -0.6, 0.45);
+      } else if (prop === "pizzaHeld") { // ogorek: the rescued pizza carried flat on the palm, smiling
+        const m = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.45, clearcoat: 0.4 });
+        const crust = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.2, 32), m("#e0a24a"));
+        const sauce = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 0.06, 32), m("#e8342a")); sauce.position.y = 0.12;
+        g.add(crust, sauce);
+        for (const [x, z] of [[-0.45, 0.2], [0.5, -0.3], [0.1, 0.55], [-0.2, -0.5]] as const) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 16), m("#b8241c")); p.position.set(x, 0.16, z); g.add(p); }
+        g.rotation.x = -0.9; g.position.set(0, -0.75, 0.9);
       } else if (prop === "mug") { // film „polnoc” (26.12.2026): a big red mug of cocoa with a handle, held upright by the side
         const shiny = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.35, clearcoat: 0.6 });
         const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.44, 0.95, 24, 1, true), shiny(color0 ?? "#e2262e")); (cup.material as THREE.Material).side = THREE.DoubleSide;

@@ -6,4 +6,4 @@ TREND: wybrał Michał: głupia komedia dla dorosłych o gastrofazie i nocnym sk
 
 Miejsce: set `shop` (sklep, jeszcze nieużywany) nocą: kolorowe półki, lodówki z niebieskim światłem, lada z kasą, różowy neon, śnieg za szybą. Jedno miejsce przez cały film.
 
-Zasiane i zebrane: „Ciszej tam!” Haliny (zd. 2) → „Zamknij się, kurwa, ogórku!” (zd. 17); ciemne okulary w nocy (zd. 8) → oczy czerwieńsze niż moje (zd. 18); „ja?” palcem na siebie (zd. 2) → ten sam gest w zd. 18; „tylko po wodę” (zd. 7, 12) → woda zostaje na ladzie (zd. 19-20); kartka szefa (zd. 5) → Halina ją zrywa (zd. 19).
+Zasiane i zebrane: „Ciszej tam!” Haliny (zd. 2) → „Zamknij się, kurwa, ogórku!” (zd. 16); ciemne okulary w nocy (zd. 8, 15) → oczy czerwieńsze niż moje (zd. 17); „tylko po wodę” (zd. 7, 11) → woda zostaje na ladzie (zd. 18-19); kartka „ZJARANYCH NIE OBSŁUGUJEMY” (zd. 5) → kasjerka sama jest zjarana.
