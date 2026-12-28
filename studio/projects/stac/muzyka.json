@@ -1,0 +1,30 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_globus",
+   "sekundy": 14,
+   "prompt": "A dissonant cold cluster swells and holds, something is wrong, one high bell. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "b_skala",
+   "sekundy": 30,
+   "prompt": "Hushed unease on a bare rock in the ocean, slow swelling waves of low strings, cold wind, lonely distant bowed tone. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "c_zima",
+   "sekundy": 30,
+   "prompt": "Freezing winter loneliness, thin trembling high strings over a deep hollow drone, slow heartbeat sub, tension creeping up. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "d_ubranie",
+   "sekundy": 24,
+   "prompt": "Deep dread, something sick and invisible spreading, slow wide low rumble, wet detuned swells, then sudden emptiness. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "e_final",
+   "sekundy": 30,
+   "prompt": "Eerie mournful revelation, cold glowing drone, high glass bells answer each other, ends hanging, unresolved. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  }
+ ]
+}
