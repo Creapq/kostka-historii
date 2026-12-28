@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "run_id": "52345234963",
+  "project": "proba",
+  "errors": [
+    "Brak pliku wideo: video.mp4"
+  ],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "1080x1920",
+    "frames_want": 2013,
+    "speech_end": 57.725
+  },
+  "video_sha256": null
+}
