@@ -1,21 +1,22 @@
-[suspenseful] Dwieście metrów od twojego domu… PĘKA ziemia i wyrasta z niej WULKAN.
-[urgent] A ty jesteś na WYSPIE. Do najbliższych sąsiadów masz ponad dwa TYSIĄCE kilometrów.
-[calm] To się stało NAPRAWDĘ, na Tristan da Cunha, w sześćdziesiątym pierwszym.
-[serious] CAŁA wyspa, dwieście sześćdziesiąt cztery osoby, ucieka łodziami na OCEAN.
-[warmly] Statek zabiera ich do Anglii i tam dostają WSZYSTKO, czego na wyspie nie było.
-[excited] Telewizory. Autobusy. [amused] Pracę w FABRYCE.
-[calm] Urzędnicy już myślą, żeby zostali tu na ZAWSZE.
-[sad] Wyspiarze piszą, że chcą do DOMU. [whispers] Nikt nie odpowiada.
-[annoyed] Auta HUCZĄ im w głowach jak grzmoty.
-[amused] U siebie, jak nie chciałeś rano wstać, to po prostu… NIE wstawałeś.
-[whispers] Aż pewnej nocy dwóch chłopaków napada na GORDONA, stróża bez jednej ręki.
-[sad] Biją go… i rozwalają mu rodzinny ZEGAREK.
+[curious, warm] Kręcimy GLOBUSEM i sprawdzamy, gdzie się dzisiaj URODZISZ.
+[impressed] TRISTAN da Cunha, NAJDALSZA zamieszkana wyspa na świecie.
+[calm] Do najbliższych sąsiadów masz ponad dwa TYSIĄCE kilometrów.
+[warmly] Znasz tu KAŻDEGO, bo mieszkają was dwieście sześćdziesiąt cztery osoby.
+[dry, amused] A jak rano nie chce ci się wstać, to po prostu… NIE wstajesz.
+[suspenseful] Aż w sześćdziesiątym pierwszym, dwieście METRÓW od twojego domu, PĘKA ziemia.
+[whispers] I wyrasta z niej… WULKAN.
+[urgent] CAŁA wyspa ucieka łodziami na OCEAN.
+[warmly] Statek zabiera was do Anglii i tam dostajecie WSZYSTKO, czego nie mieliście.
+[amused] TELEWIZORY. AUTOBUSY. Pracę w FABRYCE.
+[calm] Urzędnicy już myślą, żebyście zostali tu na ZAWSZE.
+[sad] Tylko że dorośli ciągle piszą jakieś LISTY, a nikt im nie odpowiada.
+[dark, slowly] Potem dwóch chłopaków napada w nocy na GORDONA, waszego stróża bez jednej RĘKI.
+[serious] Biją go i rozwalają mu rodzinny ZEGAREK.
 [determined] Wtedy wyspiarze mają DOŚĆ.
-[serious] Składają się na podróż i wysyłają DWUNASTU ludzi, żeby sprawdzili, czy jest do czego WRACAĆ.
+[calm] Wysyłają na wyspę DWUNASTU ludzi, żeby sprawdzili, co z niej zostało.
 [suspenseful] Wulkan dalej dymi. Plaża zniknęła pod LAWĄ. [relieved] Ale domy… STOJĄ.
-[calm] Więc w Anglii robią GŁOSOWANIE. [curious] Zostajemy tutaj… czy wracamy pod WULKAN?
+[suspenseful] Więc w Anglii robią GŁOSOWANIE. Zostajemy tutaj… czy wracamy pod WULKAN?
 [calm] Za Anglią jest… PIĘĆ głosów.
-[amazed] Za wulkanem… STO CZTERDZIEŚCI OSIEM.
-[happy] Dwa lata po ucieczce wysiadają na SWOJEJ wyspie.
-[warmly] I mieszkają tam do DZIŚ.
-[deadpan] Dwieście metrów… od WULKANU.
+[impressed] Za wulkanem… STO czterdzieści OSIEM.
+[warmly] I ludzie mieszkają tam do DZIŚ, dwieście metrów od WULKANU.
+[playful] Nie WIERZYSZ? To sprawdź. Wpisz: TRISTAN da Cunha, WULKAN.
