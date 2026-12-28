@@ -41,7 +41,9 @@ mus = np.zeros((n, 2), np.float32)
 czesci = info["muzyka"]
 for i, (nm, a, *reszta) in enumerate(czesci):
     b = czesci[i + 1][1] if i + 1 < len(czesci) else n / SR
-    m = load(f"{P}/audio/muzyka/{nm}.mp3", 2)
+    plik = f"{P}/audio/muzyka/{nm}.mp3"
+    # utwory wspólne dla całej serii (np. dramat) leżą w studio/kreska/muzyka
+    m = load(plik if os.path.exists(plik) else f"{STUDIO}/kreska/muzyka/{nm}.mp3", 2)
     s0, s1 = int(a * SR), min(n, int((b + .35) * SR))
     # drugi raz ten sam utwór gra dalej, a nie od początku
     grane = sum((czesci[k + 1][1] - czesci[k][1]) for k in range(i) if czesci[k][0] == nm)
