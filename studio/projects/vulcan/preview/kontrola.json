@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "run_id": "52566645072",
+  "run_id": "52571855855",
   "project": "vulcan",
   "errors": [],
   "warnings": [],
@@ -23,5 +23,5 @@
     "clip_runs": 0,
     "sheet_tiles": 62
   },
-  "video_sha256": "19dc98125c36a5325908c31d4de73e5692694af662ad126a8fc1a2f2f887c3a5"
+  "video_sha256": "aec1e992524f15dbc50a8794d15921c7ac4992c4df6753ec7c4985fa8cb26960"
 }
