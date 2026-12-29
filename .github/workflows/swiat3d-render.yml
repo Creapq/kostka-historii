@@ -1,0 +1,252 @@
+name: Świat 3D - tła, render i podgląd
+
+# Standard filmów na YouTube od 28.12.2026: rysunkowe postacie w świecie 3D (silnik studio/swiat3d).
+# Każde tło liczy osobna maszyna (Blender Cycles), gotowe tła zostają w pamięci podręcznej.
+# etap=tla: same tła (artefakt tla-<p>), do obejrzenia kadrów próbnych. etap=film: cały film z kontrolą.
+# Wynik jest taki sam jak w studio-render.yml, więc OK Michała i publikacja działają bez zmian.
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder projektu w studio/projects"
+        required: true
+      etap:
+        description: "tla albo film"
+        type: choice
+        options: [film, tla]
+        default: film
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-render-${{ inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tla: ${{ steps.l.outputs.tla }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - id: l
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          [[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu"; exit 1; }
+          python3 - "$PROJECT" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, re, sys
+          t = json.load(open(f"studio/projects/{sys.argv[1]}/tla.json"))
+          if not t or not all(re.fullmatch(r"[a-z0-9_]+", n) for n in t):
+              sys.exit("tla.json: nazwy teł tylko z małych liter, cyfr i _")
+          print("tla=" + json.dumps(t))
+          PY
+
+  tlo:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        nazwa: ${{ fromJSON(needs.lista.outputs.tla) }}
+    env:
+      PROJECT: ${{ inputs.project }}
+      NAZWA: ${{ matrix.nazwa }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - id: cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /tmp/swiat3d/${{ inputs.project }}/pl
+          key: tlo-${{ inputs.project }}-${{ matrix.nazwa }}-${{ hashFiles('studio/swiat3d/tla/**', format('studio/projects/{0}/miejsca.py', inputs.project), format('studio/projects/{0}/tekstury/**', inputs.project)) }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.13"
+      - name: Policz tło
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install -q bpy==5.3.1 numpy
+          npm install --prefix studio/swiat3d --no-save --no-audit --no-fund playwright-core@1.56.1
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          node studio/swiat3d/tla/png.mjs "$PROJECT"
+          python studio/swiat3d/tla/miejsca.py "$PROJECT" "$NAZWA" 100 18
+          test -s "/tmp/swiat3d/$PROJECT/pl/$NAZWA.z"
+          rm -f /tmp/swiat3d/"$PROJECT"/pl/*.exr
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tlo-${{ matrix.nazwa }}
+          path: /tmp/swiat3d/${{ inputs.project }}/pl
+          retention-days: 3
+
+  zbior:
+    needs: tlo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: tlo-*
+          path: pl
+          merge-multiple: true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tla-${{ inputs.project }}
+          path: pl
+          retention-days: 7
+      - name: Tła do pobrania (szkic wydania tla-<projekt>)
+        if: inputs.etap == 'tla'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PROJECT: ${{ inputs.project }}
+        run: |
+          tar -cf tla.tar -C pl .
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[]|select(.draft and .name==\"Tła: $PROJECT\")|.id" | while read -r id; do gh api -X DELETE "repos/$GH_REPO/releases/$id"; done
+          gh release create "tla-$PROJECT" tla.tar --draft --title "Tła: $PROJECT" --notes "Tła 3D do kadrów próbnych. Można usunąć po filmie."
+
+  klatki:
+    needs: zbior
+    if: inputs.etap == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        czesc: [0, 1, 2, 3]
+    env:
+      PROJECT: ${{ inputs.project }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: tla-${{ inputs.project }}
+          path: /tmp/swiat3d/${{ inputs.project }}/pl
+      - name: Narzędzia
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy
+          npm install --prefix studio/swiat3d --no-save --no-audit --no-fund playwright-core@1.56.1
+          echo "CHROME=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
+      - name: Klatki
+        env:
+          CZESC: ${{ matrix.czesc }}/4
+        run: |
+          python studio/swiat3d/pauzy.py "$PROJECT"
+          node studio/swiat3d/render.mjs film "$PROJECT" /tmp/klatki
+          pierwsza=$(ls /tmp/klatki | head -1); pierwsza=${pierwsza%.jpg}
+          ffmpeg -hide_banner -loglevel error -framerate 30 -start_number "$((10#$pierwsza))" -i /tmp/klatki/%05d.jpg \
+            -c:v libx264 -preset medium -crf 19 -maxrate 8M -bufsize 16M -pix_fmt yuv420p \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 "czesc${{ matrix.czesc }}.mp4"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: czesc-${{ matrix.czesc }}
+          path: czesc*.mp4
+          retention-days: 2
+
+  film:
+    needs: klatki
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: tla-${{ inputs.project }}
+          path: /tmp/swiat3d/${{ inputs.project }}/pl
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: czesc-*
+          path: /tmp/czesci
+          merge-multiple: true
+      - name: Narzędzia
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy pillow
+          npm install --prefix studio/swiat3d --no-save --no-audit --no-fund playwright-core@1.56.1
+          echo "CHROME=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
+      - name: Dźwięk i montaż
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          python studio/swiat3d/pauzy.py "$PROJECT"
+          node studio/swiat3d/render.mjs info "$PROJECT"
+          python studio/swiat3d/dzwiek.py "$PROJECT"
+          for i in 0 1 2 3; do echo "file '/tmp/czesci/czesc$i.mp4'"; done > /tmp/lista.txt
+          ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i /tmp/lista.txt -i "studio/projects/$PROJECT/audio/mix.wav" \
+            -map 0:v -map 1:a -c:v copy -af apad -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart video.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
+      - name: Kontrola filmu
+        id: gate
+        if: always()
+        run: python studio/scripts/gate.py studio/projects/${{ inputs.project }} video.mp4 --run-id ${{ github.run_id }}
+      - name: Zapisz wynik kontroli
+        if: always() && steps.gate.outcome == 'success'
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -f studio/projects/${{ inputs.project }}/preview/kontrola.json
+          git add -f studio/projects/${{ inputs.project }}/final.json
+          git add -f studio/projects/${{ inputs.project }}/preview/kontrola.jpg 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Kontrola filmu ${{ inputs.project }} (run ${{ github.run_id }}) [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && hashFiles('video.mp4') != ''
+        with:
+          name: video-${{ inputs.project }}
+          path: video.mp4
+          retention-days: 14
+      - name: Podgląd dla Michała (szkic wydania na GitHubie, widoczny tylko dla właściciela)
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ inputs.project }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          tag="podglad-$PROJECT-$RUN_ID"
+          url=$(gh release create "$tag" "video.mp4#$PROJECT.mp4" \
+                  "studio/projects/$PROJECT/preview/kontrola.jpg#kontrola.jpg" \
+                  --draft --title "Podgląd: $PROJECT (render $RUN_ID)" \
+                  --notes "Film do obejrzenia przed wrzutką na YouTube. Kontrola techniczna przeszła. OK = komentarz „OK” w zgłoszeniu filmu albo słowo w czacie projektu.")
+          echo "Podgląd: $url"
+          echo "Podgląd filmu: $url" >> "$GITHUB_STEP_SUMMARY"
+          python3 - "$PROJECT" "$RUN_ID" "$url" "$tag" <<'PY2'
+          import json, sys, datetime
+          proj, run_id, url, tag = sys.argv[1:5]
+          p = f"studio/projects/{proj}/preview/podglad.json"
+          json.dump({"run_id": run_id, "url": url, "tag": tag, "plik": f"{proj}.mp4",
+                     "utworzony": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")},
+                    open(p, "w"), ensure_ascii=False, indent=2)
+          PY2
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -f "studio/projects/$PROJECT/preview/podglad.json"
+          git commit -m "Podgląd filmu $PROJECT (run $RUN_ID) [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - name: Wynik kontroli
+        if: always()
+        run: |
+          if [ "${{ steps.gate.outputs.ok }}" != "true" ]; then
+            echo "::error::Kontrola filmu nie przeszła, film NIE został wrzucony. Szczegóły: studio/projects/${{ inputs.project }}/preview/kontrola.json"
+            exit 1
+          fi

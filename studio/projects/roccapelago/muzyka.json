@@ -1,0 +1,30 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_globus",
+   "sekundy": 12,
+   "prompt": "A dissonant cold cluster swells and holds, something is wrong, one high bell. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "b_list",
+   "sekundy": 24,
+   "prompt": "Hushed unease in an old stone house at night, soft drone, single distant bells, slow heartbeat sub. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "c_klapa",
+   "sekundy": 24,
+   "prompt": "Tension creeping up, creaking wood textures, deep pulses under a trembling drone, a hole opening under a church. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "d_stos",
+   "sekundy": 24,
+   "prompt": "Deep dread, falling into darkness, huge low rumble, choir-like synthetic pad without voices, then sudden emptiness. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "e_final",
+   "sekundy": 20,
+   "prompt": "Eerie revelation, cold glowing drone, high bells answer each other, ends hanging, unresolved. Dark cinematic horror ambient, low sub drone around G sharp, rumble, detuned bowed metal, sparse high glass bells in F sharp and D, very slow, no drums groove, no melody hook. Starts at once with no intro. Leaves space for a low whispering narrator, no vocals, original piece."
+  }
+ ]
+}

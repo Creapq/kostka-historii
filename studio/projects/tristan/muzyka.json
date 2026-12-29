@@ -1,0 +1,40 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_wulkan",
+   "sekundy": 14,
+   "prompt": "Sudden dread: low pounding drums, trembling tremolo strings, deep brass swell, a volcano opens next to a village. Urgent and frightening. Same instrument family across the set: small string section, acoustic guitar, accordion, upright piano, soft deep drums. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "b_wyspa",
+   "sekundy": 14,
+   "prompt": "Warm, cheerful island folk cue: acoustic guitar and accordion, light hand percussion, tiny village where everyone knows everyone. Bright and friendly. Same instrument family across the set: small string section, acoustic guitar, accordion, upright piano, soft deep drums. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "c_ucieczka",
+   "sekundy": 16,
+   "prompt": "Sad, slow farewell at sea: solo cello and sparse piano, leaving home in small boats, wide lonely ocean. Same instrument family across the set: small string section, acoustic guitar, accordion, upright piano, soft deep drums. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "d_anglia",
+   "sekundy": 18,
+   "prompt": "Quirky busy 1960s English town cue: bouncy pizzicato, brushed drums, cheeky clarinet, getting faster and more overwhelming, slightly comic. Same instrument family across the set: small string section, acoustic guitar, accordion, upright piano, soft deep drums. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "e_noc",
+   "sekundy": 16,
+   "prompt": "Dark, hushed night alley cue: low drone, single piano notes, heartbeat drum, then deep sorrow with cello. Same instrument family across the set: small string section, acoustic guitar, accordion, upright piano, soft deep drums. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "f_glosy",
+   "sekundy": 24,
+   "prompt": "Suspense of a secret ballot: ticking muted guitar, pulsing low strings, slowly rising tension, restrained, held breath. Same instrument family across the set: small string section, acoustic guitar, accordion, upright piano, soft deep drums. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "g_powrot",
+   "sekundy": 18,
+   "prompt": "Triumphant, moving homecoming: full strings, accordion and guitar bring back the warm island tune, big and joyful, then a gentle playful ending note. Same instrument family across the set: small string section, acoustic guitar, accordion, upright piano, soft deep drums. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  }
+ ]
+}

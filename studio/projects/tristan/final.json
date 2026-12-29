@@ -1,0 +1,181 @@
+{
+ "silnik": "kreska",
+ "audio": "tristan/mix.wav",
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "globus",
+    "frames": 96,
+    "miejsce": "mapa"
+   },
+   {
+    "id": "tytul",
+    "frames": 105,
+    "miejsce": "mapa"
+   },
+   {
+    "id": "daleko",
+    "frames": 91,
+    "miejsce": "mapa"
+   },
+   {
+    "id": "znajomi",
+    "frames": 106,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "lozko",
+    "frames": 99,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "spokoj",
+    "frames": 39,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "wulkan",
+    "frames": 81,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "wyrasta",
+    "frames": 60,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "wszyscy",
+    "frames": 24,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "lodzie",
+    "frames": 36,
+    "miejsce": "morze"
+   },
+   {
+    "id": "trasa",
+    "frames": 41,
+    "miejsce": "mapa"
+   },
+   {
+    "id": "anglia",
+    "frames": 71,
+    "miejsce": "ulica"
+   },
+   {
+    "id": "telewizory",
+    "frames": 26,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "autobusy",
+    "frames": 26,
+    "miejsce": "ulica"
+   },
+   {
+    "id": "fabryka",
+    "frames": 33,
+    "miejsce": "fabryka"
+   },
+   {
+    "id": "urzednicy",
+    "frames": 81,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "list",
+    "frames": 76,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "cisza",
+    "frames": 42,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "zaulek",
+    "frames": 52,
+    "miejsce": "ulica"
+   },
+   {
+    "id": "gordon",
+    "frames": 87,
+    "miejsce": "ulica"
+   },
+   {
+    "id": "bija",
+    "frames": 18,
+    "miejsce": "ulica"
+   },
+   {
+    "id": "zegarek",
+    "frames": 58,
+    "miejsce": "ulica"
+   },
+   {
+    "id": "dosc",
+    "frames": 54,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "dwunastu",
+    "frames": 100,
+    "miejsce": "morze"
+   },
+   {
+    "id": "dymi",
+    "frames": 40,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "plaza",
+    "frames": 46,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "stoja",
+    "frames": 43,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "glosuja",
+    "frames": 51,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "wybor",
+    "frames": 69,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "piec",
+    "frames": 58,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "stoczterdziesci",
+    "frames": 70,
+    "miejsce": "pokoj"
+   },
+   {
+    "id": "powrot",
+    "frames": 42,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "dzis",
+    "frames": 49,
+    "miejsce": "wybrzeze"
+   },
+   {
+    "id": "sprawdz",
+    "frames": 142,
+    "miejsce": "wybrzeze"
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+name: Kreska - render i podgląd
+
+# Film w stylu uniwersalnym (kreskówka 2D, silnik studio/kreska) z projects/<p>/film.js.
+# Wynik jest taki sam jak w studio-render.yml (kontrola.json, podglad.json, artefakt video-<p>),
+# więc OK Michała i publikacja działają bez zmian (studio-zatwierdz.yml, studio-publish.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder projektu w studio/projects (np. tristan)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-render-${{ inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Sprawdź nazwę projektu
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: '[[ "$PROJECT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Zła nazwa projektu"; exit 1; }'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Narzędzia
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy pillow
+          npm install --prefix studio/kreska --no-save --no-audit --no-fund playwright-core@1.56.1
+          echo "CHROME=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"   # przeglądarka z maszyny GitHuba
+      - name: Ujęcia i dźwięk
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          node studio/kreska/render.mjs info "$PROJECT"
+          python studio/kreska/dzwiek.py "$PROJECT"
+      - name: Render i montaż
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          node studio/kreska/render.mjs film "$PROJECT" /tmp/klatki
+          ffmpeg -hide_banner -loglevel error -framerate 30 -i /tmp/klatki/%05d.jpg -i "studio/projects/$PROJECT/audio/mix.wav" \
+            -map 0:v -map 1:a -c:v libx264 -preset medium -crf 19 -maxrate 8M -bufsize 16M -pix_fmt yuv420p \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+            -af apad -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart video.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
+      - name: Kontrola filmu
+        id: gate
+        if: always()
+        run: python studio/scripts/gate.py studio/projects/${{ inputs.project }} video.mp4 --run-id ${{ github.run_id }}
+      - name: Zapisz wynik kontroli
+        if: always() && steps.gate.outcome == 'success'
+        run: |
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -f studio/projects/${{ inputs.project }}/preview/kontrola.json
+          git add -f studio/projects/${{ inputs.project }}/final.json
+          git add -f studio/projects/${{ inputs.project }}/preview/kontrola.jpg 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Kontrola filmu ${{ inputs.project }} (run ${{ github.run_id }}) [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && hashFiles('video.mp4') != ''
+        with:
+          name: video-${{ inputs.project }}
+          path: video.mp4
+          retention-days: 14
+      - name: Podgląd dla Michała (szkic wydania na GitHubie, widoczny tylko dla właściciela)
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ inputs.project }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          tag="podglad-$PROJECT-$RUN_ID"
+          url=$(gh release create "$tag" "video.mp4#$PROJECT.mp4" \
+                  "studio/projects/$PROJECT/preview/kontrola.jpg#kontrola.jpg" \
+                  --draft --title "Podgląd: $PROJECT (render $RUN_ID)" \
+                  --notes "Film do obejrzenia przed wrzutką na YouTube. Kontrola techniczna przeszła. OK = komentarz „OK” w zgłoszeniu filmu albo słowo w czacie projektu.")
+          echo "Podgląd: $url"
+          echo "Podgląd filmu: $url" >> "$GITHUB_STEP_SUMMARY"
+          python3 - "$PROJECT" "$RUN_ID" "$url" "$tag" <<'PY2'
+          import json, sys, datetime
+          proj, run_id, url, tag = sys.argv[1:5]
+          p = f"studio/projects/{proj}/preview/podglad.json"
+          json.dump({"run_id": run_id, "url": url, "tag": tag, "plik": f"{proj}.mp4",
+                     "utworzony": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")},
+                    open(p, "w"), ensure_ascii=False, indent=2)
+          PY2
+          git config user.name "kostka-bot"
+          git config user.email "kostka-bot@users.noreply.github.com"
+          git add -f "studio/projects/$PROJECT/preview/podglad.json"
+          git commit -m "Podgląd filmu $PROJECT (run $RUN_ID) [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i * 5)); done; exit 1
+      - name: Wynik kontroli
+        if: always()
+        run: |
+          if [ "${{ steps.gate.outputs.ok }}" != "true" ]; then
+            echo "::error::Kontrola filmu nie przeszła, film NIE został wrzucony. Szczegóły: studio/projects/${{ inputs.project }}/preview/kontrola.json"
+            exit 1
+          fi
