@@ -1,0 +1,35 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_odcieci",
+   "sekundy": 17,
+   "prompt": "Uneasy morning in an isolated mountain valley: low sustained strings, sparse plucked banjo notes, a quiet creak of tension, the only bridge has fallen into the river. Same instrument family across the set: small string section, banjo, acoustic guitar, upright piano, soft snare and deep drums, 1970s Appalachian Americana colour. A minor / C major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "b_wagony",
+   "sekundy": 8,
+   "prompt": "Near-silent fear: very soft low drone, single muted piano notes, a held breath while children crawl under a standing freight train. Same instrument family across the set: small string section, banjo, acoustic guitar, upright piano, soft snare and deep drums, 1970s Appalachian Americana colour. A minor / C major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "c_barman",
+   "sekundy": 18,
+   "prompt": "Cheeky, stubborn small-town cue: driving acoustic guitar gets angrier, then a mischievous playful banjo riff, a bartender plots a prank on the officials. Same instrument family across the set: small string section, banjo, acoustic guitar, upright piano, soft snare and deep drums, 1970s Appalachian Americana colour. A minor / C major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "d_sowieci",
+   "sekundy": 20,
+   "prompt": "Cold War suspense: snare drum creeping closer, pulsing low strings, tense and slightly comic, then a big orchestral swell that suddenly stops dead. Same instrument family across the set: small string section, banjo, acoustic guitar, upright piano, soft snare and deep drums, 1970s Appalachian Americana colour. A minor / C major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "e_czekanie",
+   "sekundy": 14,
+   "prompt": "Doubt and long waiting: solo upright piano, slow and lonely, seasons passing, then warm strings rise with relief and tears. Same instrument family across the set: small string section, banjo, acoustic guitar, upright piano, soft snare and deep drums, 1970s Appalachian Americana colour. A minor / C major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "f_most",
+   "sekundy": 18,
+   "prompt": "Proud, joyful Fourth of July celebration: full strings with bright banjo and guitar, running across a brand new bridge, then a light playful banjo ending with a clean final note. Same instrument family across the set: small string section, banjo, acoustic guitar, upright piano, soft snare and deep drums, 1970s Appalachian Americana colour. A minor / C major, 92 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  }
+ ]
+}
