@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "52550886882",
+  "project": "vulcan",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "1080x1920",
+    "frames_want": 2395,
+    "speech_end": 74.725,
+    "size": "1080x1920",
+    "fps": 30.0,
+    "duration": 79.833333,
+    "frames": 2395,
+    "min_frame_std": 21.99,
+    "longest_still_s": 0.67,
+    "audio_s": 79.83,
+    "last_sound_s": 79.8,
+    "longest_silence_s": 0.0,
+    "peak_db": -1.59,
+    "clip_frac": 0.0,
+    "clip_runs": 0,
+    "sheet_tiles": 62
+  },
+  "video_sha256": "bc6dac26ac8856ac7b8f61236382c60d0e8bed6a1f0940649d3426f9ea6d084f"
+}
