@@ -1,0 +1,166 @@
+{
+ "silnik": "swiat3d",
+ "audio": "vulcan/mix.wav",
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "globus",
+    "frames": 37,
+    "tlo": "gabinet"
+   },
+   {
+    "id": "most_w_rzece",
+    "frames": 63,
+    "tlo": "brzeg_dawn"
+   },
+   {
+    "id": "vulcan_z_gory",
+    "frames": 53,
+    "tlo": "osada"
+   },
+   {
+    "id": "walizka",
+    "frames": 65,
+    "tlo": "uliczka"
+   },
+   {
+    "id": "droga_kolei",
+    "frames": 120,
+    "tlo": "droga"
+   },
+   {
+    "id": "gwizdek",
+    "frames": 46,
+    "tlo": "droga"
+   },
+   {
+    "id": "sad",
+    "frames": 39,
+    "tlo": "sad"
+   },
+   {
+    "id": "pod_wagonami",
+    "frames": 86,
+    "tlo": "wagony"
+   },
+   {
+    "id": "kolo",
+    "frames": 79,
+    "tlo": "wagony"
+   },
+   {
+    "id": "john_barman",
+    "frames": 104,
+    "tlo": "bar"
+   },
+   {
+    "id": "urzednik",
+    "frames": 84,
+    "tlo": "urzad"
+   },
+   {
+    "id": "gumka_most",
+    "frames": 33,
+    "tlo": "urzad"
+   },
+   {
+    "id": "przyczepa",
+    "frames": 33,
+    "tlo": "przyczepa"
+   },
+   {
+    "id": "list",
+    "frames": 100,
+    "tlo": "wnetrze"
+   },
+   {
+    "id": "poczta",
+    "frames": 66,
+    "tlo": "poczta"
+   },
+   {
+    "id": "dziennikarz",
+    "frames": 105,
+    "tlo": "uliczka"
+   },
+   {
+    "id": "oglada_brzeg",
+    "frames": 60,
+    "tlo": "brzeg"
+   },
+   {
+    "id": "zbudujemy_my",
+    "frames": 104,
+    "tlo": "brzeg"
+   },
+   {
+    "id": "jek",
+    "frames": 121,
+    "tlo": "bar"
+   },
+   {
+    "id": "pieniadze",
+    "frames": 84,
+    "tlo": "konferencja"
+   },
+   {
+    "id": "plansza",
+    "frames": 62,
+    "tlo": "konferencja"
+   },
+   {
+    "id": "od_dawna",
+    "frames": 72,
+    "tlo": "konferencja"
+   },
+   {
+    "id": "obietnica",
+    "frames": 42,
+    "tlo": "brzeg"
+   },
+   {
+    "id": "czekanie",
+    "frames": 98,
+    "tlo": "brzeg"
+   },
+   {
+    "id": "beton",
+    "frames": 74,
+    "tlo": "brzeg_budowa"
+   },
+   {
+    "id": "placz",
+    "frames": 107,
+    "tlo": "szosa"
+   },
+   {
+    "id": "bieg",
+    "frames": 118,
+    "tlo": "most"
+   },
+   {
+    "id": "powrot",
+    "frames": 60,
+    "tlo": "most"
+   },
+   {
+    "id": "wodka",
+    "frames": 86,
+    "tlo": "most"
+   },
+   {
+    "id": "nie_wierzysz",
+    "frames": 32,
+    "tlo": "brzeg_nowy"
+   },
+   {
+    "id": "haslo",
+    "frames": 162,
+    "tlo": "brzeg_nowy"
+   }
+  ]
+ }
+}
