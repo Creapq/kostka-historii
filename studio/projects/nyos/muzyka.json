@@ -2,429 +2,54 @@
  "plik": "audio/muzyka",
  "utwory": [
   {
-   "nazwa": "orkiestra",
-   "plan": {
-    "chunks": [
-     {
-      "text": "[Instrumental Overture]\n{pizzicato slows down, orchestra swells into a sudden sforzando at the end}",
-      "duration_ms": 9420,
-      "positive_styles": [
-       "live symphony orchestra recorded in a concert hall",
-       "cinematic orchestral film score",
-       "expressive human performance",
-       "D minor",
-       "recurring four-note cello theme",
-       "wide dynamics",
-       "acoustic instruments only",
-       "great production quality",
-       "solo cello states a four-note theme",
-       "trembling violins",
-       "pizzicato basses ticking like a slowing clock",
-       "curious, ominous"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental Quiet evening]\n{soft and warm}",
-      "duration_ms": 6535,
-      "positive_styles": [
-       "warm clarinet melody on the theme",
-       "gentle harp arpeggios",
-       "soft legato strings",
-       "tender, peaceful lullaby",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental Rumble]\n{timpani rumble swells, then dies away to almost nothing}",
-      "duration_ms": 6595,
-      "positive_styles": [
-       "low timpani roll",
-       "contrabasses tremolo",
-       "clarinet falls silent",
-       "growing dread",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental Something climbs out]\n{creeping, starts very quiet, grows}",
-      "duration_ms": 9780,
-      "positive_styles": [
-       "creeping cello and bass ostinato",
-       "low bass clarinet",
-       "violas joining, col legno strings",
-       "suspense, slowly rising",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental Flood you cannot see]\n{relentless crescendo, tutti fortissimo at the end}",
-      "duration_ms": 8005,
-      "positive_styles": [
-       "driving full string ostinato",
-       "French horns swelling",
-       "pounding timpani",
-       "huge crescendo to full orchestra climax",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental Silence]\n{very quiet, solo violin alone}",
-      "duration_ms": 9290,
-      "positive_styles": [
-       "one lonely solo violin",
-       "faint high string harmonics",
-       "almost silence, long rests",
-       "fragile, desolate",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "medium"
-     },
-     {
-      "text": "[Instrumental Lament]\n{mournful strings}",
-      "duration_ms": 7920,
-      "positive_styles": [
-       "grieving low string chorale",
-       "solo cello theme in full sorrow",
-       "slow, heavy, elegiac",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental The red lake]\n{low brass and gong hit at the end}",
-      "duration_ms": 3700,
-      "positive_styles": [
-       "shimmering harp and flute",
-       "then dark low brass chord",
-       "eerie wonder",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental Investigation]\n{quick and driving}",
-      "duration_ms": 4040,
-      "positive_styles": [
-       "pulsing staccato strings",
-       "pizzicato and bassoon",
-       "urgent, curious, racing",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental The lake lets go]\n{builds step by step to the biggest tutti climax at the very end}",
-      "duration_ms": 9410,
-      "positive_styles": [
-       "staccato strings building",
-       "trombones and French horns reveal the theme in full power",
-       "timpani, cymbal swell",
-       "massive orchestral climax",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "medium"
-     },
-     {
-      "text": "[Instrumental Nobody knows]\n{sudden drop to quiet}",
-      "duration_ms": 3000,
-      "positive_styles": [
-       "lone bassoon and quiet tremolo strings",
-       "unanswered question",
-       "mysterious",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental Hope]\n{broad and warm}",
-      "duration_ms": 5383,
-      "positive_styles": [
-       "warm rising strings",
-       "French horn sings the theme in a major colour",
-       "hopeful, breathing",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Instrumental Finale]\n{noble, then fades to one held cello note}",
-      "duration_ms": 10734,
-      "positive_styles": [
-       "full strings sing the theme broad and moving",
-       "then thins out to the solo cello",
-       "last note hangs unresolved",
-       "live symphony orchestra",
-       "D minor",
-       "same four-note theme"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi"
-      ],
-      "context_adherence": "high"
-     }
-    ]
-   }
+   "nazwa": "a_globus",
+   "sekundy": 12,
+   "prompt": "A broken, detuned music box waltz spins fast like a cursed wheel of fortune, wooden ratchet clicking, then slows down and slows down while string clusters tighten to a violent stab. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
   },
   {
-   "nazwa": "final",
-   "plan": {
-    "chunks": [
-     {
-      "text": "[Instrumental Question]\n{very quiet, lone bassoon over soft tremolo strings, mysterious}",
-      "duration_ms": 3600,
-      "positive_styles": [
-       "live symphony orchestra recorded in a concert hall",
-       "cinematic orchestral film score",
-       "expressive human performance",
-       "D minor",
-       "recurring four-note cello theme",
-       "wide dynamics",
-       "acoustic instruments only",
-       "great production quality",
-       "lone bassoon",
-       "quiet tremolo strings",
-       "pianissimo",
-       "mysterious unanswered question"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi",
-       "silence",
-       "early ending"
-      ]
-     },
-     {
-      "text": "[Instrumental Hope]\n{warm strings rise, French horn sings the theme}",
-      "duration_ms": 5400,
-      "positive_styles": [
-       "warm rising legato strings",
-       "French horn melody",
-       "hopeful, breathing",
-       "mezzo-piano",
-       "live symphony orchestra"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi",
-       "silence",
-       "early ending"
-      ]
-     },
-     {
-      "text": "[Instrumental Finale]\n{full strings sing the theme broad and moving, continuous legato, no gaps}",
-      "duration_ms": 8000,
-      "positive_styles": [
-       "broad emotional string theme",
-       "French horns",
-       "swelling, continuous sustained legato",
-       "live symphony orchestra"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi",
-       "silence",
-       "early ending"
-      ]
-     },
-     {
-      "text": "[Instrumental Last breath]\n{strings thin out to a solo cello singing on, unresolved}",
-      "duration_ms": 7000,
-      "positive_styles": [
-       "solo cello melody continues",
-       "soft sustained string bed",
-       "unresolved, haunting",
-       "live symphony orchestra"
-      ],
-      "negative_styles": [
-       "vocals",
-       "synthesizer",
-       "drum machine",
-       "electronic",
-       "lo-fi",
-       "silence",
-       "early ending"
-      ]
-     }
-    ]
-   }
+   "nazwa": "b_wieczor",
+   "sekundy": 14,
+   "prompt": "Fake calm before the horror: one detuned music box lullaby, slightly out of tune and wrong, over a barely audible evil low drone and distant waterphone moans. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "c_dudni",
+   "sekundy": 12,
+   "prompt": "Something huge wakes up under the earth: subterranean rumble, growling contrabassoon and tuba, trembling low strings swelling. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "d_pelznie",
+   "sekundy": 22,
+   "prompt": "An invisible thing crawls towards you: skittering col legno strings like insects, slithering cello glissandi, slow heartbeat drum, wet scraping bowed cymbal, relentlessly closer and louder. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "e_atak",
+   "sekundy": 14,
+   "prompt": "Pure panic and suffocation from the first second: shrieking violin stabs, screaming string clusters sliding upwards, brutal low brass blasts, pounding drums, fortissimo all the way. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "f_pusto",
+   "sekundy": 20,
+   "prompt": "Everyone is dead: icy single high violin harmonic, breath-like bowed metal, creaking wood, far-off scraping, very quiet, unbearable tension, something may be behind you. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "g_liczba",
+   "sekundy": 18,
+   "prompt": "Horror funeral: tolling low bell, crushing slow low brass chords, moaning dissonant strings descending, hopeless and evil. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "h_czerwone",
+   "sekundy": 10,
+   "prompt": "Dissonant string cluster rises from quiet to unbearable scream, then a gigantic low brass and gong impact with a long dark tail. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "i_erupcja",
+   "sekundy": 26,
+   "prompt": "Stalking horror pulse: heartbeat drum and scraping basses, nervous string twitches, grows steadily more violent until a monstrous full orchestra scream at the end. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "j_final",
+   "sekundy": 26,
+   "prompt": "The detuned music box from the beginning returns, slower and more broken, over a deep evil drone, whispering bowed strings creep closer, growing menace, ends with a sudden terrifying orchestral stab. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
   }
- ],
- "czesci": [
-  [
-   0,
-   "Overture"
-  ],
-  [
-   9.42,
-   "Quiet evening"
-  ],
-  [
-   15.96,
-   "Rumble"
-  ],
-  [
-   22.55,
-   "Something climbs out"
-  ],
-  [
-   32.33,
-   "Flood you cannot see"
-  ],
-  [
-   40.34,
-   "Silence"
-  ],
-  [
-   49.62,
-   "Lament"
-  ],
-  [
-   57.55,
-   "The red lake"
-  ],
-  [
-   61.24,
-   "Investigation"
-  ],
-  [
-   65.28,
-   "The lake lets go"
-  ],
-  [
-   74.69,
-   "Nobody knows"
-  ],
-  [
-   77.65,
-   "Hope"
-  ],
-  [
-   83.04,
-   "Finale"
-  ]
  ]
 }
