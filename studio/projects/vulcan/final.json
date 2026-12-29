@@ -44,12 +44,12 @@
    {
     "id": "pod_wagonami",
     "frames": 86,
-    "tlo": "wagony"
+    "tlo": "wagony_blisko"
    },
    {
     "id": "kolo",
     "frames": 79,
-    "tlo": "wagony"
+    "tlo": "wagony_blisko"
    },
    {
     "id": "john_barman",

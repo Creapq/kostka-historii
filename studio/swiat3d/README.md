@@ -54,6 +54,12 @@ Gotowe w `tla/miejsca.py` (nazwa = funkcja + pora `_day`, `_night`, `_dusk`, `_e
 - co najmniej trzy plany (przód, środek, tło), 15 lub więcej drobnych rzeczy z tej epoki, światło z jednej strony, ciepłe z zimnym, żadnych płaskich jednokolorowych ścian (`var`, `bump`),
 - własne tekstury i szyldy: `projects/<p>/tekstury/<nazwa>.svg`, w Pythonie `T+'<nazwa>.png'`.
 
+### Detal (`tla/detal.py`, wczytywany sam)
+- `tx(rodzaj,kolor,kolor2,ax=,sc=)`: tekstura z kilku warstw. `drewno` ma słoje wzdłuż `ax`, `gont` układa dachówki w płaszczyźnie XY bryły.
+- `las(n,x0,x1,y0,y1,zf,jesien,sc,omin=,odstep=,daleko=)`: drzewa z liśćmi, korony się nie przenikają; `omin(x,y)` zwraca True tam, gdzie nie wolno sadzić.
+- `gory_las(y,h,glab,ziarno,jesien=)`: wzgórze w całości w lesie. `mgla(kolor,od,do,ile)`: powietrze w oddali, liczone po renderze z głębi.
+- `trawa`, `kamyki`, `sciezka(srodek(y),szerokosc,y0,y1,zf)`: pierwszy plan. Droga i trawa muszą mieć tę samą funkcję wysokości `zf`, inaczej ziemia przebija przez drogę.
+
 ## Pułapki
 - Rzeczy bliżej niż 0.45 m od kamery robią dziury w głębi.
 - Aktor z ręcznym `d` większym niż głębia podłogi ma obcięte stopy. Najpierw spróbuj bez `d`.

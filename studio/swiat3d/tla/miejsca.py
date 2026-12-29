@@ -337,6 +337,7 @@ def gabinet():
     box((-.56,1.0,.81),(.34,.25,.07),mat('#a83a32',.6),.012,(0,0,.25)); box((-.55,1.0,.875),(.31,.23,.055),mat('#2f7fa8',.6),.012,(0,0,-.1)); box((-.57,.99,.93),(.28,.21,.05),mat('#d9a441',.6),.012,(0,0,.3))
     cyl((.60,1.05,.79),.10,.03,brass); cyl((.60,1.05,1.0),.012,.42,brass); lathe([(.19,0),(.10,.17)],mat('#3f8f5a',.3,coat=.8,emit=.9),(.60,1.05,1.16)); ball((.60,1.05,1.17),.05,mat('#ffe2a8',1,emit=18),seg=16); light('POINT',(.60,.98,1.13),None,'#ffc979',26,.05)
     light('AREA',(-1.4,-1.4,2.8),(0,1.4,.9),'#ffe2b8',110,1.4); light('AREA',(0,1.6,3.2),(0,3,1.6),'#ffd9a0',85,1.8); light('AREA',(2.0,-1.0,2.0),(0,2.5,1.2),'#9fb0ff',35,1.4); s.view_settings.exposure=.7; cam((0,-2.3,1.42),(0,2,1.12),50)
+exec(compile(open(TU+'/detal.py').read(),'detal.py','exec'))
 wlasne=f'{TU}/../../projects/{proj}/miejsca.py'
 if os.path.exists(wlasne): exec(compile(open(wlasne).read(),wlasne,'exec'))
 f=globals().get(name) or globals().get(name.rsplit('_',1)[0])
@@ -351,3 +352,8 @@ s.view_layers[0].material_override=m; s.cycles.samples=1; s.cycles.use_denoising
 s.render.resolution_x=621; s.render.resolution_y=1104; s.render.resolution_percentage=100; s.render.image_settings.file_format='OPEN_EXR'; s.render.image_settings.color_depth='32'
 s.render.filepath=out+'_z.exr'; bpy.ops.render.render(write_still=True)
 im=D.images.load(out+'_z.exr'); a=np.array(im.pixels[:],dtype=np.float32).reshape(1104,621,-1)[::-1,:,0]; print('Z',a.min(),np.median(a),a.max()); a.astype('<f4').tofile(out+'.z')
+if MGLA:   # mgiełka: im dalej, tym bardziej kolor powietrza (niebo zostaje)
+    c,d0,d1,ile=MGLA; P=D.images.load(out+'.png'); w,h=P.size; q=np.array(P.pixels[:],dtype=np.float32).reshape(h,w,-1)
+    yi=np.minimum((np.arange(h)*1104/h).astype(int),1103); xi=np.minimum((np.arange(w)*621/w).astype(int),620); Z=a[::-1][yi][:,xi]; Z=(Z+np.roll(Z,1,0)+np.roll(Z,1,1))/3
+    k=np.clip((Z-d0)/(d1-d0),0,1)**.8*ile*(Z<330); H_=[int(c[i:i+2],16)/255 for i in(1,3,5)]
+    q[...,:3]=q[...,:3]*(1-k[...,None])+np.array(H_,dtype=np.float32)*k[...,None]; P.pixels.foreach_set(q.ravel()); P.filepath_raw=out+'.png'; P.file_format='PNG'; P.save()
