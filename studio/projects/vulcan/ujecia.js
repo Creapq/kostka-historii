@@ -83,13 +83,13 @@ const czolg=(g,who,t,ph,face,mv=1)=>{const X=g.ctx;X.save();X.translate(425,1500
   g.P(`M380 ${1110+bob} Q640 ${1040+bob} 880 ${1110+bob} Q960 ${1190+bob} 900 ${1310+bob} Q640 ${1370+bob} 400 ${1310+bob} Q330 ${1210+bob} 380 ${1110+bob}Z`,who.top,13);
   if(who.pack)g.P(`M520 ${1075+bob} Q540 ${960+bob} 680 ${965+bob} Q820 ${970+bob} 820 ${1085+bob} Q670 ${1120+bob} 520 ${1075+bob}Z`,who.pack,12);
   noga(a);reka(a);glowa(g,who,t,330,1290+bob,.92,face);X.restore();};
-const pelz=(who,u0,ph)=>({u:t=>u0-t*.022,v:.60,H:.165,z:-3,custom:(g,t)=>czolg(g,who,t,ph,{look:[-.8,.1],mouth:'flat',brow:-.4,blink:blinkAt(t,.7+ph*.2)})});
-shot(L(4),'wagony',{id:'pod_wagonami',tint:DAWN,cam:(t,u)=>({zoom:2.45+.12*u,u:.5,v:.562}),
-  actors:[pelz(DZ[0],.405,0),pelz(DZ[1],.545,1.7),{who:HERO,u:.625,v:.80,H:.27,z:5,pose:t=>pose({handsTop:1,L:[300,760],R:[560,760],dy:t>1.4?8:0,face:{look:[-.9,.0],mouth:t>1.4?'wob':'flat',brow:-.5,sweat:t>1.4?1:0,blink:blinkAt(t,.8)}})}],
+const pelz=(who,u0,ph)=>({u:t=>.5+(u0-t*.022-.5)*2.45,v:.593,H:.404,z:-3,custom:(g,t)=>czolg(g,who,t,ph,{look:[-.8,.1],mouth:'flat',brow:-.4,blink:blinkAt(t,.7+ph*.2)})});
+shot(L(4),'wagony_blisko',{id:'pod_wagonami',tint:DAWN,cam:(t,u)=>({zoom:1+.05*u,u:.5,v:.5}),
+  actors:[pelz(DZ[0],.405,0),pelz(DZ[1],.545,1.7),{who:HERO,u:.806,v:1.083,H:.66,z:5,pose:t=>pose({handsTop:1,L:[300,760],R:[560,760],dy:t>1.4?8:0,face:{look:[-.9,.0],mouth:t>1.4?'wob':'flat',brow:-.5,sweat:t>1.4?1:0,blink:blinkAt(t,.8)}})}],
   sfx:[[0,'wiatr',-6,3],[0,'trawa',-4],[.6,'trawa',-4],[1.2,'trawa',-4]]});
 const zr=L(5,3)-L(5);
-shot(L(5),'wagony',{id:'kolo',tint:DAWN,grade:(t,u)=>[1-.05*u,1-.05*u,1,1],cam:(t,u)=>({zoom:2.8+.25*u,u:.46,v:.56,shake:t>zr&&t<zr+.35?.4:0}),
-  actors:[{who:HERO,u:t=>t<zr+.5?.50-Math.min(t,zr)*.012:lerp(.50-zr*.012,.24,sm((t-zr-.5)/.75)),v:.60,H:.185,z:-2,custom:(g,t)=>czolg(g,HERO,t,0,{look:t<zr?[-.6,-.1]:t<zr+.5?[.2,-1]:[-.9,0],mouth:t<zr?'flat':'o',wide:t>zr?1.35:1,brow:t>zr?-.8:-.2,sweat:t>zr?1:0},t<zr?1:t<zr+.5?0:1.6)}],
+shot(L(5),'wagony_blisko',{id:'kolo',tint:DAWN,grade:(t,u)=>[1-.05*u,1-.05*u,1,1],cam:(t,u)=>({zoom:1.14+.1*u,u:.40,v:.497,shake:t>zr&&t<zr+.35?.4:0}),
+  actors:[{who:HERO,u:t=>t<zr+.5?.50-Math.min(t,zr)*.03:lerp(.50-zr*.03,-.13,sm((t-zr-.5)/.75)),v:.593,H:.453,z:-2,custom:(g,t)=>czolg(g,HERO,t,0,{look:t<zr?[-.6,-.1]:t<zr+.5?[.2,-1]:[-.9,0],mouth:t<zr?'flat':'o',wide:t>zr?1.35:1,brow:t>zr?-.8:-.2,sweat:t>zr?1:0},t<zr?1:t<zr+.5?0:1.6)}],
   sfx:[[zr,'skrzyp',2],[zr,'puls',-4],[zr+.5,'whoosh_quick',-4]]});
 // ---- 6. John, barman i burmistrz ----
 const bu=L(6,9)-L(6);
@@ -147,8 +147,8 @@ shot(L(13),'konferencja',{id:'pieniadze',cam:(t,u)=>({z:-.3*sm(u),zoom:1.06,shak
   actors:[{who:URZ,u:.5,v:.79,H:.44,d:4.3,bias:1,z:-5,pose:t=>pose({R:t>zn-.2?[640,940,-.5,1]:[635,930],face:{mouth:t>zn?'grin':'flat',look:[0,0],brow:.4,blink:blinkAt(t,.7)}})}],
   over:(t,u,s)=>{flesz(t,[.15,.7,zn+.05,zn+.5]);if(t>zn){const e=s.actors[0]._scr(660,960);banknoty(t-zn,e[0],e[1]);}},
   sfx:[[.15,'camera_shutter',-4],[.7,'camera_shutter',-6],[zn,'money',2],[zn,'bum',-4],[zn+.5,'camera_shutter',-6]]});
-shot(L(13,8),'konferencja',{id:'plansza',cam:(t,u)=>({zoom:1.75+.12*u,u:.80,v:.43}),
-  over:(t)=>{const[x,y]=plateScreen(.70,.40);const e=cl((t-.1)/.55);if(e<1)star(x,y-40,80);
+shot(L(13,8),'konferencja',{id:'plansza',cam:(t,u)=>({zoom:1.75+.12*u,u:.78,v:.455}),
+  over:(t)=>{const[x,y]=plateScreen(.68,.47);const e=cl((t-.1)/.55);if(e<1)star(x,y-40,80);
     if(e<1){O.save();O.globalAlpha=e;O.fillStyle='#eef1f4';O.beginPath();O.arc(x,y-40,110,0,7);O.fill();O.restore();eraser(x+lerp(-60,60,(e*3)%1),y-20,.8,Math.sin(t*36),t);}
     else{const k=cl((t-.75)/.5);flagaRys(x,y-40,.8,back(k));if(k<1)pencil(x+150,y+20,.9,Math.sin(t*40));}},
   sfx:[[.1,'gumka',2,.55],[.75,'olowek',2,.5],[1.25,'pop_c',-2]]});
