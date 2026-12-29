@@ -230,3 +230,8 @@ Earlier:
 
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).
 - **Pauses too long:** `scripts/tighten_pauses.py` shortens them in the recording.
+
+## SWIAT3D
+- **Postać leżąca (np. czołganie pod wagonem):** obrót w `custom` wokół stóp wyrzuca głowę poza płótno postaci (x < -270). Najpierw `translate(1060,1480)`, potem `rotate`, `scale(.78)` i dopiero `translate(-425,-1500)`; `u` przesuń w lewo. Bez ręcznego `d` (głębia z tła), bo leżąca postać za płaszczyzną ziemi znika.
+- **`d` aktora nie może być funkcją** (tylko `u`, `v`, `H`): z funkcją postać po cichu znika z kadru. Ruch w głąb robi się samym `v` i `H`.
+- **Szybkie sprawdzanie teł lokalnie:** `miejsca.py <p> <nazwa> 40 8` liczy się 5–20 s, a głębia ma zawsze pełny rozmiar, więc `render.mjs kadry` działa na takich podglądach. Kadry próbne poprawiaj na podglądach, a `etap=tla` puść raz na końcu.
