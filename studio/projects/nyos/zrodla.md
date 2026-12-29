@@ -16,3 +16,9 @@ Miks: dłuższe przejścia między utworami (ok. 1,2 s zamiast 0,35 s, poza cię
 
 # Obraz
 Szarozielone wzgórza, granat nocy, popielate niebo, jedyny mocny kolor to czerwone jezioro. Gaz widać tylko po gasnących lampach i kładącej się trawie. Ofiar nie pokazujemy z bliska: ciemne okna, zamknięte drzwi. Wszystkie postacie narysować od nowa.
+# Dopisane przy montażu
+| Fakt | Źródło |
+|---|---|
+| Głębokość 208 m; hipotezy: osuwisko, zimny deszcz, mała erupcja pod dnem (trzęsienie ziemi mało prawdopodobne, więc go nie pokazujemy); słup wody ok. 100 m; rura od 2001, dwie kolejne od 2011 | https://en.wikipedia.org/wiki/Lake_Nyos |
+
+Muzyka: jeden utwór orkiestry w 13 częściach (muzyka.json) i osobny finał, ustawione na słowa lektora przez partytura.py.
