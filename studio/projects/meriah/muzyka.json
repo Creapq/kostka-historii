@@ -1,0 +1,55 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_globus",
+   "sekundy": 12,
+   "prompt": "A cursed wooden wheel spins fast with ratchet clicks and frantic dry hand drum rolls, then slows down and slows down while string clusters tighten to a violent stab. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "b_sprzedany",
+   "sekundy": 20,
+   "prompt": "A lonely broken lullaby on a cracked bamboo flute, slightly out of tune, over an evil low drone and distant bowed metal moans: a child is being given away. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "c_dobroc",
+   "sekundy": 16,
+   "prompt": "Fake kindness: a soft detuned finger piano lullaby that is subtly wrong, sweet notes bending sour, a dark cello cluster slowly rising underneath. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "d_lancuch",
+   "sekundy": 16,
+   "prompt": "Cold iron chains drag and scrape, one huge low drum hit, then growling contrabassoon and trembling low strings swelling with horror as the truth is understood. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "e_ziemia",
+   "sekundy": 18,
+   "prompt": "Something ancient and hungry breathes under the ground: subterranean growl, throat drone, slithering cello glissandi, earth cracking, slow heartbeat drum. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "f_taniec",
+   "sekundy": 30,
+   "prompt": "A relentless ritual drum circle for a human sacrifice: big skin drums and rattles in a hypnotic pattern, faster and louder and louder, shrieking detuned reed pipe, screaming string clusters on top, unbearable climax. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "g_lzy",
+   "sekundy": 18,
+   "prompt": "Grief and terror: a solo cello weeps, sliding and cracking, over a dissonant icy violin cluster, slow drums approaching from far away. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "h_pole",
+   "sekundy": 18,
+   "prompt": "After the death: icy single high violin harmonic, wind-like bowed metal, a far low bell, very quiet, empty, unbearable sorrow and dread. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "i_list",
+   "sekundy": 22,
+   "prompt": "Old archive horror: nervous string twitches, scraping basses, heartbeat drum, slowly more violent until a monstrous full orchestra scream at the end. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "j_final",
+   "sekundy": 26,
+   "prompt": "The broken bamboo flute lullaby returns, slower, over a deep evil drone, ritual drums creep closer, whispering bowed strings, ends with a sudden terrifying orchestral stab. Terrifying and deeply sad modern horror film score, live orchestra with ancient hand drums: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, grieving, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  }
+ ]
+}
