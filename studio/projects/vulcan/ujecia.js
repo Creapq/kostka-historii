@@ -83,13 +83,13 @@ const czolg=(g,who,t,ph,face,mv=1)=>{const X=g.ctx;X.save();X.translate(425,1500
   g.P(`M380 ${1110+bob} Q640 ${1040+bob} 880 ${1110+bob} Q960 ${1190+bob} 900 ${1310+bob} Q640 ${1370+bob} 400 ${1310+bob} Q330 ${1210+bob} 380 ${1110+bob}Z`,who.top,13);
   if(who.pack)g.P(`M520 ${1075+bob} Q540 ${960+bob} 680 ${965+bob} Q820 ${970+bob} 820 ${1085+bob} Q670 ${1120+bob} 520 ${1075+bob}Z`,who.pack,12);
   noga(a);reka(a);glowa(g,who,t,330,1290+bob,.92,face);X.restore();};
-const pelz=(who,u0,ph)=>({u:t=>.5+(u0-t*.022-.5)*2.45,v:.593,H:.404,z:-3,custom:(g,t)=>czolg(g,who,t,ph,{look:[-.8,.1],mouth:'flat',brow:-.4,blink:blinkAt(t,.7+ph*.2)})});
+const pelz=(who,u0,ph)=>({u:t=>.5+(u0-t*.022-.5)*2.45,v:.593,H:.404,d:8.0,bias:1,z:-3,custom:(g,t)=>czolg(g,who,t,ph,{look:[-.8,.1],mouth:'flat',brow:-.4,blink:blinkAt(t,.7+ph*.2)})});
 shot(L(4),'wagony_blisko',{id:'pod_wagonami',tint:DAWN,cam:(t,u)=>({zoom:1+.05*u,u:.5,v:.5}),
   actors:[pelz(DZ[0],.405,0),pelz(DZ[1],.545,1.7),{who:HERO,u:.806,v:1.083,H:.66,z:5,pose:t=>pose({handsTop:1,L:[300,760],R:[560,760],dy:t>1.4?8:0,face:{look:[-.9,.0],mouth:t>1.4?'wob':'flat',brow:-.5,sweat:t>1.4?1:0,blink:blinkAt(t,.8)}})}],
   sfx:[[0,'wiatr',-6,3],[0,'trawa',-4],[.6,'trawa',-4],[1.2,'trawa',-4]]});
 const zr=L(5,3)-L(5);
 shot(L(5),'wagony_blisko',{id:'kolo',tint:DAWN,grade:(t,u)=>[1-.05*u,1-.05*u,1,1],cam:(t,u)=>({zoom:1.14+.1*u,u:.40,v:.497,shake:t>zr&&t<zr+.35?.4:0}),
-  actors:[{who:HERO,u:t=>t<zr+.5?.50-Math.min(t,zr)*.03:lerp(.50-zr*.03,-.13,sm((t-zr-.5)/.75)),v:.593,H:.453,z:-2,custom:(g,t)=>czolg(g,HERO,t,0,{look:t<zr?[-.6,-.1]:t<zr+.5?[.2,-1]:[-.9,0],mouth:t<zr?'flat':'o',wide:t>zr?1.35:1,brow:t>zr?-.8:-.2,sweat:t>zr?1:0},t<zr?1:t<zr+.5?0:1.6)}],
+  actors:[{who:HERO,u:t=>t<zr+.5?.50-Math.min(t,zr)*.03:lerp(.50-zr*.03,-.13,sm((t-zr-.5)/.75)),v:.593,H:.453,d:8.0,bias:1,z:-2,custom:(g,t)=>czolg(g,HERO,t,0,{look:t<zr?[-.6,-.1]:t<zr+.5?[.2,-1]:[-.9,0],mouth:t<zr?'flat':'o',wide:t>zr?1.35:1,brow:t>zr?-.8:-.2,sweat:t>zr?1:0},t<zr?1:t<zr+.5?0:1.6)}],
   sfx:[[zr,'skrzyp',2],[zr,'puls',-4],[zr+.5,'whoosh_quick',-4]]});
 // ---- 6. John, barman i burmistrz ----
 const bu=L(6,9)-L(6);
