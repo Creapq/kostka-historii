@@ -1,0 +1,30 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_globus",
+   "sekundy": 14,
+   "prompt": "A cold tense shimmer spins and tightens, wooden clappers, something is wrong. Dark cinematic horror ambient rooted in ancient East Asia, low sub drone around C, breathy bamboo flute harmonics, single deep skin drum hits far apart, detuned plucked silk string, very slow, no groove, no melody hook. Starts at once with no intro. Leaves space for a low narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "b_praca",
+   "sekundy": 26,
+   "prompt": "Hushed ritual unease in an old harbour, soft slow drum, low flute breath, curious and ominous. Dark cinematic horror ambient rooted in ancient East Asia, low sub drone around C, breathy bamboo flute harmonics, single deep skin drum hits far apart, detuned plucked silk string, very slow, no groove, no melody hook. Starts at once with no intro. Leaves space for a low narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "c_reguly",
+   "sekundy": 26,
+   "prompt": "Strict sinister ceremony, dry wooden block knocks, one low plucked string repeating, sorrowful funeral mood. Dark cinematic horror ambient rooted in ancient East Asia, low sub drone around C, breathy bamboo flute harmonics, single deep skin drum hits far apart, detuned plucked silk string, very slow, no groove, no melody hook. Starts at once with no intro. Leaves space for a low narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "d_sztorm",
+   "sekundy": 30,
+   "prompt": "Dread at sea, slow heartbeat drum rising, creaking bowed wood, storm swelling, then unbearable stillness. Dark cinematic horror ambient rooted in ancient East Asia, low sub drone around C, breathy bamboo flute harmonics, single deep skin drum hits far apart, detuned plucked silk string, very slow, no groove, no melody hook. Starts at once with no intro. Leaves space for a low narrator, no vocals, original piece."
+  },
+  {
+   "nazwa": "e_twarz",
+   "sekundy": 30,
+   "prompt": "Eerie empty revelation, hollow drone, distant bronze bell, lonely flute breath, ends hanging, unresolved. Dark cinematic horror ambient rooted in ancient East Asia, low sub drone around C, breathy bamboo flute harmonics, single deep skin drum hits far apart, detuned plucked silk string, very slow, no groove, no melody hook. Starts at once with no intro. Leaves space for a low narrator, no vocals, original piece."
+  }
+ ]
+}
