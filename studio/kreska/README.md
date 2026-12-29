@@ -50,3 +50,10 @@ Nowe miejsce filmu: `MIEJSCA.nazwa=(m,i,o)=>[{k:.5,rys:g=>…,zywe:(g,t,T)=>…}
 - Najpierw obejrzyj środki ujęć, potem początki i końce: tam widać ucięte głowy i rzeczy, które jeszcze nie weszły.
 - Postać w łodzi, łóżku lub za stołem: przytnij ją (`g.clip()`), inaczej wystają nogi.
 - Cienie ludzi rób zwykłą postacią w ciemnych kolorach (`zbir1` w tristan), nie powiększoną z przezroczystością.
+
+## Pauza na globusie (styl `mrok`)
+Zmierzone na nagraniu wzoru od Michała (28.12.2026): globus kręci się ok. 3,9 s i zwalnia z tykaniem, kraj się zapala, pada nazwa, potem miejsce; po chwili muzyka cichnie, twarde cięcie na szary, nieruchomy obraz (0,9 s, prawie bez ściemnienia) z dramatycznym dźwiękiem i 0,45 s płynnego przejścia do pierwszej sceny.
+Gotowy wzór w kodzie: ujęcia `globus` i `szkocja` w `projects/stac/film.js`.
+1. Cisza przed lektorem (ok. 2 s) i po nazwie kraju: `python studio/scripts/pauza_lektora.py <p> <nr słowa> <sekundy>`; raz na nagranie.
+2. Ujęcie globusa: `pauza:[STOP,99]` (szare do końca ujęcia); następne ujęcie: `przenik:.45`.
+3. `muzyka`: `['a_globus',0],['a_globus',STOP-.3,-60],['dramat',STOP,6],…`; trzecia liczba to głośność w dB. `dramat` leży w `kreska/muzyka`, wspólnym dla wszystkich filmów.

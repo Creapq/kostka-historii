@@ -1,0 +1,55 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_globus",
+   "sekundy": 12,
+   "prompt": "A broken, detuned music box waltz spins fast like a cursed wheel of fortune, wooden ratchet clicking, then slows down and slows down while string clusters tighten to a violent stab. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "b_wieczor",
+   "sekundy": 14,
+   "prompt": "Fake calm before the horror: one detuned music box lullaby, slightly out of tune and wrong, over a barely audible evil low drone and distant waterphone moans. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "c_dudni",
+   "sekundy": 12,
+   "prompt": "Something huge wakes up under the earth: subterranean rumble, growling contrabassoon and tuba, trembling low strings swelling. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "d_pelznie",
+   "sekundy": 22,
+   "prompt": "An invisible thing crawls towards you: skittering col legno strings like insects, slithering cello glissandi, slow heartbeat drum, wet scraping bowed cymbal, relentlessly closer and louder. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "e_atak",
+   "sekundy": 14,
+   "prompt": "Pure panic and suffocation from the first second: shrieking violin stabs, screaming string clusters sliding upwards, brutal low brass blasts, pounding drums, fortissimo all the way. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "f_pusto",
+   "sekundy": 20,
+   "prompt": "Everyone is dead: icy single high violin harmonic, breath-like bowed metal, creaking wood, far-off scraping, very quiet, unbearable tension, something may be behind you. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "g_liczba",
+   "sekundy": 18,
+   "prompt": "Horror funeral: tolling low bell, crushing slow low brass chords, moaning dissonant strings descending, hopeless and evil. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "h_czerwone",
+   "sekundy": 10,
+   "prompt": "Dissonant string cluster rises from quiet to unbearable scream, then a gigantic low brass and gong impact with a long dark tail. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "i_erupcja",
+   "sekundy": 26,
+   "prompt": "Stalking horror pulse: heartbeat drum and scraping basses, nervous string twitches, grows steadily more violent until a monstrous full orchestra scream at the end. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  },
+  {
+   "nazwa": "j_final",
+   "sekundy": 26,
+   "prompt": "The detuned music box from the beginning returns, slower and more broken, over a deep evil drone, whispering bowed strings creep closer, growing menace, ends with a sudden terrifying orchestral stab. Terrifying modern horror film score performed by a live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, prepared piano, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, no beat, original piece."
+  }
+ ]
+}
