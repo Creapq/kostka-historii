@@ -61,7 +61,7 @@ shot(L(1,4),'uliczka',{id:'walizka',tint:GREY,cam:(t,u)=>({z:-.3*sm(u),zoom:1.25
   sfx:[[0,'whoosh_quick',-4],[.6,'pop_soft',-6],[1.0,'pop_soft',-6],[lg,'olowek',0,.45],[lg+.45,'pop_c',-2]]});
 // ---- 3. jedna droga przy torach, należy do kolei ----
 const kd=L(2,10)-L(2);
-shot(L(2),'droga',{id:'droga_kolei',cam:(t,u)=>({z:-3*u,zoom:1.06,v:.55}),
+shot(L(2),'droga',{id:'droga_kolei',cam:(t,u)=>({z:-1.2*sm(u),zoom:1.06,v:.55}),
   actors:[{who:KOL,u:.62,v:.80,H:.30,draw:t=>(t-kd)/.5,from:kd-.05,pose:t=>pose({R:t>kd+.5?[640,420,-.2,1]:[635,930],face:{mouth:'flat',brow:.6,look:[-.5,0],blink:blinkAt(t,kd+.9)}})}],
   sfx:[[0,'wiatr',-8,4],[.3,'silnik',-12,3],[kd,'olowek',0,.55],[kd+.55,'pop_b',-4]]});
 // ---- 4. kogo przyłapie: gwizdek, sąd ----
