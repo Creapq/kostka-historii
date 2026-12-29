@@ -279,6 +279,98 @@
      }
     ]
    }
+  },
+  {
+   "nazwa": "final",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Instrumental Question]\n{very quiet, lone bassoon over soft tremolo strings, mysterious}",
+      "duration_ms": 3600,
+      "positive_styles": [
+       "live symphony orchestra recorded in a concert hall",
+       "cinematic orchestral film score",
+       "expressive human performance",
+       "D minor",
+       "recurring four-note cello theme",
+       "wide dynamics",
+       "acoustic instruments only",
+       "great production quality",
+       "lone bassoon",
+       "quiet tremolo strings",
+       "pianissimo",
+       "mysterious unanswered question"
+      ],
+      "negative_styles": [
+       "vocals",
+       "synthesizer",
+       "drum machine",
+       "electronic",
+       "lo-fi",
+       "silence",
+       "early ending"
+      ]
+     },
+     {
+      "text": "[Instrumental Hope]\n{warm strings rise, French horn sings the theme}",
+      "duration_ms": 5400,
+      "positive_styles": [
+       "warm rising legato strings",
+       "French horn melody",
+       "hopeful, breathing",
+       "mezzo-piano",
+       "live symphony orchestra"
+      ],
+      "negative_styles": [
+       "vocals",
+       "synthesizer",
+       "drum machine",
+       "electronic",
+       "lo-fi",
+       "silence",
+       "early ending"
+      ]
+     },
+     {
+      "text": "[Instrumental Finale]\n{full strings sing the theme broad and moving, continuous legato, no gaps}",
+      "duration_ms": 8000,
+      "positive_styles": [
+       "broad emotional string theme",
+       "French horns",
+       "swelling, continuous sustained legato",
+       "live symphony orchestra"
+      ],
+      "negative_styles": [
+       "vocals",
+       "synthesizer",
+       "drum machine",
+       "electronic",
+       "lo-fi",
+       "silence",
+       "early ending"
+      ]
+     },
+     {
+      "text": "[Instrumental Last breath]\n{strings thin out to a solo cello singing on, unresolved}",
+      "duration_ms": 7000,
+      "positive_styles": [
+       "solo cello melody continues",
+       "soft sustained string bed",
+       "unresolved, haunting",
+       "live symphony orchestra"
+      ],
+      "negative_styles": [
+       "vocals",
+       "synthesizer",
+       "drum machine",
+       "electronic",
+       "lo-fi",
+       "silence",
+       "early ending"
+      ]
+     }
+    ]
+   }
   }
  ],
  "czesci": [
