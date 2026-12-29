@@ -3,7 +3,7 @@
 def dwor(pora='day',sky=None):
     global FAR; FAR=150
     if pora=='night': world('#1f2e66',.5); light('SUN',(-30,-20,40),(0,20,0),'#8fa8ff',1.0,.05)
-    elif pora=='dawn': world('#d9a28e',.75); light('SUN',(-50,10,9),(0,20,0),'#ffb27a',3.2,.03)
+    elif pora=='dawn': world('#d9a28e',.75); light('SUN',(-34,-22,20),(0,20,0),'#ffc08a',4.2,.03)
     elif pora=='grey': world('#b8c0cc',1.0); light('SUN',(-20,-30,40),(0,20,0),'#e8ecf2',1.4,.2)
     elif pora=='summer': world('#a8d4f5',1.0); light('SUN',(-30,-25,38),(0,20,0),'#fff0d2',4.4,.02)
     else: world('#a8d4f5',.95); light('SUN',(-30,-25,38),(0,20,0),'#fff0d2',4.0,.02)
@@ -37,7 +37,7 @@ def wagon(loc,rot=0,c='#7a3a2a',napis=True):
     tube([(-1.3,-6.8,1.3),(-1.3,-6.8,4.2)],.025,mat('#d9c9a0',.6),par=P)
     return P
 def domek(c,okna=None):
-    side=mat(c,.8,var=.2,bscale=4,bump=.4); roof=mat('#4d4a4c',.7,.3,bump=.6,bscale=12,var=.15); w=okna or win
+    side=mat(c,.8,var=.2,bscale=4,bump=.4); roof=mat('#7a5148',.85,0,bump=.6,bscale=12,var=.15); w=okna or win
     box((0,0,1.5),(4.6,6.2,2.8),side,.03)
     for k in range(12): box((-2.31,0,.25+k*.22),(.03,6.2,.03),mat(c,.9,var=.1),0); box((2.31,0,.25+k*.22),(.03,6.2,.03),mat(c,.9,var=.1),0)
     for sx in(-1,1): box((0,sx*1.55,3.55),(5.0,3.4,.12),roof,.02,(sx*math.radians(-28),0,0))
@@ -77,7 +77,7 @@ def brzeg():
         else: z=(y-17.5)*.55+1.5*noise.noise(Vector((x*.1,y*.1,3)))
         return (x,y,z)
     grid(gr,120,140,mat('#6a8a3e' if pora!='dawn' else '#5f7f3a',.95,bump=.8,bscale=20,var=.25))
-    woda(-30,30,6.2,15.5,-1.25)
+    woda(-30,30,6.2,15.5,-1.25,*(['#3f7f94'] if pora=='dawn' else []))
     box((0,-1.5,.03),(1.3,7,.05),mat('#9a7f5a',.95,bump=.9,bscale=30,var=.3),.0)   # ścieżka
     gruz(22,-6,6,4.4,6.6,-1.0)
     drzewa(26,-28,-4,-4,4,sc=(1.0,1.6)); drzewa(26,4,28,-4,4,sc=(1.0,1.6))
@@ -92,7 +92,7 @@ def brzeg():
             tube([(sx,4.4,1.7),(sx*1.05,6.5,-.6),(sx*1.1,8.2,-1.25),(sx*1.0,9.4,-1.4)],.025,lina)
             tube([(sx,16.5,1.7),(sx*1.05,14.5,-.4),(sx*1.0,12.8,-1.3)],.025,lina)
         if not bud:
-            for i in range(9): box((random.uniform(-1.4,1.4),random.uniform(7.5,13),-1.18),(1.4,.22,.05),mat('#7a5a3a',.9,var=.3,bscale=6),.01,(random.uniform(-.1,.1),random.uniform(-.1,.1),random.uniform(-.9,.9)))
+            for i in range(22 if pora=='dawn' else 9): box((random.uniform(-1.4,1.4)*(1.7 if pora=='dawn' else 1),random.uniform(7.5,13),-1.18),(1.4,.22,.05),mat('#7a5a3a',.9,var=.3,bscale=6),.01,(random.uniform(-.1,.1),random.uniform(-.1,.1),random.uniform(-.9,.9)))
     if bud:
         for x in(-1.6,1.6): box((x,6.2,-.2),(.8,1.2,2.6),mat('#b8b3aa',.9,bump=.5,bscale=20),.02); box((x,15.5,-.2),(.8,1.2,2.6),mat('#b8b3aa',.9,bump=.5,bscale=20),.02)
         box((0,10.8,-.4),(4,.8,2.2),mat('#a8a39a',.9,bump=.4,bscale=20),.02)
@@ -111,30 +111,30 @@ def brzeg():
         for sx in(-1,1):
             box((sx*2.0,11.6,.5),(.18,15.6,.6),con,.02)
             for k in range(6): flaga((sx*2.0,4.6+k*2.6,1.8),h=1.6,s=.5,maszt=True)
-    s.view_settings.exposure=.85 if pora=='dawn' else .25
-    cam((0,-3.6,2.5),(0,10,-.5),54)
+    s.view_settings.exposure=1.05 if pora=='dawn' else .25
+    cam((0,-3.6,3.7),(0,10,-1.0),54) if pora=='dawn' else cam((0,-3.6,2.5),(0,10,-.5),54)
 # ---------- 2. osada z góry: domki między górą, torami i rzeką ----------
 def osada():
     dwor('day')
     def gr(u,t):
-        x=-60+120*u; y=-20+160*t
+        x=-90+180*u; y=-20+300*t
         if x<-9: z=(-9-x)**1.25*1.1
         elif x<11: z=0
         elif x<20: z=-2.2
         else: z=(x-20)*1.2
         return (x,y,z+.3*noise.noise(Vector((x*.2,y*.2,2))))
-    grid(gr,160,160,mat('#5f8a3c',.95,bump=.6,bscale=10,var=.3))
-    woda(11,20,-20,140,-1.9)
-    tory(7.5,-20,140)
+    grid(gr,240,260,mat('#5f8a3c',.95,bump=.6,bscale=10,var=.3))
+    woda(11,20,-20,280,-1.9,'#3f8aa0')
+    tory(7.5,-20,240)
     for i in range(9):
         for sx,x in((0,-5.0),(1,1.0)):
             y=-4+i*8.5+(4 if sx else 0)
             h=capture(lambda c=SID[(i+sx)%6]:domek(c)); [setattr(o,'location',o.location) for o in h]
             for o in h: o.matrix_world=Matrix.Translation((x,y,0))@Matrix.Rotation(math.pi/2*(1 if sx==0 else -1),4,'Z')@o.matrix_world
     box((-2,32,.02),(2.6,150,.04),mat('#8a7a62',.95,bump=.6,bscale=20),0)
-    drzewa(260,-60,-11,-20,140,lambda x,y:gr((x+60)/120,(y+20)/160)[2],sc=(1.3,2.4)); drzewa(200,22,60,-20,140,lambda x,y:gr((x+60)/120,(y+20)/160)[2],sc=(1.3,2.4))
+    drzewa(260,-60,-11,-20,140,lambda x,y:gr((x+90)/180,(y+20)/300)[2],sc=(1.3,2.4)); drzewa(200,22,60,-20,140,lambda x,y:gr((x+90)/180,(y+20)/300)[2],sc=(1.3,2.4))
     pikap((-2,6,0),.1); gory(170,'#35603c',h=60)
-    s.view_settings.exposure=.25; cam((1,-30,26),(1,30,0),44)
+    s.view_settings.exposure=.95; cam((1,-30,26),(1,32,2),46)
 # ---------- 3. droga kolei przy torach ----------
 def droga():
     dwor('day')
@@ -183,7 +183,7 @@ def wagony():
         for o in h: o.matrix_world=Matrix.Translation((-14+i*6.2,16,0))@o.matrix_world
     drzewa(80,-40,40,22,60,sc=(1.3,2.2)); gory(90,'#4a6a52')
     light('AREA',(0,-6,.8),(0,0,.6),'#ffd2b0',60,4)
-    s.view_settings.exposure=.5; cam((0,-9.5,.55),(0,2,1.25),54)
+    s.view_settings.exposure=.85; cam((0,-9.5,.55),(0,2,1.25),54)
 # ---------- 6. bar Johna ----------
 def bar():
     noc=name.endswith('night'); world('#2a1a22',.4); dk=mat('#6a3e22',.45,var=.3,bscale=4,coat=.3)
