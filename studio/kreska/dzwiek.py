@@ -1,5 +1,5 @@
 """Miks filmu kreska: lektor + muzyka zmieniająca się z historią + efekty z studio/sfx.
-usage: dzwiek.py <projekt>   (najpierw: node studio/kreska/render.mjs info <projekt>)
+usage: dzwiek.py <projekt> [--dynamika]   (najpierw: node studio/kreska/render.mjs info <projekt>)
 Czyta /tmp/kreska/<projekt>/info.json, zapisuje projects/<projekt>/audio/mix.wav i public/<projekt>/mix.wav."""
 import json
 import os
@@ -88,8 +88,13 @@ y = np.tanh(y / .95) * .95
 print("dB: lektor", round(20 * np.log10(rms(v[abs(v) > .005])), 1), "muzyka", round(20 * np.log10(rms(mus)), 1),
       "efekty", round(20 * np.log10(rms(fx)), 1))
 wyj = f"{P}/audio/mix.wav"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af",
-                "loudnorm=I=-14:TP=-1.2:LRA=9", "-ar", str(SR), wyj],
+filtr = "loudnorm=I=-14:TP=-1.2:LRA=9"
+if "--dynamika" in sys.argv:                # stały poziom i limiter: cisza zostaje cicha, uderzenia głośne (horror)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128", "-f", "null", "-"],
+                       input=(y * 32767).astype(np.int16).tobytes(), capture_output=True).stderr.decode()
+    lufs = float(r.rsplit("I:", 1)[1].split()[0])
+    filtr = f"volume={-14 - lufs:.2f}dB,alimiter=limit=0.84:attack=3:release=80:level=false"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", filtr, "-ar", str(SR), wyj],
                input=(y * 32767).astype(np.int16).tobytes(), check=True)
 os.makedirs(f"{STUDIO}/public/{proj}", exist_ok=True)
 subprocess.run(["cp", wyj, f"{STUDIO}/public/{proj}/mix.wav"], check=True)
