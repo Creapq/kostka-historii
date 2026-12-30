@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "52769942034",
+  "project": "sylwester78",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "720x1280",
+    "frames_want": 1756,
+    "speech_end": 57.525,
+    "size": "720x1280",
+    "fps": 30.0,
+    "duration": 58.533344,
+    "frames": 1756,
+    "min_frame_std": 12.75,
+    "longest_still_s": 0.07,
+    "audio_s": 58.52,
+    "last_sound_s": 58.5,
+    "longest_silence_s": 0.0,
+    "peak_db": 0.69,
+    "clip_frac": 2.2785271600437476e-05,
+    "clip_runs": 5,
+    "sheet_tiles": 41
+  },
+  "video_sha256": "d49430f73b868aea4ede57ada558e166cb71c64a53757464a2b1de7780241831"
+}
