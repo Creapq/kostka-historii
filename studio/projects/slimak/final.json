@@ -1,0 +1,127 @@
+{
+ "silnik": "makieta",
+ "audio": "slimak/mix.wav",
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "kasa",
+    "frames": 52
+   },
+   {
+    "id": "idzie",
+    "frames": 92
+   },
+   {
+    "id": "dotyk",
+    "frames": 64
+   },
+   {
+    "id": "mlotek",
+    "frames": 50
+   },
+   {
+    "id": "mina",
+    "frames": 47
+   },
+   {
+    "id": "sloik",
+    "frames": 55
+   },
+   {
+    "id": "uciekasz",
+    "frames": 33
+   },
+   {
+    "id": "mapa",
+    "frames": 79
+   },
+   {
+    "id": "droga",
+    "frames": 76
+   },
+   {
+    "id": "krupowki",
+    "frames": 76
+   },
+   {
+    "id": "krakow",
+    "frames": 54
+   },
+   {
+    "id": "basen",
+    "frames": 69
+   },
+   {
+    "id": "warszawa",
+    "frames": 64
+   },
+   {
+    "id": "nieje",
+    "frames": 47
+   },
+   {
+    "id": "niespi",
+    "frames": 18
+   },
+   {
+    "id": "zima",
+    "frames": 49
+   },
+   {
+    "id": "gdansk",
+    "frames": 79
+   },
+   {
+    "id": "drzwi",
+    "frames": 72
+   },
+   {
+    "id": "plan",
+    "frames": 47
+   },
+   {
+    "id": "pakuje",
+    "frames": 22
+   },
+   {
+    "id": "pociag",
+    "frames": 28
+   },
+   {
+    "id": "oscypek",
+    "frames": 58
+   },
+   {
+    "id": "powrot",
+    "frames": 79
+   },
+   {
+    "id": "bilety",
+    "frames": 75
+   },
+   {
+    "id": "genialne",
+    "frames": 32
+   },
+   {
+    "id": "otwiera",
+    "frames": 38
+   },
+   {
+    "id": "slad",
+    "frames": 65
+   },
+   {
+    "id": "trasa",
+    "frames": 66
+   },
+   {
+    "id": "koniec",
+    "frames": 123
+   }
+  ]
+ }
+}
