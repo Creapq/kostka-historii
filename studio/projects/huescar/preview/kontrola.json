@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "run_id": "52760543256",
+  "run_id": "52766886013",
   "project": "huescar",
   "errors": [],
   "warnings": [],
@@ -13,7 +13,7 @@
     "fps": 30.0,
     "duration": 86.666667,
     "frames": 2600,
-    "min_frame_std": 24.61,
+    "min_frame_std": 24.31,
     "longest_still_s": 0.3,
     "audio_s": 86.66,
     "last_sound_s": 86.6,
@@ -23,5 +23,5 @@
     "clip_runs": 0,
     "sheet_tiles": 68
   },
-  "video_sha256": "43220eec50b2abf6e8fb337007edc8424a4f94f13bb8d6d9868de48f9279db34"
+  "video_sha256": "3d8f7212411890edde7b5e802628efe056052c53dbcd4cef058c6e730ba89899"
 }
