@@ -1,0 +1,102 @@
+{
+ "plik": "audio/muzyka",
+ "efekty": [
+  {
+   "nazwa": "pukanie",
+   "sekundy": 3,
+   "prompt": "three heavy slow knocks on a wooden apartment door, heard from inside the flat, close, dry"
+  },
+  {
+   "nazwa": "pukanie_echo",
+   "sekundy": 3,
+   "prompt": "three slow knocks on a door in an echoing concrete stairwell"
+  },
+  {
+   "nazwa": "klamka",
+   "sekundy": 2.5,
+   "prompt": "door handle slowly rattling, someone trying to open a locked apartment door, tense"
+  },
+  {
+   "nazwa": "wibracja",
+   "sekundy": 1.2,
+   "prompt": "smartphone vibrating in hand, two short buzzes, close"
+  },
+  {
+   "nazwa": "sms",
+   "sekundy": 1,
+   "prompt": "single soft smartphone message notification chime, clean"
+  },
+  {
+   "nazwa": "dzwonek",
+   "sekundy": 4,
+   "prompt": "modern smartphone ringtone with vibration, in a silent dark room"
+  },
+  {
+   "nazwa": "bal",
+   "sekundy": 12,
+   "prompt": "New Year's Eve ballroom party heard through a phone call: dance music, laughter, crowd, tinny telephone speaker"
+  },
+  {
+   "nazwa": "fajerwerki_daleko",
+   "sekundy": 14,
+   "prompt": "distant New Year's Eve fireworks over a city heard muffled through a closed window at night"
+  },
+  {
+   "nazwa": "fajerwerk_a",
+   "sekundy": 3,
+   "prompt": "single firework explosion near window, sharp boom and crackle, muffled by glass"
+  },
+  {
+   "nazwa": "fajerwerk_b",
+   "sekundy": 3,
+   "prompt": "big deep firework burst right outside an apartment window, glass rattling"
+  },
+  {
+   "nazwa": "mieszkanie",
+   "sekundy": 14,
+   "prompt": "quiet apartment at night room tone, fridge hum, faint wall clock ticking"
+  },
+  {
+   "nazwa": "klatka",
+   "sekundy": 10,
+   "prompt": "empty concrete stairwell ambience, humming fluorescent lamp flicker"
+  },
+  {
+   "nazwa": "oddech",
+   "sekundy": 6,
+   "prompt": "scared teenager breathing quietly through the nose, trembling, close microphone, no voice"
+  },
+  {
+   "nazwa": "skrzypniecie",
+   "sekundy": 2.5,
+   "prompt": "slow wooden floor creak behind you in a dark hallway"
+  },
+  {
+   "nazwa": "wlacznik",
+   "sekundy": 0.7,
+   "prompt": "wall light switch click off"
+  },
+  {
+   "nazwa": "uderzenie",
+   "sekundy": 3,
+   "prompt": "horror movie jump scare stinger, violent orchestral hit with sub bass"
+  },
+  {
+   "nazwa": "obrot",
+   "sekundy": 1.2,
+   "prompt": "fast body turn cloth whoosh"
+  },
+  {
+   "nazwa": "serce",
+   "sekundy": 8,
+   "prompt": "deep heartbeat getting faster, tense horror"
+  }
+ ],
+ "utwory": [
+  {
+   "nazwa": "horror",
+   "sekundy": 78,
+   "prompt": "Very scary cinematic horror score for a home-alone story on New Year's Eve, no melody at first: low sub drone and slow clock-like ticking pulse, detuned music box notes, scratching strings. At 20 seconds the tension rises with trembling violins. At 33 seconds a sudden violent orchestral hit, then near silence with one high eerie string note. At 45 seconds dread builds again with a fast heartbeat pulse, rising shepard-tone strings, dissonant choir without words, getting faster and louder until an abrupt cut at the end. Instrumental, no words, no drums groove, terrifying."
+  }
+ ]
+}
