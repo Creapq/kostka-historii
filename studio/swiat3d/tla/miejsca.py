@@ -355,5 +355,6 @@ im=D.images.load(out+'_z.exr'); a=np.array(im.pixels[:],dtype=np.float32).reshap
 if MGLA:   # mgiełka: im dalej, tym bardziej kolor powietrza (niebo zostaje)
     c,d0,d1,ile=MGLA; P=D.images.load(out+'.png'); w,h=P.size; q=np.array(P.pixels[:],dtype=np.float32).reshape(h,w,-1)
     yi=np.minimum((np.arange(h)*1104/h).astype(int),1103); xi=np.minimum((np.arange(w)*621/w).astype(int),620); Z=a[::-1][yi][:,xi]; Z=(Z+np.roll(Z,1,0)+np.roll(Z,1,1))/3
+    Zm=np.minimum.reduce([np.roll(np.roll(Z,i,0),j,1) for i in(-4,0,4) for j in(-4,0,4)]); Z=np.where(Z>=330,Zm,Z)   # czubki drzew na tle nieba też dostają mgiełkę (bez ciemnych kropek)
     k=np.clip((Z-d0)/(d1-d0),0,1)**.8*ile*(Z<330); H_=[int(c[i:i+2],16)/255 for i in(1,3,5)]
     q[...,:3]=q[...,:3]*(1-k[...,None])+np.array(H_,dtype=np.float32)*k[...,None]; P.pixels.foreach_set(q.ravel()); P.filepath_raw=out+'.png'; P.file_format='PNG'; P.save()

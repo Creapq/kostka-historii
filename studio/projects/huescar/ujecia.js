@@ -35,7 +35,7 @@ const flesz=(t,ts)=>{for(const a of ts){const k=t-a;if(k>=0&&k<.15){O.fillStyle=
 const mgla=(a)=>{if(a<=0)return;const g=O.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(236,238,242,${a})`);g.addColorStop(.7,`rgba(236,238,242,${a*.8})`);g.addColorStop(1,`rgba(236,238,242,${a*.3})`);O.fillStyle=g;O.fillRect(0,0,W,H);};
 const kurz=(t,a=.35)=>{for(let i=0;i<18;i++){const x=rnd(i)*W+Math.sin(t+i)*30,y=(rnd(i,2)*H+t*30*(1+rnd(i,3)))%H;O.globalAlpha=a*rnd(i,4);O.fillStyle='#ffe9b8';O.beginPath();O.arc(x,y,4+5*rnd(i,5),0,7);O.fill();}O.globalAlpha=1;};
 const iskry=(t,x,y)=>{for(let i=0;i<16;i++){const q=(t*2.2+i/16)%1,a=-2.4+rnd(i)*1.6;O.globalAlpha=1-q;O.strokeStyle=i%2?'#ffd23f':'#ff8a2a';O.lineWidth=7;O.beginPath();O.moveTo(x+Math.cos(a)*q*260,y+Math.sin(a)*q*260+q*q*200);O.lineTo(x+Math.cos(a)*(q*260+40),y+Math.sin(a)*(q*260+40)+q*q*200);O.stroke();}O.globalAlpha=1;};
-const dym=(t,x,y,k=1)=>{for(let i=0;i<4;i++){const q=(t*.9+i/4)%1;O.globalAlpha=(1-q)*.8*k;O.fillStyle='#d9d6d0';O.strokeStyle=K;O.lineWidth=7;O.beginPath();O.arc(x+Math.sin(i*2+t)*20,y-q*260,30+q*60,0,7);O.fill();O.stroke();}O.globalAlpha=1;};
+const dym=(t,x,y,k=1)=>{for(let i=0;i<4;i++){const q=(t*.9+i/4)%1;O.globalAlpha=Math.min(1,(1-q)*2)*k;O.fillStyle='#c9c5be';O.strokeStyle=K;O.lineWidth=7;O.beginPath();O.arc(x+Math.sin(i*2+t)*20,y-q*260,30+q*60,0,7);O.fill();O.stroke();}O.globalAlpha=1;};
 const strzalka=(x0,y0,x1,y1,q,col='#e2322f',w=24)=>{const x=lerp(x0,x1,q),y=lerp(y0,y1,q);O.lineCap='round';for(const[c,l]of[[K,w+16],[col,w]]){O.strokeStyle=c;O.lineWidth=l;O.beginPath();O.moveTo(x0,y0);O.lineTo(x,y);O.stroke();}const an=Math.atan2(y1-y0,x1-x0);O.save();O.translate(x,y);O.rotate(an);O.beginPath();O.moveTo(40,0);O.lineTo(-30,-44);O.lineTo(-30,44);O.closePath();O.strokeStyle=K;O.lineWidth=14;O.stroke();O.fillStyle=col;O.fill();O.restore();};
 export const MUZYKA=(at,END)=>[['a_sniadanie',0],['b_traktory',at(3)],['c_tablica',at(6)],['d_uchwala',at(11)],['e_zart',at(16)],['f_wikingowie',at(18)],['g_pokoj',at(20)]];
 export const LAJK=at=>at(14)+.15;
@@ -72,60 +72,64 @@ shot(L(2,8),'podworko',{id:'tata_traktor',cam:(t,u)=>({zoom:1.3,u:.56,v:.58,x:.1
 // ---- 4. gazety liczą wojsko ----
 const gz=.15;
 shot(L(3),'kuchnia',{id:'gazeta',tint:WARM,cam:(t,u)=>({zoom:lerp(1.1,1.45,sm((t-.7)/1)),u:.5,v:lerp(.52,.62,sm((t-.7)/1))}),
-  over:(t)=>{const k=sm((t-gz)/.35);const[x,y]=plateScreen(.5,.66);O.save();O.translate(x,lerp(-300,y,k));O.rotate(lerp(-.6,-.05,k));O.scale(1.5,1.5);const G_=G();G_.R(-260,-180,520,360,10,'#f4efe0',12);const c=O;c.fillStyle=K;c.fillRect(-220,-150,440,44);c.fillStyle='#8a8e98';for(let i=0;i<4;i++)c.fillRect(-220,-80+i*26,180,12);
+  over:(t)=>{const k=sm((t-gz)/.35);const[x,y]=plateScreen(.5,.55);O.save();O.translate(x,lerp(-300,y,k));O.rotate(lerp(-.6,-.05,k));O.scale(1.5,1.5);const G_=G();G_.R(-260,-180,520,360,10,'#f4efe0',12);const c=O;c.fillStyle=K;c.fillRect(-220,-150,440,44);c.fillStyle='#8a8e98';for(let i=0;i<4;i++)c.fillRect(-220,-80+i*26,180,12);
     c.strokeStyle=K;c.lineWidth=6;c.strokeRect(-20,-90,240,150);for(let i=0;i<7;i++){c.fillStyle='#c8302f';c.fillRect(-4+i*32,10,22,16);c.beginPath();c.arc(4+i*32,30,8,0,7);c.fillStyle=K;c.fill();}O.restore();},
   sfx:[[gz,'whoosh_quick',-4],[gz+.35,'plask',-6],[.8,'kartka',-2]]});
 const dw=L(3,8)-L(3,5);
-const TRP=[[.17,.79],[.34,.70],[.47,.64],[.57,.60],[.65,.575],[.71,.557],[.76,.545]];
+const TRP=[[.155,.505],[.385,.505],[.62,.505],[.85,.505],[.19,.60],[.5,.60],[.81,.60]];
 shot(L(3,5),'pole',{id:'siedem_traktorow',cam:(t,u)=>({z:-.4*sm(u),zoom:1.04,v:.55}),
-  actors:[{who:STR1,u:.28,v:.95,H:.36,draw:t=>(t-dw)/.45,from:dw-.05,pose:t=>pose({R:[640,430,-.2,1],face:{look:[.4,0],mouth:'flat',brow:.4}})},{who:STR2,u:.50,v:.96,H:.26,draw:t=>(t-dw-.15)/.45,from:dw+.1,pose:t=>pose({L:[200,430,.2,1],face:{look:[-.4,0],mouth:'smile',brow:.3}})}],
-  over:(t)=>{TRP.forEach(([u,v],i)=>{const a=i*(dw-.2)/7;if(t<a)return;const[x,y]=plateScreen(u,v-.07);const k=back((t-a)/.18);txt(String(i+1),x,y,92-i*6,{fill:'#ffd23f',lw:.2,scale:k});});},
+  actors:[{who:STR1,u:.36,v:.985,H:.245,draw:t=>(t-dw)/.45,from:dw-.05,pose:t=>pose({R:[640,430,-.2,1],face:{look:[.4,0],mouth:'flat',brow:.4}})},{who:STR2,u:.60,v:.985,H:.18,draw:t=>(t-dw-.15)/.45,from:dw+.1,pose:t=>pose({L:[200,430,.2,1],face:{look:[-.4,0],mouth:'smile',brow:.3}})}],
+  over:(t)=>{TRP.forEach(([u,v],i)=>{const a=i*(dw-.2)/7;if(t<a)return;const[x,y]=plateScreen(u,v);const k=back((t-a)/.18);txt(String(i+1),x,y,i<4?84:110,{fill:'#ffd23f',lw:.2,scale:k});});},
   sfx:[...Array.from({length:7},(_,i)=>[i*(dw-.2)/7,['pop_c','pop_soft','pop_b'][i%3],-6]),[dw,'olowek',0,.6]]});
 // ---- 5. wojska pancerne ----
 const sal=L(4,5)-L(4);
-shot(L(4),'pole',{id:'pancerne',cam:(t,u)=>({zoom:1.42,u:.30,v:.70}),
-  actors:[{who:TATA,u:.29,v:.90,H:.38,pose:t=>pose({R:t>sal?[560,330,-.9,1]:[635,930],top:wasy,face:{look:[0,0],mouth:t>sal?'flat':'smile',brow:t>sal?.6:.2,lid:t>sal?.2:0}})}],
-  over:(t)=>{if(t>sal+.6){const[x,y]=plateScreen(.20,.62);dym(t-sal-.6,x,y,cl((t-sal-.6)*3));}},
+shot(L(4),'pole',{id:'pancerne',cam:(t,u)=>({zoom:1.35,u:.38,v:.62}),
+  actors:[{who:TATA,u:.46,v:.86,H:.33,pose:t=>pose({R:t>sal?[560,330,-.9,1]:[635,930],top:wasy,face:{look:[0,0],mouth:t>sal?'flat':'smile',brow:t>sal?.6:.2,lid:t>sal?.2:0}})}],
+  over:(t)=>{if(t>sal+.6){const[x,y]=plateScreen(.205,.545);dym(t-sal-.6,x,y,cl((t-sal-.6)*3));}},
   sfx:[[0,'silnik',-6,sal+.6],[sal,'whoosh_quick',-4],[sal+.6,'psss',-2],[sal+.65,'pac',-6]]});
 // ---- 6. druga strona ma czołgi i samoloty ----
 const cz=L(5,3)-L(5),sa=L(5,5)-L(5);
-shot(L(5),'pole',{id:'czolgi',grade:(t)=>{const k=sm(t/1.2);return[1-.25*k,1-.25*k,1-.15*k,1-.4*k];},cam:(t,u)=>({zoom:1.2,u:.38,v:.64,z:-.2*u}),
-  actors:[{who:TATA,u:.36,v:.92,H:.40,pose:t=>pose({R:t>sa?[540,250,-.6,1]:[635,930],top:g=>{wasy(g);},hy:t>sa?20:0,face:{look:[.6,-.6],mouth:'wob',wide:1.2,brow:-.6,sweat:t>cz?1:0,lid:t>sa+.3?.8:0}})}],
-  over:(t)=>{const q=(t-cz+.2)/1.8;if(q>0){O.save();O.globalAlpha=.55;O.fillStyle='#000';O.translate(lerp(-600,1600,q),1080);O.scale(2.0,2.0);O.beginPath();O.roundRect(-260,-40,520,120,40);O.fill();O.fillRect(-140,-120,260,90);O.fillRect(100,-100,360,30);O.restore();}
-    for(let i=0;i<3;i++){const p=(t-sa+.1-i*.18)/.9;if(p<0||p>1)continue;O.save();O.globalAlpha=.4;O.fillStyle='#0a0818';O.translate(lerp(1300,-300,p),700+i*170);O.rotate(-.15);O.beginPath();O.moveTo(-90,0);O.lineTo(110,-10);O.lineTo(130,0);O.lineTo(110,10);O.closePath();O.fill();O.fillRect(-10,-90,40,180);O.fillRect(-90,-30,24,60);O.restore();}},
+shot(L(5),'pole',{id:'czolgi',grade:(t)=>{const k=sm(t/1.2);return[1-.25*k,1-.25*k,1-.15*k,1-.4*k];},cam:(t,u)=>({zoom:1.12,u:.5,v:.56,z:-.2*u}),
+  actors:[{who:TATA,u:.5,v:.90,H:.38,pose:t=>pose({R:[635,930],top:g=>{wasy(g);},hy:t>sa?20:0,face:{look:[.6,-.6],mouth:'wob',wide:1.2,brow:-.6,sweat:t>cz?1:0}})}],
+  over:(t)=>{const q=(t-cz+.25)/.35;if(q<=0)return;O.save();O.translate(W/2,520);O.scale(back(q),back(q));
+    const el=[[-250,20,130],[-90,-70,160],[120,-60,165],[270,30,130],[80,80,150],[-110,85,150]];for(const[c,d]of[[K,14],['#fff',0]]){O.fillStyle=c;for(const[a,b,r]of el){O.beginPath();O.arc(a,b,r+d,0,7);O.fill();}for(const[a,b,r]of[[-40,285,34],[-20,360,20]]){O.beginPath();O.arc(a,b,r+d*.7,0,7);O.fill();}}
+    O.save();O.translate(-20+Math.sin(t*3)*10,95);O.strokeStyle=K;O.lineWidth=11;O.lineJoin='round';const bx=(x,y,w,h,r,c)=>{O.beginPath();O.roundRect(x,y,w,h,r);O.fillStyle=c;O.stroke();O.fill();};
+    bx(60,-78,230,24,8,'#5a6a4a');bx(-80,-105,170,75,26,'#6f8258');bx(-190,-40,380,62,20,'#5a6a4a');bx(-205,10,410,64,32,'#3a3a3a');for(let i=0;i<5;i++){O.beginPath();O.arc(-150+i*75,42,20,0,7);O.fillStyle='#8a8e94';O.fill();}O.restore();
+    for(let i=0;i<2;i++){const p=cl((t-sa+.15-i*.15)/.5);if(p<=0)continue;O.save();O.translate(lerp(420,-120+i*230,sm(p)),-125+i*30);O.scale(.8,.8);O.strokeStyle=K;O.lineWidth=11;O.lineJoin='round';O.fillStyle='#9aa6b4';O.beginPath();O.moveTo(-120,0);O.quadraticCurveTo(-40,-34,90,-16);O.lineTo(130,-62);O.lineTo(140,10);O.quadraticCurveTo(0,34,-120,0);O.closePath();O.stroke();O.fill();O.fillStyle='#7a8694';O.beginPath();O.moveTo(-20,4);O.lineTo(70,62);O.lineTo(92,60);O.lineTo(48,2);O.closePath();O.stroke();O.fill();O.restore();}
+    O.restore();},
   sfx:[[cz-.2,'dudnienie',-2,1.8],[sa-.1,'swisz',-2],[sa+.1,'swisz',-4],[sa+.3,'swisz',-6]]});
 // ---- 7. lipiec: radni potwierdzają ----
 const rp=L(6,4)-L(6);
 shot(L(6),'rada',{id:'radni',tint:WARM,cam:(t,u)=>({z:-.25*sm(u),zoom:1.08,v:.52}),
-  actors:RAD.map((w,i)=>({who:w,u:.22+i*.19,v:.66,H:.31,d:6.9,bias:1,z:-5+i,pose:t=>{const up=t>rp+i*.05;return pose({R:up?[640,280,-.2,1]:[635,930],face:{look:[i<2?.4:-.4,0],mouth:i===2&&up?'wob':'flat',blush:i===2&&up?1:0,brow:.3,lid:.2,blink:blinkAt(t,.5+i*.3)}});}}))
+  actors:RAD.map((w,i)=>({who:w,u:.17+i*.22,v:.66,H:.29,d:6.9,bias:1,z:-5+i,pose:t=>{const up=t>rp+i*.05;return pose({R:up?[690,90,-.1,1]:[635,930],face:{look:[i<2?.4:-.4,0],mouth:i===2&&up?'wob':'flat',blush:i===2&&up?1:0,brow:.3,lid:.2,blink:blinkAt(t,.5+i*.3)}});}}))
   ,over:(t)=>{if(t>.15){const k=back((t-.15)/.3);txt('LIPIEC 1981',W/2,360,96,{fill:'#ffd23f',lw:.2,scale:k});}},
   sfx:[[0,'whoosh_quick',-6],[.15,'pop_soft',-4],[rp,'pop_c',-4],[rp+.1,'stuk',-2]]});
 // ---- 8. tablica w listopadzie ----
 const tb=L(7,5)-L(7),rz=L(7,9)-L(7);
-shot(L(7),'wjazd_mgla',{id:'tablica',tint:FOG,cam:(t,u)=>({z:-.9*sm(u),zoom:1.05,v:.55}),
-  actors:[{who:HERO,u:.36,v:.93,H:.42,pose:t=>pose({over:plaster,tilt:t>rz?(Math.sin((t-rz)*5)>0?-.12:.12):0,face:{look:[.8,-.5],mouth:t>tb?'o':'flat',brow:t>rz?-.4:0,blink:blinkAt(t,.4)}})}],
+shot(L(7),'wjazd_mgla',{id:'tablica',tint:FOG,cam:(t,u)=>({z:-.3*sm(u),zoom:1.02,u:.52,v:.53}),
+  actors:[{who:HERO,u:.30,v:.93,H:.42,pose:t=>pose({over:plaster,tilt:t>rz?(Math.sin((t-rz)*5)>0?-.12:.12):0,face:{look:[.8,-.5],mouth:t>tb?'o':'flat',brow:t>rz?-.4:0,blink:blinkAt(t,.4)}})}],
   over:(t)=>{mgla(.6*(1-sm((t-tb+.4)/1.0))+.08);if(t>.1){const k=back((t-.1)/.3);txt('LISTOPAD',W/2,360,96,{fill:'#ffd23f',lw:.2,scale:k,alpha:1});}},
   sfx:[[0,'wiatr',-4,3],[.1,'pop_soft',-6],[tb,'puls',-6],[rz,'pop_soft',-6],[rz+.25,'pop_soft',-8]]});
 const ty=L(8,5)-L(8);
-shot(L(8),'wjazd_mgla',{id:'wrog_to_ty',tint:FOG,cam:(t,u)=>({zoom:1.25+.12*sm(u),u:.5,v:.66}),
-  actors:[{who:HERO,u:.5,v:.93,H:.44,pose:t=>pose({over:plaster,L:t>ty?[250,700,.3,0]:[215,930],R:t>ty?[600,700,-.3,0]:[635,930],face:{look:[0,0],mouth:t>ty?'grin':'flat',brow:t>ty?.8:0,wide:t>ty?.85:1,blink:blinkAt(t,.6)}})}],
-  over:(t,u,s)=>{mgla(.18);if(t>ty-.1){const e=s.actors[0]._scr(425,100);const q=cl((t-ty+.1)/.3);strzalka(e[0]+330,e[1]-260,e[0]+120,e[1]-40,q);if(q>=1)txt('WRÓG',e[0]+300,e[1]-330,110,{fill:'#e2322f',stroke:'#fff7e2',lw:.2,scale:back((t-ty-.2)/.25),rot:.08});}},
+shot(L(8),'wjazd_mgla',{id:'wrog_to_ty',tint:FOG,cam:(t,u)=>({zoom:1.04+.06*sm(u),u:.48,v:.58}),
+  actors:[{who:HERO,u:.33,v:.93,H:.42,pose:t=>pose({over:plaster,L:t>ty?[250,700,.3,0]:[215,930],R:t>ty?[600,700,-.3,0]:[635,930],face:{look:[0,0],mouth:t>ty?'grin':'flat',brow:t>ty?.8:0,wide:t>ty?.85:1,blink:blinkAt(t,.6)}})}],
+  over:(t,u,s)=>{mgla(.18);if(t>ty-.1){const e=s.actors[0]._scr(425,100);const q=cl((t-ty+.1)/.3);strzalka(e[0],e[1]-300,e[0],e[1]-70,q);if(q>=1)txt('WRÓG',e[0],e[1]-370,110,{fill:'#e2322f',stroke:'#fff7e2',lw:.2,scale:back((t-ty-.2)/.25),rot:.08});}},
   sfx:[[0,'wiatr',-6,3],[ty-.1,'olowek',0,.3],[ty+.2,'bum',-4]]});
 // ---- 9. jeniec ----
 shot(L(9),'uliczka',{id:'jeniec',cam:(t,u)=>({z:-.3*sm(u),zoom:1.06,v:.55}),
-  actors:[[STR1,.30,.48],[DZIEN,.50,.40],[STR2,.68,.34]].map(([w,uu,h],i)=>({who:w,u:uu,v:t=>lerp(.74,.92,sm(t/2.6)),H:t=>lerp(h*.62,h,sm(t/2.6)),z:i,pose:t=>pose({walk:1,wf:1.6,handsTop:i===1,L:i===1?[300,800]:[215,930],R:i===1?[560,780,-.3,1]:[635,930],mid:i===1?g=>notes(g,430,790,-.1):null,face:{look:i===1?[0,.3]:[i?-.3:.3,0],mouth:i===1?'grin':'flat',brow:i===1?.5:.3}})}))
+  actors:[[STR1,.22,.42],[DZIEN,.51,.37],[STR2,.79,.31]].map(([w,uu,h],i)=>({who:w,u:uu,v:t=>lerp(.74,.92,sm(t/2.6)),H:t=>lerp(h*.62,h,sm(t/2.6)),z:i,pose:t=>pose({walk:1,wf:1.6,handsTop:i===1,L:i===1?[300,800]:[215,930],R:i===1?[560,780,-.3,1]:[635,930],mid:i===1?g=>notes(g,430,790,-.1):null,face:{look:i===1?[0,.3]:[i?-.3:.3,0],mouth:i===1?'grin':'flat',brow:i===1?.5:.3}})}))
   ,sfx:[[0,'kroki',-2,2.6],[.2,'psss',-14],[.9,'psss',-16]]});
 // ---- 10. kajdanki ----
 const kl=L(10,3)-L(10);
-shot(L(10),'areszt',{id:'kajdanki',cam:(t,u)=>({z:-.2*sm(u),zoom:1.06}),
-  actors:[{who:STR1,u:.22,v:.92,H:.56,z:2,pose:t=>pose({R:t>kl+.2?[700,700,-.4,1]:[600,830,-.3,1],face:{look:[.6,0],mouth:t>kl?'grin':'flat',brow:.4}})},
-    {who:DZIEN,u:.52,v:.86,H:.46,z:1,pose:t=>pose({handsTop:1,L:[370,830],R:[480,830],top:g=>kajdanki(g,370,850,480,850),face:{look:[0,0],mouth:'grin',brow:.5,blink:blinkAt(t,.8)}})},
-    {who:STR2,u:.78,v:.94,H:.40,z:3,pose:t=>pose({L:t>kl+.2?[150,700,.4,1]:[215,930],face:{look:[-.6,0],mouth:t>kl?'grin':'flat',brow:.3}})}],
+shot(L(10),'areszt',{id:'kajdanki',cam:(t,u)=>({zoom:1.08+.03*sm(u),u:.5,v:.62}),
+  actors:[{who:STR1,u:.18,v:.91,H:.47,z:0,pose:t=>pose({R:t>kl+.2?[700,560,-.4,1]:[640,760,-.3,1],face:{look:[.6,0],mouth:t>kl?'grin':'flat',brow:.4}})},
+    {who:DZIEN,u:.52,v:.90,H:.42,z:3,pose:t=>pose({handsTop:1,L:[350,650],R:[500,650],top:g=>kajdanki(g,350,672,500,672),face:{look:[0,0],mouth:'grin',brow:.5,blink:blinkAt(t,.8)}})},
+    {who:STR2,u:.84,v:.92,H:.34,z:0,pose:t=>pose({L:t>kl+.2?[150,600,.4,1]:[215,930],face:{look:[-.6,0],mouth:t>kl?'grin':'flat',brow:.3}})}],
   sfx:[[kl,'click',2],[kl+.05,'klucze',-6],[kl+.2,'pac',-4]]});
-shot(L(10,4),'areszt',{id:'nie_umieja',cam:(t,u)=>({zoom:1.35,u:.52,v:.54,shake:Math.sin(t*20)>.7?.3:0}),
-  actors:[{who:STR1,u:.30,v:.95,H:.62,z:2,pose:t=>pose({tilt:.12,lean:.05,R:[700,880,-.4,1],face:{look:[.7,.6],mouth:'o',brow:-.4,wide:1.1}})},
-    {who:DZIEN,u:.55,v:.90,H:.52,z:1,pose:t=>pose({handsTop:1,L:[370+Math.sin(t*14)*20,830],R:[480+Math.sin(t*14)*20,830],top:g=>{kajdanki(g,370+Math.sin(t*14)*20,850,480+Math.sin(t*14)*20,850);notes(g,425,520,.08,.62);},face:{look:[0,-.3],mouth:'flat',brow:.6,blink:blinkAt(t,.9)}})},
-    {who:STR2,u:.80,v:.97,H:.44,z:3,pose:t=>pose({L:[300+Math.sin(t*14)*30,820,.2,1],R:[420+Math.sin(t*14)*30,830,-.2,1],handsTop:1,lean:-.06,face:{look:[-.8,.5],mouth:'wob',sweat:1,brow:-.5}})}],
+shot(L(10,4),'areszt',{id:'nie_umieja',cam:(t,u)=>({zoom:1.12,u:.5,v:.60,shake:Math.sin(t*20)>.7?.3:0}),
+  actors:[{who:STR1,u:.19,v:.92,H:.47,z:0,pose:t=>pose({tilt:.12,lean:.05,R:[720,700,-.4,1],face:{look:[.7,.6],mouth:'o',brow:-.4,wide:1.1}})},
+    {who:DZIEN,u:.51,v:.91,H:.43,z:3,pose:t=>pose({handsTop:1,L:[350+Math.sin(t*14)*20,680],R:[500+Math.sin(t*14)*20,680],top:g=>{kajdanki(g,350+Math.sin(t*14)*20,702,500+Math.sin(t*14)*20,702);notes(g,425,520,.08,.62);},face:{look:[0,-.3],mouth:'flat',brow:.6,blink:blinkAt(t,.9)}})},
+    {who:STR2,u:.83,v:.93,H:.34,z:0,pose:t=>pose({L:[120+Math.sin(t*14)*30,620,.2,1],R:[635,930],lean:-.06,face:{look:[-.8,.5],mouth:'wob',sweat:1,brow:-.5}})}],
   sfx:[[0,'zgrzyt',-4],[.5,'klucze',-4],[.9,'zgrzyt',-6]]});
 // ---- 11. kilka miesięcy wcześniej: archiwista ----
 shot(L(11),'areszt',{id:'wczesniej',revealPlate:'archiwum',reveal:t=>cl((t-.1)/1.3),pencilS:1.6,cam:(t,u)=>({zoom:1.05}),
@@ -145,37 +149,37 @@ shot(L(12),'rada_1809',{id:'wypowiedzenie',tint:OLD,grade:()=>[1.05,.95,.8,.75],
 // ---- 13. Dania z Napoleonem ----
 const EU=[6,47],np=L(13,6)-L(13);
 const proj=(a,b,c)=>{const D=Math.PI/180,sl=Math.sin(c[1]*D),co=Math.cos(c[1]*D),l=(a-c[0])*D,f=b*D,cf=Math.cos(f);return[425+500*cf*Math.sin(l),700-500*(co*Math.sin(f)-sl*cf*Math.cos(l))];};
-const kap=(x,y,s)=>{O.save();O.translate(x,y);O.scale(s,s);O.fillStyle='#1c1a26';O.strokeStyle=K;O.lineWidth=8;O.beginPath();O.moveTo(-90,10);O.quadraticCurveTo(0,-110,90,10);O.quadraticCurveTo(0,-10,-90,10);O.fill();O.stroke();O.fillStyle='#c8302f';O.beginPath();O.arc(0,-30,14,0,7);O.fill();O.restore();};
-shot(L(13),'gabinet',{id:'napoleon',cam:(t,u)=>({zoom:1.25,v:.42}),
+const kap=(x,y,s)=>{O.save();O.translate(x,y);O.scale(s,s);O.fillStyle='#1c1a26';O.strokeStyle=K;O.lineWidth=8;O.beginPath();O.moveTo(-115,22);O.quadraticCurveTo(-70,-4,-62,-44);O.quadraticCurveTo(0,-112,62,-44);O.quadraticCurveTo(70,-4,115,22);O.quadraticCurveTo(0,-8,-115,22);O.closePath();O.stroke();O.fill();O.fillStyle='#c8302f';O.beginPath();O.arc(0,-30,14,0,7);O.fill();O.restore();};
+shot(L(13),'gabinet',{id:'napoleon',cam:(t,u)=>({zoom:lerp(1.25,1.9,sm(t/.8)),v:lerp(.42,.44,sm(t/.8))}),
   actors:[{u:.5,v:.70,H:.56,custom:(g,t)=>{const c=t<.6?{lon:lerp(-2.5,EU[0],sm(t/.6)),lat:lerp(45,EU[1]+8,sm(t/.6))}:{lon:EU[0],lat:EU[1]+8};globus(g,{...c,kraj:'Denmark'});}}],
   over:(t,u,s)=>{const c={0:EU[0],1:EU[1]+8};const A=s.actors[0];const fr=A._scr(...proj(2.3,47,[EU[0],EU[1]+8])),es=A._scr(...proj(-4,40,[EU[0],EU[1]+8])),dk=A._scr(...proj(9.5,56,[EU[0],EU[1]+8]));
     if(t>.3){const k=back((t-.3)/.3);txt('DANIA',dk[0]+40,dk[1]-90,80,{fill:'#c8102e',stroke:'#fff7e2',lw:.2,scale:k});}
-    if(t>np-.6){const q=cl((t-np+.6)/.7);strzalka(fr[0],fr[1],es[0],es[1],q,'#1c1a26',20);kap(lerp(fr[0],es[0],q),lerp(fr[1],es[1],q)-60,.9);}
-    if(t>np+.3){const k=back((t-np-.3)/.3);txt('NAPOLEON',W/2,1180,84,{fill:'#fff',lw:.2,scale:k});}},
+    if(t>np-.6){const q=cl((t-np+.6)/.7);const hx=200,hy=790;kap(hx,hy,1.5*back((t-np+.6)/.3));if(t>np-.3)strzalka(hx+60,hy+60,es[0]-20,es[1]-40,cl((t-np+.3)/.4),'#e2322f',18);}
+    if(t>np+.3){const k=back((t-np-.3)/.3);txt('NAPOLEON',205,650,62,{fill:'#fff',lw:.2,scale:k});}},
   sfx:[[0,'whoosh_air',-4],[.3,'pop_b',-4],[np-.6,'olowek',0,.7],[np+.1,'bum',-6],[np+.3,'pop_c',-4]]});
 // ---- 14. 1814: państwa się godzą, Huéscar zapomina ----
 const chmurka=(x,y,sc,t,hs)=>{O.save();O.translate(x,y);O.scale(sc,sc);const g=G();const p=new Path2D();for(const[a,b,r]of[[-170,10,110],[-60,-60,130],[80,-50,120],[180,20,100],[60,70,120],[-80,70,120]]){p.moveTo(a+r,b);p.arc(a,b,r,0,7);}O.fillStyle='#fff';O.fill(p);O.strokeStyle=K;O.lineWidth=14;O.stroke(p);O.fillStyle='#fff';O.fill(p);
   const r=sm(hs);for(const[w,dx,fl]of[[AMB,-95,0],[RAD[0],95,1]]){O.save();O.translate(dx,150);O.scale(.2*(fl?-1:1),.2);O.translate(-425,-1500);person(g,w,{t,shadow:0,R:[lerp(635,700,r),lerp(930,700,r),-.3,1],face:{mouth:'smile',look:[.6,0]}});O.restore();}
   O.restore();};
 shot(L(14),'wieza',{id:'pokoj_1814',cam:(t,u)=>({zoom:1.05+.12*sm(u),u:.5,v:.5}),
-  over:(t)=>{if(t>.1){const k=back((t-.1)/.3);txt('1814',W/2+180,380,150,{fill:'#ffd23f',lw:.15,scale:k});}const k=back((t-.2)/.35);if(k>0)chmurka(W/2,760,1.25*k,t,(t-.7)/.4);if(t>1.1){star(W/2,700,46*back((t-1.1)/.25));}},
+  over:(t)=>{if(t>.1){const k=back((t-.1)/.3);txt('1814',W/2+180,380,150,{fill:'#ffd23f',lw:.15,scale:k});}const k=back((t-.2)/.35);if(k>0)chmurka(W/2,850,1.25*k,t,(t-.7)/.4);if(t>1.1){star(W/2,790,46*back((t-1.1)/.25));}},
   sfx:[[0,'wiatr',-6,2],[.1,'pop_b',-4],[.2,'bell_pop',-6],[1.1,'dzyn',-6]]});
 const zp=L(14,8)-L(14,6);
 shot(L(14,6),'wieza',{id:'luneta',cam:(t,u)=>({zoom:1.05,u:.5,v:.5}),
-  actors:[{who:R1809[1],u:.30,v:.86,H:.52,d:2.4,bias:1,z:2,pose:t=>pose({handsTop:1,L:[150,380],R:[250,390],top:g=>g.at(150,360,.25,1,1,()=>{g.R(-260,-34,260,68,14,'#c9a24a',11);g.R(-320,-44,70,88,12,'#8a6a3a',11);}),face:{look:[-.9,-.1],mouth:'flat',brow:.4,lid:.2}})}],
-  over:(t)=>{chmurka(W*.76,560,.62,t+2,1);if(t>zp){const k=back((t-zp)/.3);txt('POKÓJ',W*.76,400,70,{fill:'#fff',stroke:'#3a8a4a',lw:.22,scale:k});}},
+  actors:[{who:R1809[1],u:.62,v:.90,H:.42,d:2.4,bias:1,z:2,pose:t=>pose({handsTop:1,L:[150,380],R:[250,390],top:g=>g.at(150,360,.25,1,1,()=>{g.R(-260,-34,260,68,14,'#c9a24a',11);g.R(-320,-44,70,88,12,'#8a6a3a',11);}),face:{look:[-.9,-.1],mouth:'flat',brow:.4,lid:.2}})}],
+  over:(t)=>{chmurka(W*.74,520,.62,t+2,1);if(t>zp){const k=back((t-zp)/.3);txt('POKÓJ',W*.74,372,70,{fill:'#fff',stroke:'#3a8a4a',lw:.22,scale:k});}},
   sfx:[[0,'wiatr',-6,2],[zp,'pop_soft',-4]]});
 // ---- 15. sto siedemdziesiąt dwa lata ----
 const lk=L(15,4)-L(15);
-shot(L(15),'archiwum',{id:'172',tint:WARM,grade:()=>[1.02,.96,.86,.85],cam:(t,u)=>({zoom:1.5,u:.24,v:.40,z:-.1*u}),
-  over:(t)=>{kurz(t,.5);const[x,y]=plateScreen(.24,.46);for(let i=0;i<7;i++){const q=cl((t-i*.22)/.2);if(q<=0)continue;O.save();O.translate(x+(rnd(i)-.5)*40,lerp(y-500,y-30-i*36,sm(q)));O.rotate((rnd(i,2)-.5)*.2);G().R(-170,-26,340,52,6,['#e8dcc0','#d9c9a0','#c9b48a'][i%3],9);O.restore();}
-    const n=Math.round(lerp(1809,1981,sm((t-.1)/(lk+.4))));txt(String(n),W/2,1040,150,{fill:'#ffd23f',lw:.15});
-    if(t>lk+.6){const k=back((t-lk-.6)/.3);txt('172 LATA',W/2,760,140,{fill:'#fff',stroke:'#c8302f',lw:.2,scale:k});}},
+shot(L(15),'archiwum',{id:'172',tint:WARM,grade:()=>[1.02,.96,.86,.85],cam:(t,u)=>({zoom:1.3,u:.40,v:.56,z:-.1*u}),
+  over:(t)=>{kurz(t,.5);const[x,y]=plateScreen(.36,.665);for(let i=0;i<7;i++){const q=cl((t-i*.22)/.2);if(q<=0)continue;O.save();O.translate(x+(rnd(i)-.5)*40,lerp(y-500,y-30-i*36,sm(q)));O.rotate((rnd(i,2)-.5)*.2);G().R(-170,-26,340,52,6,['#e8dcc0','#d9c9a0','#c9b48a'][i%3],9);O.restore();}
+    const n=Math.round(lerp(1809,1981,sm((t-.1)/(lk+.4))));txt(String(n),W/2,600,150,{fill:'#ffd23f',lw:.15});
+    if(t>lk+.6){const k=back((t-lk-.6)/.3);txt('172 LATA',W/2,420,140,{fill:'#fff',stroke:'#c8302f',lw:.2,scale:k});}},
   sfx:[[0,'clock_tick',-2,lk+.6],...Array.from({length:7},(_,i)=>[i*.22+.2,'pac',-10]),[lk+.6,'dzyn',-2]]});
 // ---- 16. miasteczko zaprasza wroga, tablica to żart ----
 const zr=L(16,11)-L(16);
 shot(L(16),'wjazd',{id:'zaproszenie',mixPlate:'wjazd_mgla',mix:t=>1-sm(t/1.2),cam:(t,u)=>({z:-.5*sm(u),zoom:1.05,v:.55}),
-  actors:[{who:BURM,u:.66,v:.86,H:.36,pose:t=>pose({R:t<1.6?[480,lerp(700,640,Math.abs(Math.sin(t*8))),-.6,1]:[635,930],face:{look:[-.4,0],mouth:'smile',brow:.3,blink:blinkAt(t,1.2)}})},
+  actors:[{who:BURM,u:.72,v:.88,H:.37,pose:t=>pose({R:t<1.6?[480,lerp(700,640,Math.abs(Math.sin(t*8))),-.6,1]:[635,930],face:{look:[-.4,0],mouth:'smile',brow:.3,blink:blinkAt(t,1.2)}})},
     {who:HERO,u:.30,v:.93,H:.42,pose:t=>pose({over:plaster,face:{look:[.6,-.4],mouth:'smile'}})}],
   over:(t)=>{if(t>.2){const k=back((t-.2)/.3);txt('11 LISTOPADA 1981',W/2,360,80,{fill:'#ffd23f',lw:.2,scale:k});}},
   sfx:[[0,'wiatr',-6,1.2],[.2,'pop_soft',-4],[1.3,'pop_c',-6]]});
@@ -186,32 +190,32 @@ shot(L(16,8),'wjazd',{id:'zart',cam:(t,u)=>({zoom:1.42,u:.66,v:.42}),
 // ---- 17. piła ----
 const pi=L(17,10)-L(17);
 shot(L(17),'warsztat',{id:'pila',tint:WARM,cam:(t,u)=>({z:-.25*sm(u),zoom:1.06,v:.55}),
-  actors:[{who:STR1,u:.17,v:.84,H:.42,z:-1,pose:t=>pose({face:{look:[0,-.9],mouth:'flat',brow:.6,lid:.2}})},
-    {who:DZIEN,u:.42,v:.92,H:.50,z:2,pose:t=>pose({handsTop:1,L:[360,820],R:[490,820],top:g=>{kajdanki(g,360,840,490,840,t>pi+.3);g.R(250,700,120,60,8,'#fff',7);const c=g.ctx;c.fillStyle='#c8302f';c.font='700 34px Pop';c.textAlign='center';c.fillText('PRASA',310,742);},face:{look:[.4,.4],mouth:'grin',brow:.5}})},
-    {who:KOWAL,u:.72,v:.90,H:.50,z:1,pose:t=>{const s_=Math.sin(t*14);return pose({handsTop:1,L:[lerp(80,160,(s_+1)/2),850],R:[lerp(150,230,(s_+1)/2),830],top:g=>g.at(lerp(60,140,(s_+1)/2),840,-.1,1,1,()=>{g.R(-230,-14,240,28,6,'#c9ced2',8);g.S('M-230 14 l15 12 l15 -12 l15 12 l15 -12 l15 12 l15 -12 l15 12 l15 -12',5);g.R(10,-40,60,80,14,'#8a3a2a',9);}),face:{look:[-.6,.6],mouth:'flat',brow:-.3}});}},
-    {who:STR2,u:.88,v:.95,H:.36,z:3,pose:t=>pose({face:{look:[0,-.9],mouth:'flat',brow:.6}})}],
-  over:(t,u,s)=>{const e=s.actors[1]._scr(425,840);if(t>.3&&t<pi+.3)iskry(t,e[0],e[1]);if(t>pi+.4){const[x,y]=[W/2,400];txt('POKÓJ',x,y,120,{fill:'#fff',stroke:'#c8302f',lw:.2,scale:back((t-pi-.4)/.3)});}},
+  actors:[{who:STR1,u:.12,v:.84,H:.36,z:-1,pose:t=>pose({face:{look:[0,-.9],mouth:'flat',brow:.6,lid:.2}})},
+    {who:DZIEN,u:.36,v:.92,H:.44,z:2,pose:t=>pose({handsTop:1,L:[350,680],R:[500,680],top:g=>{kajdanki(g,350,702,500,702,t>pi+.3);g.R(250,790,120,60,8,'#fff',7);const c=g.ctx;c.fillStyle='#c8302f';c.font='700 34px Pop';c.textAlign='center';c.fillText('PRASA',310,832);},face:{look:[.4,.4],mouth:'grin',brow:.5}})},
+    {who:KOWAL,u:.70,v:.91,H:.44,z:1,pose:t=>{const s_=Math.sin(t*14);return pose({handsTop:1,L:[lerp(80,160,(s_+1)/2),720],R:[lerp(150,230,(s_+1)/2),700],top:g=>g.at(lerp(60,140,(s_+1)/2),710,-.1,1,1,()=>{g.R(-230,-14,240,28,6,'#c9ced2',8);g.S('M-230 14 l15 12 l15 -12 l15 12 l15 -12 l15 12 l15 -12 l15 12 l15 -12',5);g.R(10,-40,60,80,14,'#8a3a2a',9);}),face:{look:[-.6,.6],mouth:'flat',brow:-.3}});}},
+    {who:STR2,u:.92,v:.84,H:.27,z:-1,pose:t=>pose({face:{look:[0,-.9],mouth:'flat',brow:.6}})}],
+  over:(t,u,s)=>{const e=s.actors[1]._scr(425,710);if(t>.3&&t<pi+.3)iskry(t,e[0],e[1]);},
   sfx:[[.3,'zgrzyt',-2],[.8,'zgrzyt',-2],[1.3,'zgrzyt',-2],[1.8,'zgrzyt',-2],[pi+.3,'trzask',-2],[pi+.4,'pop_b',-4]]});
 // ---- 18. autobusy i wikingowie ----
 const st=L(18,4)-L(18);
-shot(L(18),'wjazd_bus',{id:'autobusy',cam:(t,u)=>({z:-.8*sm(u),zoom:1.06,v:.55}),
-  actors:[0,1,2,3,4].map(i=>({who:DUN[i],u:.36+i*.06,v:.72+(i%2)*.012,H:.16,z:-5+i,draw:t=>(t-st-i*.08)/.35,from:st-.05,pose:t=>pose({R:[640,430+Math.sin(t*10+i)*40,-.2,1],top:i%2?g=>helm(g):null,face:{mouth:'grin'}})})),
+shot(L(18),'wjazd_bus',{id:'autobusy',cam:(t,u)=>({z:-.5*sm(u),zoom:1.04,v:.53}),
+  actors:[0,1,2,3,4].map(i=>({who:DUN[i],u:.16+i*.17,v:.82+(i%2)*.03,H:.27,z:i%2,draw:t=>(t-st-i*.08)/.35,from:st-.05,pose:t=>pose({R:[640,430+Math.sin(t*10+i)*40,-.2,1],top:i%2?g=>helm(g):null,face:{mouth:'grin'}})})),
   sfx:[[0,'silnik',-4,st+.5],[.6,'klakson',-14],[st,'olowek',0,.6],[st+.2,'pop_c',-6],[st+.4,'pop_soft',-6]]});
 const rg=.55;
-shot(L(18,6),'wjazd_bus',{id:'wikingowie',cam:(t,u)=>({zoom:1.4,u:.46,v:.60}),
-  actors:[[DUN[0],.22],[DUN[2],.50],[DUN[4],.78]].map(([w,uu],i)=>({who:w,u:uu,v:t=>lerp(1.25,.96,back((t-.1-i*.12)/rg)),H:.46,z:i,pose:t=>pose({R:i===1?[620,lerp(700,380,Math.abs(Math.sin(t*6))),-.4,1]:[635,930],top:g=>{helm(g);if(i===1)miecz(g,640,lerp(700,380,Math.abs(Math.sin(t*6))),-.2);},face:{mouth:'grin',look:[i===0?.4:-.3,0],brow:.4,blink:blinkAt(t,.9+i*.2)}})})),
+shot(L(18,6),'wjazd_bus',{id:'wikingowie',cam:(t,u)=>({zoom:1.08,u:.5,v:.55}),
+  actors:[[DUN[0],.19],[DUN[2],.50],[DUN[4],.81]].map(([w,uu],i)=>({who:w,u:uu,v:t=>lerp(1.25,.96,back((t-.1-i*.12)/rg)),H:.40,z:i,pose:t=>pose({R:i===1?[620,lerp(700,380,Math.abs(Math.sin(t*6))),-.4,1]:[635,930],top:g=>{helm(g);if(i===1)miecz(g,640,lerp(700,380,Math.abs(Math.sin(t*6))),-.2);},face:{mouth:'grin',look:[i===0?.4:-.3,0],brow:.4,blink:blinkAt(t,.9+i*.2)}})})),
   sfx:[[.1,'whoosh_quick',-4],[.3,'okrzyk_hej',-8],[.6,'smiech_tlum',-10,1.4]]});
 // ---- 19. plac: tłum i kadzie wina ----
 const kd=L(19,7)-L(19);
 shot(L(19),'plac',{id:'plac',cam:(t,u)=>({z:-.4*sm(u),zoom:1.05,v:.56}),
-  actors:[...SAS.map((w,i)=>({who:w,u:.12+i*.19,v:.78+(i%2)*.03,H:.28,z:-3+i,draw:t=>(t-.3-i*.08)/.35,pose:t=>pose({R:i%2?[640,450+Math.sin(t*9+i)*40,-.2,1]:[635,930],face:{mouth:'grin',look:[Math.sin(i),0],blink:blinkAt(t,.9+i*.1)}})})),
-    {who:HERO,u:.5,v:.95,H:.40,z:5,pose:t=>pose({over:plaster,face:{look:[0,0],mouth:'grin',blink:blinkAt(t,1.4)}})}],
-  over:(t)=>{if(t>kd){for(const uu of[.24,.76]){const[x,y]=plateScreen(uu,.60);const k=back((t-kd)/.3);O.save();O.translate(x,y-280);O.scale(k,k);strzalka(0,-120,0,0,1,'#ffd23f',18);O.restore();}txt('WINO',W/2,420,110,{fill:'#c8302f',stroke:'#fff7e2',lw:.2,scale:back((t-kd-.1)/.3)});}},
+  actors:[...SAS.map((w,i)=>({who:w,u:[.36,.64,.43,.57,.5][i],v:[.70,.70,.725,.725,.69][i],H:.20,z:[-4,-4,-3,-3,-5][i],draw:t=>(t-.3-i*.08)/.35,pose:t=>pose({R:i%2?[640,450+Math.sin(t*9+i)*40,-.2,1]:[635,930],face:{mouth:'grin',look:[Math.sin(i),0],blink:blinkAt(t,.9+i*.1)}})})),
+    {who:HERO,u:.5,v:.95,H:.31,z:5,pose:t=>pose({over:plaster,face:{look:[0,0],mouth:'grin',blink:blinkAt(t,1.4)}})}],
+  over:(t)=>{if(t>kd){for(const uu of[.15,.85]){const[x,y]=plateScreen(uu,.62);const k=back((t-kd)/.3);O.save();O.translate(x,y-280);O.scale(k,k);strzalka(0,-120,0,0,1,'#ffd23f',18);O.restore();}txt('WINO',W/2,420,110,{fill:'#c8302f',stroke:'#fff7e2',lw:.2,scale:back((t-kd-.1)/.3)});}},
   sfx:[[0,'whoosh_quick',-6],[0,'jarmark',-10,3.4],[.3,'olowek',-4,.8],[kd,'pop_b',-2],[kd+.1,'plum',-6]]});
 // hełm wikinga opada widzowi na nos (dopowiedziane w obrazie)
-shot(L(19,9),'plac',{id:'helm',cam:(t,u)=>({zoom:1.38,u:.5,v:.66}),
-  actors:[{who:DUN[4],u:.70,v:.93,H:.60,z:1,pose:t=>pose({R:t<.4?[560,250,-.2,1]:[635,930],top:g=>{if(t>.4)helm(g);},face:{mouth:'grin',look:[-.7,.3]}})},
-    {who:HERO,u:.36,v:.97,H:.48,z:3,pose:t=>pose({top:g=>{if(t>.4){g.at(0,lerp(-200,90,sm((t-.4)/.3)),0,1,1,()=>helm(g));}},face:{look:[.4,-.3],mouth:'grin',blink:t>.7?1:0}})}],
+shot(L(19,9),'plac',{id:'helm',cam:(t,u)=>({zoom:1.15,u:.5,v:.60}),
+  actors:[{who:DUN[4],u:.69,v:.93,H:.50,z:1,pose:t=>pose({R:t<.4?[560,250,-.2,1]:[635,930],top:g=>{if(t>.4)helm(g);},face:{mouth:'grin',look:[-.7,.3]}})},
+    {who:HERO,u:.30,v:.95,H:.40,z:3,pose:t=>pose({top:g=>{if(t>.4){g.at(0,lerp(-200,90,sm((t-.4)/.3)),0,1,1,()=>helm(g));}},face:{look:[.4,-.3],mouth:'grin',blink:t>.7?1:0}})}],
   sfx:[[.4,'whoosh_quick',-4],[.7,'pac',-2],[.75,'smiech_tlum',-10,1.2]]});
 // ---- 20. podpisanie pokoju ----
 const pod=L(20,4)-L(20);
