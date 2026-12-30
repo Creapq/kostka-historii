@@ -1,0 +1,40 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_sniadanie",
+   "sekundy": 13,
+   "prompt": "Quiet curious morning in a sunny white Andalusian town: soft fingerpicked nylon guitar, light and slightly mischievous, a child eating breakfast with no idea a war is on. Same instrument family across the set: Spanish nylon-string guitar, double bass, small string section with a solo violin, snare drum, small Andalusian town brass band. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "b_traktory",
+   "sekundy": 11,
+   "prompt": "Comic toy-soldier march: crisp snare drum rolls, pompous little guitar strums and pizzicato bass, a town's army of seven tractors parading, playful and silly. Same instrument family across the set: Spanish nylon-string guitar, double bass, small string section with a solo violin, snare drum, small Andalusian town brass band. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "c_tablica",
+   "sekundy": 18,
+   "prompt": "Creeping unease: low bowed double bass, sparse plucked notes, a mysterious sign at the road and a foreign prisoner, slightly comic suspense with a short dissonant scrape at the end. Same instrument family across the set: Spanish nylon-string guitar, double bass, small string section with a solo violin, snare drum, small Andalusian town brass band. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "d_uchwala",
+   "sekundy": 20,
+   "prompt": "Wonder and discovery in a dusty archive: solo violin in early 19th century style with soft strings, an old war declaration from 1809, Napoleon crossing the mountains, then a held note of disbelief. Same instrument family across the set: Spanish nylon-string guitar, double bass, small string section with a solo violin, snare drum, small Andalusian town brass band. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "e_zart",
+   "sekundy": 11,
+   "prompt": "Relief and laughter: the nylon guitar returns bright and warm, a gentle joke revealed, light rhythmic plucks like sawing, cheerful. Same instrument family across the set: Spanish nylon-string guitar, double bass, small string section with a solo violin, snare drum, small Andalusian town brass band. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "f_wikingowie",
+   "sekundy": 16,
+   "prompt": "Joyful town fiesta in the square: festive Andalusian brass band with snare and guitar, buses of smiling guests in plastic viking helmets, wine and dancing, big and happy. Same instrument family across the set: Spanish nylon-string guitar, double bass, small string section with a solo violin, snare drum, small Andalusian town brass band. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  },
+  {
+   "nazwa": "g_pokoj",
+   "sekundy": 12,
+   "prompt": "Warm and moved: tender nylon guitar with soft strings for a peace signing, then quiet dry pause and one clean final chord. Same instrument family across the set: Spanish nylon-string guitar, double bass, small string section with a solo violin, snare drum, small Andalusian town brass band. D minor / F major, 96 BPM. Starts at once with no intro. Leaves space for a narrator, no vocals, original melody, no known song."
+  }
+ ]
+}
