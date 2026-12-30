@@ -21,7 +21,7 @@ for k in O["glosy"]:
         if s[-1] in ".,:?!…”" and dl > 3 or dl+len(nast) > 15 or not nast or len(cur) >= 3:
             kaw.append(dict(g=k["g"], sl=cur, a=cur[0][1]["t"], b=cur[-1][1]["end"])); cur = []
 for a, b in zip(kaw, kaw[1:]): a["b"] = min(b["a"], a["b"]+.35)
-def napis(d_img, t):
+def napis(d_img, t, y0=1150):
     for k in kaw:
         if k["a"]-.03 <= t < k["b"]:
             age = t-k["a"]; sz = int(84*(1+.14*max(0, 1-(age+.03)/.1))); f = ft(sz); im = Image.new("RGBA", (W, 420), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -40,7 +40,7 @@ def napis(d_img, t):
                     d.text((x, y), s, font=f, fill=kol, anchor="lm", stroke_width=11, stroke_fill="black"); x += d.textlength(s+" ", font=f)
                 y += 104
             sh = im.filter(ImageFilter.GaussianBlur(10)); a = sh.split()[3].point(lambda v: int(v*.8)); bl = Image.new("RGBA", im.size, (0, 0, 0, 255)); bl.putalpha(a)
-            d_img.paste(bl, (0, 1150+8), bl); d_img.paste(im, (0, 1150), im); return
+            d_img.paste(bl, (0, y0+8), bl); d_img.paste(im, (0, y0), im); return
 # ---------- nakładki
 def pigulka(w, h, r, kol, a): im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).rounded_rectangle((0, 0, w-1, h-1), r, fill=(*kol, a)); return im
 def baner(t):  # powiadomienie o SMS-ie w pierwszych sekundach
@@ -68,7 +68,7 @@ def karty(img, t):
 def haczyk(img, t):  # tytuł od pierwszej klatki; na końcu prośba o A albo B
     d = ImageDraw.Draw(img)
     if t < A("sms"):
-        for i, (x, k) in enumerate((("TO NIE JEST", "white"), ("MÓJ TATA", ZOL))): d.text((W/2, 200+i*128), x, font=ft(124), fill=k, anchor="mm", stroke_width=12, stroke_fill="black")
+        for i, (x, k) in enumerate((("TO NIE JEST", "white"), ("MÓJ TATA", ZOL))): d.text((W/2, 186+i*150), x, font=ft(124), fill=k, anchor="mm", stroke_width=12, stroke_fill="black")
     if Z["N17"][1]+.1 <= t < A("cios"): d.text((W/2, 1360), "Napisz: A czy B?", font=ft(96), fill=ZOL, anchor="mm", stroke_width=12, stroke_fill="black")
 def tetno(t):
     b = 78+14*min(1, t/12)+24*max(0, min(1, (t-28)/6))
@@ -116,7 +116,7 @@ def obrob(fr, i):
     if u != "czern":
         haczyk(img, t); zasady(img, t); puls(img, i) if u != "cios" else None; karty(img, t) if u != "cios" else None; b, q = baner(t)
         if b: img.paste(b, (60, int(-200+360*q)), b)
-        napis(img, t)
+        napis(img, t, 1265 if u in ("sms2", "pisze") else 1150)
     return img
 def robota(a): return obrob(*a).tobytes()
 # ---------- dźwięk
