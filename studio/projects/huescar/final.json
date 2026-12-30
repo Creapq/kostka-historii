@@ -1,0 +1,181 @@
+{
+ "silnik": "swiat3d",
+ "audio": "huescar/mix.wav",
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "globus",
+    "frames": 44,
+    "tlo": "gabinet"
+   },
+   {
+    "id": "sniadanie",
+    "frames": 57,
+    "tlo": "kuchnia"
+   },
+   {
+    "id": "huescar",
+    "frames": 46,
+    "tlo": "miasteczko_dawn"
+   },
+   {
+    "id": "linia_na_polnoc",
+    "frames": 79,
+    "tlo": "miasteczko_dawn"
+   },
+   {
+    "id": "podworko",
+    "frames": 76,
+    "tlo": "podworko"
+   },
+   {
+    "id": "tata_traktor",
+    "frames": 46,
+    "tlo": "podworko"
+   },
+   {
+    "id": "gazeta",
+    "frames": 54,
+    "tlo": "kuchnia"
+   },
+   {
+    "id": "siedem_traktorow",
+    "frames": 62,
+    "tlo": "pole"
+   },
+   {
+    "id": "pancerne",
+    "frames": 78,
+    "tlo": "pole"
+   },
+   {
+    "id": "czolgi",
+    "frames": 81,
+    "tlo": "pole"
+   },
+   {
+    "id": "radni",
+    "frames": 86,
+    "tlo": "rada"
+   },
+   {
+    "id": "tablica",
+    "frames": 103,
+    "tlo": "wjazd_mgla"
+   },
+   {
+    "id": "wrog_to_ty",
+    "frames": 87,
+    "tlo": "wjazd_mgla"
+   },
+   {
+    "id": "jeniec",
+    "frames": 94,
+    "tlo": "uliczka"
+   },
+   {
+    "id": "kajdanki",
+    "frames": 37,
+    "tlo": "areszt"
+   },
+   {
+    "id": "nie_umieja",
+    "frames": 62,
+    "tlo": "areszt"
+   },
+   {
+    "id": "wczesniej",
+    "frames": 54,
+    "tlo": "archiwum"
+   },
+   {
+    "id": "uchwala",
+    "frames": 103,
+    "tlo": "archiwum"
+   },
+   {
+    "id": "wypowiedzenie",
+    "frames": 100,
+    "tlo": "rada_1809"
+   },
+   {
+    "id": "napoleon",
+    "frames": 113,
+    "tlo": "gabinet"
+   },
+   {
+    "id": "pokoj_1814",
+    "frames": 46,
+    "tlo": "wieza"
+   },
+   {
+    "id": "luneta",
+    "frames": 76,
+    "tlo": "wieza"
+   },
+   {
+    "id": "172",
+    "frames": 102,
+    "tlo": "archiwum"
+   },
+   {
+    "id": "zaproszenie",
+    "frames": 70,
+    "tlo": "wjazd"
+   },
+   {
+    "id": "zart",
+    "frames": 62,
+    "tlo": "wjazd"
+   },
+   {
+    "id": "pila",
+    "frames": 127,
+    "tlo": "warsztat"
+   },
+   {
+    "id": "autobusy",
+    "frames": 80,
+    "tlo": "wjazd_bus"
+   },
+   {
+    "id": "wikingowie",
+    "frames": 51,
+    "tlo": "wjazd_bus"
+   },
+   {
+    "id": "plac",
+    "frames": 84,
+    "tlo": "plac"
+   },
+   {
+    "id": "helm",
+    "frames": 31,
+    "tlo": "plac"
+   },
+   {
+    "id": "podpisanie",
+    "frames": 68,
+    "tlo": "rada_pokoj"
+   },
+   {
+    "id": "rocznica",
+    "frames": 63,
+    "tlo": "rada_pokoj"
+   },
+   {
+    "id": "bilans",
+    "frames": 116,
+    "tlo": "archiwum"
+   },
+   {
+    "id": "haslo",
+    "frames": 162,
+    "tlo": "archiwum"
+   }
+  ]
+ }
+}
