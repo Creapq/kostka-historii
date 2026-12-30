@@ -5,7 +5,7 @@ from scena import *
 from time import time
 O = json.load(open(HERE/"os.json")); FPS = O["fps"]; N = O["n"]; Z = O["Z"]
 A = lambda k: Z[k][0]
-B = lambda k: Z[k][0]+Z[k][1]
+B = lambda k: Z[k][1]
 SMS = Z["sms"]; HIT = Z["hit"]
 cl = lambda x: max(0., min(1., x))
 ss = lambda x: (lambda u: u*u*(3-2*u))(cl(x))
@@ -20,7 +20,7 @@ def drg(t, a=1): return (a*(math.sin(t*1.9)+.6*math.sin(t*4.3+1)+.25*math.sin(t*
 
 UJ = [("wiz1", 0), ("sms1", A("N2")-.1), ("przedpokoj", A("N3")-.12), ("puste", A("N4")-.08), ("wiz2", Z["puk2"][0]-.12), ("cechy", A("N5")-.05), ("oczy", A("N6")-.1),
       ("sms2", SMS[1]-.35), ("pstryk", A("N8")-.1), ("ciemne", A("N8")+.85), ("podejscie", A("N9")-.1), ("pusto", A("pusto")), ("twarz", HIT[0]), ("dzwoni", A("dzwonek")),
-      ("mama", A("odbior")), ("gdzie", A("N11")-.1), ("mama2", A("M2")-.08), ("szpara", A("koniecM")+.1), ("pisze", A("N13")-.1), ("mieszkanie", A("N13")+Z["N13"][1]*.52), ("sms3", SMS[2]-.25),
+      ("mama", A("odbior")), ("gdzie", A("N11")-.1), ("mama2", A("M2")-.08), ("szpara", A("koniecM")+.1), ("pisze", A("N13")-.1), ("mieszkanie", A("N13")+1.95), ("sms3", SMS[2]-.25),
       ("obrot", A("obrot")), ("A", A("N15")-.08), ("B", A("N16")-.08), ("final", A("N17")-.05), ("cios", A("cios")), ("czern", A("cios")+.2)]
 def ujecie(t):
     r = UJ[0]
@@ -143,11 +143,11 @@ class Film(Swiat):
         if f.exists(): s.uderz = json.load(open(f))
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--klatki"); a.add_argument("--czesc"); a.add_argument("--skala", type=int, default=100); a.add_argument("--probki", type=int); a.add_argument("--out", default="/tmp/kl"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--klatki"); a.add_argument("--czesc"); a.add_argument("--zakres"); a.add_argument("--skala", type=int, default=100); a.add_argument("--probki", type=int); a.add_argument("--out", default="/tmp/kl"); a = a.parse_args()
     w = Film(); w.dodaj(); r = w.sc.render; r.resolution_percentage = a.skala; r.image_settings.file_format = "PNG"; r.image_settings.compression = 30; os.makedirs(a.out, exist_ok=True)
     if a.probki: w.sc.cycles.samples = a.probki
     if a.klatki: K = [int(float(x)) for x in a.klatki.split(",")]
-    else: i, n = map(int, a.czesc.split("/")); K = [k for k in range(N) if k % n == i]
+    else: i, n = map(int, a.czesc.split("/")); X = [k for z in a.zakres.split(",") for k in range(int(z.split("-")[0]), int(z.split("-")[1])+1)] if a.zakres else range(N); K = [k for k in X if k % n == i]
     for f in K:
         p = f"{a.out}/{f:05d}.png"
         if os.path.exists(p): continue

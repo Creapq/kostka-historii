@@ -69,7 +69,7 @@ def haczyk(img, t):  # tytuł od pierwszej klatki; na końcu prośba o A albo B
     d = ImageDraw.Draw(img)
     if t < A("sms"):
         for i, (x, k) in enumerate((("TO NIE JEST", "white"), ("MÓJ TATA", ZOL))): d.text((W/2, 200+i*128), x, font=ft(124), fill=k, anchor="mm", stroke_width=12, stroke_fill="black")
-    if Z["N17"][0]+Z["N17"][1]+.1 <= t < A("cios"): d.text((W/2, 1360), "Napisz: A czy B?", font=ft(96), fill=ZOL, anchor="mm", stroke_width=12, stroke_fill="black")
+    if Z["N17"][1]+.1 <= t < A("cios"): d.text((W/2, 1360), "Napisz: A czy B?", font=ft(96), fill=ZOL, anchor="mm", stroke_width=12, stroke_fill="black")
 def tetno(t):
     b = 78+14*min(1, t/12)+24*max(0, min(1, (t-28)/6))
     for h, m in ((Z["hit"][0], 46), (Z["obrot"][0], 30), (Z["hit"][1], 34)): b += m*(t > h)*math.exp(-max(0, t-h)/9)
@@ -92,7 +92,7 @@ yy, xx = np.mgrid[0:Hh, 0:W]; rr = np.hypot((xx-W/2)/(W/2), (yy-Hh/2)/(Hh/2)); V
 sys.argv = [sys.argv[0]]
 def ujecia():
     import re, types
-    s = (H/"film.py").read_text(); a = s.index("UJ = ["); b = s.index("class Film"); ns = dict(Z=Z, SMS=Z["sms"], HIT=Z["hit"], A=A, B=lambda k: Z[k][0]+Z[k][1]); exec(s[a:b], ns); return ns["ujecie"]
+    s = (H/"film.py").read_text(); a = s.index("UJ = ["); b = s.index("class Film"); ns = dict(Z=Z, SMS=Z["sms"], HIT=Z["hit"], A=A, B=lambda k: Z[k][1]); exec(s[a:b], ns); return ns["ujecie"]
 UJ = ujecia(); rng = np.random.default_rng(1); ZIARNO = [rng.normal(0, 1, (Hh//2, W//2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1) for _ in range(6)]
 def obrob(fr, i):
     t = i/FPS; u, t0, t1 = UJ(t); x = fr.astype(np.float32)
@@ -110,7 +110,7 @@ def obrob(fr, i):
         if 0 <= a < .06: x = x*.6+100
     if u == "czern": x *= 0
     img = Image.fromarray(np.clip(x, 0, 255).astype(np.uint8))
-    if u in ("sms1", "sms2", "pisze", "sms3", "mama2"):  # powolny najazd i skok na treść wiadomości
+    if u in ("sms1", "sms2", "pisze", "sms3", "mama", "mama2"):  # powolny najazd i skok na treść wiadomości
         z = 1.0+.05*(t-t0)/(t1-t0); sk = {"sms1": A("N2")+2.55, "sms2": Z["sms"][1]+.75, "sms3": A("N14")+1.25}.get(u, 99); z += .16*(1-math.exp(-max(0, t-sk)*14))
         w, h = W/z, Hh/z; cx, cy = W*.5, Hh*(.40 if u != "sms3" else .5); l = min(max(0, cx-w/2), W-w); g = min(max(0, cy-h/2), Hh-h); img = img.resize((W, Hh), Image.BICUBIC, (l, g, l+w, g+h))
     if u != "czern":

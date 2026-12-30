@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: niety-${{ github.ref }}
+  group: niety-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   klatki:
@@ -30,7 +30,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
           pip install -q -r requirements-render.txt
       - working-directory: studio/projects/niety/film
-        run: read -r S P < render.txt; python film.py --czesc ${{ matrix.i }}/20 --skala $S --probki $P --out "$RUNNER_TEMP/kl"
+        run: read -r S P Z < render.txt; python film.py --czesc ${{ matrix.i }}/20 --skala $S --probki $P ${Z:+--zakres $Z} --out "$RUNNER_TEMP/kl"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: kl-${{ matrix.i }}
@@ -51,5 +51,5 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           ls kl | wc -l
-          ffmpeg -loglevel error -y -framerate 24 -i kl/%05d.png -c:v libx264 -preset medium -crf 7 -pix_fmt yuv444p obraz.mp4
+          ffmpeg -loglevel error -y -framerate 24 -pattern_type glob -i "kl/*.png" -c:v libx264 -preset medium -crf 7 -pix_fmt yuv444p obraz.mp4
           gh release create "podglad-niety-${{ github.run_id }}" obraz.mp4 --repo "$GITHUB_REPOSITORY" --draft --title "podglad niety" --notes "Surowy obraz bez napisów i dźwięku"
