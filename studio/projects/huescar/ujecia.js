@@ -209,7 +209,7 @@ shot(L(18,6),'wjazd_bus',{id:'wikingowie',cam:(t,u)=>({zoom:1.08,u:.5,v:.55}),
 const kd=L(19,7)-L(19);
 shot(L(19),'plac',{id:'plac',cam:(t,u)=>({z:-.4*sm(u),zoom:1.05,v:.56}),
   actors:[...SAS.map((w,i)=>({who:w,u:[.36,.64,.43,.57,.5][i],v:[.70,.70,.725,.725,.69][i],H:.20,z:[-4,-4,-3,-3,-5][i],draw:t=>(t-.3-i*.08)/.35,pose:t=>pose({R:i%2?[640,450+Math.sin(t*9+i)*40,-.2,1]:[635,930],face:{mouth:'grin',look:[Math.sin(i),0],blink:blinkAt(t,.9+i*.1)}})})),
-    {who:HERO,u:.5,v:.95,H:.31,z:5,pose:t=>pose({over:plaster,face:{look:[0,0],mouth:'grin',blink:blinkAt(t,1.4)}})}],
+    {who:HERO,u:.5,v:.985,H:.235,z:5,pose:t=>pose({over:plaster,face:{look:[0,0],mouth:'grin',blink:blinkAt(t,1.4)}})}],
   over:(t)=>{if(t>kd){for(const uu of[.15,.85]){const[x,y]=plateScreen(uu,.62);const k=back((t-kd)/.3);O.save();O.translate(x,y-280);O.scale(k,k);strzalka(0,-120,0,0,1,'#ffd23f',18);O.restore();}txt('WINO',W/2,420,110,{fill:'#c8302f',stroke:'#fff7e2',lw:.2,scale:back((t-kd-.1)/.3)});}},
   sfx:[[0,'whoosh_quick',-6],[0,'jarmark',-10,3.4],[.3,'olowek',-4,.8],[kd,'pop_b',-2],[kd+.1,'plum',-6]]});
 // hełm wikinga opada widzowi na nos (dopowiedziane w obrazie)
