@@ -1,2049 +1,1550 @@
 [
  {
-  "voice_id": "P2244jTXPnenPJjaAnTC",
-  "name": "Jakub Talarek - Deep, serious voice",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "A deep, serious voice crafted for immersive storytelling—perfect for tales and bedtime stories, with a natural ability to build suspense for horror and thriller narratives.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/P2244jTXPnenPJjaAnTC/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoieFRuT0VvcHBVbE1rSkZCa3RmQndqWE5QWlFDMiIsImZpbGVuYW1lIjoiVWVZZklYZDlpM0FwS0hhZ1VLSG8ubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 5500,
-  "notice_period": 730,
-  "frazy": [
-   "deep",
-   "horror"
-  ],
-  "model": "eleven_v4",
-  "probka": "jakub-talarek-deep-serious-voi_P2244jTXPnenPJjaAnTC.mp3"
- },
- {
-  "voice_id": "18X2yBovneA0q06wd8E9",
-  "name": "Vincent Crowe - Dark & Haunting Tales",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "de",
-  "description": "Deep, dark, mysterious German male voice with calm, haunting, suspenseful delivery. Perfect for horror, psychological thrillers, crime, true crime, supernatural mysteries, paranormal stories, ghost stories, Gothic horror, dark fantasy, LitRPG, creepypasta, scary stories, mystery podcasts & audiobooks. His low, warm, resonant tone, intimate whispers, deliberate pacing & subtle menace create chilling, cinematic storytelling filled with tension and psychological unease. ",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/18X2yBovneA0q06wd8E9/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJmZjc0YmNjMTc1MWE0YTNkOTMzYTg2MjI0NjZlMmM4MyIsImZpbGVuYW1lIjoiU01HTkpmazZjSUtBZ0JqYm05V2MubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 5026,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious",
-   "horror"
-  ],
-  "model": "eleven_v4",
-  "probka": "vincent-crowe-dark-haunting-ta_18X2yBovneA0q06wd8E9.mp3"
- },
- {
-  "voice_id": "MM9TwXLP67IpAXY0UOGg",
-  "name": "Mateusz - Polish Legend Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Deep Polish male voice with a warm, calm, and trustworthy tone. Low baritone with rich chest resonance and clear articulation. Natural storyteller, ideal for Polish legends, fantasy, historical documentaries, audiobooks, and immersive narration. Speaks at a relaxed pace with confidence, authenticity, and a mysterious atmosphere.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/d309125f69fc4732af73c9daf334942c/voices/MM9TwXLP67IpAXY0UOGg/1df4d335-033d-4216-baed-6c88a75bed9f.mp3",
-  "cloned_by_count": 839,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious",
-   "storyteller"
-  ],
-  "model": "eleven_v4",
-  "probka": "mateusz-polish-legend-narrator_MM9TwXLP67IpAXY0UOGg.mp3"
- },
- {
-  "voice_id": "QQmFKlFOzPsdhlGE46sc",
-  "name": "Marketing Mike - Deep Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "A grounded and articulate voice, perfectly suited for long-form narration and audiobooks. Possesses a natural, conversational style that feels authentic and trustworthy, making her an excellent choice for self-help content, podcasts, and deep philosophical dives. This voice carries a confident and versatile tone, ideal for projects that require a balance of authority and raw vulnerability.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/45ea1510441548a79348281453172843/voices/QQmFKlFOzPsdhlGE46sc/9L6W7tqqw9yjjXhJBIjO.mp3",
-  "cloned_by_count": 746,
-  "notice_period": 730,
-  "frazy": [
-   "deep",
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "PnWXe9LmhZt4kPGx77ao",
-  "name": "Prabodh - Deep & Mysterious Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "mr",
-  "description": "Dark, intense and dramatic — Prabodh speaks low and slow, in a rich, resonant tone that holds a pause before the reveal and keeps a listener leaning in. Built for suspense stories, thriller audiobooks, true crime podcasts, horror stories, scary bedtime stories, crime series, whodunit fiction, psychological thrillers and documentary voiceover. Ideal for audiobook publishers, story apps, podcast networks, horror channels, OTT platforms and sleep story apps.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/514d94e9241c48e8b7905375729c436f/voices/PnWXe9LmhZt4kPGx77ao/zmZ4qDuJRLSTD2yYgmeW.mp3",
-  "cloned_by_count": 665,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious",
-   "horror"
-  ]
- },
- {
-  "voice_id": "2o3Qf2BpISyIwQ1IpEvf",
-  "name": "Pavel G. - Polish Narrator & Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "A natural Polish male voice with a warm, deep tone, clear articulation and expressive intonation. Calm and confident, with an engaging storytelling style that feels authentic and easy to listen to. Ideal for social media, documentaries, audiobooks, podcasts, educational content and commercial voiceovers.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/a8be839cbf48484599d14586538f6bfa/voices/2o3Qf2BpISyIwQ1IpEvf/b9b90e72-0cae-4259-996f-4357610b387c.mp3",
-  "cloned_by_count": 538,
-  "notice_period": 730,
-  "frazy": [
-   "deep",
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "Z85HLFIURgDHWb4DHd03",
-  "name": "Wojtek - Natural, Storyteller, Calm",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "A Polish male voice for calm narration. Features a natural speaking style, restrained expression, and a subtle build-up of tension. Well-suited for creepypastas, horror stories, audiobooks, and longer-form narratives.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b83f5bd181a04688828af245e8d63c0a/voices/Z85HLFIURgDHWb4DHd03/fqWxssdtFkfVFhDIJfG3.mp3",
-  "cloned_by_count": 377,
-  "notice_period": 730,
-  "frazy": [
-   "horror",
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "H5xTcsAIeS5RAykjz57a",
-  "name": "Alex - Warm Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "classy",
-  "use_case": "informative_educational",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Middle aged European (polish) Male with a stead & calm voice. Great for documentaries, audiobook, ads.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/H5xTcsAIeS5RAykjz57a/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiT0w1NVlLQUxlYWI3bHlJZkRLd2UwbDJiMWJSMiIsImZpbGVuYW1lIjoiOGZlNGJhNDctZjEwNy00Yjc3LTk2MWMtZWYzYTNlOTM5OTU1Lm1wMyIsInRpbWVzdGFtcCI6MTc5Nzk1ODgwMDAwMDAwMH0%3D",
-  "cloned_by_count": 593066,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "5egO01tkUjEzu7xSSE8M",
-  "name": "Carmelo - Mature, Mysterious and Clear",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "peninsular",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "es",
-  "description": "Mature, wise, smooth and deep storytelling Spanish voice. The voice of experience from a professional mature voice actor. The warm, raspy, whispery tone makes it ideal for adding depth and emotion to your stories.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/0DpohMMjjdS9EL1e1JomEmnZraP2/voices/5egO01tkUjEzu7xSSE8M/uSWwZMtApWBuaSW2cKXR.mp3",
-  "cloned_by_count": 535752,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "tZssYepgGaQmegsMEXjK",
-  "name": "True - Crime & Horror Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "american",
-  "descriptive": "serious",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "en",
-  "description": "Scary podcasts, audiobooks. Social media documentary content. A whispery, dark, eerie, calm and haunting voice by Hey Its Brad for thrillers, paranormal ghost stories. Serious, chilling, suspenseful and creepy. American male.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/tZssYepgGaQmegsMEXjK/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiMjEwOTQxNmM3NTE0NDQ5YTVmMDY1NDBkMTBmMGU3MyIsImZpbGVuYW1lIjoiekJrWVplZGp0NFlxYWRzeXVzZFMubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 333057,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "o2xdfKUpc1Bwq7RchZuW",
-  "name": "Piotr - Engaging, Reassuring Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Ciepły, niski głos, który budzi zaufanie. Idealny do reklam, filmów i audiobooków.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/WREaahKO7NZBbjp6DTUFGPrnqHD3/voices/o2xdfKUpc1Bwq7RchZuW/FVTB9TXCDzUSEKDPzIvD.mp3",
-  "cloned_by_count": 249827,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "tTZ0TVc9Q1bbWngiduLK",
-  "name": "Rudra - Dark, Suspensful and Mysterious",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "indian",
-  "descriptive": "serious",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "en",
-  "description": "Rudra possesses a captivating English voice, perfect for weaving tales of suspense and intrigue. With a deep, measured tone and subtle intensity, his narration builds tension effortlessly, drawing listeners into the heart of the story. Every word carries a hint of mystery, keeping audiences on the edge of their seats and hanging on to every twist and turn.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/514d94e9241c48e8b7905375729c436f/voices/tTZ0TVc9Q1bbWngiduLK/mRNX3bQ1OUFeWExEmf3Y.mp3",
-  "cloned_by_count": 234424,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "8z82LG47qQ2qjeeQB8lk",
-  "name": "Kenneth - Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "american",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "en",
-  "description": "A calm, low-pitched baritone voice, with a slow, measured pace and very clear diction. This deliberate delivery creates a soothing yet mysterious atmosphere, making it ideal for narrative storytelling.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/c2c551bea72d4afeb2cc09deb3acef5e/voices/8z82LG47qQ2qjeeQB8lk/8njBWGKktWGqpXfNwMak.mp3",
-  "cloned_by_count": 174589,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "nZ5WsS2E2UAALki8m2V6",
-  "name": "Ranbir - Intense and Cinematic",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "indian",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "en",
-  "description": "An immersive voice made for gripping thrillers, crime series, and suspense-driven storytelling.\n\nRanbir M’s tone is intense and cinematic, drawing listeners into mysterious plots and dramatic moments with ease. Whether it's a spine-tingling podcast or a high-stakes YouTube episode, his voice builds tension while keeping audiences hooked.\n\nPerfect for thriller podcasts, YouTube crime stories, horror narration, and suspense series across platforms like Spotify and Audible.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/nZ5WsS2E2UAALki8m2V6/p0U2j0PlBfKQDx3UgT1m.mp3",
-  "cloned_by_count": 166040,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "xsSg7GkDPDhaGZpbKOLn",
-  "name": "Tomasz Z - Expressive and Deep",
-  "gender": "male",
-  "age": "old",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "The deep and expressive voice of the man from children's fairy tales",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/xsSg7GkDPDhaGZpbKOLn/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJjYzBkYjhlYjBkMmU0NzlmYjM2NzIxYWQyYTY0MTg3MCIsImZpbGVuYW1lIjoiYk9hemVtdDVKMEp2THFWTmF0V28ubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 128239,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "K3TeN3ZVK8WnOeJ0NYqZ",
-  "name": "David - Deep, Attractive, Mysterious",
-  "gender": "male",
-  "age": "young",
-  "accent": "latin american",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "es",
-  "description": "Deep, attractive, and mysterious male voice designed for viral horror, true crime, investigations, creepypastas, and dark storytelling.\n\nCinematic tone with stable, immersive delivery—perfect for Social Media, podcasts, mystery stories and viral crime content.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/69425793e1ed43729c256a0936a8e0c2/voices/K3TeN3ZVK8WnOeJ0NYqZ/5bmEdN95BQs3JUcwbxWo.mp3",
-  "cloned_by_count": 123123,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "k0gtD0Bbpi6hL40jfHfm",
-  "name": "Niraj - Cinematic Horror Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "intense",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "hi",
-  "description": "Expressive, deeply immersive, and cinematically charged — Niraj pulls listeners straight into the heart of every horror story with a delivery that makes darkness feel visceral and every reveal feel inevitable. His rich, atmospheric narration builds worlds that are impossible to leave. Built for horror audiobooks, cinematic dark fiction, and supernatural storytelling. Ideal for horror podcast networks, OTT platforms, and audiobook studios.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/k0gtD0Bbpi6hL40jfHfm/5YeYOluxCfPRYKLRyBnm.mp3",
-  "cloned_by_count": 98331,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "g8ZOdhoD9R6eYKPTjKbE",
-  "name": "Tomasz - Deep and Raspy",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "",
-  "use_case": "informative_educational",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "A mid-aged , deep, clean and calm man's voice",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/g8ZOdhoD9R6eYKPTjKbE/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoidlE4MWxrdTA4Qld3b3ZoczBpTXhMbXc2cHlIMiIsImZpbGVuYW1lIjoiOTM5ZjlkZGMtNmY3MC00MDQ2LWFmZDctMDE4NzM1MGUyOTRkLm1wMyIsInRpbWVzdGFtcCI6MTc5Nzk1ODgwMDAwMDAwMH0%3D",
-  "cloned_by_count": 96761,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "h83JI5fjWWu9AOKOVRYh",
-  "name": "Wojciech - Rich, Intimate Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "A deep young adult Polish voice, mid-low tone, a little bit intimate. Great for Story and Narrative driven projects - especially Audiobooks. High quality audio.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/2f86e8fce6f344adaeb33245f8f7698a/voices/h83JI5fjWWu9AOKOVRYh/Gj07YvUHbQHNiVscmBOG.mp3",
-  "cloned_by_count": 85841,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "EeTjZnu1OfgjhGKT6ywY",
-  "name": "Lax Whisper",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "brazilian",
-  "descriptive": "whispery",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pt",
-  "description": "Deep, hoarse, mysterious, and expressive voice.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/9BSPmhBJkheqxBPDvE6kddOa9rF3/voices/EeTjZnu1OfgjhGKT6ywY/zB5leEXmDfC0LBaszWXp.mp3",
-  "cloned_by_count": 60969,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "JxVKcxm9wtnCYEs8V00p",
-  "name": "Bruno Siak - Low, Expressive, Serious",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Deep expressive male Polish Voice perfect for Narrations & Storytelling, especially crime and horror stories.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/83bfaf9d571144879b9e09c833d5b8f7/voices/JxVKcxm9wtnCYEs8V00p/JnW5se5S9ItYDeEr6moe.mp3",
-  "cloned_by_count": 50846,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "2jEx4hVYePE2ZcBrZfqj",
-  "name": "Rahat - Narrator",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "confident",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "bn",
-  "description": "The ultimate All-Rounder voice for powerful storytelling. Features a rich, deep, and highly adaptive tone, making it perfect for cinematic Documentaries, spine-chilling Horror stories, videos, and Audiobooks.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/01782f765afd4db4bb29544f375a2880/voices/2jEx4hVYePE2ZcBrZfqj/XzZmwyVGpYtXePJJRVgu.mp3",
-  "cloned_by_count": 39423,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "CPcWisWObLZDGyzPuJxt",
-  "name": "Taksh - High-Intensity Horror Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "intense",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "hi",
-  "description": "Taksh delivers an intense, dark, and immersive horror narration style with a slightly fast, controlled pace that keeps listeners constantly on edge. A well-known voice on ElevenLabs, he has generated close to 500 million characters, reflecting strong creator trust. Ideal for horror stories, dark fiction, thrillers, paranormal tales, and suspense content on YouTube, audiobooks, podcasts, and storytelling apps.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/CPcWisWObLZDGyzPuJxt/G1wNjBywI04tLxZMlTlG.mp3",
-  "cloned_by_count": 33686,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "h9T2LVqn08GUmYXqjOIE",
-  "name": "Kashyap M – Psychological Horror Voice",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "modulated",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "hi",
-  "description": "Kashyap M delivers a deep, gripping intensity that pulls listeners into the darkest corners of horror fiction. His measured, dramatic delivery builds tension naturally — ideal for creepypasta narration, NoSleep stories, psychological horror, SCP readings, and audio drama productions. A powerful fit for faceless horror channels, horror fiction podcasts, dark audiobook production, and content creators building immersive, high-retention horror content.\n\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/h9T2LVqn08GUmYXqjOIE/iBsaDKOnUv8LvcfN4n9O.mp3",
-  "cloned_by_count": 31215,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "GnmcdQ5D9NktfEwK2h3j",
-  "name": "Kamran M - Dramatic & Suspenseful",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "modulated",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "ur",
-  "description": "Chilling, intense, and thrilling — Kamran M pulls listeners into Urdu horror and thriller tales with an unsettling calm rather than shouted scares. His measured delivery lets dread build scene by scene, tightening its grip until the very last line lands. Built for horror audiobooks, thriller podcasts, reels, and narrated fiction. Ideal for creators, studios, and platforms.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/GnmcdQ5D9NktfEwK2h3j/0d6a7f37-c4d8-4783-a956-4dae2a894c62.mp3",
-  "cloned_by_count": 28308,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "4vbMkg7ssABMdO4dMh9i",
-  "name": "James - Confident and Deep",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "casual",
-  "use_case": "conversational",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Relaxed, authentic voice great for online content. With a friendly tone, smooth pacing, and clear articulation, this voice is ideal for spoken-word formats and casual, engaging audio.\n\nBest for: Podcasts & talk shows, YouTube, commentary & reaction videos, Interviews, Q&A sessions & panel discussions, Social media content (Reels, Shorts, TikTok voiceovers), Informal tutorials, how-to videos & guides, Branded podcasts & personal audio newsletters",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/mfAaY90Cy8dcreuMNukdK4Ff3rV2/voices/4vbMkg7ssABMdO4dMh9i/BVW6Tyr8CtYPbOQgmuAv.mp3",
-  "cloned_by_count": 26729,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "ynIo8Bwfrnj9CiMSjKZM",
-  "name": "Michał - Deep, Raspy, and Friendly",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "pleasant",
-  "use_case": "informative_educational",
-  "category": "professional",
-  "language": "pl",
-  "description": "Deep, warm, and happy Polish male voice.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1bd57cb76c8e4f62866a8ef4709b0a18/voices/ynIo8Bwfrnj9CiMSjKZM/ZqYw43Ed7YbxGOanQL98.mp3",
-  "cloned_by_count": 25998,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "1Aie2uJth4C8yJFtqoIC",
-  "name": "Shivank S – Psychological Horror Voice",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "intense",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "hi",
-  "description": "Most AI voices flatten horror — Shivank doesn't. His slow, deliberate delivery and rare modulation range brings horror dialogues to life with the kind of creeping dread that synthetic voices simply cannot replicate. Every pause, every shadowed shift in tone builds atmosphere gradually — keeping listeners on edge, second-guessing, unable to look away. Built for psychological horror dialogues, slow-burn dark fiction, character-driven suspense, and horror audio dramas. ",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/1Aie2uJth4C8yJFtqoIC/bL4RezHDh8pRTMYFPrjV.mp3",
-  "cloned_by_count": 22308,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "zls5CqZjXrhnFftrAPoh",
-  "name": "Aarush – Intense Horror Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "intense",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "hi",
-  "description": "Aarush delivers a deep, modulated voice built for horror storytelling that goes beyond standard narration. While many horror AI voices work mainly for narration, Aarush excels in dialogue-driven horror, handling character voices and emotional shifts with precise modulation. Ideal for horror stories, thrillers, dark fiction, cinematic audio, and suspense podcasts. Perfect for YouTube horror channels, storytelling apps, audiobooks, and immersive audio content.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/zls5CqZjXrhnFftrAPoh/JFGfU42pRbYxcniZkntg.mp3",
-  "cloned_by_count": 21930,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "YkAJCvEzSQvG7K2YK9kx",
-  "name": "Bharadwaj - Deep, Expressive & Horror",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "hi",
-  "description": "Bharadwaj's tone is heavy, gravelly baritone and distinct, deliberate articulation. Perfectly suited for horror, thriller, and dark content, including ghost stories, crime files, psychological mysteries, and dark audio dramas in Hindi. His voice carries weight, mystery, and a chilling texture, allowing him to convey dread, tension, and shock while maintaining a gripping, commanding presence that reflects his unique South Indian artistic roots.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/YkAJCvEzSQvG7K2YK9kx/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJlZDliMDVlNjMyNGM0NTc2ODU0OTAzNTJlOWExZWM5MCIsImZpbGVuYW1lIjoiY1ZXekE4MWs4cTJ1b3dqSnlod2gubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 21770,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "XoHJ8hwSLOtb2sXYdAzv",
-  "name": "Admundo - Pleasant, Deep, and Soothing",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "A deep and pleasant male voice – universal and versatile. For narration, commercials, stories, podcasts.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/2ca28f7040b64ebfb6a989e696fefa16/voices/XoHJ8hwSLOtb2sXYdAzv/boSmw3er3wfPGTtQq7Te.mp3",
-  "cloned_by_count": 21212,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "dZde1M1SiLkAKiqjpqqT",
-  "name": "Anton - Unusual, Pleasant and Mysterious",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "soft",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "uk",
-  "description": "Warm Male Ukrainian baritone with crystal-clear diction and a gentle Slavic undertone. With years of broadcast and voiceover experience, Anton brings dynamic range and emotive depth to every project. His precise  natural warmth inspire trust and engagement—ideal for commercials, documentaries, narration, and eLearning.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/j4cmyfEPTeaApfrbnLeYBKqv1Kl2/voices/dZde1M1SiLkAKiqjpqqT/nsnJFLwrmgCKOzMI1Gm9.mp3",
-  "cloned_by_count": 16563,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "5hobNnfFWAwxjwZSecAE",
-  "name": "Daniel Dark - Crime Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "classy",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "de",
-  "description": "A male voice with a serious, suspenseful tone and a measured, compelling delivery. Ideal for crime stories, psychological thrillers, true crime, mysterious narration, dark documentaries, investigators, villains and dramatic audio fiction. Atmospheric, focused and expressive, with a strong sense of tension and storytelling. Voiced by Christian Plasa.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/408f5707fa3a40c1b8a789ad0430380e/voices/5hobNnfFWAwxjwZSecAE/Cgfg98KrNDSdlw4PgJob.mp3",
-  "cloned_by_count": 16040,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "I9ZSbssU8pRgE3rHwira",
-  "name": "Daniel - Pleasant Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "professional",
-  "use_case": "entertainment_tv",
-  "category": "professional",
-  "language": "pl",
-  "description": "A multilingual voice with calm confidence and clarity. Ideal for global narration, explainers, and editorial formats.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/4b0c456dc8d847c8a20f4b7b38f24262/voices/I9ZSbssU8pRgE3rHwira/fzYMIrZcQpSd4cjpRypp.mp3",
-  "cloned_by_count": 15306,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "iM24R9NjtvveWUNfcT9i",
-  "name": "Pranit - Horror & Dark Narration",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "intense",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "hi",
-  "description": "Slow, creepy, and deeply immersive, Pranit draws listeners into the dark and keeps them there. His unhurried delivery builds dread naturally — no cheap jumps, just atmosphere that settles in and refuses to leave. Built for horror audiobooks, dark storytelling podcasts, thriller narration, and spine-chilling audio content where the voice itself is half the horror.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/iM24R9NjtvveWUNfcT9i/kk3RPvav90bo8xQXOq6y.mp3",
-  "cloned_by_count": 15211,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "S1uaQ66tHSeCjgsWYpGI",
-  "name": "Piotr - Deep, Kind and Rich",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "mature",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Deep, warm and very masculine voice. ",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/S1uaQ66tHSeCjgsWYpGI/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoidXVsSHAzSVJGRlNSdkE3VTc2NWhsYlNQbmN1MiIsImZpbGVuYW1lIjoiNDJlOTY3NjUtNTU5NS00YWQyLWFmMGUtMjNmMGNiYWY1YzgzLm1wMyIsInRpbWVzdGFtcCI6MTc5Nzk1ODgwMDAwMDAwMH0%3D",
-  "cloned_by_count": 14030,
-  "notice_period": 180,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "aJvi405YOjCcIpwXXQn8",
-  "name": "Bunty - Shaky male tone ",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "sad",
-  "use_case": "characters_animation",
-  "category": "professional",
-  "language": "hi",
-  "description": "Nervous, anxious, and trembling — Bunty talks like something is right behind him, in a thin, shaky male tone that stammers on the first word, speeds up as the panic climbs, and drops to a whisper when he hears it move. Built for horror games, chase sequences, hostage scenes, haunted house audio, fright content, ghost stories, survival thrillers and comic panic in cartoons. Ideal for game studios, horror podcasts, horror channels, audio dramas, and animation studios.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/514d94e9241c48e8b7905375729c436f/voices/aJvi405YOjCcIpwXXQn8/4yY3atrXXI5vDRRLlu1i.mp3",
-  "cloned_by_count": 13154,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "Xq2dbIWNPChFB77imiDe",
-  "name": "Gideon - Pirate",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "irish",
-  "descriptive": "rough",
-  "use_case": "characters_animation",
-  "category": "high_quality",
-  "language": "en",
-  "description": "A spirited, sea-worn voice with rugged charm—rich with adventure, ready to trade tales, deliver playful curses or hard-earned wisdom, and guide listeners through mysterious depths with warmth and character.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/CEZXxfdCfEfyXD7yUNKIPcuCKaB3/voices/Xq2dbIWNPChFB77imiDe/14fffb7d-79c9-4845-94b0-54eff04be205.mp3",
-  "cloned_by_count": 12668,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "W3ryZpL8gFeUBUllKisa",
-  "name": "Maciej - Rich, Moody and Deep",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Maciej - Middle aged male Polish deep voice. Suitable for Narrations.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/W3ryZpL8gFeUBUllKisa/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiYzU0ZWUwM2NhYmY0NGNmODhlMTQ0MTQ4YjViZGJkOSIsImZpbGVuYW1lIjoiTTdJSm9EN1c1WkM1clNxVnBBMDMubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 12157,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "IWNl2N9h4kpb5pOZn2NT",
-  "name": "Zain - Deep, Mysterious and Dramatic",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "malaysian",
-  "descriptive": "intense",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "ms",
-  "description": "Zain’s voice is deep, mysterious, and cinematic — a perfect match for suspense, thriller, and horror storytelling in Malay.\n\nWhether it’s a chilling ghost story, a dark crime series, or an edge-of-your-seat psychological drama, Zain’s voice sets the right tone for immersive audio content.\n\nThis voice fits exceptionally well across multimedia streaming platforms and Podcasts aimed at Malaysian listeners looking for gripping entertainment.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/IWNl2N9h4kpb5pOZn2NT/8HS8xkyd0a7lJI49y9R6.mp3",
-  "cloned_by_count": 11958,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "5BZv9Z02hAMUmkkcd5Hj",
-  "name": "Paul - Engaging, Friendly and Mysterious",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "transylvanian",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "ro",
-  "description": "Natural and mysterious Romanian voice that draws listeners in. It carries a sense of authority and warmth, making it ideal for narrating a wide range of audiobook characters. Its resonance can bring gravitas to serious roles, while its engaging quality allows for dynamic expression, breathing life into diverse personalities and stories. This versatility makes it perfect for audiobooks that demand an immersive and memorable listening experience.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/9kDHA3edrxgvCxY1QEZrY78BESa2/voices/5BZv9Z02hAMUmkkcd5Hj/ZtSBqTIcUfhbEUtNHMaU.mp3",
-  "cloned_by_count": 11719,
-  "notice_period": 90,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "6O8E1UOlJbvkhJDpV0aB",
-  "name": "Carter - Narrator and Mysterious",
-  "gender": "male",
-  "age": "young",
-  "accent": "american",
-  "descriptive": "confident",
-  "use_case": "conversational",
-  "category": "high_quality",
-  "language": "en",
-  "description": "A young American male. Tone is a feeling when something special is about to happen. Works well for conversational purpose.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/6O8E1UOlJbvkhJDpV0aB/Q5oPbR5kq5JOGnrwccNa.mp3",
-  "cloned_by_count": 10113,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "XBj5fpH7q2hxSxTHFxMp",
-  "name": "Whispered Truths – A Mysterious Voice",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "american",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "en",
-  "description": "A calm, mysterious voice ideal for poetic narration, immersive storytelling, guided reflections, and atmospheric monologues. Balanced between warmth and enigma, it suits meditative content, games, trailers, and AI-driven dialogue. Designed for projects that seek depth, nuance, and presence beyond the obvious.\nSpoken by Christian Plasa",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b771d2b7212f44ccaf1d69f0f60880d3/voices/XBj5fpH7q2hxSxTHFxMp/YnFVZnXfDUlUrUSEMKqx.mp3",
-  "cloned_by_count": 9939,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "rGH9gtijy0D7F144XWGo",
-  "name": "Jacek – Deep Polish Voice ",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "mazovian",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Professional Polish male voice with a warm, steady tone and strong clarity. Ideal for audiobooks, YouTube content, educational materials and corporate narration. ",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/635c8d66aff54d0d8eb63df51e40fdf6/voices/rGH9gtijy0D7F144XWGo/W8WoGswtx2Nwmm9LSFgm.mp3",
-  "cloned_by_count": 8424,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "rUOVqZ1ISbf2yl2Vbpwa",
-  "name": "Ryszard - Sinister Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "A calm and steady voice with a rich Polish tone that builds suspense without ever rushing.\r\n\r\nRyszard’s delivery is smooth, deliberate, and quietly intense. His style is ideal for serious, immersive storytelling that demands trust and subtle emotional depth.\r\n\r\nPerfect for Polish true crime podcasts, dramatic YouTube documentaries, historical storytelling on Empik Go and Storytel, thriller audiobooks, and reflective long-form content on Spotify or Apple Podcasts.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/rUOVqZ1ISbf2yl2Vbpwa/fwhnGHFydPcOkAO2JQco.mp3",
-  "cloned_by_count": 7807,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "KCmmxLG3aHdZoZd5bgR2",
-  "name": "Rishab M - Intriguing Horror Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "serious",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "hi",
-  "description": "Creepy, immersive, and disturbingly intriguing — Rishab M draws listeners into horror with a quiet intensity that makes every moment feel unsettling, and every reveal feel inevitable. His dark, atmospheric delivery builds dread naturally without ever needing to rush. Built for horror story narration, dark fiction podcasts, supernatural storytelling, and chilling audio experiences. Ideal for horror podcast networks, dark fiction platforms, audiobook studios, and horror channels, building content that stays with audiences long after it ends.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/KCmmxLG3aHdZoZd5bgR2/3vjJGCmZKw4K2dWx8LhS.mp3",
-  "cloned_by_count": 7206,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "d1YGmoZ35cLrWzsQ4MUR",
-  "name": "Mr. Mystery - Dark & Tense",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "raspy",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "ru",
-  "description": "Deep, dark and tense voice. Perfect for horror and mystery genres.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/8195cecf07b242a89c2426cb93d6530c/voices/d1YGmoZ35cLrWzsQ4MUR/9HHXxObReAfqyOrnIa96.mp3",
-  "cloned_by_count": 6815,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "xQrPQOj94zgi24D2y1D1",
-  "name": "Ryszard B – Storyteller with Rich Voice",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "modulated",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Ryszard B delivers a serious, expressive, and engaging storytelling tone built for immersive narration. His delivery adds weight and presence to stories while staying clear and controlled, making long-form listening feel rich and easy to follow. Ideal for audiobooks, narrative podcasts, fiction storytelling, dramatic reads, and voice-led video content across storytelling channels, audio platforms, and professional narrated productions.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/xQrPQOj94zgi24D2y1D1/d99iVrkMOys5z2ra9lYp.mp3",
-  "cloned_by_count": 6262,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "GwAdAVChnhsZg6JKQQUy",
-  "name": "KPop Jungkook -  Sensual & Primal ",
-  "gender": "male",
-  "age": "young",
-  "accent": "american",
-  "descriptive": "deep",
-  "use_case": "entertainment_tv",
-  "category": "high_quality",
-  "language": "en",
-  "description": "A warm, story-driven voice infused with fiery passion and natural emotion, ultra-engaging in delivery, with a mysterious and dark undertone that keeps listeners hooked.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/dKw0oiRaRYYYO84SCC0jCFU0x1A3/voices/GwAdAVChnhsZg6JKQQUy/AahviQBWYmhkU0tLdyTM.mp3",
-  "cloned_by_count": 6168,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "FqzpprRtd23J6Gxvyciz",
-  "name": "Ka Bano - Horror Storyteller",
-  "gender": "male",
-  "age": "old",
-  "accent": "standard",
-  "descriptive": "serious",
-  "use_case": "characters_animation",
-  "category": "professional",
-  "language": "fil",
-  "description": "Ka Bano – The Voice of the Creepy: Deep, cracked, and seemingly from the afterlife. Ka Bano is the voice in the dark—the voice of the aswang, the ghost, and the supernatural. When he speaks, your hair stands on end, as if an invisible being is calling you.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/FqzpprRtd23J6Gxvyciz/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiTFhuU0VOdno4UGZjcUdGeWpNWGpDeFlTNVRtMSIsImZpbGVuYW1lIjoiakxDaERJRU1CQlh6OUkyc0VXZ2QubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 5978,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "cQXj83hrwySQRlUNK0qG",
-  "name": "Ryszard B – Romantic Polish Storyteller with Intimate Warmth",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "pleasant",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Ryszard B’s voice is deep, romantic, and gently expressive - ideal for emotionally immersive Polish-language storytelling. Whether it’s romantic narratives, heartfelt dialogues, or calming bedtime tales, his voice brings an intimacy that resonates with listeners. Perfect for Polish-language audiobooks, late-night story podcasts, relationship advice shows, or YouTube shorts centered around emotional content.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/cQXj83hrwySQRlUNK0qG/t2I87HXuIKOwlWrkAeCP.mp3",
-  "cloned_by_count": 5908,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "NlMGPUVoOXudfCuGbRiH",
-  "name": "Krzysztof - Raspy, Deep, and Calm",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "informative_educational",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "A calm and confident male voice with a natural, balanced tone. Perfect for narrations, corporate videos, podcasts, and real estate presentations.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/NlMGPUVoOXudfCuGbRiH/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI2NmI4YzMxNGQyOGY0MzJiODdjYjYwYTNkYjcyOWUzMSIsImZpbGVuYW1lIjoiMTVjMGU3MWQtMWRhMC00MGE0LTlkYjMtNzEwNDZhOWJiOGMxLm1wMyIsInRpbWVzdGFtcCI6MTc5Nzk1ODgwMDAwMDAwMH0%3D",
-  "cloned_by_count": 5807,
-  "notice_period": 365,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "1aPDmPEYltTp3yDMQLiT",
-  "name": "Jacob L. - Villain, Horror, Cinematic",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "american",
-  "descriptive": "intense",
-  "use_case": "characters_animation",
-  "category": "high_quality",
-  "language": "en",
-  "description": "Deep, dark and menacing male character with cinematic gravitas, gritty texture and controlled intensity. Built for villains, horror, thrillers, Halloween, haunted attractions, video games, animation, trailers, dark fantasy, supernatural characters and dramatic storytelling. Best use cases: villains, antagonists, monsters, evil masterminds, scary stories, gothic scenes and immersive cinematic narration. \nKey qualities: deep, sinister, authoritative, menacing, gritty, dramatic and ominous.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/1aPDmPEYltTp3yDMQLiT/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJkZmM4NWZmOWE4ZDY0MTkzOGFlMGJjYzlkNTlmNGExMSIsImZpbGVuYW1lIjoiN0tvaDlPcldVN2hub0R1aDRxaEIubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 4828,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "jGk1sjruA9wQTyWDbhL9",
-  "name": "Matt – Deep & Calm",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "serious",
-  "use_case": "conversational",
-  "category": "professional",
-  "language": "pl",
-  "description": "A deep yet youthful conversational voice with a calm, composed delivery. Smooth pacing, subtle warmth and a modern tone that feels both natural and refined. Ideal for premium digital content, brand storytelling and long-form listening",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/jGk1sjruA9wQTyWDbhL9/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIyNjgzNzlhZmZkZTI0MTk3OWNkN2ExN2EyYzg4OGZlNSIsImZpbGVuYW1lIjoiYk1CWWRaMTlWWWRNR3d6Ukpxc3kubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 4737,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "7lJ2JuXZKHyck5zlS7XQ",
-  "name": "Romulus - Deep, Mysterious",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "american",
-  "descriptive": "deep",
-  "use_case": "characters_animation",
-  "category": "professional",
-  "language": "en",
-  "description": "A deep, resonant male voice with a dark, mysterious tone. Calm, deliberate delivery with a cinematic, authoritative presence. Ideal for historical narration, fantasy, and dark storytelling.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/7lJ2JuXZKHyck5zlS7XQ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIyMDJkNTVjZGFlY2E0YmU1YjZjNzVmNWExYjY3OTEzZiIsImZpbGVuYW1lIjoiYURpRWhRbUJJMGVxR1ZzaVRvangubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 4395,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "9SQPFVFjcDOLacUOKeFv",
-  "name": "Devrath - Terrified Horror Victim",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "sad",
-  "use_case": "characters_animation",
-  "category": "professional",
-  "language": "hi",
-  "description": "Scared, fearful and panicked — Devrath sounds like the one who opened the wrong door, in a raw, breathless male tone that begs in a whisper, gasps between words and breaks into a scream when the footsteps stop right outside. Built for survival games, haunted house scenes, ghost stories, jump scares, chase sequences, hostage scenes, paranormal podcasts, slasher films and Halloween content. Ideal for game studios, scary podcasts, creepypasta channels, audio dramas and OTT thrillers.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/9SQPFVFjcDOLacUOKeFv/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI1MTRkOTRlOTI0MWM0OGU4Yjc5MDUzNzU3MjljNDM2ZiIsImZpbGVuYW1lIjoidWZnTldzelkyUEppOTdOczRlQlYubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 4358,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "6NJSmKqvyC5gS4qslstw",
-  "name": "Patryk - Deep, Narrative, Unique",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Deep and unique voice.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/6NJSmKqvyC5gS4qslstw/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI3ZTk0ZjJmYmExY2I0OTU1ODdhOTVmNWQ3NDEzMjE3ZiIsImZpbGVuYW1lIjoiV1o2RFgzMWczSVhsSFJ2dDlMdWEubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 4226,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "B5tmTXp0L7DzqmlGqIMJ",
-  "name": "Marcin - Deep & Cinematic Polish Narrator",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Versatile and professional Polish male voice with a deep, authoritative tone. Perfect for complex narrations, high-end commercials, audiobooks, and documentaries. Known for clarity, steady pacing, and a trustworthy vibe. Ideal for long-form content where engagement is key.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/70f1c5acfa4847ef8c0002ae93b478b6/voices/B5tmTXp0L7DzqmlGqIMJ/4e1f7b8c-8e48-4d1c-93a9-3abb3f955efa.mp3",
-  "cloned_by_count": 3702,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "DZQvDEIgmvVzevevvVmm",
-  "name": "Halimawmaw - Horror Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "rough",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "fil",
-  "description": "Halimawmaw is the quintessential voice for horror enthusiasts, delivering spine-tingling narratives that evoke fear and suspense. With a deep, resonant tone and expert modulation, Halimawmaw brings terrifying stories to life, immersing listeners in a world of darkness and mystery. Whether recounting eerie legends, supernatural events, or original horror tales, Halimawmaw captivates audiences with atmospheric delivery and intense emotion. Ideal for horror audiobooks, podcasts, and storytelling. ",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/00d3e426a4ec48cda2413d7038347603/voices/DZQvDEIgmvVzevevvVmm/ksMugfgKP0N1sRzI6ODN.mp3",
-  "cloned_by_count": 3322,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "qFkE1mNZKUFbOStkSMqB",
-  "name": "Brian - Attractive, Mysterious, Deep",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "latin american",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "es",
-  "description": "A captivating male voice with a deep, warm, and mysterious character. Designed for cinematic storytelling, documentaries, movie trailers, audiobooks, gaming, podcasts, and narration. Brian combines confidence, emotion, and natural expression to create an immersive listening experience. A versatile premium voice for creators who need a powerful narrator with a memorable presence.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/7b16f33d12644af3b94867c415e07281/voices/qFkE1mNZKUFbOStkSMqB/1oIFV7cGNoD26ZlnCene.mp3",
-  "cloned_by_count": 3318,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "oytHYNfWRJZkPPhjjgln",
-  "name": "Grzegorz Turek - Warm, Deep, and Gentle",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "cute",
-  "use_case": "social_media",
-  "category": "professional",
-  "language": "pl",
-  "description": "Middle-aged Polish male voice. Great for Social media.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/tBlIeCxsTETQceCUJBN7vOGKQlq2/voices/oytHYNfWRJZkPPhjjgln/e65562f1-f8b3-49c4-a6c3-760792332aec.mp3",
-  "cloned_by_count": 2798,
-  "notice_period": null,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "GYIFzZqrrlcE48raxPZg",
-  "name": "Dziadek Wiktor - Calm & Friendly",
-  "gender": "male",
-  "age": "old",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "The calm voice of an elderly man—a narrator, a storyteller, a speaker.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/576e598934dd4d418634e88e63533d91/voices/GYIFzZqrrlcE48raxPZg/1bb7247f-58c4-4577-a222-c039010c8f7f.mp3",
-  "cloned_by_count": 2755,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "BoQveRHoFOxNaNj86bBs",
-  "name": "Kaan - Deep, Warm Storyteller & Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "istanbul",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "tr",
-  "description": "Natural, deep, and warm middle-aged Turkish male voice with a clear Istanbul accent. Calm, engaging storytelling tone with emotional, expressive delivery and steady pacing. Ideal for documentaries, history, narration, audiobooks, educational videos, social media content, podcasts, and commercials. ",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/2604cb09700741a6baf17bf0424e60d3/voices/BoQveRHoFOxNaNj86bBs/KxXMemQKksihwa7pdmbc.mp3",
-  "cloned_by_count": 2741,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "chQx45TGebwefgePtdqT",
-  "name": "Matthew Schmitz - Creepy Liminal Entity",
-  "gender": "male",
-  "age": "young",
-  "accent": "american",
-  "descriptive": "soft",
-  "use_case": "characters_animation",
-  "category": "high_quality",
-  "language": "en",
-  "description": "Unsettling disembodied tone, liminal horror, eerie falsetto, mock innocence, false friendliness, childlike uncanny sweetness, breathy high register, whispery menace, playful cruel, unsettling politeness, predatory calm, unnatural, intimate whisper, detached amusement, deceptive warmth, psychological horror, disembodied spectral presence, inhuman, nightmare, halloween, ghost, strange intimidating characters in games, creepypasta, stories, animation. By Matthew Schmitz a professional voice actor.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/d309ea25683d4d97b92e44772a430c74/voices/chQx45TGebwefgePtdqT/BHtqEhKaCr468eWGJbBl.mp3",
-  "cloned_by_count": 2723,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "fng3xojnahJ5tKVqrRQJ",
-  "name": "Doc",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "serious",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "ru",
-  "description": "Deep voice, perfect for documentary, storytelling, narration, mystical stories, and horror.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/fng3xojnahJ5tKVqrRQJ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIxOGRiYjdhNzZlNjE0MWY4YjQ2NzgzY2VkNjFmNzg0OCIsImZpbGVuYW1lIjoiVnFRVk02MEdCU090UGNwNUEwUGwubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 2609,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "EGuq18jUC3ilTnuBn2wj",
-  "name": "Ezequiel - Magical, Wise & Mysterious",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "peninsular",
-  "descriptive": "mature",
-  "use_case": "characters_animation",
-  "category": "professional",
-  "language": "es",
-  "description": "Ezequiel is a wise, elderly storyteller with a deep, warm, resonant voice and a gentle, natural rasp. His pacing is measured and expressive, with thoughtful pauses and subtle shifts in rhythm. Calm and reassuring yet capable of powerful authority and dramatic intensity, he conveys wisdom, kindness, mystery, and gentle humor without sounding overly theatrical. Ideal for fantasy audiobooks, ancient legends, epic storytelling, magical tales, video games and cinematic narration.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/bb3de32d375e4462a5d1aebc77eb7b0a/voices/EGuq18jUC3ilTnuBn2wj/MnSS7BQ9xvjGVOiMXT5g.mp3",
-  "cloned_by_count": 2482,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "Lbm7qDmJUxIxpWx9qhZO",
-  "name": "Eldric - Verrücktes Genie & Magier",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "intense",
-  "use_case": "characters_animation",
-  "category": "high_quality",
-  "language": "de",
-  "description": "An expressive and eccentric character voice, sitting somewhere between a mad scientist, an eccentric professor, and a mysterious old wizard. The voice sounds quirky, slightly unhinged, and unpredictable, yet can also come across as mysterious, wise, and menacing. Ideal for fantasy, games, animation, audio dramas, and distinctive character roles such as wizards, alchemists, inventors, scientists, or mad professors.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/fb4a273526394da1b409cb2ecb65e2d6/voices/Lbm7qDmJUxIxpWx9qhZO/6loRE45esLlR5ZBrWjB1.mp3",
-  "cloned_by_count": 2407,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "nZweA6MWu19LNs78aYb5",
-  "name": "Maciek - Deep & Warm Polish Male",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "pleasant",
-  "use_case": "conversational",
-  "category": "professional",
-  "language": "pl",
-  "description": "A deep, warm, masculine voice with a rich, resonant radio-style bass and a smooth, full-bodied tone. Calm, relaxed, and naturally soothing, with a confident yet approachable presence. The delivery is measured and composed, with clear articulation and natural pacing. It sounds authentic and mature, never overly theatrical or exaggerated. It has a natural Polish accent when speaking English. Well suited for podcasts, videos, social media content, documentaries, narration, and audiobooks.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/nZweA6MWu19LNs78aYb5/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI4NTZkNjYyZDRjMjU0Y2Q3YTQ3NjdjMDgzMjhmYmMzMSIsImZpbGVuYW1lIjoiUkxkbkFLOHNFclN5emtaZ0tYQlYubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 2110,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "WAXeHb5db4t0tXWsSi0Z",
-  "name": "Terminarrator - Warm Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Deep, warm and pleasant adult male voice, perfect for audiobooks, podcasts, storytelling, narrations, marketing, conversations.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/6b69dd5f983545b4b2ef759265fdfaf1/voices/WAXeHb5db4t0tXWsSi0Z/U4F9DNwH8OhSEIITPXRa.mp3",
-  "cloned_by_count": 2077,
-  "notice_period": 365,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "28so2yP9L8SycxQrLqK5",
-  "name": "Matthew - Deep, Strong, Convincing",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Matthew is a deep, strong, and convincing voice suitable for everything from fiction audiobooks to explainers and podcast narration—reliable, articulate, and natural-sounding.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b34730901afb4eb4b48ca322e2640c95/voices/28so2yP9L8SycxQrLqK5/DJwfJ81kYpG6U33tZngZ.mp3",
-  "cloned_by_count": 1991,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "TAe4aGMYk7yRp6tPXXIy",
-  "name": "Hugo - Deep, Mysterious and Narrative",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "mature",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "fr",
-  "description": "A voice of character, reassuring and intense, distinct and poised, with a touch of elegance.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/sf0TQZQWJXbSNDzNa916lxSRXvq2/voices/TAe4aGMYk7yRp6tPXXIy/0d3ea1b6-cffc-4acc-b783-9b766f30430b.mp3",
-  "cloned_by_count": 1904,
-  "notice_period": 180,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "zfMIm1Ql8XCay1x94oAk",
-  "name": "Leo - Deep, quality, low, narrator.",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "professional",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Professional, crystal-clear audio quality. Natural, warm, deep, and highly articulate male voice perfectly suited for audiobooks, immersive long-form storytelling, and corporate presentations. Exceptionally smooth and consistent, guaranteeing an effortless listening experience.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/43e44cd896a349489c8debafa7ee3c66/voices/zfMIm1Ql8XCay1x94oAk/os268T2imZWChN1b0KP9.mp3",
-  "cloned_by_count": 1799,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "JMsgXjKZOUECnEJR03AS",
-  "name": "Robert - Deep, Warm, Studio-Quality",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Clear, studio-quality voice for narration, audiobook, documentary or storytelling.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/JMsgXjKZOUECnEJR03AS/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJjOWEwYTQwNGU3ODM0ZjlkODE0NjhhNjY0YWQxYzk3OSIsImZpbGVuYW1lIjoiVHNYMmlhV25xa2JXcnpiQXlJM2subXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 1777,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "8gFV97Wkkboa7hKqryEO",
-  "name": "Håkon - Sincere, Engaged Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "oslo",
-  "descriptive": "confident",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "no",
-  "description": "A sincere, engaged Norwegian male voice with real warmth and conviction. Recorded in natural conversation, so it sounds like a person who means what he says, with unhurried pacing and genuine pathos when the text calls for it. Best for storytelling, poetry and spoken word, heartfelt speeches and personal narration.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/99260a580e1e4b098b9389845a970de2/voices/8gFV97Wkkboa7hKqryEO/I9KxlvCDhMHAHC1Qr3y2.mp3",
-  "cloned_by_count": 1647,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "rZNiz8awpFSQAW1GCVS0",
-  "name": "Jacek - Deep Warm Studio Broadcast",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "casual",
-  "use_case": "conversational",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "Deep, warm male voice of a professional radio presenter. Recorded in a broadcast studio on a Neumann TLM mic with an SSL preamp. Studio-grade quality, perfect for podcasts, audiobooks, and voiceovers.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/536c54d4c1994f7f9040ada2f948bfae/voices/rZNiz8awpFSQAW1GCVS0/RjZWhQBuhNfpbFQhCHEw.mp3",
-  "cloned_by_count": 1609,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "5DD3eZMBEVRcWAmpxded",
-  "name": "John - Descriptive, Clear and Mysterious",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "fr",
-  "description": "Suspenseful and intriguing deep French voice. Ideal for true crime, documentaries, and horror stories. Captivating and chilling, it brings every story to life.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/odfznSKPnTNCXH6BEXNxgqCo5s62/voices/5DD3eZMBEVRcWAmpxded/Z2pJcp8Tra6h9O46o83b.mp3",
-  "cloned_by_count": 1608,
-  "notice_period": 90,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "myXqRoRDkvRZGI3g8QD7",
-  "name": "Ave Cezar - Soft, Hopeful Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "A middle-aged male voice.\nPerfect for your project.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/Kpfo9W4fIyRF6z5wTTr8Wh9lX0L2/voices/myXqRoRDkvRZGI3g8QD7/9fbd7f9e-c1b8-484a-968f-7000d8af014c.mp3",
-  "cloned_by_count": 1444,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "hfOm5v5ev90aUPktjUEm",
-  "name": "Master Trocewicz - Detached Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "",
-  "use_case": "entertainment_tv",
-  "category": "professional",
-  "language": "pl",
-  "description": "Middle-aged Polish male voice. Works great for Entertainment & TV.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/hfOm5v5ev90aUPktjUEm/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiS05KcUlCYndKVE0wcUVHTFdOY0QwZGx0bEQzMyIsImZpbGVuYW1lIjoiYWYxYjU2ZWItZmYxZC00ODcyLWJlOGEtMmQ0NDgzOTkwZmU4Lm1wMyIsInRpbWVzdGFtcCI6MTc5Nzk1ODgwMDAwMDAwMH0%3D",
-  "cloned_by_count": 1327,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "M6rdFwGNLxhjBOiFNV6y",
-  "name": "Raunak M - Playful Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "modulated",
-  "use_case": "characters_animation",
-  "category": "high_quality",
-  "language": "hi",
-  "description": "Fun, lively and cheerful — Raunak M turns a picture book into a show, in a bright, bouncy male tone that gives the monkey a giggle, the giant a booming voice and drops to a whisper right before the surprise on the last page. Built for bedtime tales, fairy tales, nursery rhymes, moral fables, picture-book read-alouds, cartoon narration, children's audiobooks, educational videos and sing-along intros. Ideal for children's apps, children's channels, preschool content and family podcasts.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/514d94e9241c48e8b7905375729c436f/voices/M6rdFwGNLxhjBOiFNV6y/ul9ZkdVNVrSh3V9q8ZU6.mp3",
-  "cloned_by_count": 1321,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "SVNp4SNUDBXIbFaqjSb2",
-  "name": "Biswajit - Suspense Thriller Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "serious",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "or",
-  "description": "Dark, intense, and dramatic — Biswajit tells a story like he already knows how it ends and is deciding how much to let on, in a low, steady male tone that slows before the twist and goes quiet right where a listener expects a scream. Built for mystery stories, horror stories, true crime podcasts, crime fiction audiobooks, psychological drama, detective series, ghost stories and bedtime scary stories. Ideal for audiobook publishers, story apps, podcast networks, and horror channels.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/514d94e9241c48e8b7905375729c436f/voices/SVNp4SNUDBXIbFaqjSb2/GpbqroIyPEPuC73UgWdo.mp3",
-  "cloned_by_count": 1250,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "o3G3wOQ1hQ513RtGHo6Z",
-  "name": "Edmund - Tired Old Man",
-  "gender": "male",
-  "age": "old",
-  "accent": "standard",
-  "descriptive": "husky",
-  "use_case": "characters_animation",
-  "category": "professional",
-  "language": "pl",
-  "description": "An elderly male voice with a higher-pitched, hoarse and raspy tone. Slow-paced, tired and slightly breathy, with a dry, creaky texture that sounds aged and worn by time. Speaks deliberately, with a weary, lived-in quality, as if every word comes from decades of experience. Natural, imperfect and expressive, with subtle changes in emotion. Ideal for elderly characters, tired old men, grizzled storytellers and weathered fantasy characters.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/660dc46625824aeda2db2595cf8e98c9/voices/o3G3wOQ1hQ513RtGHo6Z/wKjqRVizd14Y90hK49zy.mp3",
-  "cloned_by_count": 1172,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "5K0vJuFqI3RuZDQqMj2T",
-  "name": "Natraj - Dark Mystery & Thriller Stories",
-  "gender": "male",
-  "age": "young",
-  "accent": "indian",
-  "descriptive": "serious",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "en",
-  "description": "Intriguing, Captivating, Tense — Natraj reads a letter written by a dead man, opens a hotel room that never existed, and counts one cup too many on the detective’s table, in an Indian English male voice that pulls listeners deeper with every clue. Each pause tightens the knot until the reveal lands. Built for crime audiobooks, whodunit podcasts, horror shorts, true-crime, audio series, and game cutscenes. Nobody stops at one chapter.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/5K0vJuFqI3RuZDQqMj2T/gC68pThWF8RFPnhXDWVY.mp3",
-  "cloned_by_count": 1167,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "BkKIsOgatQl8LzeQAhp0",
-  "name": "Silas Mariusz - Narration, Deep",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "The calm, deep voice of a seasoned technology expert—reminiscent of a documentary narrator, featuring a very low pitch, high clarity, and a natural, confident delivery. Mystical, narrative, technical; suitable for podcasts.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/BkKIsOgatQl8LzeQAhp0/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI3YTJmYmNjMTYzNjM0N2VmOGY2ZDIwMjJlMWQ0MGYyMiIsImZpbGVuYW1lIjoidkZPeXlza1RkRmtOWXM2b1B0OUMubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 1148,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "goaXgWBV0Hvad4I7kN8z",
-  "name": "Makrand - Husky Suspenseful Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "modulated",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "mr",
-  "description": "Deep, mysterious, and serious — Makrand builds tension the way it's meant to be built, one measured pause at a time. His controlled, low delivery pulls listeners toward the edge of every scene without ever tipping into melodrama. Built for audio dramas, thrillers, and true-crime narration. Ideal for OTT platforms and podcast studios.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/goaXgWBV0Hvad4I7kN8z/epLddHrMuzZex9ifXEkX.mp3",
-  "cloned_by_count": 1114,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "CZ6hB6Zvfmwprj4s0hfu",
-  "name": "John - Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "american",
-  "descriptive": "serious",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "en",
-  "description": "Deep, somber American male. Ideal for true crime, horror stories, psychological thrillers, dark audiobooks, and mystery narration.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/eoX8xApJhaVM448rARe4SWAo8d82/voices/CZ6hB6Zvfmwprj4s0hfu/a214c7bf-a86f-47c6-8ff4-b657d7504d3e.mp3",
-  "cloned_by_count": 1095,
-  "notice_period": 90,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "XSqtBhCcfQ9Pn4yLIHsk",
-  "name": "Fritz - Hushed & Mysterious",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "casual",
-  "use_case": "characters_animation",
-  "category": "high_quality",
-  "language": "de",
-  "description": "Your sneaky, whispering NPC and character voice for real-time games, gaming, interactive audiobooks, and audio dramas. Ideal for shady informants, conspiratorial rogues, stealth games, black market dealers, fantasy RPGs, mystery scenarios, and voice agents. Tailored for conversational AI, real-time game integration, and atmospheric storytelling. Voiced by Alex Vox.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b28cc4a9d0384cf9857840644b429281/voices/XSqtBhCcfQ9Pn4yLIHsk/G3nxSlDJaHKC5P7yipxw.mp3",
-  "cloned_by_count": 1042,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "xPYhbnzKk9nCh7pnUehm",
-  "name": "Gregor - Deep Cinematic Commercial",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "professional",
-  "use_case": "advertisement",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "A deep, resonant Polish male voice with a confident, premium delivery. Native Polish, recorded by a professional voice-over artist. Ideal for TV and radio commercials, luxury and automotive ads, brand films, movie trailers, documentary narration and corporate videos.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/xPYhbnzKk9nCh7pnUehm/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI0NGM3ODI1YjQ0MGI0MGE3YjQ2NzZjZjRjNzNiZjI0MyIsImZpbGVuYW1lIjoiZFNoYUFxQ3hsUEdud2JBM2F1Z1YubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 876,
-  "notice_period": 180,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "6t8LORFSPwBBPJsBLSYZ",
-  "name": "Jones - Thriller Audiobook Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "de",
-  "description": "Dark, charismatic thriller voice with a deep, gritty and suspenseful tone. Calm, mysterious, intense and authoritative, with controlled drama, subtle menace and strong emotional presence. Perfect for thriller, crime, mystery, psychological thriller, dark audiobook, suspense, true crime, interrogation, investigation, detective stories and dramatic narration.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/fc94f64e9132497880cc03d06256b94b/voices/6t8LORFSPwBBPJsBLSYZ/QZhsaLPbLj0s7fcJAQ2D.mp3",
-  "cloned_by_count": 771,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "BVaCob8tJHDfBG5Bl5lk",
-  "name": "Andy - Deep Storyteller & Corporate",
-  "gender": "male",
-  "age": "young",
-  "accent": "chilean",
-  "descriptive": "professional",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "es",
-  "description": "A high-fidelity, trained voice that stands out for its natural quality and emotional range. Especially recommended for: • Dynamic, modern advertising. • Fiction and non-fiction audiobooks. • Documentaries and narrative essays. • E-learning and corporate explainer videos. The model features a wide dynamic range and responds exceptionally well to instructions regarding pacing and pauses, ensuring hyper-realistic results free from any robotic tone.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/578cbab50b5148188df0d417ea3639de/voices/BVaCob8tJHDfBG5Bl5lk/aC4NBuCMlziM2sJ6W3wn.mp3",
-  "cloned_by_count": 726,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "lr39dERdpNg6kPUtWZTO",
-  "name": "Alejandro - Horror & Mystery",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "latin american",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "es",
-  "description": "Male voice with a Mexican accent, featuring a serious and immersive style. Ideal for horror, mystery, and suspense tales, as well as the narration of paranormal stories.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/11d362d31fa0422893aff83245ec65e5/voices/lr39dERdpNg6kPUtWZTO/41d933d6-d141-4eae-99fb-c06321ef674e.mp3",
-  "cloned_by_count": 714,
-  "notice_period": 90,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "zdwAPb4WozCI524QfkGq",
-  "name": "Kamil - Calm Polish Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Calm, grounded male narrator – a native Polish speaker with a warm mid-range tone, crisp diction and an even, unhurried pace that stays easy to follow over long scripts. Natural and fluent in Polish, with clear, Polish-accented English for bilingual projects. Made for documentaries, e-learning and explainer videos, audiobooks, and corporate or product narration.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/zdwAPb4WozCI524QfkGq/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI3MDNmY2FjOTY2OTI0YjRkYTc4N2RjMDA0YzI1OTBiYiIsImZpbGVuYW1lIjoiakh6cUVhT3JIV3pFZWZhWXIzakwubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 706,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "E6Kc2m06tkvciUiqnUhB",
-  "name": "Hiro",
-  "gender": "male",
-  "age": "young",
-  "accent": "kanto",
-  "descriptive": "calm",
-  "use_case": "characters_animation",
-  "category": "professional",
-  "language": "ja",
-  "description": "A calm and intelligent Japanese male voice with a cool, restrained delivery. Clear, natural, and trustworthy for corporate training, explainers, documentaries, educational content, AI assistants, and professional narration. Also well suited to composed anime characters, strategists, researchers, quiet protagonists, and mysterious guides. Steady pacing with controlled emotion, ranging from neutral and reassuring to serious and subtly dramatic.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/748a2d6221b94dbeaf5007a500ec0a4c/voices/E6Kc2m06tkvciUiqnUhB/25f0322e-33a8-42b5-8803-b1c9586c1223.mp3",
-  "cloned_by_count": 629,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "vKoksOVyTK6RIfpEFSIr",
-  "name": "Mariusz - Expressive Polish Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "confident",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "A male Polish voice with a medium-low, warm, full, and slightly raspy timbre. It has a natural sound, characterized by a subtle nasality and distinct resonance. The delivery features excellent diction, fluid pronunciation, and a relaxed, moderately fast pace. The storytelling style is distinctive and expressive.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/c4510a1813c14321ba044bca4326c841/voices/vKoksOVyTK6RIfpEFSIr/fmVhy9JbX6U6kDuvnv8z.mp3",
-  "cloned_by_count": 595,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "IBlfVd7v1l8bJeTFwK1A",
-  "name": "VoxAura - Universal, Expressive depth",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "professional",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "ro",
-  "description": "VoxAura is a versatile Romanian AI voice that masters every vocal style, emotion, and delivery. From cinematic narration and storytelling to commercials, podcasts, audiobooks, and documentaries, it adapts effortlessly. Its voice ranges from deep and authoritative to warm, friendly, energetic, mysterious, and emotional. With natural Romanian pronunciation, expressive depth, and dynamic performance, VoxAura brings every script to life with an authentic and captivating sound.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/bc32e223ca5d408ca66672ba00a11de1/voices/IBlfVd7v1l8bJeTFwK1A/GcGIlULLcVXu5OXQRmM2.mp3",
-  "cloned_by_count": 569,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "zJ502xRuKnRAhUBvw0cE",
-  "name": "Peter - Enthusiastic Aussie Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "australian",
-  "descriptive": "excited",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "en",
-  "description": "Warm, upbeat Australian male narrator with a natural, conversational storytelling style. Trained on hours of real audiobook narration. Great for audiobooks, explainers, podcasts, documentaries, and friendly e-learning.",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/zJ502xRuKnRAhUBvw0cE/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI2ZjVkMmYzNWVlY2M0MjYzYWRmYjkyYjI1ZWMzOTA5ZSIsImZpbGVuYW1lIjoiNTU1YzFiMDgtYzE5My00M2VlLWI1YmEtZjFhMjkzYWU0NjBhLm1wMyIsInRpbWVzdGFtcCI6MTc5Nzk1ODgwMDAwMDAwMH0%3D",
-  "cloned_by_count": 493,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "yGXnRKEreEUAlx7SpyDO",
-  "name": "Adam - Calm & Deep Polish Narrator",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Calm, deep and warm narration in the Polish language.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/be32fb51023446b78d0e1343a57b6c16/voices/yGXnRKEreEUAlx7SpyDO/56145dae-59b9-4696-b5ed-a6ac6cc9c795.mp3",
-  "cloned_by_count": 459,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "vZGUgXX5TT0wU1yrUL24",
-  "name": "Artur - Warm & Deep",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "Podcast & Film. Deep, calm, mature, and warm—perfect for audiobooks and commercials.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/85006bd665f94e66a7bda97b490c1d30/voices/vZGUgXX5TT0wU1yrUL24/QubafyeL3tUYMuGmXqIF.mp3",
-  "cloned_by_count": 424,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "RDLrfjm9lUiYFiJCP29v",
-  "name": "Mateusz - Calm, Natural Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "A calm, natural male voice with a conversational tone—it sounds just like someone talking to a friend. Well-suited for podcasts, e-learning, videos, and audiobooks.\n",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/RDLrfjm9lUiYFiJCP29v/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI3NzM1NzM1NGE1ZmU0Mjc5YjI3OWQ4YmFmYjc5MGUwOCIsImZpbGVuYW1lIjoiY2pSYll2RkJ6VFhOR25ndG5SSlEubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 385,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "IDrzjvZ8BqUT8jrbEDYW",
-  "name": "Adrian - Atmospheric Storyteller",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "A natural Polish male narrator with a calm, reflective delivery. Clear diction, conversational phrasing, and a measured pace with natural pauses. Builds tension gradually through subtle changes in rhythm and emphasis. Sounds like someone telling a story directly to the listener. Suited to long-form video essays about anime, philosophy, and history.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/75889f73253f4155a64bad0ff037f35e/voices/IDrzjvZ8BqUT8jrbEDYW/020d444e-8b38-4c34-bf76-b076d9f92dbd.mp3",
-  "cloned_by_count": 370,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "bNwTHNehsVFANP3oAi0z",
-  "name": "Tomasz - Deep and Thoughtful",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "pleasant",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "pl",
-  "description": "A deep, thoughtful middle-aged Polish male voice with a calm, deliberate delivery, made for audiobooks, crime novels and long-form narration.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/bNwTHNehsVFANP3oAi0z/eb9acbbe-34ba-4937-a7e3-eb63edb6f491.mp3",
-  "cloned_by_count": 351,
-  "notice_period": 4015,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "aSAq97uq6TeECWbBmumI",
-  "name": "Bart S. - Deep & Motivated",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "classy",
-  "use_case": "advertisement",
-  "category": "professional",
-  "language": "pl",
-  "description": "A Polish voice suitable for both advertising and narrative storytelling.\n",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/aSAq97uq6TeECWbBmumI/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJkNGMzYTA3MmRkYTA0NDUxODU0YzRkZjMwODgxNDFiOCIsImZpbGVuYW1lIjoibk9ORnh3U2lrcW9lTUxLN2hMMFIubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 339,
-  "notice_period": 730,
-  "frazy": [
-   "deep"
-  ]
- },
- {
-  "voice_id": "BQSrpiT4wo3cllkrMbtv",
-  "name": "Prabodh - Professional Bank Support",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "confident",
-  "use_case": "conversational",
-  "category": "professional",
-  "language": "mr",
-  "description": "Dark, intense, and dramatic — Prabodh speaks low and slow, in a rich, resonant tone that holds a pause before the reveal and keeps a listener leaning in. Built for suspense stories, thriller audiobooks, true crime podcasts, horror stories, scary bedtime stories, crime series, whodunit fiction, psychological thrillers, and documentary voiceover. Ideal for audiobook publishers, story apps, podcast networks, horror channels, OTT platforms, and sleep story apps.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/514d94e9241c48e8b7905375729c436f/voices/BQSrpiT4wo3cllkrMbtv/e33rFCC1IsMpFIQtPqwD.mp3",
-  "cloned_by_count": 324,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "Fo6zHX740rFxxP1fWDxu",
-  "name": "Suhow",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "singapore mandarin",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "zh",
-  "description": "Horror Narrator.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/0d5e2c7a3a824aba8264915da0d63c5f/voices/Fo6zHX740rFxxP1fWDxu/ZkOKrmHzRxjDAWYxcD4M.mp3",
-  "cloned_by_count": 246,
-  "notice_period": 730,
-  "frazy": [
-   "horror"
-  ]
- },
- {
-  "voice_id": "LOmXZDP3B3WaiEiYMzG1",
-  "name": "Luke - Polish Storyteller",
-  "gender": "male",
+  "voice_id": "hq1SDzCP9HutY7Ea9PAW",
+  "name": "Kinga – Warm & Energetic Polish Voice",
+  "gender": "female",
   "age": "young",
   "accent": "standard",
   "descriptive": "upbeat",
   "use_case": "conversational",
   "category": "professional",
   "language": "pl",
-  "description": "A warm, natural, and engaging male voice with an authentic, inspiring, and narrative quality. Calm, confident, and expressive, yet friendly and full of a passion for travel—evoking curiosity and encouraging the exploration of the world. Perfect for travel stories, destination showcases, wine tourism, cultural experiences, and documentary-style narration.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/47a4bca284f541d4acc3eb5170c563ff/voices/LOmXZDP3B3WaiEiYMzG1/22170745-234d-4bfe-bb4f-fec087a6d398.mp3",
-  "cloned_by_count": 238,
+  "description": "A warm, energetic Polish female voice in her early 30s. Natural, mid-pitched and expressive, with lively intonation and a fluent, slightly brisk conversational pace. Sounds friendly, trustworthy and confident, like a professional advisor talking directly to a client. Versatile: great for customer service, sales and advertising, explainer videos, e-learning, presentations, narration and conversational AI agents. Clean, studio-quality recording.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/hq1SDzCP9HutY7Ea9PAW/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI5MTA4YjFiZDNmYWU0NjQ3YjRhMWRjOWUwZTNiOTYwNSIsImZpbGVuYW1lIjoiNTYyMmEzMDEtYTkyMi00ZWM4LTkyN2UtMzFlZDVjN2E5MTNhLm1wMyIsInRpbWVzdGFtcCI6MTc5ODY2MDgwMDAwMDAwMH0%3D",
+  "cloned_by_count": 6632,
   "notice_period": 730,
   "frazy": [
-   "storyteller"
+   "warm",
+   "conversational",
+   "natural"
   ]
  },
  {
-  "voice_id": "vujmH9tq6pZjqeIxJFfO",
-  "name": "Jones - Dark Romance Narrator",
-  "gender": "male",
-  "age": "young",
-  "accent": "standard",
-  "descriptive": "confident",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "de",
-  "description": "Deep, warm and seductive male voice for dark romance, romance novels, audiobooks and intimate storytelling. Dark, mysterious, intense and emotionally charged delivery with a natural, intimate and captivating tone. Perfect for passionate scenes, forbidden romance, tension, obsession, dramatic dialogue, sensual moments and emotionally intense storytelling. Authentic, smooth, masculine and immersive with a subtle edge of danger.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/fc94f64e9132497880cc03d06256b94b/voices/vujmH9tq6pZjqeIxJFfO/fd029fb8-3c38-4404-a24e-a1125533e957.mp3",
-  "cloned_by_count": 224,
-  "notice_period": null,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "NHa18FgjMx6FymEV1Vcl",
-  "name": "Padre Veles - Teller of Legends",
-  "gender": "male",
-  "age": "middle-aged",
-  "accent": "standard",
-  "descriptive": "deep",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "fil",
-  "description": "A deep, powerful, and mysterious Filipino male voice. It possesses a warm, natural tone, clear articulation, and a dramatic rhythm reminiscent of an ancient guardian of history's secrets. It is excellent for narrating legends, folklore, tales of the supernatural, and epic adventures. Every word comes alive, every pause builds anticipation, and every story feels as though it originates from a long-forgotten era.\n",
-  "preview_url": "https://api.us.elevenlabs.io/v1/voices/NHa18FgjMx6FymEV1Vcl/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIwMGQzZTQyNmE0ZWM0OGNkYTI0MTNkNzAzODM0NzYwMyIsImZpbGVuYW1lIjoiTVpsTmdiRGlXT0w3aFZ0QmpFazYubXAzIiwidGltZXN0YW1wIjoxNzk3OTU4ODAwMDAwMDAwfQ%3D%3D",
-  "cloned_by_count": 206,
-  "notice_period": 730,
-  "frazy": [
-   "mysterious"
-  ]
- },
- {
-  "voice_id": "8M4nR1bQsV3Cj9dBDu3e",
-  "name": "Nicholas - Calm Friendly Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "standard",
-  "descriptive": "calm",
-  "use_case": "narrative_story",
-  "category": "professional",
-  "language": "pl",
-  "description": "A warm, calm, and incredibly friendly male voice with a natural Polish accent. Recorded using premium studio gear (Shure SM7dB) for crystal-clear, radio-ready audio quality. This voice carries a soft, trustworthy, and engaging tone, making it the perfect choice for audiobooks, educational videos, meditation apps, podcasts, and lifestyle content. Smooth, relaxing, and deeply professional.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/0c474912ecfa4d36bee7ed4c0692452f/voices/8M4nR1bQsV3Cj9dBDu3e/7D2AnZLObpv3Vo58oc7l.mp3",
-  "cloned_by_count": 193,
-  "notice_period": 730,
-  "frazy": [
-   "storyteller"
-  ]
- },
- {
-  "voice_id": "uhAMuGA4NQtQQxKrLO3p",
-  "name": "Nils Parler - Storyteller",
-  "gender": "male",
+  "voice_id": "3U1eLgixPqHuRDH10Wyb",
+  "name": "Julia - Warm & Enthusiastic",
+  "gender": "female",
   "age": "middle_aged",
   "accent": "standard",
   "descriptive": "casual",
-  "use_case": "narrative_story",
-  "category": "high_quality",
-  "language": "de",
-  "description": "Expressive, Deep & Engaging Storyteller.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b761287a1572443fbdafded6dad86107/voices/uhAMuGA4NQtQQxKrLO3p/Wo6JrEu4NCsEGJVddH84.mp3",
-  "cloned_by_count": 170,
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Natural and engaging Polish female voice - warm, clear and effortlessly conversational. Ideal for AI agents, assistants and customer-facing experiences.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/528de1ec2c97424f9492e9c47ce8911e/voices/3U1eLgixPqHuRDH10Wyb/hihDMjyOLeiHxoqk2Tit.mp3",
+  "cloned_by_count": 3027,
   "notice_period": 730,
   "frazy": [
-   "storyteller"
+   "warm",
+   "conversational",
+   "natural"
   ]
  },
  {
-  "voice_id": "6YA7KL6VKpKWMz5fDrs7",
-  "name": "Dorian - Warm, Friendly",
-  "gender": "male",
+  "voice_id": "F4S1QHSHuBfGEaPzx8aN",
+  "name": "Ania - Warm",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "A natural, warm, and cheerful female voice.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/f644f87a68cf47b380d4b1b6447cc9a8/voices/F4S1QHSHuBfGEaPzx8aN/d6063e43-2e08-407f-a736-c72a4e99a9ed.mp3",
+  "cloned_by_count": 2510,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "2IG19NvuEAFSWMSkq7wB",
+  "name": "Kasia - Warm, Natural & Engaging",
+  "gender": "female",
   "age": "middle_aged",
-  "accent": "mazovian",
+  "accent": "standard",
+  "descriptive": "crisp",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "A warm, natural, and engaging female Polish voice. Recorded on studio-grade equipment with crystal-clear articulation and a pleasant, friendly timbre. Perfect for long-form content such as audiobooks, e-learning courses, podcasts, and documentaries, as well as commercials, explainers, and conversational AI agents.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1f132c8349ac4c3a8323e642ed5e8e06/voices/2IG19NvuEAFSWMSkq7wB/GCgquN7Qve0pfQcuzxTv.mp3",
+  "cloned_by_count": 2456,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "iCzRDxXsrROcDYzWimM9",
+  "name": "Alicja - Warm & Understanding",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "calm",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "Warm, natural, and direct – it sounds like a real conversation. A clear, enthusiastic Polish voice for AI agents, hotlines, and customer service.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/528de1ec2c97424f9492e9c47ce8911e/voices/iCzRDxXsrROcDYzWimM9/gbCCGMGYBv1Vxl59SvgX.mp3",
+  "cloned_by_count": 2127,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "bJUWUVSg4bTJwWWsqDQq",
+  "name": "Maja - Warm and Engaging",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "confident",
+  "use_case": "social_media",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A smooth, young Polish female voice with a natural standard accent and a warm, conversational tone. She sounds authentic and easy to connect with, perfect for social media stories, brand content, and lifestyle reels.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/bJUWUVSg4bTJwWWsqDQq/2895d8e7-52b9-4fcb-a269-69ea17e83f13.mp3",
+  "cloned_by_count": 1936,
+  "notice_period": 4015,
+  "frazy": [
+   "warm",
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "ZrIglAg8qumzXuvlNzWL",
+  "name": "Weronika - Warm & Natural",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "professional",
+  "use_case": "informative_educational",
+  "category": "professional",
+  "language": "pl",
+  "description": "A warm, natural female voice with a conversational and intelligent delivery style. It features a medium pitch, fluid and clear articulation, and expressive yet understated intonation. The pace is moderately brisk, conveying an engaging, trustworthy, and approachable tone. It is ideally suited for educational materials, podcasts, public speaking, and narration. The voice projects empathy, confidence, curiosity, and optimism, while remaining authentic and professional.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/2db6db3e72c54e81b10376dc5efa18fb/voices/ZrIglAg8qumzXuvlNzWL/1f0338be-f2f1-49a0-b937-1fdf86bf1ba1.mp3",
+  "cloned_by_count": 1892,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "WXnNy6lZvKOJ5vPGvjF0",
+  "name": "Klaudia - Friendly, Clear and Natural",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A natural, warm voice of a young woman with a relaxed, friendly tone—like a real conversation. Ideal for AI agents, helplines, and customer service.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b08ea2d58ab34768ba7b2a9b8a32f247/voices/WXnNy6lZvKOJ5vPGvjF0/DUORaQkVseEiAgmPBmyM.mp3",
+  "cloned_by_count": 1660,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "Jh0mX1tXXa7ZuZmHDYFp",
+  "name": "Paula - Warm & Friendly Narrator",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "calm",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A warm, soft, and calm narrative voice. Perfect for audiobooks or podcasts. The tone of the voice builds the reader's trust and makes the story flow naturally, reminiscent of a conversation with a friend.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/c9492a1b5b50475aadd8ad70aabedc99/voices/Jh0mX1tXXa7ZuZmHDYFp/Me3YA1rt8bjfZYbSOwp5.mp3",
+  "cloned_by_count": 1562,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "6tJT7HXadMQ3jIlLgLYI",
+  "name": "Emilia - Friendly Polish Conversational",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Emilia is a native Polish female voice with a warm, natural, and highly engaging tone, crafted specifically for conversational AI, real-time voice agents, and interactive chatbots. Her smooth, expressive cadence and clear articulation make her sound effortlessly human. Ideal for Polish customer support, virtual assistants, e-learning, podcasts, and everyday TTS narration.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/6tJT7HXadMQ3jIlLgLYI/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI1NTZhZDJjNmI1Mjk0ZDNlYjIzMGE3YjI2MzJlNTQ4NSIsImZpbGVuYW1lIjoiMGY4NzVjY2UtYzBmMC00MzM3LWE4ZmEtMWIwNmMzNjBkOWU3Lm1wMyIsInRpbWVzdGFtcCI6MTc5ODY2MDgwMDAwMDAwMH0%3D",
+  "cloned_by_count": 852,
+  "notice_period": null,
+  "frazy": [
+   "warm",
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "tXEHqBtFaAFFrbHCXPSh",
+  "name": "Manuela - Sensual & Playful",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
   "descriptive": "classy",
   "use_case": "conversational",
   "category": "professional",
   "language": "pl",
-  "description": "Deep and low, yet very clear.\n",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/728e4a2571e9402e96947911d2bea9a0/voices/6YA7KL6VKpKWMz5fDrs7/a71a42bc-13a5-4186-aef0-bc8fa20d8f80.mp3",
-  "cloned_by_count": 169,
+  "description": "Sensual, mature Polish female voice with a naturally low pitch, husky timbre and a warm, velvety texture. Slow-paced, intimate and softly expressive, with deliberate pauses and subtle emotional nuances. Feminine, sophisticated and alluring. Ideal for AI companions, intimate conversations, romantic audiobooks, ASMR and sensual storytelling.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/417837743a2b49f29c7a940a29b17ab9/voices/tXEHqBtFaAFFrbHCXPSh/xofaAPjkkRxs1RtFxRZ4.mp3",
+  "cloned_by_count": 639,
   "notice_period": 730,
   "frazy": [
-   "deep"
+   "warm",
+   "conversational",
+   "natural"
   ]
  },
  {
-  "voice_id": "8ABsPdQorsXG1SXabhKH",
-  "name": "Biju - Storyteller",
-  "gender": "male",
-  "age": "middle_aged",
-  "accent": "indian",
-  "descriptive": "deep",
+  "voice_id": "OtIWAuy1FmuND2I8ifh5",
+  "name": "Jules - Warm & Natural",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "cute",
   "use_case": "narrative_story",
   "category": "high_quality",
-  "language": "en",
-  "description": "A great voice for storytelling.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ebf8931f2a7246b08974f7fe901a1576/voices/8ABsPdQorsXG1SXabhKH/320e1c85-3412-4987-adba-ac98e12cc2a4.mp3",
-  "cloned_by_count": 160,
+  "language": "pl",
+  "description": "A rich, warm, and captivating male voice with a cinematic depth. Smooth, confident, and emotionally expressive, perfect for immersive storytelling, documentaries, audiobooks, and powerful narrations.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/9317099e7d124cc59e3e13f254e2ee5e/voices/OtIWAuy1FmuND2I8ifh5/4NWRZKOjwcPizj0f4GQW.mp3",
+  "cloned_by_count": 2783,
   "notice_period": 730,
   "frazy": [
-   "storyteller"
+   "warm",
+   "natural"
   ]
  },
  {
-  "voice_id": "vJoqJKik4ekhfonrl4yA",
-  "name": "Kamil - Deep Reflective Narrator",
-  "gender": "male",
+  "voice_id": "AwWFxYalAvioLDuxV9WV",
+  "name": "Natalia - Nice & Friendly",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "gentle",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "A youthful, feminine voice with a sweet, natural, and expressive delivery.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/bda973f9c8564e76a6b773aeff89802b/voices/AwWFxYalAvioLDuxV9WV/b85865e7-efde-4aa0-94b3-c93345425d0c.mp3",
+  "cloned_by_count": 2535,
+  "notice_period": 730,
+  "frazy": [
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "ldzFbnOs5w23MLcNBXQx",
+  "name": "Alicja",
+  "gender": "female",
   "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Natural female voice in her 30s with a clear, expressive, and approachable delivery.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/2b6f20c01163434fa5f05e9b0ddd3465/voices/ldzFbnOs5w23MLcNBXQx/3534b826-d14d-4bd9-920c-ffe2d2462b12.mp3",
+  "cloned_by_count": 2245,
+  "notice_period": 730,
+  "frazy": [
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "ITNQJp1lNjWbRXyrydj4",
+  "name": "Melania - Warm, clear & professional",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "professional",
+  "use_case": "informative_educational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Natural female voice speaking Polish, with a warm, clear, expressive tone and a natural medium pitch. The voice sounds intelligent, confident and approachable, combining the credibility of an experienced educator with the warmth of an engaging, authentic communicator.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/64e0b7d197064ad0af83cfbaa88e58d8/voices/ITNQJp1lNjWbRXyrydj4/a87d7f10-02f7-48e4-a2fb-ab8fb44b7028.mp3",
+  "cloned_by_count": 2107,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "LKjktk79o744Wyu5bcuy",
+  "name": "Hanna - Lively and Natural Character",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "excited",
+  "use_case": "characters_animation",
+  "category": "professional",
+  "language": "pl",
+  "description": "A clear, natural voice of a young woman with a conversational tone that conveys emotion effectively. Well-suited for characters in games, animations, stories, and app-based dialogues.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/9317099e7d124cc59e3e13f254e2ee5e/voices/LKjktk79o744Wyu5bcuy/VpdJIkGz4woDflpIwTLc.mp3",
+  "cloned_by_count": 1924,
+  "notice_period": 730,
+  "frazy": [
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "KmXKC3hIxAHvWbkUrC7Q",
+  "name": "Karolina - Upbeat, Natural and Direct",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "excited",
+  "use_case": "social_media",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A fresh, direct voice of a young woman with a natural, conversational tone. Perfect for Reels, Shorts, and social media advertisements.\n",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/KmXKC3hIxAHvWbkUrC7Q/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiMDhlYTJkNThhYjM0NzY4YmE3YjJhOWI4YTMyZjI0NyIsImZpbGVuYW1lIjoiUm5HbnE1dFdyaHExWG9TSnVHU20ubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 1677,
+  "notice_period": 730,
+  "frazy": [
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "d6HbSxCEp91Je5dgMDY2",
+  "name": "Paula - Rich, Matte & Versatile",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "professional",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Versatile Polish female voice with a deep, slightly matte, velvety alto timbre. Perfect for audiobooks, thrillers, podcasts, TV, documentaries, meditation, and storytelling. Natural pacing and wide emotional range.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/dac03e73a2d24253bdb4aab770ca0097/voices/d6HbSxCEp91Je5dgMDY2/c93106e5-12e7-4e12-a502-ccdb88b32561.mp3",
+  "cloned_by_count": 1301,
+  "notice_period": 730,
+  "frazy": [
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "lTxkdSZ1hgUmv9gsIfpJ",
+  "name": "Olenka - Warm & Youthful Female",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "cute",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "A warm, youthful female voice with an upbeat, smiling quality that comes through even in neutral text. Clear articulation, soft timbre, easy to listen to over long stretches. Works well for narration, lifestyle and beauty content, customer-facing assistants, educational material and casual dialogue.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/lTxkdSZ1hgUmv9gsIfpJ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIwZmRhMmRmY2I1MGM0ZGVjYWI2ZDViODZkMDAyZWFhZSIsImZpbGVuYW1lIjoiNmQ1OWM2NWYtNDAwYi00MzVmLWJhMzEtZmY3ZTY2Y2U2OTg2Lm1wMyIsInRpbWVzdGFtcCI6MTc5ODY2MDgwMDAwMDAwMH0%3D",
+  "cloned_by_count": 1281,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "1jywtvFokkmBvrDodSka",
+  "name": "Lilly - Warm & Friendly Storyteller",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "cute",
+  "use_case": "informative_educational",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A warm, friendly and youthful female voice with a gentle, comforting tone. Perfect for children's stories, bedtime tales, educational content and audiobooks. Lilly brings a natural sense of kindness and warmth to every narration, making her especially well suited for content that needs to feel safe, engaging and easy to listen to.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/e07abb873c5b4b459c5eb2740b434721/voices/1jywtvFokkmBvrDodSka/7dea5bd2-ed85-48e7-a23f-20bc7faf3088.mp3",
+  "cloned_by_count": 1203,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "tEwWzoGGtj3RRZXjjUCZ",
+  "name": "Kinga - Calm, Natural Storyteller",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "classy",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A calm, natural voice of a young woman with a conversational tone—she speaks as if chatting with a friend. Well-suited for podcasts, e-learning, videos, and audiobooks.\n",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/tEwWzoGGtj3RRZXjjUCZ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiMDhlYTJkNThhYjM0NzY4YmE3YjJhOWI4YTMyZjI0NyIsImZpbGVuYW1lIjoiOUs5bFJxOFFQUnJvdEN5UXF1TncubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 1148,
+  "notice_period": 730,
+  "frazy": [
+   "conversational",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "JmLK1kiXM1RnwNZZzjOI",
+  "name": "Zosia - Enthusiastic Polish,  Socials",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "excited",
+  "use_case": "social_media",
+  "category": "professional",
+  "language": "pl",
+  "description": "Professional Studio Quality. A warm, bright, and enthusiastic Polish female voice (Adult 25–35) with crisp diction and a natural creator cadence—upbeat through hooks with playful emphasis, genuine laughter, and cozy warmth for an easy, non-fatiguing listen. Natural and easy to follow, ideal for Reels, UGC ads, unboxings, daily routines, and lifestyle creators.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/JmLK1kiXM1RnwNZZzjOI/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJhN2FmYjVkZWY4ZmE0ZGM5ODE4MWI2M2M0OWJkOGJhYSIsImZpbGVuYW1lIjoiVnlkdnVwb3NBQWo3MnVoMk1mVlIubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 893,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "kjNAOSlIvYW7OX5Cv7GV",
+  "name": "Lena - Luxury Narration",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "calm",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Professional Studio Quality. An intimate, calm, and unhurried Polish female voice (Adult 25–35) with rich, warm low tones. Ideal for close-mic luxury commercials, sensory branding, bedtime storytelling, intimate conversations, and mindfulness content.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/3546802ce6484a9687948c416130e7c9/voices/kjNAOSlIvYW7OX5Cv7GV/x9mloyfJrwMo6exYYBDs.mp3",
+  "cloned_by_count": 876,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "hUOwEbB0toAbasLPm8ar",
+  "name": "Magda - Undulating sea",
+  "gender": "female",
+  "age": "young",
   "accent": "standard",
   "descriptive": "calm",
   "use_case": "narrative_story",
   "category": "professional",
   "language": "pl",
-  "description": "Deep, low-register Polish male voice with a calm, slightly gritty texture and unhurried pacing. Sounds natural and conversational rather than overly polished, well suited for audiobooks, historical or dark storytelling, essays, true crime, and atmospheric podcasts.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/bbe5e1498b6342499eb65a12a2ae4326/voices/vJoqJKik4ekhfonrl4yA/wC7tEYa1JBGZ5eXA0mnI.mp3",
-  "cloned_by_count": 134,
+  "description": "A natural, feminine voice with a warm tone, clear articulation, and a relaxed, fluid intonation—ideal for meditations, musical pieces, prayers, podcasts, narration, and educational content; the recording has been enhanced using Adobe Podcast.\n",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/hUOwEbB0toAbasLPm8ar/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiZTY0ODI0YjZiMDg0MTE3YWUyMWY4YTZkM2IzMGQzOSIsImZpbGVuYW1lIjoiMDI3Y2FjNWQtMGZlOS00YzcyLWEwMGQtMTBlOWUzMWZiMmUzLm1wMyIsInRpbWVzdGFtcCI6MTc5ODY2MDgwMDAwMDAwMH0%3D",
+  "cloned_by_count": 876,
   "notice_period": 730,
   "frazy": [
-   "deep"
+   "warm",
+   "natural"
   ]
  },
  {
-  "voice_id": "rjfeN7qhh1JsZeyNwdhf",
-  "name": "Stefan - Storyteller",
-  "gender": "male",
+  "voice_id": "1f71xqORJoT9ppyanzqc",
+  "name": "Magda - Natural & Versatile Female",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "pleasant",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "Clear, warm, and natural Polish female voice with a versatile, engaging delivery. Ideal for narration, commercials, social media, e-learning, audiobooks, and everyday storytelling.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/1f71xqORJoT9ppyanzqc/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJhYWNhODVhMzUyMTE0NWYwOTQ0NDRiYjcxYTRjNDU2ZCIsImZpbGVuYW1lIjoibm94RDZKekhKZ1dTdTdtbU5HVWUubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 374,
+  "notice_period": 730,
+  "frazy": [
+   "warm",
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "xccfcojYYGnqTTxwZEDU",
+  "name": "Kanika - Soft and Vibrant",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "modulated",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "hi",
+  "description": "A captivating voice for narrating mythological tales and ancient legends.\n\nKanika’s rich, dramatic tone is ideal for telling epic stories like the Ramayana, Mahabharata, and other legendary myths. With her engaging and immersive storytelling style, she brings these ancient tales to life. A famous voice on ElevenLabs, Kanika’s other voice profiles have seen great success. Perfect for platforms like Audible, Spotify, YouTube, and podcasts. ",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/xccfcojYYGnqTTxwZEDU/qh8hnM2TdepPxFiYvMTg.mp3",
+  "cloned_by_count": 86859,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "2bNrEsM0omyhLiEyOwqY",
+  "name": "Monika Sogam - Friendly and Reassuring",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "pleasant",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "hi",
+  "description": "A warm and approachable voice designed for exceptional customer service.\n\nMonika Sogam’s friendly tone ensures a positive, efficient customer experience. With over 1.5 billion characters processed across her other voice profiles on ElevenLabs, her voice is proven reliable for clear, empathetic communication. Ideal for AI agents, chatbots, and virtual assistants, Monika offers consistent, high-quality support on mobile apps, websites, and customer service platforms.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/2bNrEsM0omyhLiEyOwqY/CPh88DSwKGZ7em8qpmsh.mp3",
+  "cloned_by_count": 41737,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "fEfGdiGJK4l3imI70mtC",
+  "name": "Magdalena - Warm, Low-Pitched and Lively",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "classy",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "Warm, low-pitched, and dynamic female voice. Natural and clear tone – ideal for audiobook narration, podcasts, voiceovers, and news reading.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/YlIj2XeXrsQMcg7bgHoRSZCzRcu2/voices/fEfGdiGJK4l3imI70mtC/d1wVjDLtDVKV7IjkQ9VE.mp3",
+  "cloned_by_count": 40782,
+  "notice_period": 180,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "RXtWW6etvimS8QJ5nhVk",
+  "name": "Fiona - chill, natural & Real",
+  "gender": "female",
+  "age": "young",
+  "accent": "american",
+  "descriptive": "chill",
+  "use_case": "social_media",
+  "category": "high_quality",
+  "language": "en",
+  "description": "Here is a great lower female voice, all the better to sound really chill and realistic for uses like podcasts, commercials, social media, videos and other voiceovers.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/TrZfil7i0PWs9iI7Z1iTG4X45CS2/voices/RXtWW6etvimS8QJ5nhVk/naQJ4Frep3Yusy2rfEcc.mp3",
+  "cloned_by_count": 37180,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "ZUrEGyu8GFMwnHbvLhv2",
+  "name": "Monika Sogam - Reliable and Efficient",
+  "gender": "female",
+  "age": "young",
+  "accent": "indian",
+  "descriptive": "relaxed",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "en",
+  "description": "A clear, professional AI voice designed specifically for exceptional customer support and service.\n\nMonika’s warm, articulate tone makes her the ideal choice for handling customer inquiries, providing assistance, and resolving issues efficiently. With a voice that instills confidence and trust, she is perfect for IVR systems, chatbots, and virtual assistants. Monika's other voice profiles on ElevenLabs have already crossed over 1 billion characters, making her voice highly reliable and versatile across multiple platforms.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/ZUrEGyu8GFMwnHbvLhv2/Ky1D1bcDWk0k3tl0zy99.mp3",
+  "cloned_by_count": 34885,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "5WbDBNLwAg4h26Km0GgQ",
+  "name": "Arfa - Sweet Love Story Narrator",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "calm",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "bn",
+  "description": "Velvety, romantic, and gentle, Arfa turns every line into a close, unhurried moment between two people falling for each other. Her delivery lingers on emotion, the pause before a confession, the softness in a promise, instead of just describing it. Built for Bengali fiction and romance audiobooks needing real tenderness. Ideal for audiobook publishers, romance podcasts, and Bengali storytelling platforms.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/5WbDBNLwAg4h26Km0GgQ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJlZDliMDVlNjMyNGM0NTc2ODU0OTAzNTJlOWExZWM5MCIsImZpbGVuYW1lIjoiWjJ0SkFqaktKNFVHV3p0cFV1a1EubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 34628,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "uNsWM1StCcpydKYOjKyu",
+  "name": "Mia Starset - Clear and Friendly",
+  "gender": "female",
+  "age": "young",
+  "accent": "oslo",
+  "descriptive": "upbeat",
+  "use_case": "social_media",
+  "category": "high_quality",
+  "language": "no",
+  "description": "A clear and bright Norwegian female voice with a standard Oslo accent. Perfect for social media such as podcasts, commercials and advertisement, but also E-learning, narration or other types of voiceovers.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/QKdDeznZ5rOjD7lKF6P6ID3jhJM2/voices/uNsWM1StCcpydKYOjKyu/868f87d5-7724-4786-a7fa-a48e01b2ba54.mp3",
+  "cloned_by_count": 31630,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "TojRWZatQyy9dujEdiQ1",
+  "name": "Koraly - Storyteller",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "modulated",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "fr",
+  "description": "Captivating narration for audiobooks, but not only!\nAn immersive and expressive voice, perfect for audiobooks and long-form storytelling. Designed for this purpose but adaptable to other audio formats. Adjust settings for varied intonations. Multilingual and engaging.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/30f4e6eea3604aafaabbb81d16a15d49/voices/TojRWZatQyy9dujEdiQ1/Ga3VwgAHeVvomTRGuAz4.mp3",
+  "cloned_by_count": 31446,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "xAmuYLyEOAjjvwszDZPp",
+  "name": "Riya Rao - Energetic and Pleasant",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "upbeat",
+  "use_case": "social_media",
+  "category": "high_quality",
+  "language": "hi",
+  "description": "Riya Rao is a famous voice in the social media space, known for her friendly, energetic, & pleasant delivery. Perfect for Instagram Reels, YouTube Shorts, TikTok, Moj, Josh, and other creator-first platforms.\n\nWith over 500 million characters generated across other profiles on ElevenLabs, Riya’s voice has powered content across industries — from brand explainers to creator shoutouts. This profile is especially tuned for UGC videos, viral hooks, brand promos, influencer-style skits, and more.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/xAmuYLyEOAjjvwszDZPp/3c0uzgd2FLoc5fjBpwhQ.mp3",
+  "cloned_by_count": 25145,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "MwUdldmtb1Qt7mDEbKM3",
+  "name": "Devi - Youthful, Warm and Approachable",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "upbeat",
+  "use_case": "social_media",
+  "category": "professional",
+  "language": "hi",
+  "description": "Devi brings a youthful, warm, and approachable tone that’s perfect for social media. Her voice is ideal for creators and brands aiming to connect with Gen Z and millennial audiences.\n\nThis is especially suited for storytelling, reels, vlogs, and product explainers across Social Media. Devi is also a famous voice on ElevenLabs, with over 500 million characters created across her other profiles, making her a trusted choice for high-impact content.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/MwUdldmtb1Qt7mDEbKM3/hmg2NNqur3uq5LVCvkzC.mp3",
+  "cloned_by_count": 21078,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "9vP6R7VVxNwGIGLnpl17",
+  "name": "Suhana J – Very Young & Joyful Narrator",
+  "gender": "female",
+  "age": "young",
+  "accent": "indian",
+  "descriptive": "cute",
+  "use_case": "characters_animation",
+  "category": "professional",
+  "language": "en",
+  "description": "Suhana’s voice is bright, youthful, and full of innocence—perfect for narrating children’s audiobooks, fairy tales, or whimsical educational stories. Her pure tone, expressive clarity, and gentle pace make her ideal for platforms like Spotify, Audible, YouTube Kids, and other child-friendly narration environments. Whether it’s bedtime stories, joyful adventures, or animated learning, Suhana brings warmth and relatability to every tale.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/9vP6R7VVxNwGIGLnpl17/ASOhHxQWjgeSR1H8H1Za.mp3",
+  "cloned_by_count": 20194,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "NOWYzprzTwfZQqU76pBX",
+  "name": "Aleksandra ",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "professional",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Profesjonalny, ciepły i kobiecy głos – idealny do dynamicznych rozmów, obsługi klienta i nowoczesnych asystentów głosowych.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/8H2NT9CToBZjdE5NUki1WkETT3c2/voices/NOWYzprzTwfZQqU76pBX/zFg3oDaf4RMUqDE0vcVg.mp3",
+  "cloned_by_count": 16779,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "Bz1e1clEKwgN71Vx7cxj",
+  "name": "Asia - Warm and Friendly Native Polish",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "pleasant",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "A warm, feminine voice with clear diction. Ideal for audiobooks, commercials, and podcasts. Warm, natural, trustworthy, native Polish—perfect for narration and commercials.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/a56fad42653a47fda2cc1bf4968616f5/voices/Bz1e1clEKwgN71Vx7cxj/9LhVwWvBCM6d9m7649DB.mp3",
+  "cloned_by_count": 16241,
+  "notice_period": 730,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "00p7Mr8UUZabtl7W4XeM",
+  "name": "Riya Rao - Energetic and Upbeat",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "indian",
+  "descriptive": "upbeat",
+  "use_case": "social_media",
+  "category": "professional",
+  "language": "en",
+  "description": "Riya Rao’s voice brings energy, clarity, and an instantly likable tone—perfect for modern social media content. It sounds real, friendly, and energetic without ever feeling exaggerated. \n\nRiya is already a widely used voice in the ElevenLabs ecosystem, with other profiles surpassing hundreds of millions of characters. \n\nUse this voice on Social Media platforms.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/00p7Mr8UUZabtl7W4XeM/0KrH8Px9OGMzH5S66hzp.mp3",
+  "cloned_by_count": 14647,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "CyHwTRKhXEYuSd7CbMwI",
+  "name": "Tammy - Fun, Dynamic and Quirky",
+  "gender": "female",
+  "age": "young",
+  "accent": "american",
+  "descriptive": "excited",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "en",
+  "description": "Upbeat, quirky, fun, conversational, funny, casual, cool, authentic, relatable voice over for explainer videos or other video narration. \n",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/CyHwTRKhXEYuSd7CbMwI/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoielNzRDNWTlpxWFdKQWgxNU9MWWlqcXU3Q2I2MiIsImZpbGVuYW1lIjoiRzh1bUZySnhSQWpHbkZ1N0F6SkMubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 13483,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "OnEBeQazKx29cIsjC5EQ",
+  "name": "Riya Rao – Epic Mythology Narration",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "modulated",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "hi",
+  "description": "Riya Rao brings power, drama, and emotional weight to mythological storytelling. Her commanding narration elevates epics with intensity, devotion, & theatrical depth, making stories feel larger than life. A well-known voice on ElevenLabs, her other profiles have generated over 1 billion characters. Ideal for Ramayana, Mahabharata, and Puranic tales on Audio platforms, devotional apps, and long-form audio series.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/OnEBeQazKx29cIsjC5EQ/ogMmSnFxp9NDMITAH9K4.mp3",
+  "cloned_by_count": 13284,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "8EWWaNTDrqObI22Gvo1q",
+  "name": "Aleksandra - Urgent and Inviting",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Great voice for recording, warm and natural.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/528de1ec2c97424f9492e9c47ce8911e/voices/8EWWaNTDrqObI22Gvo1q/C0BxCkLcKU9hqVGmwKLl.mp3",
+  "cloned_by_count": 13262,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "DguSKGFJeOJdyMI6NrYY",
+  "name": "Koraly – Storyteller Sweet",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "parisian",
+  "descriptive": "pleasant",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "fr",
+  "description": "Captivating narration for audio books, but not only that!\n\nAn immersive and expressive voice, perfect for audiobooks and long-form storytelling. Designed for this purpose but adaptable to other audio formats. Adjust settings for varied intonations. Multilingual and engaging. ",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/30f4e6eea3604aafaabbb81d16a15d49/voices/DguSKGFJeOJdyMI6NrYY/GYoDJ0IQ6OslgS1nRt2G.mp3",
+  "cloned_by_count": 12742,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "WQKwBV2Uzw1gSGr69N8I",
+  "name": "Mylene - Spontaneous and Casual",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "parisian",
+  "descriptive": "upbeat",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "fr",
+  "description": "Natural and warm for a spontaneous tone, but not only that!\n\nA warm and engaging voice, perfect for podcasts, storytelling, and interactive content. Designed for a conversational tone but adaptable to other projects. Adjust settings to explore different expressions. Multilingual and dynamic. ",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/30f4e6eea3604aafaabbb81d16a15d49/voices/WQKwBV2Uzw1gSGr69N8I/6XoyYJYl9gHuEi6aw7CD.mp3",
+  "cloned_by_count": 11468,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "GYzIdoKkRyANjBvkKYfO",
+  "name": "Koraly - Smooth and Captivating",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "parisian",
+  "descriptive": "modulated",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "fr",
+  "description": "Guaranteed immersion for audio guides, but not only that!\n\nA captivating and smooth voice, perfect for museum audioguides, exhibitions, guided tours, and immersive experiences. Designed for this use but suitable for other types of narration. Adjust settings to enhance storytelling. Multilingual and flexible.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/GYzIdoKkRyANjBvkKYfO/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIzMGY0ZTZlZWEzNjA0YWFmYWFiYmI4MWQxNmExNWQ0OSIsImZpbGVuYW1lIjoid0o0WU44MkFLZWd4WDZKTHMyRkIubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 11329,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "C8ZVSJxcymeT86xT429O",
+  "name": "Luiza - Crisp, Rich & Expressive",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "calm",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "Most voices are smooth. Luiza sounds human. A native Polish narrator with natural dynamic range - the kind of subtle shifts in tone and rhythm that make listeners forget they're hearing a synthesized voice. Great for: audiobooks, podcasts, YouTube, presentations, vioce-overs.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/C8ZVSJxcymeT86xT429O/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJjOTliNjI4YTNjZDI0ZWMxOGY2ZDAzNDk3ZmQwZjdmMyIsImZpbGVuYW1lIjoiQTdTb2tjMGR3Y1RZRVpXVDhCenEubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 8106,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "2AI3SLYKkKZsvZEiHd3D",
+  "name": "Dr Daria - Warm, Inviting Narrator",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "calm",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A calm, clear and engaged warm voice for a researcher, scientist, teacher or a lecturer. Use her voice to narrate your stories, make her become your book character, science influencer, or generate speech with a heavy Polish accent.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/2AI3SLYKkKZsvZEiHd3D/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIzY2IwZWNmMzFkYjE0NzU1OGJhODQzMjMyNDVkMDQ4OCIsImZpbGVuYW1lIjoiSmE0eno1czJmaGxSWldlT3BBenkubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 8036,
+  "notice_period": 730,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "fhLywKvvSBS2FpHCxymW",
+  "name": "Ella - Warm, Articulate and Motherly",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "russian",
+  "descriptive": "calm",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "en",
+  "description": "A versatile female voice in her forties, offering a subtle Russian accent with a warm and professional tone, perfect for narration or character work.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/eM3M8Dxu0kOxaPdRDbqOTdihcKr1/voices/fhLywKvvSBS2FpHCxymW/9f20e038-74cd-450a-a208-2b0e687f9b29.mp3",
+  "cloned_by_count": 7623,
+  "notice_period": 180,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "aAY9hMI6VU335JUszdRs",
+  "name": "Aleksandra - Calm, Warm, Trustworthy",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "mazovian",
+  "descriptive": "professional",
+  "use_case": "informative_educational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Calm, warm and trustworthy Polish female voice. Perfect for meditations, podcasts, audiobooks and e-learning. Smooth delivery, clear articulation and emotional depth. Creates a personal connection with the listener",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/aH7IVA0Nafe8ZfFO9BK2IECGhPM2/voices/aAY9hMI6VU335JUszdRs/uYieLHvxlNCqUHPj3Ras.mp3",
+  "cloned_by_count": 7545,
+  "notice_period": 365,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "a4BpQNxKFbuzzTj2JRQc",
+  "name": " Saavi - Soothing Meditative Voice",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "meditative",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "hi",
+  "description": "Saavi delivers a soothing, meditative, and gently immersive style designed to calm and relax listeners. Her warm, steady delivery creates a peaceful and grounding atmosphere. A well-known voice on ElevenLabs, her other profiles have generated over 1.5 billion characters, reflecting massive listener trust. Ideal for meditation, sleep stories, mindfulness sessions, calming podcasts, wellness apps, and night-time audio content created for deep relaxation and emotional balance.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/a4BpQNxKFbuzzTj2JRQc/tT2luv3tPw99MM33pkdq.mp3",
+  "cloned_by_count": 6021,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "Nyip1VgoS6bg9Vl30y8v",
+  "name": "Lunaria - Calm Meditations and Manifestations",
+  "gender": "female",
+  "age": "young",
+  "accent": "american",
+  "descriptive": "calm",
+  "use_case": "social_media",
+  "category": "professional",
+  "language": "en",
+  "description": "A motherly, calm, relaxing female American voice perfect for meditations, manifestations, affirmations, and hypnosis. Also good for bedtime stories and warm, intimate commercials.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/644aa6ae3bcf40f59d46d4b4f4f1209c/voices/Nyip1VgoS6bg9Vl30y8v/GYGY6cTg7Ibob8rviPfO.mp3",
+  "cloned_by_count": 5486,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "oq8K6jJPiW08295EbH2y",
+  "name": "Martina - Warm and Easygoing",
+  "gender": "female",
+  "age": "young",
+  "accent": "argentine",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "es",
+  "description": "A friendly, young Argentine female voice with the characteristic Rioplatense melody and a relaxed, natural rhythm. She sounds like a trusted friend on the other end of the line, perfect for virtual assistants, customer support, and everyday dialogue.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/oq8K6jJPiW08295EbH2y/3e446ff2-2ee7-42a6-bb4b-00848b01e385.mp3",
+  "cloned_by_count": 4706,
+  "notice_period": 4015,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "vPFocGjG5CEBbSByU2UY",
+  "name": "Klara - Angry & Powerful",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "intense",
+  "use_case": "characters_animation",
+  "category": "high_quality",
+  "language": "de",
+  "description": "The realistic, passionate, and angry female voice for your project. Klara is a strong German mother with a fiery temper and a fierce sense of justice. She delivers intense rants, sharp articulation, and dramatic comedy with emotional depth. Perfect for expressive storytelling, relatable Karen characters, opinionated dialogue, or dramatic speeches. Bring authentic human frustration and heartfelt emotion to your audio with this unique AI voice.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/5fecb720a9bc44e8a006c2bf7d7d01ef/voices/vPFocGjG5CEBbSByU2UY/u8qHt2cIKD7HyVAL80mX.mp3",
+  "cloned_by_count": 4337,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "ykDBnRZutaXI5uM62p9r",
+  "name": "Nikola - Enthusiastic & matter-of-fact",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "social_media",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "An excellent, matter-of-fact voice belonging to a young person—natural, pleasant, and perfect for storytelling or explaining concepts.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/9317099e7d124cc59e3e13f254e2ee5e/voices/ykDBnRZutaXI5uM62p9r/YtK2eSk6vgtG2udpl1KA.mp3",
+  "cloned_by_count": 4322,
+  "notice_period": 730,
+  "frazy": [
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "nMoxCK9CPeAncp3ecji1",
+  "name": "Emilia – Warm Storyteller",
+  "gender": "female",
+  "age": "young",
+  "accent": "mazovian",
+  "descriptive": "pleasant",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "Warm, natural, and trustworthy Mezzo-soprano. Perfect for narration, audiobooks, and storytelling with an intimate feel.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/332e11f9dd714aa28884f1e5f2b866d0/voices/nMoxCK9CPeAncp3ecji1/31MPqOd6tuCbzIiRCCBQ.mp3",
+  "cloned_by_count": 4309,
+  "notice_period": 180,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "aNnO65TW7CZj1Y6Xu59X",
+  "name": "Tara - Energetic Gen Z Influencer",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "upbeat",
+  "use_case": "social_media",
+  "category": "professional",
+  "language": "hi",
+  "description": "Vibrant, bubbly, and upbeat, this female delivery sounds like a best friend on the other side of the screen. Her quick, punchy banter hooks young audiences in the first seconds, lifting watch time, comments, and channel growth. Built for GRWM videos, beauty routines, haul videos, vlogs, challenges, and unboxings. Ideal for creators, fashion labels, and beauty startups.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/aNnO65TW7CZj1Y6Xu59X/Gv8IYm3Nk8OInSx617wJ.mp3",
+  "cloned_by_count": 3539,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "EzYPtQ0Q95D22ZYQsPLX",
+  "name": "Hope - Conversational Agent",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "american",
+  "descriptive": "calm",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "en",
+  "description": "An effortlessly natural female agent voice with understated emotion and authentic conversational delivery. Professional, relatable, and refreshingly human.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/e219aba9bd7442daa87c084f511be4f3/voices/EzYPtQ0Q95D22ZYQsPLX/lwGHr3yG0Y2jE92hzlua.mp3",
+  "cloned_by_count": 3480,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "RiDaFbn5U3XrPwONPsVp",
+  "name": "Miriam - Soft, Steady and Clear",
+  "gender": "female",
+  "age": "young",
+  "accent": "british",
+  "descriptive": "calm",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "en",
+  "description": "British accent with subtle influences from other regions. A warm, friendly and approachable tone, with articulating clarity. Suitable for variety of projects like narrations, commercials and educational content.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/CHVnn1UToUaTZjgTarcS3ExMplE3/voices/RiDaFbn5U3XrPwONPsVp/2519cae7-2ffd-4ca7-95a5-14e506f5e84c.mp3",
+  "cloned_by_count": 2871,
+  "notice_period": null,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "KYGxyTzRBFFiKRbXfzzg",
+  "name": "Adrianna - Soft, Natural",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "calm",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "A gentle, feminine voice with a warm, velvety timbre that radiates calm, softness, and natural elegance. It is pleasing to the ear—clear and melodic—with a subtle emotional quality that allows the listener to become fully immersed in the story being told. Perfect for narrating audiobooks, children’s tales, fairy tales, short stories, and emotionally rich narratives. It can evoke an atmosphere of magic, intimacy, and tranquility, all while maintaining a natural pace, precise diction, and appropriate intonation.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/6182697dfbc14fed85bee2a2b4dd26ed/voices/KYGxyTzRBFFiKRbXfzzg/sPrBBTb1x17lcTGwj7Mn.mp3",
+  "cloned_by_count": 2871,
+  "notice_period": 730,
+  "frazy": [
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "PNZSttkOynSptmC8H3ZM",
+  "name": "Kahani G - Motherly Gujarati Companion",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "",
+  "descriptive": "calm",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "gu",
+  "description": "Warm, nurturing, and deeply familiar — Kahani G brings the kind of Gujarati conversational presence that feels like talking to someone who genuinely cares. Her calm, wise delivery works across companion apps, emotional support platforms, wellness conversations, and everyday dialogue where a caring maternal presence makes every interaction feel valued. Perfect for Gujarati companion apps, wellness platforms, and consumer brands building warm conversational AI.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/PNZSttkOynSptmC8H3ZM/t9KJkz9SnmUJAqQnldBv.mp3",
+  "cloned_by_count": 2591,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "Jzja4Plm0GrVo4ePSnM5",
+  "name": "Bhaavana P - Human-Like Conversation",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "pleasant",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "te",
+  "description": "Natural, authentic, and realistic, Bhaavana P sounds exactly like a real person on the other end of the line, never a script being read aloud. She reacts to what is actually said, with small pauses and genuine warmth instead of a rehearsed, even delivery. Built for chatbots, virtual assistants, and everyday Telugu interactions that need zero robotic feel. Ideal for AI platforms, customer apps, and Telugu-speaking audiences.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/Jzja4Plm0GrVo4ePSnM5/uh5rfgBoIdnRt2CyW9RD.mp3",
+  "cloned_by_count": 2165,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "yL6cMfg79EwETG98xIR2",
+  "name": "Laura Mondschein - Soft & Relaxing",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "relaxed",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "de",
+  "description": "She is the ultimate warm German voice for kids´ meditations, bedtime stories, guided dream journeys, and toddler sleep content. Her motherly, velvety, and deeply soothing tone creates an immediate sense of safety, warmth, and relaxation for young listeners. Characterized by soft modulation, calm breathing, and a slow, gentle pacing, Laura´s voice effortlessly guides children through bedtime routines, midday naps, deep relaxation exercises, and mindfulness sessions.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/5fecb720a9bc44e8a006c2bf7d7d01ef/voices/yL6cMfg79EwETG98xIR2/U0rjcevqYlzX2p2W413y.mp3",
+  "cloned_by_count": 1643,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "q7OiF1g4G8h52YHopxPA",
+  "name": "Paula - Captivating Ad",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "pleasant",
+  "use_case": "advertisement",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A warm, inviting, and elegant commercial voice, perfect for luxury brand advertisements. Its softly sensual timbre adds sophistication while maintaining a natural feel. The confident tone helps establish strong brand trust.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/c9492a1b5b50475aadd8ad70aabedc99/voices/q7OiF1g4G8h52YHopxPA/DfHELR1U3EXMYkuQlZoT.mp3",
+  "cloned_by_count": 1599,
+  "notice_period": 730,
+  "frazy": [
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "WDbZGJe5xYJHI4UYxghP",
+  "name": "Neus Blanc - Conversational",
+  "gender": "female",
+  "age": "old",
+  "accent": "standard",
+  "descriptive": "",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "ca",
+  "description": "Conversational female voice.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ecc3f3184e3644fbae1d29a21ce7e7d3/voices/WDbZGJe5xYJHI4UYxghP/9be96a93-4d1b-47ea-8036-ae455884af59.mp3",
+  "cloned_by_count": 1542,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "krT8bQ9QkNHGgJmCDKmG",
+  "name": "Lidia - Energetic & Kind",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "upbeat",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "The voice is suitable for comedic content.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/026b830783ef4ac38694e0166a62ed71/voices/krT8bQ9QkNHGgJmCDKmG/b52518a0-31a0-4590-9c7b-1b997777451c.mp3",
+  "cloned_by_count": 1495,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "KEr2f8NATTb5QZ2nw3PQ",
+  "name": "Aurora - Deep & Calm Narrator",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "professional",
+  "use_case": "social_media",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "An ideal voice for audiobooks, business presentations, training materials, and podcasts. It sounds natural and professional and inspires listener trust.\n",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/KEr2f8NATTb5QZ2nw3PQ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJjMzVlOGU2MDE0ODc0ZTU1OWEyMjFlMGE2MmY3ZGQ3YiIsImZpbGVuYW1lIjoiUG96VzNjZTFST3BVSk40S0RhdUgubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 1490,
+  "notice_period": 730,
+  "frazy": [
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "U4ESOpuBsqGYRPyHHnv5",
+  "name": "Mayumi - Comforting Commercial Narrator",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "calm",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "fil",
+  "description": "A Filipino voice filled with warmth, guidance, and inspiration—like a mother's comforting embrace. Perfect for heartfelt commercials, uplifting narrations, and romantic audiobooks / poetry / radio drama , this voice blends tenderness with strength, creating a sense of home and hope in every word.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/910MyIEULgcORBrIcavStIsTqE02/voices/U4ESOpuBsqGYRPyHHnv5/8QvzrZbRh2BFPzOB0wYT.mp3",
+  "cloned_by_count": 1317,
+  "notice_period": 90,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "nR0mwyfk9kGgZ7Ct28Z7",
+  "name": "Daria - Factual Polish • News and Social",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "professional",
+  "use_case": "social_media",
+  "category": "professional",
+  "language": "pl",
+  "description": "Professional Studio Quality. A composed, neutral, and credible Polish female voice (Adult 25–35) with crisp diction and a natural broadcast cadence—brisk through dense facts with measured pace for an effortless, non-fatiguing listen. Straightforward and easy to follow, ideal for social media news clips, daily briefings, breaking updates, and informational explainers.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/nR0mwyfk9kGgZ7Ct28Z7/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJmYjIwMGYyY2UzZGM0YThmYTQxOWY2NDQyOWE5NGIwOSIsImZpbGVuYW1lIjoiSkF0SmJ2UTJOWkN6dWZaTHhrZnQubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 1131,
+  "notice_period": 730,
+  "frazy": [
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "MX6IV6xmGDct81jFQY2X",
+  "name": "Agnieszka Kot - Warm, Confident & Friendly",
+  "gender": "female",
   "age": "young",
   "accent": "standard",
   "descriptive": "confident",
-  "use_case": "narrative_story",
+  "use_case": "advertisement",
   "category": "professional",
   "language": "pl",
-  "description": "Young adult male speaking Polish with a Ukrainian accent. Suitable for storytelling, documentary narration, educational videos and content.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1e99fce126ea423a85bb1eab1d94e707/voices/rjfeN7qhh1JsZeyNwdhf/1c5f0e5d-4e59-41b6-b7be-22e326a6a574.mp3",
-  "cloned_by_count": 29,
+  "description": "Warm, calm female voice with a smile in it. Native Polish. Confident and unhurried, like an experienced specialist who enjoys explaining her craft. Friendly and personal, speaks to the listener like a trusted friend. Great for content, explainers, social media reels and invitations.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/32dfd5aa13af4282be1bc49b0d045f8e/voices/MX6IV6xmGDct81jFQY2X/548d4058-1940-4d30-bdcf-ac72f9a47a16.mp3",
+  "cloned_by_count": 1018,
   "notice_period": 730,
   "frazy": [
-   "storyteller"
+   "warm"
   ]
  },
  {
-  "voice_id": "zsDqa8ARumhfxmtkoJMy",
-  "name": "Stanislaw - Calm & deep",
-  "gender": "male",
-  "age": "young",
+  "voice_id": "lqJpYZ185uAhVny7fXot",
+  "name": "Pola - Deep, natural, narrative style",
+  "gender": "female",
+  "age": "middle_aged",
   "accent": "standard",
-  "descriptive": "formal",
+  "descriptive": "deep",
   "use_case": "narrative_story",
   "category": "professional",
   "language": "pl",
-  "description": "Calm, monotonous voice.",
-  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/90224145084c4df1be85b316fdbe8e11/voices/zsDqa8ARumhfxmtkoJMy/159855e0-8c36-471b-a9e3-e99c42a529f8.mp3",
-  "cloned_by_count": 20,
+  "description": "A natural, clear, deep, and professional Polish female voice. It features a calm, balanced, low, and slightly husky timbre, along with excellent diction. Ideal for narration, audiobooks, educational materials, commercials, voice assistants, business content, and documentaries.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/dd40212fe13945efbeb41d86d746fb26/voices/lqJpYZ185uAhVny7fXot/922f182c-b93b-4371-a27a-bbf2b3e9a8cd.mp3",
+  "cloned_by_count": 1012,
+  "notice_period": 365,
+  "frazy": [
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "cnYygtdARUZ1LhB2crKx",
+  "name": "Seniora Ola - Warm, Clear",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "mature",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "A warm, clear female voice with excellent diction. Calm yet emphatic, it sounds intimate and friendly. Perfect for audiobooks, e-learning, storytelling, and narration.\n",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/cnYygtdARUZ1LhB2crKx/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJlMDI2YTgxMDRmMDA0NTY4YTM4YzIwOGQwMTRkODJiZiIsImZpbGVuYW1lIjoiNDg4OTFmOWItZjg0Zi00ODAwLWI3MjUtNGE5ZWE0MTY1MGZhLm1wMyIsInRpbWVzdGFtcCI6MTc5ODY2MDgwMDAwMDAwMH0%3D",
+  "cloned_by_count": 897,
   "notice_period": 730,
   "frazy": [
-   "deep"
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "HNeu7lBpVmKAItS6q4NJ",
+  "name": "Wes - Friendly, emotions",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Polish female, youthful, excited, and calm range.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/2aea3b89afc24522af6606d72df23464/voices/HNeu7lBpVmKAItS6q4NJ/29fafdec-dba1-4443-99be-3d722648d35c.mp3",
+  "cloned_by_count": 868,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "b9blX9L8hxqgF3BuGj0O",
+  "name": "Renee the audiobook reader",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "american",
+  "descriptive": "calm",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "en",
+  "description": "Middle aged American Female with narrative voice, perfect for audiobooks and other long-form narration.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/b9blX9L8hxqgF3BuGj0O/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoibmpKVjhaZXVlVFk5Uk51bExDaDhzcmFxdGR2MiIsImZpbGVuYW1lIjoiVGhVNjZ3ZXhidW1xVWdHT0R5b2UubXAzIiwidGltZXN0YW1wIjoxNzk4NjYwODAwMDAwMDAwfQ%3D%3D",
+  "cloned_by_count": 841,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "WMgOZbpTeDXopZbv3Zdz",
+  "name": "Aki - Soft & Calm",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "gentle",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "ja",
+  "description": "A soft, calm voice speaking natural, standard Japanese. It is well-suited for narration, videos, audiobooks, announcements, and other content requiring a gentle, easy-to-listen-to delivery.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/3db0c4a9f62a428a83ab4a12347368c7/voices/WMgOZbpTeDXopZbv3Zdz/cc34a94a-0a9b-41fb-9e8d-92e38ccfe281.mp3",
+  "cloned_by_count": 759,
+  "notice_period": 30,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "cfZFkF7j9iAqT22UYROG",
+  "name": "Aparna - Calm & Soft Motherly Pitch",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "gentle",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "hi",
+  "description": "Calm and Gentle voice with modulations perfect for Hindi Story narration.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/c921d16e06a74b1cab7e7bf7a070c69d/voices/cfZFkF7j9iAqT22UYROG/a9bafd65-19de-4a16-9ab2-e45722129817.mp3",
+  "cloned_by_count": 670,
+  "notice_period": 730,
+  "frazy": [
+   "mother"
+  ]
+ },
+ {
+  "voice_id": "xJQ0EWXEICoCWK3Ld1Ew",
+  "name": "Agata - Warm, Soothing, Meditative",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "pleasant",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "A warm, feminine voice—sounding around 30–40 years old—with a gentle, meditative timbre. Ideal for guided meditations, breathwork sessions, sound baths, wellness content, and children's books or stories. The voice is soothing, reflective, and serene, creating a safe space for the listener. Slow pacing, soft articulation, and minimal tonal variation. Authentic emotion.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ee503eb4022f4e4cb66feb058cbcfe5e/voices/xJQ0EWXEICoCWK3Ld1Ew/65edaf2f-2518-4ffc-95dd-fb6e609406e7.mp3",
+  "cloned_by_count": 575,
+  "notice_period": 30,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "73Iw2lbVd27GNnvvfXaU",
+  "name": "Agnieszka - Soft and Lyrical",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "pleasant",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A soft, lyrical middle-aged Polish female voice with a gentle, breathy warmth, perfect for fairy tales, romance novels and calm storytelling.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/73Iw2lbVd27GNnvvfXaU/55984b9b-bf65-4408-b63a-20e20569ae97.mp3",
+  "cloned_by_count": 564,
+  "notice_period": 4015,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "0mPn0bg29NIFzAnd7nCX",
+  "name": "IwonaFrau - Lucky Charm Radio",
+  "gender": "female",
+  "age": "middle-aged",
+  "accent": "standard",
+  "descriptive": "classy",
+  "use_case": "narrative_story",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "A professional radio and voiceover style with a warm, powerful, and energetic tone.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/24e9311785184487bb8be13128728efe/voices/0mPn0bg29NIFzAnd7nCX/2f1fb752-5f9d-44e7-87ac-4f9f397e67e6.mp3",
+  "cloned_by_count": 561,
+  "notice_period": 730,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "SfZNoGsqMDOAuSEOJIx4",
+  "name": "Izabela",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "A natural, warm, and feminine narrative voice with a standard Polish accent. It sounds calm, trustworthy, and close to the listener. The delivery features clear articulation, natural intonation, and a gentle pace with characteristic pauses that give the story breathing room and make it easy to follow. It is not overly theatrical; its strengths lie in authenticity, softness, and emotional subtlety.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b2f1cb8cedfa48ba9f167760942f830b/voices/SfZNoGsqMDOAuSEOJIx4/11b23f9d-a5e5-4b45-b7a1-04bf5d23ec81.mp3",
+  "cloned_by_count": 533,
+  "notice_period": 730,
+  "frazy": [
+   "natural"
+  ]
+ },
+ {
+  "voice_id": "8y9hPKVdMTYQBh0Vpxj9",
+  "name": "Justyna - Pleasant",
+  "gender": "female",
+  "age": "middle_aged",
+  "accent": "standard",
+  "descriptive": "pleasant",
+  "use_case": "narrative_story",
+  "category": "professional",
+  "language": "pl",
+  "description": "Narration, warm and calm.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/cbaa55ad693d4222aed7f772853f82cb/voices/8y9hPKVdMTYQBh0Vpxj9/4f8d7ac8-0943-405b-b109-00329429522e.mp3",
+  "cloned_by_count": 447,
+  "notice_period": 730,
+  "frazy": [
+   "warm"
+  ]
+ },
+ {
+  "voice_id": "m6j9iSWdnSmguZuMqQjg",
+  "name": "BJBJ - Professional & Energetic",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "pl",
+  "description": "Professional, energetic, warm, and assertive, with an engaging vocal timbre. Suitable for narration, commercials, educational content, dubbing, and script reading.\n",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/bbe9ab785bc44b19be03042222ead4ae/voices/m6j9iSWdnSmguZuMqQjg/f635d1fc-48a5-416e-91ff-72e4d3604463.mp3",
+  "cloned_by_count": 377,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "VBjSfieEFA5z86OiUUDM",
+  "name": "Olivia - Calm",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "soft",
+  "use_case": "conversational",
+  "category": "high_quality",
+  "language": "pl",
+  "description": "Soft and calm.",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/VBjSfieEFA5z86OiUUDM/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI3MWE3ZjQ3N2I2YWY0MGRiYTEyZDliZTA1MGM0NWY0MyIsImZpbGVuYW1lIjoiZGY0YzUyYTEtYzRhZi00ODM4LTk4YmItNDA1NGY4OTg5ZWU3Lm1wMyIsInRpbWVzdGFtcCI6MTc5ODY2MDgwMDAwMDAwMH0%3D",
+  "cloned_by_count": 349,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "aVkn52lxEDGseTGXf7J5",
+  "name": "Neus - Conversational",
+  "gender": "female",
+  "age": "young",
+  "accent": "standard",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "ca",
+  "description": "Female voice for conversation.\n",
+  "preview_url": "https://api.us.elevenlabs.io/v1/voices/aVkn52lxEDGseTGXf7J5/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIzMDNiNzA2MmJmMGQ0MTQzOTE1ODZmYmRmNDZiYjM3ZCIsImZpbGVuYW1lIjoiNmZiYzk5NzktYjkzOS00NjAyLTljZWMtOTU4MWRmMGI3NjM2Lm1wMyIsInRpbWVzdGFtcCI6MTc5ODY2MDgwMDAwMDAwMH0%3D",
+  "cloned_by_count": 347,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
+  ]
+ },
+ {
+  "voice_id": "xM1XW9g0FmXiV9Jms0KY",
+  "name": "Alina - Conversational",
+  "gender": "female",
+  "age": "young",
+  "accent": "romanian",
+  "descriptive": "casual",
+  "use_case": "conversational",
+  "category": "professional",
+  "language": "en",
+  "description": "With a friendly, conversational tone and smooth, expressive delivery, this voice sounds authentic, relatable and pleasant to listen to.",
+  "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/c84c62c6428d495b9004b767427dfc7f/voices/xM1XW9g0FmXiV9Jms0KY/JBx4fK0mRciR8nT43lJ3.mp3",
+  "cloned_by_count": 167,
+  "notice_period": 730,
+  "frazy": [
+   "conversational"
   ]
  }
 ]
