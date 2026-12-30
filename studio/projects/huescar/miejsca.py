@@ -29,7 +29,11 @@ def dom(c='#f4f1e8',w=6,d=6,h=3.2,okna=2,drzwi=True,lit=False,pietro=False):
     """Biały dom andaluzyjski: tynk, dach z dachówki, okna z kratą i okiennicami (front w -y)."""
     H=h*(2 if pietro else 1); box((0,0,H/2),(w,d,H),TYNK(c),.04)
     box((0,-d/2-.01,.35),(w+.02,.04,.7),tx('tynk','#b8a88a','#8a7a62'),0)   # brudny cokół
-    for sx in(-1,1): box((sx*w*.27,0,H+.62),(w*.56,d+.5,.14),DACH(),.02,(0,sx*math.radians(-17),0))
+    # dach dwuspadowy: kalenica w środku, okap na zewnątrz (dodatni obrót!), pod nim trójkątny szczyt z tynku
+    a=math.radians(17); up=(w/2)*math.tan(a)
+    for sx in(-1,1): box((sx*(w*.25+.12),0,H+up/2-.12*math.tan(a)+.1),((w/2+.3)/math.cos(a),d+.5,.14),DACH(),.02,(0,sx*a,0))
+    box((0,0,H+up+.16),(.24,d+.52,.12),DACH(),.03)
+    q=w/2-.01; me=D.meshes.new('szczyt'); me.from_pydata([(-q,-d/2,H-.05),(q,-d/2,H-.05),(0,-d/2,H+up),(-q,d/2,H-.05),(q,d/2,H-.05),(0,d/2,H+up)],[],[(0,1,2),(4,3,5)]); o=D.objects.new('szczyt',me); bpy.context.collection.objects.link(o); fin(o,TYNK(c),False)
     for i in range(okna): okno(-w/2+(i+.5)*w/okna+(.4 if drzwi and i==okna-1 else 0),-d/2-.06,H-1.5 if pietro else 1.6,lit=lit)
     if pietro:
         for i in range(okna): okno(-w/2+(i+.5)*w/okna,-d/2-.06,1.5,lit=lit)
@@ -158,16 +162,17 @@ def podworko():
     sierra(95,h=40)
     s.view_settings.exposure=.3; cam((0,-4.5,1.55),(.8,6,1.25),54)
 # ---------- 4. pole z siedmioma traktorami ----------
+TRAKT=[(-2.7,11),(0,11),(2.7,11),(-4.4,18),(-1.5,18),(1.5,18),(4.4,18)]
 def pole():
     dwor('day'); zf=lambda x,y:.06*noise.noise(Vector((x*.3,y*.3,3)))
     ziemia(-80,80,-10,220,'#a8805a',zf)
     for k in range(70): box((0,-6+k*.9,.05),(30,.32,.12),tx('ziemia','#8a6444','#5a4030',sc=1.4),.04)   # bruzdy
     C7=['#c8302f','#d8562a','#2f6aa8','#c8302f','#3a8a4a','#d8a02a','#c8302f']
-    for i in range(7): traktor((-2.0+i*1.6,6+i*3.6,0),-.25,C7[i])
-    oliwki(70,-60,-6,-6,70,sc=(.8,1.1)); oliwki(70,12,60,10,70,sc=(.8,1.1)); oliwki(60,-40,40,72,95,sc=(.9,1.2))
+    for i,(x,y) in enumerate(TRAKT): traktor((x,y,0),-.12,C7[i])
+    oliwki(70,-60,-9,4,70,sc=(.8,1.1)); oliwki(70,9,60,4,70,sc=(.8,1.1)); oliwki(60,-40,40,72,95,sc=(.9,1.2))
     trawa(500,-6,6,-6,3.5,zf,sc=(.5,1.0),kol=('#9a9a4a','#b0a85a','#7a7a3a')); kamyki(300,-5,5,-6,4,zf)
     sierra(120,h=46)
-    s.view_settings.exposure=.3; cam((-3.0,-5,2.0),(1.5,18,.9),54)
+    s.view_settings.exposure=.3; cam((0,-5,3.3),(0,18,1.6),54)
 # ---------- 5. sala rady (rada = 1981 wieczorem, rada_1809 = świece, rada_pokoj = podpisanie pokoju) ----------
 def rada():
     v=name.rsplit('_',1)[-1]; old=v=='1809'; pk=v=='pokoj'
@@ -194,8 +199,8 @@ def rada():
         s.view_settings.exposure=.7
     else:
         for x in(-1.0,1.0): cyl((x,3.9,.95),.012,.3,mat('#2a2a2e',.5,.5),seg=8); ball((x,3.9,1.12),.03,mat('#2a2a2e',.5,.5),seg=10)   # mikrofony
-        maszt(-3.0,5.6,2.6,'flaga_es'); maszt(-2.1,5.7,2.6,'flaga_and')
-        if pk: maszt(2.3,5.6,2.6,'flaga_dk'); box((0,4.0,.86),(.9,.6,.08),mat('#7a2a22',.5),.01); box((0,3.95,.91),(.84,.55,.02),mat('#f6f0dc',.6),.002)
+        maszt(-2.0,5.6,3.1,'flaga_es'); None if pk else maszt(.85,5.6,3.1,'flaga_and')
+        if pk: maszt(.85,5.6,3.1,'flaga_dk'); box((0,4.0,.86),(.9,.6,.08),mat('#7a2a22',.5),.01); box((0,3.95,.91),(.84,.55,.02),mat('#f6f0dc',.6),.002)
         cyl((0,3,3.4),.04,.6,mat('#3a3a3a',.4,.6),seg=8); [box((math.cos(a)*.45,3+math.sin(a)*.45,3.1),(.8,.12,.02),tx('drewno','#6a4a2a'),.01,(0,0,a)) for a in(0,1.05,2.1)]   # wentylator
         for x in(-1.6,1.6): lathe([(.02,.2),(.25,0)],mat('#d9a441',.4),(x,3.2,3.5)); ball((x,3.2,3.52),.07,mat('#ffe2a8',1,emit=18),seg=12)
         light('AREA',(-2,-1,3),(0,4,1),'#ffe2c0',180 if pk else 110,2); light('AREA',(0,3,3.5),(0,3,0),'#ffe9cc',140 if pk else 90,3)
@@ -210,11 +215,11 @@ def wjazd():
     for k in range(30): box((0,-6+k*4,.065),(.12,2,.01),mat('#f2f2ea',.7),0)
     for sx in(-1,1): box((sx*2.6,60,.05),(.25,140,.1),tx('beton','#c9c4ba'),.02)
     # tablica na dwóch słupach, przodem do przyjezdnych
-    for q in(-1,1): cyl((2.0+q*1.0,6,1.4),.06,2.8,mat('#8a8e94',.4,.7),seg=10)
+    for q in(-1,1): cyl((2.0+q*1.0,6.17,1.4),.06,2.8,mat('#8a8e94',.4,.7),seg=10)
     box((2.0,6.05,2.15),(2.6,.08,1.6),mat('#d9d2c2',.6),.02)
     card(T+('tablica.png' if mg else 'tablica_dk.png'),(2.0,6.0,1.4),1.5,emit=.15)
-    miasto(40,-40,40,48,80,omin=lambda x,y:abs(x)<4)
-    wieza_kosciola(-9,70,.9)
+    miasto(40,-44,44,46,82,omin=lambda x,y:abs(x)<5.5 or (-26<x<-5 and y>46))
+    wieza_kosciola(-17,58,.85)
     oliwki(60,-60,-4,0,46,zf,sc=(.7,1.0)); oliwki(60,6,60,10,46,zf,sc=(.7,1.0))
     trawa(500,-6,-2.8,-6,20,zf,sc=(.5,1.0),kol=('#9a9a4a','#b0a85a','#7a7a3a')); trawa(400,2.8,6,-6,20,zf,sc=(.5,1.0),kol=('#9a9a4a','#b0a85a','#7a7a3a'),omin=lambda x,y:abs(y-6)<.5)
     kamyki(300,-6,6,-6,20,zf,omin=lambda x,y:abs(x)<2.6)
@@ -226,20 +231,19 @@ def wjazd():
         for k in range(9): ball((-4.2,7.2+k*.9,2.4+.25*math.sin(k)),.08,mat(['#c8102e','#ffc400','#ffffff'][k%3],.6),seg=8)
         tube([(-4.2,7,2.6),(-4.2,11,2.2),(-4.2,15,2.6)],.008,mat('#3a3a3a',.6))
     if bus:
-        for k in range(6): autobus((-.9 if k%2 else .9,18+k*13,0),0,['#e8e2d0','#d9c9a0','#e8e2d0','#c9d9e0','#e8e2d0','#d9c9a0'][k],['#c8302f','#2f6aa8','#c8302f','#3a8a4a','#c8302f','#2f6aa8'][k])
-    sierra(110,h=44,mg=('#e6e8ec',4,90,.92) if mg else ('#d9d6cc',30,230,.55))
+        for k in range(6): autobus((-1.3,17+k*13,0),0,['#e8e2d0','#d9c9a0','#e8e2d0','#c9d9e0','#e8e2d0','#d9c9a0'][k],['#c8302f','#2f6aa8','#c8302f','#3a8a4a','#c8302f','#2f6aa8'][k])
+    sierra(125,h=50,mg=('#ccced1',4,90,.92) if mg else ('#d9d6cc',30,230,.55))
     s.view_settings.exposure=.45 if mg else .3; cam((-.2,-5,1.6),(.6,14,1.5),54)
 # ---------- 7. biała uliczka ----------
 def uliczka():
     dwor('day')
-    grid(lambda u,t:(-2+4*u,-6+40*t,.02*noise.fractal(Vector((u*9,t*40,1)),1,2,5)),60,300,tx('beton','#a8a090','#6a6458',sc=2.5))
-    kamyki(900,-1.8,1.8,-5,14,r=(.03,.08))
+    grid(lambda u,t:(-2.4+4.8*u,-6+40*t,.02*noise.fractal(Vector((u*9,t*40,1)),1,2,5)),60,300,tx('gont','#cdbfa2',sc=1.5))
     for sx in(-1,1):
         for i in range(5):
             y=-2+i*6.5+(1.5 if sx>0 else 0); P=capture(lambda c=['#f4f1e8','#efe6d2','#f6f3ea','#ece2c8','#f4f1e8'][i]:dom(c,6.5,5,3.2,2,True,False,i%2==0))
             for o in P: o.matrix_world=Matrix.Translation((sx*4.6,y,0))@Matrix.Rotation(-sx*math.pi/2,4,'Z')@o.matrix_world
     for k in range(4): doniczki(-2.05,1+k*3.7,1.7,1); doniczki(1.95,2.5+k*3.7,1.85,1)
-    for y in(3,12): tube([(-2.1,y,3.6),(-1.7,y,3.8),(-1.5,y,3.6)],.03,mat('#1e1c1c',.5,.6)); ball((-1.5,y,3.45),.14,mat('#ffe3a8',.3,emit=.5),seg=12)
+    for y in(12,): tube([(-2.1,y,3.6),(-1.7,y,3.8),(-1.5,y,3.6)],.03,mat('#1e1c1c',.5,.6)); ball((-1.5,y,3.45),.14,mat('#ffe3a8',.3,emit=.5),seg=12)
     wieza_kosciola(1,40,1.0)
     for k in range(3): box((0,14+k*.35,.08+k*.16),(3.8,.35,.16),tx('beton','#c9c0b0'),.02)
     s.view_settings.exposure=.35; cam((-.2,-5,1.55),(0,12,2.4),54)
@@ -326,7 +330,7 @@ def warsztat():
     cyl((-1.9,3.6,.5),.18,1.0,mat('#c8302f',.4,coat=.4),seg=20); cyl((-1.55,3.7,.5),.18,1.0,mat('#2f6a4a',.4,coat=.4),seg=20)
     box((-.9,2.4,.35),(.3,.3,.7),tx('beton','#5a5a5a'),.02); box((-.9,2.4,.78),(.55,.22,.16),mat('#3a3a3e',.3,.8),.03)   # kowadło
     for k in range(4): cyl((2.0,3.2+k*.25,.32),.32,.12,mat('#1e1e22',.8),(0,math.pi/2,0),seg=24)
-    for x in(-.6,.3): tube([(x,3.2,3.35),(x+.05,3.2,2.6),(x,3.2,2.2)],.012,mat('#5a5a5a',.4,.7))
+    for x in(-1.35,1.35): tube([(x,3.2,3.35),(x+.05,3.2,2.6),(x,3.2,2.2)],.012,mat('#5a5a5a',.4,.7))
     for k in range(6): box((random.uniform(-.8,.6),3.7+random.uniform(-.2,.2),.91),(random.uniform(.1,.3),.05,.03),mat('#8a8e94',.4,.7),.005,(0,0,random.uniform(-1,1)))
     box((2.35,2.0,1.2),(.04,1.2,2.4),mat('#fff4dc',.3,emit=3),0)   # otwarte drzwi z prawej
     lathe([(.02,.2),(.25,0)],mat('#3a3a3a',.4,.6),(0,2.6,3.3)); ball((0,2.6,3.32),.07,mat('#ffe2a8',1,emit=20),seg=12); light('POINT',(0,2.6,3.1),None,'#ffd08a',100,.1)
@@ -343,7 +347,7 @@ def plac():
     box((0,16,4),(14,4,8),kam,.05); box((0,16,8.3),(14.4,4.4,.6),DACH(),.03)
     for k in range(5):
         x=-5.2+k*2.6; box((x,13.9,1.4),(.5,.5,2.8),kam,.03)
-    box((0,13.9,3.0),(14,.5,.5),kam,.03); box((0,14.05,1.4),(14,.1,2.8),mat('#3a2a22',.9),0)
+    box((0,13.9,3.0),(14,.5,.5),kam,.03); box((0,13.96,1.4),(14,.1,2.8),tx('beton','#c9b088','#a08a62',sc=.8),0); [box((-3.9+k*2.6,13.86,1.15),(1.3,.1,2.3),tx('drewno','#7a4a2a',ax='z'),.02) for k in range(4)]
     for k in range(4): okno(-3.9+k*2.6,13.86,5.2,1.0,1.6,False)
     box((0,13.3,4.1),(6,.8,.12),kam,.02); [cyl((-2.8+k*.35,12.95,4.5),.015,.7,mat('#1e1c1c',.5,.6),seg=6) for k in range(17)]
     for x,f in((-2.2,'flaga_es'),(0,'flaga_and'),(2.2,'flaga_dk')): card(T+f+'.png',(x,12.9,4.8),1.1,emit=.15,roll=0)
@@ -354,9 +358,9 @@ def plac():
     # fontanna
     cyl((0,8,.3),1.3,.6,tx('beton','#d9cfb8'),seg=40); cyl((0,8,.62),1.15,.05,mat('#5a9ab8',.1,coat=1),seg=40); cyl((0,8,1.1),.15,1.2,tx('beton','#d9cfb8'),seg=16); cyl((0,8,1.7),.5,.15,tx('beton','#d9cfb8'),seg=24)
     # dwie wielkie gliniane kadzie (tinajas)
-    for x in(-2.4,2.4):
-        lathe([(.0,0),(.35,0),(.75,.5),(.82,1.0),(.7,1.6),(.42,1.9),(.46,2.0),(.0,2.0)],tx('ziemia','#b8643a','#8a4428',sc=3),(x,3.2,0))
-        box((x,3.2,.06),(1.0,1.0,.12),tx('drewno','#5a3a24'),.02)
+    for x in(-2.0,2.0):
+        lathe([(.0,0)]+[(.36+.47*math.sin(math.pi*(q/24)**.85)**.8+.06*(q/24),1.88*q/24) for q in range(25)]+[(.48,1.92),(.48,2.0),(.36,2.0),(.34,1.8),(.0,1.8)],tx('ziemia','#b8643a','#8a4428',sc=3),(x,4.6,0))
+        box((x,4.6,.06),(1.0,1.0,.12),tx('drewno','#5a3a24'),.02)
     # girlandy z chorągiewkami
     for y in(4.5,9.5):
         pts=[(-7,y,4.6),(-3.5,y,3.6),(0,y,3.4),(3.5,y,3.6),(7,y,4.6)]; tube(pts,.008,mat('#3a3a3a',.6))

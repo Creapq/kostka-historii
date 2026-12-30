@@ -64,5 +64,10 @@ Gotowe w `tla/miejsca.py` (nazwa = funkcja + pora `_day`, `_night`, `_dusk`, `_e
 - Rzeczy bliżej niż 0.45 m od kamery robią dziury w głębi.
 - Aktor z ręcznym `d` większym niż głębia podłogi ma obcięte stopy. Najpierw spróbuj bez `d`.
 - Postać za meblem: `v` i `d` tak, żeby stała za nim naprawdę, bo mebel ją zasłoni.
+- Dach dwuspadowy: połać po prawej (sx=1) obraca się o DODATNI kąt wokół Y, `(0,sx*math.radians(17),0)`. Z minusem powstaje litera V, czyli rynna zamiast kalenicy. Pod dachem musi być trójkątny szczyt. Wzór: `dom` w `projects/huescar/miejsca.py`.
+- Dwie powierzchnie w tym samym miejscu dają czarne plamy. Odsuń drzwi i ściany od siebie o co najmniej 3 cm.
+- Budynek stoi w całości przed najbliższym grzbietem `gory_las`, inaczej drzewa wyrastają ze ściany. Droga nie kończy się na ścianie.
+- Tłum rzeczy, które lektor liczy (np. siedem traktorów), ustaw w rzędach mijankowo i z wyższej kamery, żeby było widać każdą.
+- Grupa postaci: głowy i ręce osobno, najwyżej lekko zachodzą barkami. To, o czym mówi lektor (np. kajdanki), leży nad napisami.
 - Napisy są na wysokości 1395 px z 1920. Tam nie ma twarzy, tabliczek ani ważnych rzeczy. Szyld i hasło są u góry.
 - Kamera z `x` większym niż 10 % głębi pierwszego planu rozciąga krawędzie przedmiotów.
