@@ -11,6 +11,7 @@ import { registerSkala } from "./skala";
 import { registerThought } from "./thought";
 import { registerTytan } from "./tytan";
 import { registerGwiazda } from "./gwiazda";
+import { registerAuto } from "./auto78";
 import { registerKosmos } from "./kosmos";
 
 export type Vfx = { object: THREE.Object3D; update: (f: number, camera: THREE.PerspectiveCamera) => void };
@@ -563,7 +564,7 @@ vfx.add("dial", (p) => buildDialProp(p));
 registerSkala(vfx);
 registerThought(vfx);
 registerTytan(vfx);
-registerGwiazda(vfx);
+registerGwiazda(vfx); registerAuto(vfx);
 registerKosmos(vfx);
 
 /** a ring of smoke (torus) that rises and grows: pos, size (ring radius at the end), f0..f1 (frames), rise, color; faces the camera side (+Z) */

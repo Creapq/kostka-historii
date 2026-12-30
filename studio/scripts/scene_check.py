@@ -418,6 +418,8 @@ def check(proj):
                 (a, pa), (b, pb) = acts[i], acts[j]
                 if not pa or not pb or not (a.get("path") or b.get("path")):
                     continue
+                if abs(a.get("lift", 0) - b.get("lift", 0)) >= 3:  # sylwester78: dziecko niesione na barkach idzie razem z tatą, nad jego tułowiem
+                    continue
                 near = min(math.dist(pos_at(a, f), pos_at(b, f)) for f in sorted({q[0] for q in track(a) + track(b)}))
                 if near < 0.95 * (pa[3] + pb[3]) and math.dist(a["pos"], b["pos"]) >= near:
                     errs.append(f"{sid}: POSTACIE NACHODZĄ: {a['character']} i {b['character']} przechodzą przez siebie w ruchu (odstęp {near:.1f}); poprowadź ścieżkę bokiem")

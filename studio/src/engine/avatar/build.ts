@@ -151,6 +151,10 @@ export class Avatar {
     this.headMat = mat({ roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 }); // skin: softer sheen so the face never blows out
     this.headMat.emissive = new THREE.Color("#ffffff"); this.headMat.emissiveIntensity = 0.16; // eyes stay white and the mimika readable in shade
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
+    if (def.gear?.icicles) { // sylwester78: a moustache frozen solid, a row of little icicles hanging from it
+      const im = new THREE.MeshPhysicalMaterial({ color: "#d8f0ff", roughness: 0.12, clearcoat: 1, emissive: "#8ac8f0", emissiveIntensity: 0.25 });
+      [-0.24, -0.13, -0.02, 0.1, 0.22].forEach((x, i) => { const l = [0.2, 0.3, 0.24, 0.34, 0.2][i], c = new THREE.Mesh(new THREE.ConeGeometry(0.05, l, 8), im); c.rotation.x = Math.PI; c.position.set(x, 0.33 - l / 2, 0.6 - x * x * 0.6); this.head.add(c); });
+    }
     if (def.gear?.muffle) { // a scarf wound up over mouth and nose: eyes and brows stay free (wulkan, hoarse grandfather)
       const mm = mat({ color: def.gear.muffle, roughness: 0.85 });
       const wrap = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.7, 0.6, 32), mm)); wrap.position.set(0, 0.26, 0); this.head.add(wrap);

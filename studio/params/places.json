@@ -54,7 +54,16 @@
   "gifts": [2.6, 2.2, 2, "prezenty"],
   "squareStall": [5.0, 3.2, 6.8, "stragan"],
   "townHall": [18, 8, 35, "ratusz"],
-  "potPine": [1.7, 1.7, 4.7, "choinkę w donicy"]
+  "potPine": [1.7, 1.7, 4.7, "choinkę w donicy"],
+  "blok": [25, 11, 26, "blok"],
+  "fiat": [4.6, 10, 4, "samochód"],
+  "taxi": [4.6, 10, 4.3, "taksówkę"],
+  "autobus": [6, 18, 7, "autobus"],
+  "postoj": [0.8, 0.8, 8, "znak postoju"],
+  "meblo": [10.4, 1.8, 7.5, "meblościankę"],
+  "stol": [7.5, 3.3, 4.2, "stół"],
+  "wersalka": [7, 2.8, 3.1, "wersalkę"],
+  "choineczka": [2.6, 2.6, 5.6, "choinkę"]
  },
  "places": {
   "funfair": { "indoor": false, "nazwa": "wesołe miasteczko", "items": [
@@ -196,6 +205,8 @@
    ["potPine", 11.6, -24, 0, 1], ["potPine", -11.8, -19, 0, 1], ["potPine", 11.6, 6, 0, 1], ["potPine", -11.8, 11, 0, 1], ["snowman", 9.8, -44, -30, 0.9],
    ["sled", 9.2, -41, -20, 1], ["gifts", -10.4, -37.5, 20, 1], ["snowPine", -30, -52, 0, 1.3], ["snowPine", 30, -54, 0, 1.2], ["snowPine", -30, 26, 0, 1.1],
    ["snowPine", 30, 28, 0, 1.2], ["hill", -70, -80, 0, 2], ["hill", 70, -80, 0, 2.2], ["hill", -75, 60, 0, 2], ["hill", 75, 60, 0, 2]
-  ] }
+  ] },
+  "blokowisko": {"indoor": false, "nazwa": "blokowisko w zimową noc 1978", "items": [["blok", -26, -52, 0, 1], ["blok", 0, -56, 0, 1], ["blok", 26, -52, 0, 1], ["blok", -27, 10, 90, 1], ["blok", 27, 10, -90, 1], ["blok", -27, -16, 90, 1], ["blok", 27, -16, -90, 1], ["blok", -27, -42, 90, 1], ["blok", 27, -42, -90, 1], ["blok", -13, 46, 180, 1], ["blok", 13, 46, 180, 1], ["snowLamp", -10.5, 1, 0, 1.15], ["snowLamp", 10.5, 1, 0, 1.15], ["snowLamp", -10.5, -11, 0, 1.15], ["snowLamp", 10.5, -11, 0, 1.15], ["snowLamp", -10.5, -23, 0, 1.15], ["snowLamp", 10.5, -23, 0, 1.15], ["snowLamp", -10.5, -35, 0, 1.15], ["snowLamp", 10.5, -35, 0, 1.15], ["snowPine", -17, -27, 0, 1.1], ["snowPine", 17, -30, 0, 1], ["snowPine", -17, 4, 0, 0.9], ["snowPine", 17.5, 7, 0, 1], ["fiat", -14.5, -9, 12, 1], ["fiat", 14.5, -18, -8, 1], ["fiat", 14.3, -4, 6, 1]]},
+  "mieszkanie": {"indoor": true, "nazwa": "mieszkanie w bloku z lat 70.", "room": {"left": -11, "right": 11, "back": -11, "front": 12, "height": 9.6}, "items": [["meblo", -5.2, -9.9, 0, 1], ["wersalka", -9.2, -3.2, 90, 1], ["choineczka", 9.2, -8.6, 0, 1.05], ["stol", 0.2, -5.2, 0, 1]]}
  }
 }

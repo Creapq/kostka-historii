@@ -234,4 +234,62 @@ export const PROPS: Record<string, Prop> = {
     for (const d of [-1, 1]) k.box([7.6, 0.4, 9.4], "#9a4a3a", [d * 2.55, hh + 2.45, 0], [0, 0, -d * 0.82]).box([7.5, 0.6, 9.7], "#fbfdff", [d * 2.75, hh + 2.95, 0], [0, 0, -d * 0.82], 0.28);
     k.box([1.3, 3.4, 1.3], "#b06a50", [2.8, hh + 4.6, -1]).box([1.6, 0.4, 1.6], "#ffffff", [2.8, hh + 6.4, -1], undefined, 0.18);
   },
+  // --- sylwester78 (30.12.2026): a Warsaw estate of prefab blocks in the winter of 1978, and a flat of that time. raw() = plain boxes, cheap
+  blok: (k, s) => {
+    const W = 24, H = 25, D = 5, raw = (sz: V3, c: string, at: V3) => k.add(new THREE.BoxGeometry(...sz), c, at), panel = ["#c9d0dc", "#d8d2c6", "#c4cfd4"][s % 3], accent = ["#e08a4a", "#5a9ac8", "#7ab07a", "#d8b04a"][s % 4];
+    k.surface("matte").box([W, H, D * 2], panel, [0, H / 2, 0]).surface("gloss");
+    for (let f = 0; f < 7; f++) {
+      const y = 4.9 + f * 3.0; raw([W + 0.1, 0.1, D * 2 + 0.1], "#8f98a8", [0, y - 1.5, 0]);
+      for (let i = 0; i < 7; i++) {
+        const x = -9.9 + i * 3.3, r = h(i + f * 9, s + 2), balcony = i % 3 === 1;
+        raw([2.0, 1.75, 0.16], "#f4f6fa", [x, y, D + 0.05]);
+        k.surface("glow"); raw([1.7, 1.45, 0.1], r > 0.52 ? "#ffd98a" : r > 0.36 ? "#ffbf78" : "#2c3c6c", [x, y, D + 0.12]); k.surface("gloss");
+        raw([0.1, 1.45, 0.08], "#f4f6fa", [x, y, D + 0.2]);
+        if (balcony) { raw([3.0, 0.16, 1.5], "#a8b0bc", [x, y - 1.25, D + 0.8]); raw([3.0, 1.1, 0.12], accent, [x, y - 0.7, D + 1.5]); k.box([3.0, 0.26, 0.5], "#ffffff", [x, y - 0.08, D + 1.45], undefined, 0.12); }
+        else k.box([2.2, 0.22, 0.45], "#ffffff", [x, y - 0.95, D + 0.2], undefined, 0.1);
+      }
+    }
+    k.box([W + 0.6, 0.9, D * 2 + 0.6], "#fbfdff", [0, H + 0.4, 0], undefined, 0.35);
+    for (const x of [-6.6, 6.6]) { k.box([3.0, 3.1, 0.2], "#5a6478", [x, 1.6, D + 0.1]).box([4.0, 0.3, 2.0], "#aab2be", [x, 3.45, D + 1.0]).box([4.1, 0.45, 2.1], "#ffffff", [x, 3.8, D + 1.0], undefined, 0.2); k.surface("glow").box([1.1, 2.6, 0.1], "#ffe2a0", [x - 0.65, 1.5, D + 0.24], undefined, 0.02).box([1.1, 2.6, 0.1], "#ffe2a0", [x + 0.65, 1.5, D + 0.24], undefined, 0.02).ball(0.2, "#fff0c0", [x, 3.15, D + 1.2]).surface("gloss"); }
+  },
+  fiat: (k, s) => car(k, ["#d8483a", "#e8d8b0", "#4a86b8", "#7a9a5a"][s % 4], false, true),
+  taxi: (k) => car(k, "#e8dcc0", true, false),
+  autobus: (k) => { // a red and cream city bus stuck in a drift, dark inside but for one lamp, front to +z
+    k.box([5.0, 3.0, 17], "#d23a30", [0, 2.5, 0], undefined, 0.35).box([4.9, 2.6, 16.8], "#f2e6c8", [0, 5.0, 0], undefined, 0.5).box([4.9, 0.7, 16.9], "#fbfdff", [0, 6.5, 0], undefined, 0.3);
+    for (const d of [-1, 1]) for (let i = 0; i < 6; i++) k.box([0.1, 1.6, 2.1], i % 3 === 1 ? "#ffd98a" : "#48608c", [d * 2.47, 5.0, -6.3 + i * 2.5], undefined, 0.03);
+    k.box([4.1, 1.9, 0.12], "#6a86b0", [0, 5.0, 8.42], undefined, 0.05).box([0.1, 1.9, 0.16], "#f2e6c8", [0, 5.0, 8.46], undefined, 0.02).board(2.4, 0.62, [0, 6.12, 8.46], label("104", "#20242c", "#ffd98a"));
+    for (const x of [-1.7, 1.7]) k.cyl(0.42, 0.42, 0.2, "#fff6d0", [x, 2.6, 8.5], [PI / 2, 0, 0]);
+    k.surface("matte"); for (const [x, z, r] of [[0, 9.2, 2.0], [-2.4, 8.2, 1.7], [2.4, 8.0, 1.8], [-3, 3, 1.6], [3, 3.6, 1.7], [-3, -2, 1.7], [3, -2.4, 1.6], [-3, -7, 1.8], [3, -7, 1.7]]) k.ball(r, "#fbfdff", [x, 0.1, z], [1.3, 0.85, 1.3]); k.surface("gloss");
+  },
+  postoj: (k) => { k.cyl(0.13, 0.16, 6.6, "#5a6478", [0, 3.3, 0]).box([3.4, 1.7, 0.24], "#20242c", [0, 6.9, 0]).board(3.2, 1.5, [0, 6.9, 0.14], label("TAXI", "#ffc928", "#20242c")).box([3.6, 0.36, 0.5], "#ffffff", [0, 7.85, 0], undefined, 0.16).box([1.6, 0.9, 0.14], "#2f6ab8", [0, 5.2, 0.05]).board(1.4, 0.74, [0, 5.2, 0.14], label("POSTÓJ", "#2f6ab8")); },
+  meblo: (k, s) => { // the wall unit every flat had: cupboards below, glass with crystal, books, a telly in the middle
+    const W0 = "#a5642e", D0 = "#7c4620", B = (x0: number, y: number, q: number) => { for (let i = 0, x = x0 - 1.5; x < x0 + 1.3; i++) { const t = 0.16 + 0.16 * h(i, q), hh = 1.1 + 0.45 * h(i + 40, q); k.box([t - 0.02, hh, 0.8], ["#8a3a2a", "#3a5a7a", "#c89a4a", "#4a6a4a", "#e0d0b0"][Math.floor(h(i + 80, q) * 5)], [x + t / 2, y + hh / 2, 0.2], undefined, 0.03); x += t; } }; k.box([10.4, 7.4, 0.2], D0, [0, 3.7, -0.75]);
+    for (const x of [-5.1, -1.75, 1.75, 5.1]) k.box([0.2, 7.4, 1.6], W0, [x, 3.7, 0]); for (const y of [0.12, 2.6, 5.0, 7.35]) k.box([10.4, 0.2, 1.7], W0, [0, y, 0]);
+    for (let i = 0; i < 6; i++) k.box([1.55, 2.2, 0.14], W0, [-4.25 + i * 1.7, 1.35, 0.78]).ball(0.09, "#ffd24a", [-4.25 + i * 1.7 + (i % 2 ? -0.55 : 0.55), 1.5, 0.9]);
+    k.box([2.9, 2.0, 1.2], "#4a2a18", [0, 3.75, 0.1], undefined, 0.16).surface("glow").box([1.9, 1.5, 0.1], "#a8c8e8", [-0.35, 3.78, 0.72], undefined, 0.05).surface("gloss").cyl(0.14, 0.14, 0.1, "#ffd24a", [1.05, 4.2, 0.74], [PI / 2, 0, 0]).cyl(0.14, 0.14, 0.1, "#ffd24a", [1.05, 3.7, 0.74], [PI / 2, 0, 0]);
+    B(-3.45, 2.72, s); B(3.45, 5.12, s + 5); B(-3.45, 5.12, s + 9);
+    for (let i = 0; i < 5; i++) k.cyl(0.24, 0.14, 0.7, "#d8f0ff", [2.4 + i * 0.52, 3.1, 0.2]).cyl(0.05, 0.05, 0.3, "#d8f0ff", [2.4 + i * 0.52, 2.85, 0.2]);
+    k.ball(0.4, "#3a9a4a", [0, 5.7, 0.2]).cyl(0.3, 0.22, 0.5, "#e8703a", [0, 5.3, 0.2]);
+  },
+  stol: (k) => { // the New Year's table: white cloth, eggs in mayonnaise (many), salad, bottles, glasses
+    k.box([7.4, 0.24, 3.2], "#fdfcf6", [0, 2.6, 0], undefined, 0.08).box([7.5, 0.9, 0.08], "#f4f0e4", [0, 2.2, 1.62]).box([7.5, 0.9, 0.08], "#f4f0e4", [0, 2.2, -1.62]); for (const x of [-3.2, 3.2]) for (const z of [-1.2, 1.2]) k.box([0.24, 2.5, 0.24], DARKWOOD, [x, 1.25, z]);
+    for (const [cx, cz] of [[-2.4, 0.55], [0, 0.7], [2.4, 0.5]]) { k.cyl(0.95, 0.8, 0.1, "#e8f0f8", [cx, 2.78, cz]); for (let i = 0; i < 7; i++) { const a = i * 1.05, r = i ? 0.56 : 0; k.ball(0.24, "#ffffff", [cx + Math.cos(a) * r, 2.92, cz + Math.sin(a) * r], [1, 0.7, 1.2]).ball(0.13, "#ffe48a", [cx + Math.cos(a) * r, 3.07, cz + Math.sin(a) * r], [1.1, 0.5, 1.1]); } }
+    for (const [x, z, c] of [[-1.3, -0.7, "#2f8a4a"], [-0.8, -0.9, "#e8a23a"], [1.4, -0.8, "#2f8a4a"], [3.1, -0.7, "#e8a23a"]] as const) k.cyl(0.2, 0.22, 1.0, c, [x, 3.2, z]).cyl(0.08, 0.16, 0.5, c, [x, 3.9, z]).cyl(0.1, 0.1, 0.12, "#ffd24a", [x, 4.18, z]);
+    k.cyl(0.7, 0.45, 0.6, "#f0f6ff", [0.4, 3.0, -0.75]); for (let i = 0; i < 10; i++) k.ball(0.17, ["#ff9a4a", "#7ac04a", "#fff0c0"][i % 3], [0.4 + 0.4 * Math.cos(i * 2.4), 3.32, -0.75 + 0.4 * Math.sin(i * 2.4)]);
+    for (let i = 0; i < 6; i++) k.cyl(0.14, 0.1, 0.5, "#cfeaff", [-3.3 + i * 1.3, 2.98, 1.3 - (i % 2) * 0.2]);
+  },
+  wersalka: (k) => { k.box([6.4, 1.3, 2.6], "#c8682e", [0, 0.95, 0], undefined, 0.3).box([6.4, 2.0, 0.8], "#b85a26", [0, 2.1, -1.0], undefined, 0.3).box([0.7, 1.9, 2.7], "#b85a26", [-3.2, 1.2, 0], undefined, 0.25).box([0.7, 1.9, 2.7], "#b85a26", [3.2, 1.2, 0], undefined, 0.25).box([1.3, 1.1, 0.4], "#ffd06a", [-1.9, 2.1, -0.35], [-0.25, 0, 0.1], 0.18).box([1.3, 1.1, 0.4], "#7ab8a0", [1.7, 2.1, -0.35], [-0.25, 0, -0.1], 0.18); },
+  choineczka: (k, s) => { k.cyl(0.5, 0.4, 0.8, "#b84a3a", [0, 0.4, 0]); for (let i = 0; i < 4; i++) { const r = 1.5 - i * 0.33, y = 1.7 + i * 0.95; k.cyl(0.06, r, 1.5, i % 2 ? "#2f8a52" : "#267a48", [0, y, 0]); for (let j = 0; j < 7 - i; j++) { const a = (j * 2 * PI) / (7 - i) + i; k.surface(j % 2 ? "glow" : "gloss").ball(0.15, j % 2 ? "#ffe89a" : TOY[(j + i + s) % 8], [Math.cos(a) * r * 0.92, y - 0.6, Math.sin(a) * r * 0.92]); } k.surface("gloss"); } k.surface("glow").ball(0.24, "#ffd84a", [0, 5.35, 0]).surface("gloss"); },
+};
+/** a boxy saloon car of the seventies, front to +z; taxi = a lit roof sign, snowy = parked and half buried */
+export const car = (k: Kit, c: string, taxi: boolean, snowy: boolean) => {
+  k.box([4.2, 1.35, 9.4], c, [0, 1.55, 0], undefined, 0.28).box([3.7, 1.5, 4.9], c, [0, 2.9, -0.5], undefined, 0.34).box([4.3, 0.16, 9.5], "#c8d0d8", [0, 1.45, 0], undefined, 0.05);
+  k.box([3.3, 1.05, 0.12], "#8ab4dc", [0, 2.95, 1.96], [-0.12, 0, 0], 0.04).box([3.3, 1.0, 0.12], "#6a90bc", [0, 2.95, -2.96], [0.1, 0, 0], 0.04);
+  for (const d of [-1, 1]) for (const z of [-1.6, 0.6]) k.box([0.12, 0.95, 1.8], "#7aa4d0", [d * 1.86, 2.98, z], undefined, 0.04);
+  k.box([3.8, 0.6, 0.14], "#2a2e36", [0, 1.65, 4.7], undefined, 0.04).box([4.4, 0.32, 0.35], "#d8dee6", [0, 0.95, 4.75]).box([4.4, 0.32, 0.35], "#d8dee6", [0, 0.95, -4.75]).board(1.3, 0.34, [0, 0.98, 4.95], label("WA 1978", "#20242c"));
+  k.surface("glow"); for (const x of [-1.45, 1.45]) k.cyl(0.32, 0.32, 0.12, snowy ? "#c8d4e0" : "#fff6d0", [x, 1.68, 4.78], [PI / 2, 0, 0]).box([0.6, 0.36, 0.08], "#e83a3a", [x, 1.7, -4.74]); k.surface("gloss");
+  for (const x of [-1.95, 1.95]) for (const z of [-2.9, 2.9]) k.cyl(0.82, 0.82, 0.5, "#22262e", [x, 0.82, z], [0, 0, PI / 2]).cyl(0.42, 0.42, 0.54, "#c8d0d8", [x, 0.82, z], [0, 0, PI / 2]);
+  if (taxi) { k.box([1.9, 0.62, 0.6], "#20242c", [0, 3.95, -0.2], undefined, 0.08).surface("glow").box([1.75, 0.5, 0.64], "#ffd24a", [0, 3.95, -0.2], undefined, 0.04).surface("gloss").board(1.6, 0.44, [0, 3.95, 0.14], label("TAXI", "#ffd24a", "#20242c")); for (const d of [-1, 1]) for (let i = 0; i < 12; i++) k.box([0.06, 0.24, 0.36], i % 2 ? "#20242c" : "#ffffff", [d * 2.12, 1.95, -2.1 + i * 0.37], undefined, 0.01); }
+  k.box([3.5, snowy ? 0.6 : 0.24, 4.5], "#fbfdff", [0, 3.72, -0.5], undefined, 0.12); if (snowy) k.box([3.9, 0.4, 2.6], "#fbfdff", [0, 2.35, 3.3], undefined, 0.18).box([3.9, 0.4, 1.6], "#fbfdff", [0, 2.35, -3.9], undefined, 0.18);
+  if (snowy) { k.surface("matte"); for (const [x, z] of [[-2.3, 3], [2.3, 2.6], [-2.3, -1], [2.3, -1.4], [0, 5], [-1.8, -4.8], [1.8, -4.8]]) k.ball(1.2, "#fbfdff", [x, 0.1, z], [1.2, 0.9, 1.4]); k.surface("gloss"); }
 };

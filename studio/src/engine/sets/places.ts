@@ -21,6 +21,10 @@ export type PlaceParams = {
   clear?: [number, number, number, number][];
   /** where giants stand, as [x, z, r]: garlands that would cut through them or hang in front of them are not hung (reel.ts fills this in) */
   giants?: [number, number, number][];
+  /** sylwester78: extra pieces for this shot only, e.g. a taxi or a bus */
+  extra?: Item[];
+  /** sylwester78: height of fresh deep snow people wade through (studs), tram tracks down the middle, the flat's door open, wall clock [h, min] */
+  zaspa?: number; tory?: boolean; drzwi?: boolean; godz?: [number, number];
   /** other colours of stalls, huts, tents: any number */
   seed?: number;
 };
@@ -138,7 +142,7 @@ const picture = (n: number) => (g: CanvasRenderingContext2D, W: number, H: numbe
   else { g.strokeStyle = "#3fa648"; g.beginPath(); g.moveTo(W / 2, H * 0.9); g.lineTo(W / 2, H * 0.4); g.stroke(); g.fillStyle = c; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(W / 2 + Math.cos(i * 1.047) * H * 0.15, H * 0.36 + Math.sin(i * 1.047) * H * 0.15, H * 0.1, 0, 7); g.fill(); } g.fillStyle = "#ffd83a"; g.beginPath(); g.arc(W / 2, H * 0.36, H * 0.1, 0, 7); g.fill(); }
 };
 
-const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: number, giants: [number, number, number][]) => Move[]> = {
+const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: number, giants: [number, number, number][], p: PlaceParams) => Move[]> = {
   funfair: (scene, k, items, seed, giants) => {
     const c = checker("#f6c9a0", "#f9dcb8", "#e0a878"); floor(scene, reliefMaterial(c, fieldFromCanvas(c), { repeat: [130, 130], strength: 0.6, cavity: 0.04, roughness: 0.7 }));
     k.place().surface("matte").box([6.4, 0.06, 90], "#e8586a", [0, 0.02, -24], undefined, 0.02).surface("gloss"); // a red carpet of paving down the middle
@@ -225,6 +229,47 @@ const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: nu
     for (let z = 3.5, i = 0; z > -45; z -= 10, i++) if (!giants.some(([, gz, r]) => Math.abs(gz - z) < r)) garland(k, 11.8, 9.2, z, i % 2 === 1, i);
     return [snowfall(scene, seed), gulls(scene, seed, "#2a2e3a")];
   },
+  blokowisko: (scene, k, _items, seed, _giants, p) => {
+    // sylwester78 (30.12.2026): prefab blocks on a winter night, a trodden street, drifts along it, heavy snowfall
+    floor(scene, relief("#b8c8e4", "#eef4ff", 70, 0.9));
+    k.place().surface("matte");
+    if (!p.zaspa && !p.tory) for (let i = 0; i < 160; i++) { const z = 24 - 66 * hash01(i, 81), x = -5 + 10 * hash01(i, 82); k.add(new THREE.CylinderGeometry(0.4 + 0.3 * hash01(i, 83), 0.6, 0.05, 8), ["#aab8d0", "#bcc8dc"][i % 2], [x, 0.014 + 0.0001 * i, z], [0, i, 0], [1, 1, 0.8]); }
+    for (let i = 0; i < 60; i++) { const sd = i % 2 ? 1 : -1; k.place(sd * (12.6 + 1.6 * hash01(i, 84)), 16 - i * 0.95, 0, 1).surface("matte").ball(1, "#f6faff", [0, 0, 0], [1.9, 0.7 + 0.7 * hash01(i, 85), 1.5]); }
+    k.place();
+    if (p.tory) for (const x of [-3.4, -0.9, 0.9, 3.4]) { k.surface("gloss").box([0.2, 0.16, 120], "#5a6274", [x, 0.08, -20], undefined, 0.04); }
+    if (p.tory) { for (let i = 0; i < 40; i++) k.surface("matte").box([7.8, 0.05, 0.5], "#a8b4c8", [0, 0.03, 20 - i * 2], undefined, 0.02); for (const z of [-6, -26, -46]) k.surface("gloss").cyl(0.16, 0.2, 13, "#4a5468", [-7.6, 6.5, z]).cyl(0.08, 0.08, 8, "#4a5468", [-3.7, 12.4, z], [0, 0, Math.PI / 2]); for (const x of [-2.15, 2.15]) k.box([0.05, 0.05, 120], "#2a3040", [x, 11.6, -20], undefined, 0.01); }
+    if (p.zaspa) { // a rolling surface of deep snow with a furrow the walkers have ploughed
+      const g = new THREE.PlaneGeometry(44, 90, 88, 180).rotateX(-Math.PI / 2), q = g.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < q.count; i++) { const x = q.getX(i), z = q.getZ(i); q.setY(i, p.zaspa * (1 + 0.13 * Math.sin(x * 0.55 + z * 0.23) + 0.1 * Math.sin(z * 0.6 - x * 0.31)) + 0.03 * hash01(i, 5)); }
+      g.computeVertexNormals(); const o = new THREE.Mesh(g, std({ color: "#eaf1ff" })); o.position.set(0, 0, -18); o.receiveShadow = true; o.castShadow = true; scene.add(o);
+    }
+    k.surface("gloss");
+    return [snowfall(scene, seed), snowfall(scene, seed + 40)];
+  },
+  mieszkanie: (scene, k, _items, seed, _giants, p) => {
+    const R = PLACES.mieszkanie.room!, old = seed % 2 === 0, { canvas, ctx } = makeCanvas(512); // herringbone-like parquet
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { ctx.fillStyle = `hsl(27, 52%, ${44 + 9 * hash01(x * 9 + y, 3)}%)`; ctx.fillRect(x * 64, y * 64, 64, 64); ctx.strokeStyle = "rgba(60,30,10,.35)"; for (let j = 1; j < 4; j++) { ctx.beginPath(); if ((x + y) % 2) { ctx.moveTo(x * 64 + j * 16, y * 64); ctx.lineTo(x * 64 + j * 16, y * 64 + 64); } else { ctx.moveTo(x * 64, y * 64 + j * 16); ctx.lineTo(x * 64 + 64, y * 64 + j * 16); } ctx.stroke(); } }
+    room(scene, k, R, { wall: old ? "#c9d6a8" : "#f0b868", band: old ? "#a8b888" : "#d88a42", trim: "#fff2dc", ceiling: "#f6ecdc", floor: new THREE.MeshPhysicalMaterial({ map: toTexture(canvas, [4, 4]), roughness: 0.4, clearcoat: 0.4 }) });
+    // seventies wallpaper: big soft circles above the band
+    k.place(0, R.back).surface("matte"); for (let i = 0; i < 11; i++) for (let j = 0; j < 3; j++) { const x = -10 + i * 2, y = 4.5 + j * 1.9 + (i % 2) * 0.95; if (y < R.height - 0.7) k.cyl(0.72, 0.72, 0.02, old ? "#b4c690" : "#e8984a", [x, y, 0.02], [Math.PI / 2, 0, 0]).cyl(0.42, 0.42, 0.02, old ? "#dce6c0" : "#ffd89a", [x, y, 0.035], [Math.PI / 2, 0, 0]); }
+    k.surface("gloss");
+    // the window: night and snow outside, a drift on the sill
+    k.place(R.right, -1, -90).board(6, 4.6, [0, 5.6, 0.07], (g, W, H) => { g.fillStyle = "#1c2a6a"; g.fillRect(0, 0, W, H); g.fillStyle = "#31407e"; g.fillRect(W * 0.1, H * 0.3, W * 0.35, H); g.fillRect(W * 0.58, H * 0.18, W * 0.3, H); g.fillStyle = "#ffd98a"; for (let i = 0; i < 22; i++) g.fillRect(W * (i % 2 ? 0.13 : 0.61) + (i % 5) * W * 0.055, H * 0.36 + Math.floor(i / 5) * H * 0.13, W * 0.03, H * 0.06); g.fillStyle = "#ffffff"; for (let i = 0; i < 90; i++) { g.beginPath(); g.arc(W * hash01(i, 1), H * hash01(i, 2), 3 + 4 * hash01(i, 3), 0, 7); g.fill(); } g.beginPath(); g.ellipse(W / 2, H * 1.04, W * 0.6, H * 0.16, 0, 0, 7); g.fill(); });
+    for (const [w, h, x, y] of [[6.5, 0.3, 0, 8.0], [6.7, 0.35, 0, 3.2], [0.3, 5, -3.1, 5.6], [0.3, 5, 3.1, 5.6], [0.2, 4.6, 0, 5.6]]) k.box([w, h, 0.3], "#ffffff", [x, y, 0.18], undefined, 0.04);
+    for (const d of [-1, 1]) for (let i = 0; i < 4; i++) k.box([0.4, 5.8, 0.22], old ? "#e8d8b0" : "#c84a2e", [d * (3.0 + i * 0.36), 5.6, 0.42 + (i % 2) * 0.08], undefined, 0.1);
+    // the front door in the back wall, right of the wall unit: shut, or open on a cold blue staircase
+    k.place(5.0, R.back); k.box([3.9, 7.0, 0.2], "#fff2dc", [0, 3.5, 0.06]);
+    if (p.drzwi) { k.surface("glow").box([3.2, 6.5, 0.1], "#6f8fd0", [0, 3.3, 0.14], undefined, 0.01).surface("gloss"); k.box([0.2, 6.5, 3.1], "#8a4a26", [1.72, 3.3, 1.7], [0, 0.12, 0], 0.04).ball(0.17, "#ffd24a", [1.42, 3.3, 2.9]); }
+    else { k.box([3.2, 6.5, 0.2], "#8a4a26", [0, 3.3, 0.16], undefined, 0.05).ball(0.18, "#ffd24a", [-1.2, 3.3, 0.36]).cyl(0.12, 0.12, 0.08, "#ffd24a", [0, 5.0, 0.28], [Math.PI / 2, 0, 0]); for (const y of [1.7, 4.4]) for (const x of [-0.7, 0.7]) k.box([1.0, 2.0, 0.06], "#9c5a30", [x, y, 0.28], undefined, 0.02); }
+    // wall clock over the door side
+    const [gh, gm] = p.godz ?? [22, 10]; k.place(1.7, R.back).cyl(0.95, 0.95, 0.16, "#8a4a26", [0, 7.3, 0.1], [Math.PI / 2, 0, 0], 30).cyl(0.8, 0.8, 0.06, "#fffaf0", [0, 7.3, 0.2], [Math.PI / 2, 0, 0], 30);
+    for (const [a, l, w] of [[((gh % 12) + gm / 60) / 12, 0.42, 0.11], [gm / 60, 0.64, 0.08]]) { const t = a * 2 * Math.PI; k.box([w, l, 0.05], "#20242c", [Math.sin(t) * l * 0.5, 7.3 + Math.cos(t) * l * 0.5, 0.26], [0, 0, -t], 0.01); }
+    // paper chains and a lamp
+    if (!old) for (let c = 0; c < 2; c++) for (let i = 0; i <= 30; i++) { const u = (i / 30) * 2 - 1; k.place(0, R.back + 1.2 + c * 6).ball(0.17, TOY[i % 6], [u * 10.6, 9.2 - 1.3 * (1 - u * u), 0], [1, 1.2, 0.5]); }
+    k.place(0, -3).cyl(0.04, 0.04, 1.4, "#5a4030", [0, 8.9, 0]).cyl(0.5, 1.3, 0.9, "#ff9a3a", [0, 7.9, 0]).surface("glow").ball(0.4, "#fff2c0", [0, 7.5, 0]).surface("gloss");
+    k.place(0.2, -4.4).surface("matte").box([10, 0.05, 7.5], old ? "#8a5a4a" : "#b8402e", [0, 0.04, 0], undefined, 0.02).box([9, 0.06, 6.5], old ? "#b88a6a" : "#e8b860", [0, 0.05, 0], undefined, 0.02).box([8, 0.07, 5.5], old ? "#8a5a4a" : "#b8402e", [0, 0.06, 0], undefined, 0.02).surface("gloss");
+    return [];
+  },
   winter: (scene, k, items, seed, giants) => {
     floor(scene, relief("#cfdff2", "#f4f9ff", 70, 0.9)); hills(scene, items, ["#f4f9ff", "#e6f0fc", "#ffffff"]);
     k.place().surface("matte"); for (let i = 0; i < 150; i++) { const z = 14 - 50 * hash01(i, 21), x = -5.5 + 11 * hash01(i, 22); k.add(new THREE.CylinderGeometry(0.5 + 0.3 * hash01(i, 23), 0.7, 0.05, 9), ["#c8d2de", "#d8c8b8", "#bcc8d8"][i % 3], [x, 0.012 + i * 0.0001, z], [0, i, 0], [1.2, 1, 0.8]); } k.surface("gloss"); // trodden stones showing through
@@ -235,9 +280,9 @@ const DRESS: Record<string, (scene: THREE.Scene, k: Kit, items: Item[], seed: nu
 };
 const MOVING = ["ferris", "carousel", "hill"];
 export const buildPlace = (name: string, scene: THREE.Scene, p: PlaceParams): Vfx[] => {
-  const k = new Kit(), items = placeItems(name, p), sd = p.seed ?? 0;
+  const k = new Kit(), items = [...placeItems(name, p), ...(p.extra ?? [])], sd = p.seed ?? 0;
   items.forEach((it, i) => { if (!MOVING.includes(it[0])) { k.place(it[1], it[2], it[3], it[4]).surface("gloss"); PROPS[it[0]](k, i + sd); } });
-  const moves = DRESS[name](scene, k, items, sd + 1, p.giants ?? []); scene.add(k.bake());
+  const moves = DRESS[name](scene, k, items, sd + 1, p.giants ?? [], p); scene.add(k.bake());
   const update = (f: number, camera?: THREE.PerspectiveCamera) => moves.forEach((m) => m(f, camera)); update(0);
   return [{ object: new THREE.Group(), update }];
 };
