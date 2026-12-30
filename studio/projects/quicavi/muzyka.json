@@ -1,0 +1,55 @@
+{
+ "plik": "audio/muzyka",
+ "utwory": [
+  {
+   "nazwa": "a_globus",
+   "sekundy": 12,
+   "prompt": "A cursed ship's wheel spins fast with wooden ratchet clicks and frantic pizzicato, then slows down and slows down while string clusters tighten to a violent stab. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "b_noc",
+   "sekundy": 20,
+   "prompt": "A night walk in the rain toward something evil: slow heavy footstep-like low drum, creaking wood, a detuned old accordion breathing one sour chord, distant foghorn-like brass. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "c_krol",
+   "sekundy": 14,
+   "prompt": "A sinister king is revealed: growling contrabassoon and tuba, limping crooked waltz fragment on a detuned fiddle, dark and grotesque. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "d_taniec",
+   "sekundy": 20,
+   "prompt": "A warlock's dance: a scratchy out-of-tune solo fiddle plays a limping obsessive jig, frame drum, faster and faster, joined by shrieking strings, then the ground opens with a huge groan. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "e_potwory",
+   "sekundy": 18,
+   "prompt": "Creatures rush out of a cave: sudden brutal full orchestra attack, screaming high strings, galloping low drums, scraping, panic, chaos. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "f_jaskinia",
+   "sekundy": 24,
+   "prompt": "Deep inside a wet cave: subterranean growl, slow dripping waterphone, throat drone, slithering cello glissandi, something breathing close, a tiny broken music box lullaby far away. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "g_wyspa",
+   "sekundy": 20,
+   "prompt": "Fear over a whole island: cold tolling low bell, icy violin harmonics, prowling low pizzicato basses, threatening brass swells. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "h_trucizna",
+   "sekundy": 20,
+   "prompt": "A quiet murder being bargained: whispering bowed strings, nervous glass harmonica, slow heartbeat drum, poisonous sweetness turning sour. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "i_sad",
+   "sekundy": 24,
+   "prompt": "A courtroom confession: ticking col legno strings, scraping basses, pressure slowly building, ends in a monstrous full orchestra scream. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  },
+  {
+   "nazwa": "j_final",
+   "sekundy": 30,
+   "prompt": "Something under the hill is still hungry: very low breathing drone, the scratchy limping fiddle jig returns slowly and wrong, heartbeat, rising clusters, ends with a sudden terrifying orchestral stab. Terrifying modern horror film score, live orchestra: atonal string clusters, screeching glissandi, bowed metal, waterphone, low male throat drones, deep growling low brass, sub-bass. Extremely scary, sinister, nightmare dread. Not a documentary, not heroic, not beautiful, no warm harmony, no modern beat. Starts at once with no intro, keeps playing to the end without gaps. No vocals, no lyrics, original piece."
+  }
+ ]
+}
