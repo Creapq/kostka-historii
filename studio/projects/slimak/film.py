@@ -171,12 +171,12 @@ def u_mlotek():
         if T0-.13<t<T0: q=(t-T0+.13)/.13; O=lv((.02,0,.72),(.13,0,.40),q); O=Vector(O)
         l.poza(R=tuple(O+d*.0+Vector((0,-.02,0))),L=tuple(O+d*.10+Vector((0,.02,0))),lokP=(0,-1,0),lokL=(0,1,0),pochyl=(0,tw(t,(0,0),(T0-.15,-.22),(T0,.42)),0),glowa=(0,tw(t,(0,.1),(T0-.15,.35),(T0,.05)),0),patrz=(0,-.45),powieki=(tw(t,(0,.2),(T0-.1,.1),(T0,.8)),)*2,brwi=(.2,-1),usmiech=-.4,buzia=tw(t,(T0-.25,0),(T0-.1,.9)),stopaL=(.10,.075,0),stopaP=(-.10,-.075,0))
         h.location=l.r.location+O; h.rotation_euler=(0,kk,0); z.poza(faza=.2,powieki=(.4,.4),patrz=(0,.5 if t<T0 else .1),dlug=tw(t,(T0-.02,1),(T0+.03,.35),(T0+.2,.8)),sciag=.35 if t>T0 else 0)
-        kam((.55,-2.35,.60),(.02,0,.58),46,2.35,5,drg=.03*max(0,1-(t-T0)*5) if t>T0 else 0,t=t)
+        kam((.55,-2.35,.60),(.03,0,.58),54,2.35,5,drg=.03*max(0,1-(t-T0)*5) if t>T0 else 0,t=t)
     return a
 def u_mina():
     pokoj(); swiatlo_pokoj(1.1); z=Slimak((0,0,0),0,.8); h,g=mlotek(); h.location=(.05,.95,.05); h.rotation_euler=(math.radians(88),.4,.9); e=pusty(); gw=[]
     for q in range(12): a_=q*.55; o=box((.05+.5*math.cos(a_),.1+.5*math.sin(a_),.02),(.05,.03,.02),mat('#5c636b',.3,metal=1),.004,rot=(a_,a_*2,a_)); gw.append(o)
-    def a(t,u): z.poza(faza=.1+t*.12,powieki=(tw(t,(0,.15),(.35,.15),(.8,.55),(1.15,.55),(1.25,1),(1.35,.55)),)*2,usta=-.6,patrz=(0,.02),kiw=.05*math.sin(t),dlug=tw(t,(0,.75),(.3,1.05),(.5,1))); kam((lerp(1.75,1.45,u),-.22,.50),(.1,-.0,.47),37,1.2,3.2)
+    def a(t,u): z.poza(faza=.1+t*.12,powieki=(tw(t,(0,.15),(.35,.15),(.8,.55),(1.15,.55),(1.25,1),(1.35,.55)),)*2,usta=-.6,patrz=(0,.02),kiw=.05*math.sin(t),dlug=tw(t,(0,.75),(.3,1.05),(.5,1))); kam((lerp(1.85,1.58,u),-.22,.50),(.1,.05,.47),37,1.2,3.2)
     return a
 def szklo(): return mat('#ffffff',.02,trans=1)
 def u_sloik():
@@ -386,10 +386,10 @@ def u_bilety():
     noc_izba(); light('AREA',(1.2,-1.6,2.2),(0,0,0),'#ffdcae',60,1.0); light('AREA',(-1.5,1.6,1.5),(0,0,0),'#8fb6ff',30,1.0); [box((-3+i*.5,0,-.03),(.485,6,.06),mat(['#8a5730','#7c4d29','#96613a'][i%3],.4,bump=.3,bscale=8,var=.22,coat=.3),.008) for i in range(13)]; T_=[at(16,q)-UJ['bilety'][0]/FPS for q in(0,1,2)]; bi=[]
     for q in range(3):
         e=pusty(None,(0,0,0)); K=mat(['#f3b83a','#ef7d4a','#4fb3a5'][q],.7,bump=.15,bscale=90); box((0,0,0),(1.10,.50,.016),K,.006,par=e); box((0,0,.009),(1.02,.42,.003),mat('#fff6e0',.75),.0,par=e); box((.33,0,.0115),(.006,.40,.002),K,0,par=e); D_=mat('#26343f',.7); napis('GDAŃSK – ZAKOPANE' if q%2==0 else 'ZAKOPANE – GDAŃSK',(-.10,.13,.012),.062,D_,rot=(0,0,0),gl_=.001,par=e); napis('+17 LAT',(-.10,-.05,.012),.17,mat('#c8452f',.6),rot=(0,0,0),gl_=.002,par=e); napis(str(q+1),(.43,0,.012),.22,D_,rot=(0,0,0),gl_=.001,par=e); [cyl((-.55,y,0),.022,.03,mat('#8a5730',.4),par=e) for y in np.linspace(-.2,.2,6)]; bi.append(e)
-    C=[(-.02,.44,.02,.10),(.03,.0,.04,-.07),(-.02,-.45,.06,.06)]
+    C=[(-.02,.50,.02,.10),(.03,.06,.04,-.07),(-.02,-.37,.06,.06)]
     def a(t,u):
         for q,e in enumerate(bi): k=min(1,max(0,(t-(T_[q]*.8+q*.16))/.16)); k=k*k; e.location=(C[q][0]+(1-k)*.6,C[q][1]-(1-k)*.5,C[q][2]+1.5*(1-k)); e.rotation_euler=((1-k)*1.2,(1-k)*-.8,C[q][3]+(1-k)*1.4); e.scale=((1 if k>0 else 0),)*3
-        kam((.02+.03*u,-.62,2.15-.12*u),(.0,-.06,0),56,None,7)
+        kam((.02+.03*u,-.68,2.30-.12*u),(.0,-.12,0),56,None,7)
     return a
 def u_genialne():
     noc_izba(); izba(); l=Ludzik((0,0,0),0,siwy=True,bluza='#d99a1f'); k=pusty(l.r); lathe([(0,0),(.05,0),(.055,.12),(.05,.12),(.04,.01)],mat('#c8452f',.35,coat=.5),par=k)
@@ -418,11 +418,12 @@ def u_koniec():
         kam(lv((.75,-.72,.62),(1.42-.10*v,-.02,.66-.02*v),k),lv((.12,-.30,.20),(0,.05,.44),k),42,None,3.6)
     return a
 # ---------- render ----------
+PRZES=dict(kasa=.04,idzie=.03,mlotek=.10,mina=.09,sloik=.11,droga=.07,basen=.04,warszawa=.125,nieje=.07,niespi=.07,zima=.08,krupowki=.05,krakow=.05,gdansk=.08,drzwi=.10,oscypek=.04,koniec=.09)  # o ile wyżej w kadrze, żeby napis (y 1395) nie zasłaniał ślimaka
 def licz(nazwa,klatki,wyj,pct,spp):
     global s,KAM
     import time; t0=time.time(); _m.clear(); KAM=None; s=reset(1080,1920,pct,spp); s.cycles.adaptive_threshold=.03; s.render.use_persistent_data=True; s.render.image_settings.file_format='JPEG'; s.render.image_settings.quality=95; s.cycles.max_bounces=5; s.cycles.use_auto_tile=False
     s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.35
-    a0,b0=UJ[nazwa]; an=globals()['u_'+nazwa](); an(0,0); print(nazwa,'budowa',round(time.time()-t0,1),'s',flush=True)
+    a0,b0=UJ[nazwa]; an=globals()['u_'+nazwa](); an(0,0); KAM.data.shift_y=-PRZES.get(nazwa,0); print(nazwa,'budowa',round(time.time()-t0,1),'s',flush=True)
     for f in klatki:
         t1=time.time(); t=(f-a0)/FPS; an(t,(f-a0)/max(1,b0-a0-1)); s.render.filepath=wyj%f if '%' in wyj else wyj; bpy.ops.render.render(write_still=True); print(nazwa,f,round(time.time()-t1,1),'s',flush=True)
 if __name__=='__main__':
