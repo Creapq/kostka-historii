@@ -1,0 +1,50 @@
+name: Makieta 3D - montaż filmu
+
+# Składa film z klatek policzonych przez "Makieta 3D - render klatek": napisy, licznik, dźwięk, kontrola.
+# Rusza po zmianie pliku studio/makieta/film.txt: "projekt id_renderu [id_poprawek...]" (późniejsze rendery nadpisują klatki).
+# Wynik: artefakt video-<projekt> (z niego bierze film studio-publish.yml) i szkic wydania do podglądu. Nic nie publikuje.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["studio/makieta/film.txt"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - id: film
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          read -r PROJEKT RENDERY < studio/makieta/film.txt
+          [[ "$PROJEKT" =~ ^[a-z0-9_-]+$ && "$RENDERY" =~ ^[0-9\ ]+$ ]] || { echo "::error::Zły film.txt"; exit 1; }
+          echo "projekt=$PROJEKT" >> "$GITHUB_OUTPUT"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          pip install -q numpy pillow
+          mkdir -p /tmp/kl
+          for r in $RENDERY; do rm -rf /tmp/a; gh run download "$r" -p 'klatki-*' -D /tmp/a; find /tmp/a -name '*.jpg' -exec cp -t /tmp/kl {} +; done
+          ls /tmp/kl | wc -l
+          cd studio
+          python swiat3d/pauzy.py "$PROJEKT"
+          python makieta/ujecia.py "$PROJEKT"
+          python "projects/$PROJEKT/dzwieki.py"
+          python swiat3d/dzwiek.py "$PROJEKT"
+          mkdir -p out
+          python makieta/montaz.py "$PROJEKT" /tmp/kl out/video.mp4
+          python scripts/gate.py "projects/$PROJEKT" out/video.mp4 --run-id "$GITHUB_RUN_ID" --out out
+          gh release create "film-$PROJEKT-$GITHUB_RUN_ID" out/video.mp4 out/kontrola.json out/kontrola.jpg --draft --title "Film: $PROJEKT $GITHUB_RUN_ID" --notes "Podgląd filmu. Można usunąć po publikacji."
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: video-${{ steps.film.outputs.projekt }}
+          path: studio/out/video.mp4
+          retention-days: 30
