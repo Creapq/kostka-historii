@@ -137,9 +137,9 @@ def sciana_balkonu():
 def czapka(l):
     lathe([(.205,.10),(.215,.12),(.20,.20),(.14,.30),(.05,.36),(0,.37)],mat('#c8452f',.95,bump=.9,bscale=60,sheen=.6),(-.012,0,.13),par=l.gl); lathe([(.20,.08),(.232,.10),(.232,.16),(.20,.18)],mat('#f1e8d8',.95,bump=.9,bscale=60,sheen=.6),(-.012,0,.13),par=l.gl); ball((-.012,0,.53),.06,mat('#f1e8d8',.95,bump=1,bscale=40,sheen=.8),par=l.gl)
 def u_pyk():
-    balkon_scena(); l=Ludzik((-.36,.0,0),math.pi,1,**WLA); czapka(l); F=kule('pyk',[(-13,-.7,5.5),(-14,2.3,6.4)],1.9,60,150,.014); light('AREA',(1.6,-1.2,1.9),(-.4,0,.7),'#ffc98a',42,1); light('AREA',(-2.5,2,3),(-.4,0,.6),'#7f9cff',45,1.4); kub=cyl((0,0,0),.035,.08,mat('#e4572e',.3,coat=1)); la=[lampa_huku((-3.5,.3,2.6),(-.3,0,.7),160,1.5)]
+    balkon_scena(); l=Ludzik((-.36,.0,0),math.pi,1,**WLA); czapka(l); F=kule('pyk',[(-13,-.7,5.5),(-14,2.3,6.4)],2.0,26,170,.015); light('AREA',(1.6,-1.2,1.9),(-.4,0,.7),'#ffc98a',42,1); light('AREA',(-2.5,2,3),(-.4,0,.6),'#7f9cff',45,1.4); la=[lampa_huku((-3.5,.3,2.6),(-.3,0,.7),160,1.5)]
     [box((-.62,y,.70),(.24,.34,.22),mat('#8a4a2c',.8),.02) for y in(-1.05,1.05)]; [ball((-.62+.06*math.cos(q*2),y+.10*math.sin(q*1.7),.86+.03*(q%3)),.09,mat('#2f5a34',.8,bump=1,bscale=30),seg=20) for y in(-1.05,1.05) for q in range(4)]
-    def a(t,u): F(t); swiec('pyk',t,la); l.poza(R=(.18,-.12,.50),L=(.20,.17,.46),pochyl=(0,.06,0),glowa=(0,-.18,.12*math.sin(t)),usmiech=.6); q=l.r.matrix_basis@Vector((.24,-.12,.54)); kub.location=q; kam((2.05-.12*u,.42,1.05),(-.6,.08,1.05),44,2.4,7)
+    def a(t,u): F(t); swiec('pyk',t,la); l.poza(R=(.29,-.24,.52),L=(.29,.24,.52),pochyl=(0,.10,0),glowa=(0,-.18,.12*math.sin(t)),usmiech=.6); kam((2.05-.12*u,.42,1.05),(-.6,.08,1.05),44,2.4,7)
     return a
 def u_to():
     noc(); salon(); z=pies((-.35,0,.02),-.10); la=OKNO(520); T=HUK['to'][0][0]; F=kule('to',[(-8,-1.2,3.0),(-9,1.3,3.6)],1.7,45); W=lampa_huku((1.6,-1.0,1.2),(-.3,0,.4),26,1)
