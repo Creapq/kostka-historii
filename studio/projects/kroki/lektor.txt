@@ -1,0 +1,17 @@
+[whispers] Jest jedenasta w nocy i ktoś idzie ZA TOBĄ.
+[tense] Przyspieszasz. On TEŻ.
+[suspenseful] Do domu masz dwieście metrów. WRACASZ?
+[serious] Nie. Bo wtedy on już wie, gdzie MIESZKASZ.
+[calm] Najpierw sprawdź, czy to PRZYPADEK.
+[calm] Przejdź na DRUGĄ stronę ulicy.
+[whispers] On też PRZECHODZI.
+[tense] Kusi cię skrót przez park. NIE wchodź tam.
+[confident] Idź tam, gdzie jest ŚWIATŁO i ludzie.
+[urgent] Dzwoń na STO DWANAŚCIE i mów głośno, gdzie jesteś.
+[tense] A kroki są coraz SZYBSZE.
+[urgent] Wpadasz do sklepu. Drzwi się ZAMYKAJĄ.
+[whispers, slowly] I otwierają się ZNOWU.
+[suspenseful] Stoi w nich ON. Cały zdyszany.
+[softly] A w ręce trzyma twoją RĘKAWICZKĘ.
+[amused] Wypadła ci na SAMYM początku.
+[serious] I tak trzeba było uciekać. Po KROKACH tego nie poznasz.
