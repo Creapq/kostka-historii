@@ -11,7 +11,7 @@ def rekaw(par=None,sk=1.0):
     ball((.055,0,0),.052,W,sc=(1.35,.95,.62),par=e); ball((.045,.052,0),.024,W,sc=(1.5,.9,.9),rot=(0,0,.7),par=e); lathe([(.036,-.045),(.050,-.04),(.052,-.012),(.040,-.006)],K,(-.008,0,0),rot=(0,math.pi/2,0),par=e); [box((.055+.02*q,0,.031),(.008,.045,.006),K,.002,par=e) for q in(-1,0,1)]
     e.scale=(sk,)*3; return e
 def bohater(tel=0):
-    l=Ludzik(bluza='#1fb5a6',spodnie='#39415c',wlosy='#6b3a1e',kaptur=False); ile=len(l.gl.children); czapka(l); [setattr(q.location,'z',q.location.z+.066) for q in l.gl.children[ile:]]; l.gl.children[-1].location.z-=.05; G=mat(CZ_,.9,bump=.8,bscale=60,sheen=.7); [o.data.materials.__setitem__(0,G) for o in l.dlon[0].children]
+    l=Ludzik(bluza='#1fb5a6',spodnie='#39415c',wlosy='#6b3a1e',kaptur=False); ST_=set(o.name for o in l.gl.children); czapka(l); NO=[o for o in l.gl.children if o.name not in ST_]; [setattr(q.location,'z',q.location.z+.066) for q in NO]; PM=max(NO,key=lambda o:o.location.z); PM.location.z-=.05; G=mat(CZ_,.9,bump=.8,bscale=60,sheen=.7); [o.data.materials.__setitem__(0,G) for o in l.dlon[0].children]
     tube([(.09,-.05,.262),(.10,.03,.268),(.02,.11,.272),(-.08,.05,.27),(-.08,-.06,.27),(.02,-.11,.268)],.034,mat('#f2b705',.95,bump=.8,bscale=50,sheen=.6),par=l.bio,cyc=True)
     if tel: e=pusty(l.dlon[1],(.03,.030,.02)); e.rotation_euler=(0,.25,0); box((0,0,0),(.095,.022,.20),mat('#eef1f6',.2,coat=1),.010,par=e); box((0,.012,0),(.080,.002,.18),mat('#7fd0ff',.3,emit=4),0,par=e); [ball((.025,-.012,.075-.03*q),.010,mat('#14161b',.1,coat=1),par=e) for q in(0,1)]
     return l
@@ -82,7 +82,7 @@ def u_zatoba():
 def u_szybciej():
     pl=noc(); ulica(lampy=(-3.0,1.5,6,10.5)); l=bohater()
     def f(t,u):
-        x=1.6+1.25*t; krokuj(l,x,ZB,t*11,.19,.35,**STR,glowa=(0,-.02,-.35),patrz=(-.3,0),buzia=.25); snieg(pl,t); kam((x+1.35,ZB-.85,.80),(x-.02,ZB,.66),44,None,3,drg=.006,t=t)
+        x=1.6+1.25*t; krokuj(l,x,ZB,t*11,.19,.35,**STR,glowa=(0,-.02,-.35),patrz=(-.3,0),buzia=.45); snieg(pl,t); kam((x+1.35,ZB-.85,.80),(x-.02,ZB,.66),44,None,3,drg=.006,t=t)
     return f
 def u_tez():
     pl=noc(); ulica(lampy=(-3.0,1.5,6,10.5)); o=obcy()
@@ -152,7 +152,7 @@ def u_swiatlo():
 def u_telefon():
     pl=noc(500,(8,20)); ulica(auta=(),park=SX,brm=0,lampy=(9.0,12.2),x0=0,x1=22,pasy=None); l=bohater(1); o=obcy(); light('AREA',(16,-1.2,1.3),(12,-1.4,.7),'#ffdba0',55,.8)
     def f(t,u):
-        x=12.2+1.0*t; q=.5+.5*math.sin(t*15); krokuj(l,x,ZC,t*10.5,.18,.25,**{**STR,'usmiech':-.2},buzia=.15+.55*q,glowa=(.10,-.02,.12*math.sin(t*2)),R=(.075,-.245,.745),lokP=(-.2,-1,-.5)); krokuj(o,x-3.2+.25*t,ZC+.28,t*8.5,.19,.2); snieg(pl,t); kam((x+1.12,ZC-.42,.86),(x-.02,ZC-.02,.78),44,None,3,drg=.005,t=t)
+        x=12.2+1.0*t; q=.5+.5*math.sin(t*15); krokuj(l,x,ZC,t*10.5,.18,.25,**{**STR,'usmiech':-.2},buzia=.25+.65*q,glowa=(.10,-.02,.12*math.sin(t*2)),R=(.075,-.245,.745),lokP=(-.2,-1,-.5)); krokuj(o,x-3.2+.25*t,ZC+.28,t*8.5,.19,.2); snieg(pl,t); kam((x+1.12,ZC-.42,.86),(x-.02,ZC-.02,.78),44,None,3,drg=.005,t=t)
     return f
 def u_buty():
     pl=noc(400,(8,20)); ulica(auta=(),lampy=(9.0,12.2,14),x0=0,x1=22,pasy=None,slady=slady_(4,18,ZC)); light('AREA',(13.5,-.6,1.6),(12,-1.5,.2),'#ffdca8',60,.6); o=obcy(); py=kuleczki(50,(-.10,.10),(-.08,.08),(0,.10),(.003,.008),('#ffffff',),mat('#ffffff',.6))
