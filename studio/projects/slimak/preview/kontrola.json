@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "52876172785",
+  "project": "slimak",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "1080x1920",
+    "frames_want": 1709,
+    "speech_end": 52.17,
+    "size": "1080x1920",
+    "fps": 30.0,
+    "duration": 56.966667,
+    "frames": 1709,
+    "min_frame_std": 22.41,
+    "longest_still_s": 0.37,
+    "audio_s": 56.98,
+    "last_sound_s": 56.9,
+    "longest_silence_s": 0.0,
+    "peak_db": -2.24,
+    "clip_frac": 0.0,
+    "clip_runs": 0,
+    "sheet_tiles": 58
+  },
+  "video_sha256": "064909132b5bb0e40ca48c7e0cc4957258a3fee3b0ecb6c4a0f2dcbc99ff49da"
+}
