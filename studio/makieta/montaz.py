@@ -71,7 +71,7 @@ if __name__=='__main__':
     if len(sys.argv)>4:
         for f in map(int,sys.argv[4].split(',')):klatka(f).save(f'/tmp/m_{f}.jpg',quality=90)
         sys.exit()
-    e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i',P+'/audio/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',WYJ],stdin=subprocess.PIPE)
+    e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i',P+'/audio/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709','-af','alimiter=limit=0.76:level=false','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',WYJ],stdin=subprocess.PIPE)
     with Pool(os.cpu_count()) as p:
         for b in p.imap(robota,range(N),4):e.stdin.write(b)
     e.stdin.close();sys.exit(e.wait())
