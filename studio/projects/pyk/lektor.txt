@@ -1,0 +1,17 @@
+[calm] Dla ciebie to tylko PYK.
+[serious] Twój pies słyszy TO.
+[curious] Łapie dźwięki, których ty w ogóle NIE SŁYSZYSZ.
+[softly] I nikt mu nie powiedział, że dziś SYLWESTER.
+[tense] Dla niego ktoś ATAKUJE wasz dom.
+[urgent] Więc ucieka tam, gdzie nie ma OKIEN.
+[softly] Leży w wannie i cały się TRZĘSIE.
+[whispers] I nagle orientuje się, że ciebie NIE MA.
+[calm] Ty stoisz na balkonie. [excited] Trzy, dwa, JEDEN!
+[softly, slowly] A on boi się jak nigdy w życiu. I mimo to… WYCHODZI.
+[emotional] Idzie w sam środek huku. Po CIEBIE.
+[confident] Dobra, cofnijmy ZEGAR.
+[warm] Wychodzisz z nim, zanim zrobi się CIEMNO. Na smyczy.
+[warm] Zasłaniasz okna i włączasz TELEWIZOR.
+[softly] A o północy jesteś OBOK.
+[warm] Możesz go przytulić. Nie nauczysz go tym STRACHU.
+[softly, slowly] On nie ma sylwestra. On ma… CIEBIE.
