@@ -1,0 +1,109 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "slizg",
+    "frames": 39
+   },
+   {
+    "id": "drzewo",
+    "frames": 73
+   },
+   {
+    "id": "trafisz",
+    "frames": 55
+   },
+   {
+    "id": "lod",
+    "frames": 46
+   },
+   {
+    "id": "oczy",
+    "frames": 54
+   },
+   {
+    "id": "rece",
+    "frames": 73
+   },
+   {
+    "id": "rower",
+    "frames": 80
+   },
+   {
+    "id": "dziura",
+    "frames": 47
+   },
+   {
+    "id": "bum",
+    "frames": 43
+   },
+   {
+    "id": "samolot",
+    "frames": 55
+   },
+   {
+    "id": "wlatuje",
+    "frames": 54
+   },
+   {
+    "id": "cel",
+    "frames": 73
+   },
+   {
+    "id": "masz",
+    "frames": 55
+   },
+   {
+    "id": "krzyczy",
+    "frames": 68
+   },
+   {
+    "id": "slyszy",
+    "frames": 76
+   },
+   {
+    "id": "zrob",
+    "frames": 63
+   },
+   {
+    "id": "przestan",
+    "frames": 62
+   },
+   {
+    "id": "droga",
+    "frames": 85
+   },
+   {
+    "id": "gaz",
+    "frames": 30
+   },
+   {
+    "id": "spokoj",
+    "frames": 64
+   },
+   {
+    "id": "prostuje",
+    "frames": 34
+   },
+   {
+    "id": "mija",
+    "frames": 54
+   },
+   {
+    "id": "dumny",
+    "frames": 94
+   },
+   {
+    "id": "widzisz",
+    "frames": 45
+   },
+   {
+    "id": "koniec",
+    "frames": 68
+   }
+  ]
+ }
+}

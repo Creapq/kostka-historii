@@ -1,1 +1,1 @@
-pyk 75 20 pyk
+wzrok 75 20
