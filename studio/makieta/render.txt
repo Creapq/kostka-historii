@@ -1,1 +1,1 @@
-kroki 75 20
+wzrok 75 20

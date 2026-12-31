@@ -41,7 +41,7 @@ def slonce(az,el,c,e,mieko=.03):
 def obr(o,az,el):
     d=Vector((math.cos(az)*math.cos(el),math.sin(az)*math.cos(el),math.sin(el))); o.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler()
 def kuleczki(N,x,y,z0,r,kol,m=None,seed=1):
-    rg=np.random.default_rng(seed); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1); V,F=dane(bpy.context.object)
+    rg=np.random.default_rng(seed); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); V,F=dane(bpy.context.object)
     P_=np.stack([rg.uniform(*x,N),rg.uniform(*y,N),rg.uniform(*z0,N)],1); return rozsiej(V,F,P_,np.repeat(rg.uniform(*r,(N,1)),3,1),np.zeros(N),kolory(kol,N,.05),m or matkol(.6,0,10))
 def teren_pole(zima=0,jesien=0):
     n=160; X=np.linspace(-9,9,n); Y=np.linspace(-3,15,n); XX,YY=np.meshgrid(X,Y); Z=(.10*np.sin(XX*.9+YY*.5)+.08*np.sin(XX*1.7-YY*.8))*np.clip((np.abs(YY)-.8)/2,0,1)+.05*np.clip(YY-3,0,9)-.02
