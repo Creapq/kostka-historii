@@ -1,0 +1,16 @@
+[tense, low] Mój blok ma DZIESIĘĆ pięter. A winda właśnie stanęła na JEDENASTYM.
+[conversational] Jest pierwszy stycznia. Pięć minut temu chciałem tylko wyrzucić ŚMIECI po sylwestrze.
+[curious] A w windzie wisi NOWY regulamin.
+[reading, slowly] Punkt pierwszy: „Usłyszysz »dzień dobry«, NIE odpowiadaj”.
+[amused, light] Głupi żart. Poprawiam WŁOSY w lustrze i jadę.
+[quietly] Dziewiąte piętro. SĄSIAD.
+[confused] Jakim PAŃSTWU? Przecież jestem SAM.
+[uneasy] Wciskam zero. A winda rusza… w GÓRĘ.
+[reading, tense] Punkt drugi: „Pojedzie w górę, NIE wysiadaj”.
+[whispers, scared] Dziesiąte… JEDENASTE.
+[shaken, quietly] To głos mojej MAMY. Tylko że mama została piętro NIŻEJ.
+[tense] Nie wysiadam. [relieved] Drzwi się zamykają. UDAŁO się.
+[suspenseful] I wtedy widzę, że ktoś ZAKLEIŁ punkt trzeci.
+[whispers, slowly, horrified] „Nie patrz w LUSTRO. Kto go zobaczy, ten z nim JEDZIE”.
+[trembling] A ja już PATRZYŁEM. [low, menacing] I TY też.
+[quietly, intense] Cofnij film i policz, ile osób BYŁO w lustrze.

@@ -1,0 +1,17 @@
+{"plik": "audio/muzyka",
+ "efekty": [
+  {"nazwa": "winda_jedzie", "sekundy": 12, "prompt": "inside an old apartment block elevator moving, low electric motor hum, cables, slight metal rattle, steady loop"},
+  {"nazwa": "winda_start", "sekundy": 2.5, "prompt": "old elevator starts moving with a heavy mechanical clunk and jolt, heard from inside the cabin"},
+  {"nazwa": "winda_stop", "sekundy": 2.5, "prompt": "old elevator stops abruptly, heavy metal clunk, cabin shakes, heard from inside"},
+  {"nazwa": "drzwi_otw", "sekundy": 2.5, "prompt": "old metal elevator sliding doors opening, scraping, heard from inside"},
+  {"nazwa": "drzwi_zam", "sekundy": 2.5, "prompt": "old metal elevator sliding doors closing with a heavy thud, heard from inside"},
+  {"nazwa": "guzik", "sekundy": 0.7, "prompt": "pressing an old plastic elevator button, single click"},
+  {"nazwa": "tasma", "sekundy": 1.6, "prompt": "peeling adhesive tape slowly off paper, close"},
+  {"nazwa": "swietlowka", "sekundy": 6, "prompt": "failing fluorescent lamp flickering and buzzing, electrical crackle, close"},
+  {"nazwa": "korytarz", "sekundy": 12, "prompt": "empty dark apartment block corridor at night, deep distant wind drone, faint dripping, very eerie"},
+  {"nazwa": "oddech_za", "sekundy": 4, "prompt": "slow wet breathing right behind your ear, creepy, very close, no voice"},
+  {"nazwa": "worek", "sekundy": 1.8, "prompt": "plastic garbage bag with glass bottles clinking, picked up"}
+ ],
+ "utwory": [
+  {"nazwa": "winda", "sekundy": 76, "prompt": "Terrifying cinematic horror score set in an old elevator. Starts immediately with a deep ominous hit and low drone. From 4 seconds a deceptively innocent, detuned tiny music box waltz like broken elevator music over a quiet drone. At 22 seconds the waltz slows down and bends out of tune, scratching strings creep in. At 32 seconds a rising shepard-tone, pulsing sub bass like a machine climbing, building to near silence at 42 seconds with one high eerie string and distant wordless choir. At 54 seconds the music box returns, broken and slower, dread swelling with dissonant strings, louder and louder until a sudden hard cut at the end. Instrumental, no drums groove."}
+ ]}
