@@ -1,0 +1,93 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "ktos",
+    "frames": 42
+   },
+   {
+    "id": "zatoba",
+    "frames": 57
+   },
+   {
+    "id": "szybciej",
+    "frames": 25
+   },
+   {
+    "id": "tez",
+    "frames": 38
+   },
+   {
+    "id": "dom",
+    "frames": 78
+   },
+   {
+    "id": "wie",
+    "frames": 87
+   },
+   {
+    "id": "sprawdz",
+    "frames": 63
+   },
+   {
+    "id": "przejdz",
+    "frames": 56
+   },
+   {
+    "id": "przechodzi",
+    "frames": 49
+   },
+   {
+    "id": "park",
+    "frames": 80
+   },
+   {
+    "id": "swiatlo",
+    "frames": 66
+   },
+   {
+    "id": "telefon",
+    "frames": 85
+   },
+   {
+    "id": "buty",
+    "frames": 61
+   },
+   {
+    "id": "wpada",
+    "frames": 27
+   },
+   {
+    "id": "zamyka",
+    "frames": 49
+   },
+   {
+    "id": "otwiera",
+    "frames": 56
+   },
+   {
+    "id": "on",
+    "frames": 75
+   },
+   {
+    "id": "reka",
+    "frames": 81
+   },
+   {
+    "id": "wypadla",
+    "frames": 68
+   },
+   {
+    "id": "ulga",
+    "frames": 51
+   },
+   {
+    "id": "koniec",
+    "frames": 95
+   }
+  ]
+ }
+}
