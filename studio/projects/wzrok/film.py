@@ -80,9 +80,12 @@ def dol(x,y,r=.40,z=.0):
     me=D.meshes.new('dz'); me.from_pydata(V,[],F); o=D.objects.new('dz',me); bpy.context.collection.objects.link(o); fin(o,mat('#23262b',.8,bump=.8,bscale=26,var=.3),False); [ball((x+rr*1.4*math.cos(a+.1),y+rr*1.3*math.sin(a+.1),z+.02),r_.uniform(.02,.05),mat('#4b5057',.8,bump=.6),sc=(1,1,.6),seg=10) for rr,a in pr[::3]]
 def tarcza(x,y,z,r): pass
 DX=2.2
+def plasko(*O):
+    for o in O:
+        o.data.polygons.foreach_set('use_smooth',[False]*len(o.data.polygons)); [o.modifiers.remove(m) for m in list(o.modifiers) if m.type in('WEIGHTED_NORMAL','SUBSURF')]
 def asfalt_z_dziura(x0,x1,W,dx,dy,r,m):
     """płyta drogi z prawdziwym otworem"""
-    o=box(((x0+x1)/2,0,-.06),(x1-x0,2*W,.16),m,0); c=cyl((dx,dy,0),r*.93,.6,None,seg=40,bev=0); c.scale=(1,.86,1); q=o.modifiers.new('d','BOOLEAN'); q.operation='DIFFERENCE'; q.object=c; q.solver='EXACT'; c.hide_render=True; c.hide_viewport=False; return o
+    o=box(((x0+x1)/2,0,-.06),(x1-x0,2*W,.16),m,0); c=cyl((dx,dy,0),r*.93,.6,None,seg=40,bev=0); c.scale=(1,.86,1); q=o.modifiers.new('d','BOOLEAN'); q.operation='DIFFERENCE'; q.object=c; q.solver='EXACT'; c.hide_render=True; c.hide_viewport=False; plasko(o,c); return o
 def lato():
     niebo('#3f8fe0','#cfe8fb',.8,.6,4); slonce(-.6,.72,'#ffe6b8',4.4); zf=teren_pole(); [setattr(v.co,'z',-.6) for v in D.objects['t'].data.vertices if abs(v.co.y)<.62]; rg=np.random.default_rng(5); asfalt_z_dziura(-9,9,.75,DX,0,.36,mat('#5b6068',.8,bump=.6,bscale=50,var=.18)); dol(DX,0,.34)
     [box((0,y,-.0),(18,.14,.07),mat('#8f7d5f',.9,bump=.8,bscale=30,var=.3),0) for y in(-.82,.82)]; pts=[]
@@ -196,7 +199,7 @@ def u_dumny():
     return f
 HX=17.0
 def zima_z_dziura():
-    pl=zimowe(500,dr=0); dl_=[o for o in D.objects if o.type=='MESH' and abs(o.dimensions.x-98)<.1 and o.dimensions.y>3]; o=dl_[0]; c=cyl((HX,-.62,0),.50,.6,None,seg=40,bev=0); c.scale=(1,.86,1); q=o.modifiers.new('d','BOOLEAN'); q.operation='DIFFERENCE'; q.object=c; q.solver='EXACT'; c.hide_render=True; dol(HX,-.62,.52,-.01); return pl
+    pl=zimowe(500,dr=0); dl_=[o for o in D.objects if o.type=='MESH' and abs(o.dimensions.x-98)<.1 and o.dimensions.y>3]; o=dl_[0]; c=cyl((HX,-.62,0),.50,.6,None,seg=40,bev=0); c.scale=(1,.86,1); q=o.modifiers.new('d','BOOLEAN'); q.operation='DIFFERENCE'; q.object=c; q.solver='EXACT'; c.hide_render=True; plasko(o,c); dol(HX,-.62,.52,-.01); return pl
 def u_widzisz():
     zima_z_dziura(); a,l=auto(); w=Wzrok(BLE,.022,.42); y=Wzrok(ZOL,.022,.50)
     def f(t,u): x=8.0+3.0*t; k=e3((t-.45)/.22); a.ustaw(x,-.66,0,0,t*14,0,kier=0); jazda(a,l,glowa=(0,.05*k,0),powieki=(0,0)); o=Wzrok.oczy(l); c=Vector((HX+6,-.6,.05)).lerp(Vector((HX,-.62,.05)),k); w.ustaw(o,c,t,1,k<.5); y.ustaw(o,c,t,1,k>=.5); kam((x-2.7,.75,1.95),(HX-1.6,-.62,.35),50,None,8)
