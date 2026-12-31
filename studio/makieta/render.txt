@@ -1,2 +1,1 @@
-slimak 80 24
-
+slimak 80 24 mlotek trasa powrot

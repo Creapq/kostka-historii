@@ -109,6 +109,7 @@ def makieta(kr=2,noc=0,drzew=2600):
     while len(pts)<drzew:
         x,y=r2.uniform(-3.5,3.5),r2.uniform(-3.4,3.3); i=round((y+3.55)/7*(n-1)); j=round((x+3.7)/7.4*(n-1))
         if M[i,j]>.95 and las[i,j]>.62 and h[i,j]<1.5 and R[i,j]<.1 and min(math.hypot(x-a,y-b) for a,b in(ZAK,KRK,WAW,GDA))>.17: pts.append((x,y,Z[i,j]-.005))
+    tx,ty=trasa(np.linspace(.02,.99,900)); od=lambda x,y:float(np.hypot(tx-x,ty-y).min()); pts=[p if od(p[0],p[1])>.095 else (p[0],p[1],-5) for p in pts]  # śluz nie ginie w drzewach
     q=int(len(pts)*.65); drzewa(pts[:q],RG.uniform(.07,.12,q)); drzewa(pts[q:],RG.uniform(.07,.11,len(pts)-q),kol=('#5c9a3c','#79ad48','#4a8a3a'),iglaste=False)
     # domki: białe ściany, czerwone dachy, przy miastach
     mi=[ZAK,KRK,WAW,GDA]+[xy(*q) for q in((51.11,17.03),(52.41,16.93),(51.76,19.46),(53.43,14.55),(53.12,18.01),(50.26,19.02),(51.25,22.57),(53.13,23.16),(50.04,22.0),(53.78,20.48),(50.87,20.63),(54.18,16.18),(51.94,15.5))]
@@ -118,7 +119,7 @@ def makieta(kr=2,noc=0,drzew=2600):
         for _ in range(38 if q<4 else 20):
             an=r2.uniform(0,6.28); rr=r2.uniform(.09,.27) if q<4 else r2.uniform(0,.17); x,y=a+rr*math.cos(an),b+rr*math.sin(an); i=round((y+3.55)/7*(n-1)); j=round((x+3.7)/7.4*(n-1))
             if 0<=i<n and 0<=j<n and M[i,j]>.95 and h[i,j]<1.2: PP.append((x,y,Z[i,j]-.004))
-    N=len(PP); sc=np.repeat(RG.uniform(.035,.055,(N,1)),3,1); rz=RG.uniform(0,3.1,N); rozsiej(Vd,Fd,PP,sc,rz,kolory(('#f3ead8','#e9cfa0','#e6b9a0','#d7ddd0'),N),matkol(.7,0,10),smooth=False); rozsiej(Vr,Fr,PP,sc,rz,kolory(('#a8432b','#8d3a28','#c0563a'),N),matkol(.7,0,10),smooth=False)
+    PP=[p if od(p[0],p[1])>.065 else (p[0],p[1],-5) for p in PP]; N=len(PP); sc=np.repeat(RG.uniform(.035,.055,(N,1)),3,1); rz=RG.uniform(0,3.1,N); rozsiej(Vd,Fd,PP,sc,rz,kolory(('#f3ead8','#e9cfa0','#e6b9a0','#d7ddd0'),N),matkol(.7,0,10),smooth=False); rozsiej(Vr,Fr,PP,sc,rz,kolory(('#a8432b','#8d3a28','#c0563a'),N),matkol(.7,0,10),smooth=False)
     mariacki((*KRK,zf(*KRK)),.085,noc); pkin((*WAW,zf(*WAW)),.085,noc); zuraw((GDA[0],GDA[1]+.02,zf(*GDA)),.10,math.pi,noc); q=chata(ZAK[0]+.26,ZAK[1]+.12,.10,.4,noc,1); q.location.z=zf(ZAK[0]+.26,ZAK[1]+.12)
     # morze z żywicy i blat
     m=D.materials.new('morze'); m.use_nodes=True; nt=m.node_tree; b=next(q for q in nt.nodes if q.type=='BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value=lin('#1f7fb8'); b.inputs['Roughness'].default_value=.12; b.inputs['Coat Weight'].default_value=1; tc=_wezel(nt,'ShaderNodeTexCoord'); no=_wezel(nt,'ShaderNodeTexNoise'); no.inputs['Scale'].default_value=9; no.inputs['Detail'].default_value=5; nt.links.new(tc.outputs['Object'],no.inputs['Vector']); bu=_wezel(nt,'ShaderNodeBump'); bu.inputs['Strength'].default_value=.4; bu.inputs['Distance'].default_value=.05; nt.links.new(no.outputs[0],bu.inputs['Height']); nt.links.new(bu.outputs[0],b.inputs['Normal'])
@@ -163,12 +164,12 @@ def u_dotyk():
 def mlotek(par=None):
     e=pusty(par); cyl((0,0,.27),.022,.62,mat('#c08a4e',.5,bump=.3,bscale=20,var=.2),r2=.027,par=e); g=pusty(e,(0,0,.60)); M=mat('#5c636b',.28,metal=1,bump=.15,bscale=30); box((0,0,0),(.13,.12,.13),M,.02,par=g); cyl((.12,0,0),.085,.13,M,rot=(0,math.pi/2,0),bev=.015,par=g); cyl((-.12,0,0),.085,.13,M,rot=(0,math.pi/2,0),bev=.015,par=g); return e,g
 def u_mlotek():
-    pokoj(); swiatlo_pokoj(1.1); l=Ludzik((-.42,0,0),0); z=Slimak((.42,0,0),math.pi,.46) ; h,g=mlotek(); T0=at(2,2)-UJ['mlotek'][0]/FPS
+    pokoj(); swiatlo_pokoj(1.1); l=Ludzik((-.37,0,0),0); z=Slimak((.42,0,0),math.pi,.46) ; h,g=mlotek(); T0=at(2,2)-UJ['mlotek'][0]/FPS
     def a(t,u):
-        kk=tw(t,(0,-.35),(.45,-1.25),(T0-.13,-1.45),(T0,.98),(9,.98)); d=Vector((math.sin(kk),0,math.cos(kk))); O=Vector((.14,0,.40)); 
+        kk=tw(t,(0,-.35),(.45,-1.25),(T0-.13,-1.45),(T0,1.52),(T0+.10,1.40),(T0+.2,1.52),(9,1.52)); d=Vector((math.sin(kk),0,math.cos(kk))); O=Vector((.14,0,.40)) if t<T0 else Vector((.27,0,.46)); 
         if kk<0: O=Vector((.02,0,.62+.10*min(1,-kk)))
-        else: O=Vector((.13,0,.42))
-        if T0-.13<t<T0: q=(t-T0+.13)/.13; O=lv((.02,0,.72),(.13,0,.40),q); O=Vector(O)
+        else: O=Vector((.29,0,.395))
+        if T0-.13<t<T0: q=(t-T0+.13)/.13; O=lv((.02,0,.72),(.29,0,.395),q); O=Vector(O)
         l.poza(R=tuple(O+d*.0+Vector((0,-.02,0))),L=tuple(O+d*.10+Vector((0,.02,0))),lokP=(0,-1,0),lokL=(0,1,0),pochyl=(0,tw(t,(0,0),(T0-.15,-.22),(T0,.42)),0),glowa=(0,tw(t,(0,.1),(T0-.15,.35),(T0,.05)),0),patrz=(0,-.45),powieki=(tw(t,(0,.2),(T0-.1,.1),(T0,.8)),)*2,brwi=(.2,-1),usmiech=-.4,buzia=tw(t,(T0-.25,0),(T0-.1,.9)),stopaL=(.10,.075,0),stopaP=(-.10,-.075,0))
         h.location=l.r.location+O; h.rotation_euler=(0,kk,0); z.poza(faza=.2,powieki=(.4,.4),patrz=(0,.5 if t<T0 else .1),dlug=tw(t,(T0-.02,1),(T0+.03,.35),(T0+.2,.8)),sciag=.35 if t>T0 else 0)
         kam((.55,-2.35,.60),(.03,0,.58),54,2.35,5,drg=.03*max(0,1-(t-T0)*5) if t>T0 else 0,t=t)
