@@ -1,0 +1,16 @@
+{"plik":"audio/muzyka","efekty":[
+{"nazwa":"zegar","sekundy":12,"prompt":"old wooden wall clock ticking slowly in a quiet living room, close, steady one tick per second"},
+{"nazwa":"gong","sekundy":6,"prompt":"antique wall clock striking midnight, one deep resonant chime, dramatic"},
+{"nazwa":"zero","sekundy":2,"prompt":"one heavy solid metal ring falls on a wooden table, single deep impact with short rattle"},
+{"nazwa":"zero_b","sekundy":2,"prompt":"heavy metal object dropped on wooden table, single thud and ring, close"},
+{"nazwa":"papier","sekundy":2,"prompt":"crisp paper banknotes being counted quickly by hand, close"},
+{"nazwa":"szelest","sekundy":1,"prompt":"single crisp paper banknote flick, close"},
+{"nazwa":"szuflada","sekundy":3,"prompt":"old wooden drawer slowly sliding open, wood creak, small things rattling inside, close"},
+{"nazwa":"moneta","sekundy":2.5,"prompt":"small coin dropped on wooden table, spinning and settling"},
+{"nazwa":"fajerwerki","sekundy":14,"prompt":"distant New Year's Eve fireworks over a housing estate heard muffled through a closed window at night"},
+{"nazwa":"swist","sekundy":1.2,"prompt":"fast cinematic whoosh transition, soft and short"},
+{"nazwa":"uderzenie","sekundy":3,"prompt":"deep cinematic impact boom with sub bass, dramatic reveal, no scream"},
+{"nazwa":"pop","sekundy":0.6,"prompt":"tiny soft pop, user interface sound"},
+{"nazwa":"olowek","sekundy":1.5,"prompt":"red marker pen drawing one quick circle on paper, squeaky, close"},
+{"nazwa":"blysk","sekundy":2,"prompt":"magical shimmering sparkle discovery chime, short, elegant"}],
+"utwory":[{"nazwa":"tajemnica","sekundy":84,"prompt":"Live cinematic orchestra scoring a clever mystery story, constantly changing with the film. 0 to 8 seconds: intriguing pizzicato strings and a ticking clock pulse, dark and curious. 8 to 22 seconds: sly playful clarinet and bassoon over plucked double bass, slightly ironic 1990s mood. At 22 seconds tension grows, tremolo strings and low brass crescendo to one huge orchestral hit at about 26 seconds. Then heavy dramatic low brass and timpani blows. 35 to 50 seconds: lonely nostalgic piano and cello, mysterious. 50 to 65 seconds: suspense builds again with fast staccato strings, then a triumphant bright reveal. Ending warm, playful, finishing on a clean final pizzicato note. Instrumental, no words."}]}
