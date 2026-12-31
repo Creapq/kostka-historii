@@ -1,1 +1,1 @@
-slimak 80 24 mlotek trasa powrot
+pyk 75 20
