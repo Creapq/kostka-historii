@@ -39,7 +39,7 @@ def napis(q,akt):
 def pigula(txt,pod,kol):
     f=font(82);f2=font(40);w=int(max(f.getlength(txt)+(f2.getlength(pod)+44 if pod else 0),200))+96;im=Image.new('RGBA',(w+60,190));sh=Image.new('RGBA',im.size)
     ImageDraw.Draw(sh).rounded_rectangle((30,34,w+30,166),62,fill=(0,0,0,150));sh=sh.filter(ImageFilter.GaussianBlur(12));D=ImageDraw.Draw(im);D.rounded_rectangle((30,24,w+30,156),62,fill=(16,20,30,225),outline=kol,width=5);x=78
-    D.text((x,90),txt,font=f,fill=kol,anchor='lm')
+    D.text((x,90) if pod else (30+w/2,90),txt,font=f,fill=kol,anchor='lm' if pod else 'mm')
     if pod:D.text((x+f.getlength(txt)+44,92),pod,font=f2,fill='#ffffff',anchor='lm')
     sh.alpha_composite(im);return sh
 @lru_cache(1)
@@ -59,7 +59,7 @@ def klatka(f):
         if k>0:im=Image.blend(im,Image.new('RGB',im.size,'#fff6e0'),k)
     im=im.convert('RGBA');r=LI.licznik(f,t,UJ,at)
     if r:
-        txt,pod,kol,*tr=r;im=wklej(im,pigula(txt,pod,kol),540+(tr[0] if tr else 0),272)
+        txt,pod,kol,*tr=r;pg=pigula(txt,pod,kol);im=wklej(im,pg,540+(tr[0] if tr else 0),272,min(1,1010/pg.width))
     a,x,y=LI.KCIUK(at)
     if a<=t<a+1.8:
         q=t-a;im=wklej(im,kciuk(),x,y,max(.02,ease(q/.28)*(1+.05*math.sin(q*9))),min(1,(1.8-q)/.2),8*math.sin(q*7)*max(0,1-q))

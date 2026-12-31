@@ -1,0 +1,111 @@
+{
+ "shots": {
+  "fps": 30,
+  "shots": [
+   {
+    "id": "pyk",
+    "frames": 61
+   },
+   {
+    "id": "to",
+    "frames": 74
+   },
+   {
+    "id": "slyszy",
+    "frames": 84
+   },
+   {
+    "id": "nikt",
+    "frames": 73
+   },
+   {
+    "id": "atak",
+    "frames": 63
+   },
+   {
+    "id": "ucieka",
+    "frames": 67
+   },
+   {
+    "id": "wanna",
+    "frames": 77
+   },
+   {
+    "id": "niema",
+    "frames": 36
+   },
+   {
+    "id": "kanapa",
+    "frames": 46
+   },
+   {
+    "id": "balkon",
+    "frames": 78
+   },
+   {
+    "id": "polnoc",
+    "frames": 38
+   },
+   {
+    "id": "boisie",
+    "frames": 48
+   },
+   {
+    "id": "wychodzi",
+    "frames": 93
+   },
+   {
+    "id": "huk",
+    "frames": 50
+   },
+   {
+    "id": "pociebie",
+    "frames": 27
+   },
+   {
+    "id": "widzi",
+    "frames": 36
+   },
+   {
+    "id": "zegar",
+    "frames": 46
+   },
+   {
+    "id": "spacer",
+    "frames": 40
+   },
+   {
+    "id": "smycz",
+    "frames": 48
+   },
+   {
+    "id": "zaslony",
+    "frames": 27
+   },
+   {
+    "id": "tv",
+    "frames": 45
+   },
+   {
+    "id": "obok",
+    "frames": 71
+   },
+   {
+    "id": "przytul",
+    "frames": 36
+   },
+   {
+    "id": "strach",
+    "frames": 53
+   },
+   {
+    "id": "sen",
+    "frames": 41
+   },
+   {
+    "id": "koniec",
+    "frames": 108
+   }
+  ]
+ }
+}
