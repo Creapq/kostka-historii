@@ -1,0 +1,27 @@
+{
+ "speech_end": 2.845,
+ "model": "eleven_v4",
+ "words": [
+  {
+   "w": "Synku…",
+   "t": 0.0,
+   "end": 0.75
+  },
+  {
+   "w": "chodź.",
+   "t": 1.115,
+   "end": 1.61
+  },
+  {
+   "w": "Obiad",
+   "t": 1.985,
+   "end": 2.214
+  },
+  {
+   "w": "stygnie.",
+   "t": 2.272,
+   "end": 2.845,
+   "emph": true
+  }
+ ]
+}
