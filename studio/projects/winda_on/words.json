@@ -1,0 +1,17 @@
+{
+ "speech_end": 2.205,
+ "model": "eleven_v4",
+ "words": [
+  {
+   "w": "Dzień…",
+   "t": 0.125,
+   "end": 1.02
+  },
+  {
+   "w": "dobry.",
+   "t": 1.46,
+   "end": 2.205,
+   "emph": true
+  }
+ ]
+}
