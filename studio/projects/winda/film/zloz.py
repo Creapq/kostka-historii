@@ -100,13 +100,13 @@ def dzwiek(plik):
     E = {p.stem: wcz(p) for p in [*(P/"audio/efekty").glob("*.mp3"), *(P.parent/"niety/audio/efekty").glob("*.mp3")]}
     for n in E: E[n] = E[n]/max(1e-4, np.abs(E[n]).max())*.9
     mz = wcz(P/"audio/muzyka/winda.mp3"); mz *= .085/np.sqrt((mz**2).mean()); ti = np.arange(len(mz))/SR
-    mz *= np.interp(ti, [0, 4, A("panstwu")-.1, A("panstwu")+.1, A("N7"), A("gora"), A("otw11"), A("otw11")+.3, A("hit")-.5, A("hit"), A("hit")+.1, A("hit")+1, A("N14"), A("ty") if "ty" in Z else A("N15b"), A("final"), A("final")+.6, A("D1")+1.5, A("cios")], [1.2, .75, .75, .15, .55, .9, 1.25, .55, .5, .25, 1.3, .7, .75, 1.0, 1.0, .35, .5, 1.0]).astype(np.float32); dod(tlo, mz, 0, -1)
+    mz *= np.interp(ti, [0, 4, A("panstwu")-.1, A("panstwu")+.1, A("N7"), A("gora"), A("otw11"), A("otw11")+.3, A("hit")-.5, A("hit"), A("hit")+.1, A("hit")+1, A("N14"), A("ty") if "ty" in Z else A("N15b"), A("final"), A("final")+.6, A("D1")+1.5, A("cios")], [.6, .6, .7, .15, .5, .7, .8, .5, .5, .25, 1.3, .55, .6, .6, .7, .35, .45, 1.0]).astype(np.float32); dod(tlo, mz, 0, -1)
     def petla(n, a, b, db):
         x = E[n]; s = 0; f = int(.25*SR); t = a
         while t < b-.05:
             q = x[:int(min(len(x)/SR, b-t+.25)*SR)].copy(); m = min(f, len(q)//3); q[:m] *= np.linspace(0, 1, m); q[-m:] *= np.linspace(1, 0, m); dod(tlo, q, t, db); t += len(q)/SR-.25
-    for a, b in ((0, A("jeden")), (A("jazda"), A("stop9")+.1), (A("gora")+.4, A("p11")+.3), (A("wdol"), A("cios"))): petla("winda_jedzie", a, b, -15)
-    for a, b in ((A("jeden"), A("dom")), (A("otw11"), A("hit")+.7)): petla("korytarz", a, b, -13)
+    for a, b in ((0, A("jeden")), (A("jazda"), A("stop9")+.1), (A("gora")+.4, A("p11")+.3), (A("wdol"), A("cios"))): petla("winda_jedzie", a, b, -20)
+    for a, b in ((A("jeden"), A("dom")), (A("otw11"), A("hit")+.7)): petla("korytarz", a, b, -17)
     petla("klatka", A("dom"), A("zam10")+1, -20); petla("klatka", A("otw9"), A("zam9")+.6, -18); petla("bal", A("dom"), A("zam10")+1.1, -30)
     S = lambda n, t, db=0, pan=0: dod(sfx, E[n], t, db, pan)
     S("uderzenie", 0, -9); S("winda_stop", A("jeden")-.05, -3); S("uderzenie", A("jeden"), -8); S("drzwi_otw", A("jeden")+.3, -9)

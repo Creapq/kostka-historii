@@ -103,7 +103,7 @@ class Film(Swiat):
             else:
                 if t >= A("hit")-.02:
                     h = t-A("hit"); q = 1-math.exp(-(h+.03)*20); ma.root.location = (.0, mix(.9, .40, q), mix(-.05, .02, q)); ma.glowa.rotation_euler = (0, .5, 0); ma.usmiech(1, .25); ma.patrz(0, 0); [setattr(r, "rotation_euler", (1.5, x, 0)) for r, x in zip(ma.ramiona, (.25, -.25))]
-                    s.zimna.data.energy = 9; s.kam((0, -.68, 1.56), (0, .4, 1.6), 17.5, t, .03*math.exp(-h*4)+.004); s.swiatlo(.35)
+                    c = ss((h-.36)/.16); ma.root.location.y += 1.0*c; [setattr(r, "rotation_euler", (1.5*(1-c), x, 0)) for r, x in zip(ma.ramiona, (.25, -.25))]; s.zimna.data.energy = 9; s.kam((0, -.68, 1.56), (0, .4, 1.6), 17.5, t, .03*math.exp(-h*4)+.004); s.swiatlo(.35)
                 else: s.kam((0, -.78, 1.55), (0, 5, 1.35), 16, t, .006); ma.root.location = (0, mix(3.4, 2.2, cl(d/zw)), 0); ma.glowa.rotation_euler = (0, .62, 0)
             for r in ma.ramiona: r.scale = (1, 1, 1.45)
         elif u == "ulga":
