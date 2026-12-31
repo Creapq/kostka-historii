@@ -35,7 +35,7 @@ def zimowe(snieg=900,dr=1,x0=-16,x1=46,pada=(0,8),bez=None):
     return pl
 def auto(snieg=1,**k):
     a=Auto((0,0,.0),0,'#d8382b',snieg,**k); l=Ludzik(**JA); a.kierowca(l); return a,l
-STR=dict(powieki=(-.02,-.02),brwi=(1.2,.9),usmiech=-.7)
+STR=dict(powieki=(-.02,-.02),brwi=(-.1,-.9),usmiech=-.7)
 def podsufitka(a):
     """widok oczami kierowcy: głowa niewidoczna, jasna podsufitka, światło w kabinie"""
     [setattr(o,'hide_render',True) for o in a.l.gl.children_recursive]; box((-.36,0,1.165),(.94,.84,.03),mat('#8a7c6a',.95,bump=.3,bscale=80),.01,par=a.b); o=light('AREA',(-.35,-.05,1.12),None,'#ffe2c0',3.0,.4); o.parent=a.b; o.rotation_euler=(0,-.9,0); o.visible_camera=False
@@ -149,7 +149,7 @@ def u_masz():
     return f
 def u_krzyczy():
     pl=zimowe(400); a,l=auto()
-    def f(t,u): x=10+1.2*t; a.ustaw(x,-1.05,-.15,-.2,t*6,.03*math.sin(t*13),kier=-.8+.12*math.sin(t*22)); jazda(a,l,**{**STR,'brwi':(1.4,1.1)},buzia=.75+.25*math.sin(t*17),glowa=(.05*math.sin(t*19),-.10,-.06)); kam((x+1.35-.40*e3(u),-1.05,1.20),(x-.05,-.84,.99),36,None,2.8,roll=.07*math.sin(t*6),drg=.010,t=t)
+    def f(t,u): x=10+1.2*t; a.ustaw(x,-1.05,-.15,-.2,t*6,.03*math.sin(t*13),kier=-.8+.12*math.sin(t*22)); jazda(a,l,**{**STR,'brwi':(.1,-1.1)},buzia=.75+.25*math.sin(t*17),glowa=(.05*math.sin(t*19),-.10,-.06)); kam((x+1.35-.40*e3(u),-1.05,1.20),(x-.05,-.84,.99),36,None,2.8,roll=.07*math.sin(t*6),drg=.010,t=t)
     return f
 def u_slyszy():
     zimowe(200,pada=(1,8)); a,l=auto(snieg=0); podsufitka(a); w=Wzrok(ZOL,.016,.30)
