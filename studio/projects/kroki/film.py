@@ -34,7 +34,7 @@ def noc(sn=700,x=(-4,14),y=(-3,3)):
 def auto_stoi(x,y,kol,yaw=0): a=Auto((x,y,0),yaw,kol,1); a.ustaw(x,y,yaw); [setattr(o,'data',o.data) for o in ()]; return a
 def ulica(x0=-9,x1=18,auta=((-3.2,.55,'#3d63b8'),(8.2,.55,'#c9a227')),pasy=5.0,park=None,gora=1,dolb=1,lampy=(-6,-1.5,3,7.5,12,16.5),E=90,slady=(),brm=1):
     """droga wzdłuż X, chodniki y=±1.45, bloki po obu stronach; park = x przerwy z parkiem po stronie -Y"""
-    L=x1-x0+16; M=(x0+x1)/2; box((M,0,-.05),(L,2.0,.1),mat('#39414f',.22,bump=.35,bscale=9,var=.25,coat=.6),0); rg=np.random.default_rng(4); r=random.Random(5)
+    L=x1-x0+16; M=(x0+x1)/2; box((M,0,-.05),(L,2.0,.1),mat('#4a5262',.55,bump=.6,bscale=30,var=.35,coat=.12),0); rg=np.random.default_rng(4); r=random.Random(5)
     SN=mat('#e9f1fd',.62,bump=.7,bscale=7,sss=.12)
     for q in(1,-1):
         nx,ny=int(L*14),60; X=np.linspace(M-L/2,M+L/2,nx); Y=np.linspace(1.02,9,ny); XX,YY=np.meshgrid(X,Y); Z=.05+.012*np.sin(XX*5+YY*7)*np.sin(XX*3.1)+np.clip((YY-2.0)/.4,0,1)*(.07+.05*np.sin(XX*1.3+YY*2)+.03*np.sin(XX*3.7-YY))
@@ -66,7 +66,7 @@ def snieg(pl,t,v=.8): pl.location=(-.25*t,0,-v*t)
 FAZA=9.0
 def rek_leci(g,t,x,y,z0,T):
     """spadek rękawiczki: z kieszeni na śnieg"""
-    z=max(.075,z0-2.1*t*t); k=min(1,t/T); g.location=(x+.10*min(t,T),y-.05*k,z); g.rotation_euler=(2.4*(1-k),1.6*(1-k)**1.2*math.cos(t*6),.6+1.2*k)
+    z=max(.075,z0-2.1*t*t); k=min(1,t/T); g.location=(x+.10*min(t,T),y-.05*k,z); g.rotation_euler=(2.4*(1-k),1.6*(1-k)**1.2*math.cos(t*6),.6-1.0*k)
 # ---------- ulica ----------
 def u_ktos():
     pl=noc(); ulica(lampy=(-7.5,-3.0,1.5,6)); l=bohater(); o=obcy(); g=rekaw(sk=1.25); T=.46
@@ -97,7 +97,7 @@ def klatka_(x):
 def u_dom():
     pl=noc(); ulica(lampy=(-3.0,1.5,9.5)); klatka_(KLX); l=bohater()
     def f(t,u):
-        x=2.4+.45*t; q=e3((t-1.6)/.4); krokuj(l,x,ZB,t*8,.15*(1-q)+.001,**STR,glowa=(0,-.05,.55),pochyl=(0,.03,.15)); snieg(pl,t); kam((x-1.35,ZB-.20,1.12),(x+4,ZB+.88,.92),50-3*u,4.6,6,drg=.004,t=t)
+        x=2.4+.45*t; q=e3((t-1.6)/.4); krokuj(l,x,ZB,t*8,.15*(1-q)+.001,**STR,glowa=(0,-.05,.55),pochyl=(0,.03,.15)); snieg(pl,t); kam((x-1.35,ZB-.20,1.12),(x+4,ZB+1.2,.92),50-3*u,4.6,6,drg=.004,t=t)
     return f
 def u_wie():
     """on stoi pod blokiem i patrzy w twoje okno"""
@@ -115,7 +115,7 @@ def u_wie():
 def u_sprawdz():
     pl=noc(); ulica(lampy=(-3.0,1.5,6)); l=bohater(); o=obcy()
     def f(t,u):
-        x=3.2+.55*t; krokuj(l,x,ZB,t*8,.15,**{**STR,'usmiech':-.3},glowa=(0,0,-.25*math.sin(min(t*2.6,3.1))),patrz=(-.7*e3((t-.3)/.25)*(1-e3((t-1.3)/.2)),0)); krokuj(o,x-2.7+.1*t,ZB+.20,t*7,.17); snieg(pl,t); kam((x+1.25,ZB-.60,.90),(x-.05,ZB-.13,.79),44,None,3.2,drg=.004,t=t)
+        x=3.2+.55*t; krokuj(l,x,ZB,t*8,.15,**{**STR,'usmiech':-.3},glowa=(0,0,-.25*math.sin(min(t*2.6,3.1))),patrz=(-.7*e3((t-.3)/.25)*(1-e3((t-1.3)/.2)),0)); krokuj(o,x-2.7+.1*t,ZB+.20,t*7,.17); snieg(pl,t); kam((x+1.25,ZB-.60,.90),(x-.05,ZB-.07,.79),44,None,3.2,drg=.004,t=t)
     return f
 def slady_(x0,x1,y): return [(x,y+.065*(1 if i%2 else -1)) for i,x in enumerate(np.arange(x0,x1,.27))]
 def u_przejdz():
@@ -212,16 +212,16 @@ def u_wypadla():
     """powrót do pierwszej sekundy: rękawiczka spada, on ją podnosi"""
     pl=noc(); ulica(lampy=(-7.5,-3.0,1.5,6),slady=slady_(-6,3,ZB)); l=bohater(); o=obcy(1); g=rekaw(sk=1.25); T=UJ['wypadla']; dl=(T[1]-T[0])/FPS; S_=.62
     def f(t,u):
-        krokuj(l,-.25+.55*t,ZB,t*6.5,.15); k=e3((t-S_-.05)/.55); krokuj(o,min(-.92,-1.85+1.05*t),ZB+.16,t*8,.17*(1-k),**dict(powieki=(.3,.3),brwi=(.7,.1),usmiech=.2),pochyl=(0,.06+1.0*k,0),biodra=(-.10*k,0,.295-.06*k),R=lv((.05,-.18,.30),(.36,-.24,.05+.18*e3((t-1.25)/.3)),k),glowa=(0,-.3*k,0)); q=e3((t-1.25)/.3)
+        krokuj(l,-.25+.55*t,ZB,t*6.5,.15); k=e3((t-S_-.05)/.55); krokuj(o,min(-.78,-1.71+1.05*t),ZB,t*8,.17*(1-k),**dict(powieki=(.3,.3),brwi=(.7,.1),usmiech=.2),pochyl=(0,.06+1.25*k-.75*e3((t-1.35)/.5),0),biodra=(-.12*k,0,.295-.095*k+.06*e3((t-1.35)/.5)),R=lv((.05,-.18,.30),lv((.26,-.14,.06),(.22,-.12,.34),e3((t-1.32)/.45)),k),glowa=(0,-.35*k,0)); q=e3((t-1.25)/.3)
         if q<=0: rek_leci(g,t*.75,-.50,ZB-.16,.42,.55)
-        else: g.location=Vector((-.92,ZB+.16,.05))+Vector((.38,-.24,.03+.18*q))*1.28
+        else: g.location=Vector((-.78,ZB,.05))+Vector(o.dlon[1].location)*1.28+Vector((.02,-.03,-.03)); g.rotation_euler=(-.5*q,.9*q,-.4+.9*q)
         snieg(pl,t); kam((.05,ZB-1.75,.40+.05*u),(-.42,ZB,.52),52,None,4)
     return f
 def u_ulga():
     z=Sklep(); z.drzwi(0); l=bohater(); o=obcy(1); g=rekaw(sk=1.0)
     def f(t,u):
         o.r.location=(1.0,.34,0); o.r.rotation_euler=(0,0,-.75); l.r.location=(1.25,-.36,0); l.r.rotation_euler=(0,0,1.15); k=e3((t-.15)/.5); d=.03*math.sin(t*5)
-        o.poza(powieki=(.35,.35),brwi=(.7,.1),usmiech=1.0,buzia=.2+.15*math.sin(t*7),glowa=(.05*math.sin(t*3),.05,0),L=(.08,.17,.27),R=(.12,-.15,.27)); l.poza(powieki=(.55-.3*k,)*2,brwi=(.9,.6*(1-k)),usmiech=lerp(-.2,.9,k),buzia=.35*(1-k),pochyl=(0,-.03+d,0),L=(.16,.05,.44+d),R=(.13,-.03,.42+d),glowa=(0,-.10+.12*k,.35*(1-k))); g.location=(1.34,-.18,.47+d); g.rotation_euler=(.3,-1.1,1.0); kam((3.55-.2*u,-.05,.92),(1.05,0,.68),50,None,4.5)
+        o.poza(powieki=(.35,.35),brwi=(.7,.1),usmiech=1.0,buzia=.2+.15*math.sin(t*7),glowa=(.05*math.sin(t*3),.05,0),L=(.08,.17,.27),R=(.12,-.15,.27)); l.poza(powieki=(.55-.3*k,)*2,brwi=(.9,.6*(1-k)),usmiech=lerp(-.2,.9,k),buzia=.35*(1-k),pochyl=(0,-.03+d,0),L=(.16,.05,.44+d),R=(.13,-.03,.42+d),glowa=(0,-.10+.12*k,.35*(1-k))); g.location=(1.34,-.18,.47+d); g.rotation_euler=(.3,-1.1,1.0); kam((3.55-.2*u,-.05,.92),(1.05,0,.68),55,None,4.5)
     return f
 def u_koniec():
     """dwa rzędy śladów obok siebie: z góry wyglądają tak samo"""
