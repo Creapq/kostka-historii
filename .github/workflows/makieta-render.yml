@@ -74,4 +74,9 @@ jobs:
         run: |
           ls kl | wc -l
           tar -cf klatki.tar -C kl .
-          gh release create "klatki-$PROJEKT-$NR" klatki.tar --draft --title "Klatki: $PROJEKT $NR" --notes "Klatki do montażu. Można usunąć po filmie."
+          # GitHub czasem zwraca 500; montaż i tak bierze klatki z artefaktów, wydanie służy tylko do oglądania
+          for q in 1 2 3; do
+            gh release create "klatki-$PROJEKT-$NR" klatki.tar --draft --title "Klatki: $PROJEKT $NR" --notes "Klatki do montażu. Można usunąć po filmie." && exit 0
+            sleep $((q * 20))
+          done
+          echo "::warning::Nie udało się utworzyć szkicu wydania; klatki są w artefaktach"
