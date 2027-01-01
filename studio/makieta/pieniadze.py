@@ -38,9 +38,9 @@ class Monety:
         a=me.attributes.new('kol','FLOAT_COLOR','POINT'); K=np.ones((N,k,4),np.float32); K[...,:3]=kolory(MIEDZ,N,.1)[:,None,:]; a.data.foreach_set('color',K.ravel()); z.o=D.objects.new('mo',me); bpy.context.collection.objects.link(z.o); fin(z.o,m or metal_kol(),False)
     def ustaw(z,P,th=None,kier=None,rz=None):
         v=obrocone(z.V,np.asarray(P,float),z.kier if kier is None else kier,np.zeros(z.N) if th is None else th,z.rz if rz is None else rz); z.o.data.vertices.foreach_set('co',v.astype(np.float32).ravel()); z.o.data.update()
-def kopiec(zf,x,y,N,r=.03,seed=1,spod=70,tilt=.45,maska=None):
+def kopiec(zf,x,y,N,r=.03,seed=1,spod=70,tilt=.45,maska=None,n=12):
     """zastygła sterta: powierzchnia zf(X,Y) (wektorowo) przykryta monetami"""
-    rg=np.random.default_rng(seed); P_=np.stack([rg.uniform(*x,N),rg.uniform(*y,N)],1); Z=zf(P_[:,0],P_[:,1]); ok=Z>-.038 if maska is None else maska(P_[:,0],P_[:,1]); P_=P_[ok]; Z=Z[ok]; N=len(P_); M=Monety(N,r,seed=seed); h=.02; gx=(zf(P_[:,0]+h,P_[:,1])-Z)/h; gy=(zf(P_[:,0],P_[:,1]+h)-Z)/h
+    rg=np.random.default_rng(seed); P_=np.stack([rg.uniform(*x,N),rg.uniform(*y,N)],1); Z=zf(P_[:,0],P_[:,1]); ok=Z>-.038 if maska is None else maska(P_[:,0],P_[:,1]); P_=P_[ok]; Z=Z[ok]; N=len(P_); M=Monety(N,r,seed=seed,n=n); h=.02; gx=(zf(P_[:,0]+h,P_[:,1])-Z)/h; gy=(zf(P_[:,0],P_[:,1]+h)-Z)/h
     th=np.arctan(np.hypot(gx,gy))*.8; kier=np.arctan2(gx,-gy)+rg.normal(0,.5,N); th=th+rg.uniform(-tilt,tilt,N); M.ustaw(np.stack([P_[:,0],P_[:,1],Z+rg.uniform(0,r*.7,N)],1),th,kier)
     X=np.linspace(*x,spod); Y=np.linspace(*y,spod); XX,YY=np.meshgrid(X,Y); ZZ=zf(XX,YY)-r*.15; V=np.stack([XX,YY,ZZ],-1).reshape(-1,3); F=[(j*spod+i,j*spod+i+1,(j+1)*spod+i+1,(j+1)*spod+i) for j in range(spod-1) for i in range(spod-1)]; me=D.meshes.new('ko'); me.from_pydata(V.tolist(),[],F); o=D.objects.new('ko',me); bpy.context.collection.objects.link(o); fin(o,mat('#8a5d1e',.5,metal=.4,bump=1,bscale=60,var=.3)); e=pusty(); o.parent=e; M.o.parent=e; e['n']=N; return e,M
 def deszcz(M,P,T,t,v=3.2,th=None,kon=.4):

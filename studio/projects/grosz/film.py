@@ -38,8 +38,7 @@ def u_dwoi():
     for i in range(1,N): a=i*2.4; rr=.107*math.sqrt(i)*1.0; P_.append((.24-.95*rr*abs(math.cos(a))*(1 if math.cos(a)>0 else -.25),1.05*rr*math.sin(a)))
     def f(t,u):
         for i,o in enumerate(G):
-            gen=0 if i==0 else int(math.floor(math.log2(i)))+1; q=(t-T0-.20*(gen-1))/.22 if gen else 1; par_=P_[i-2**(gen-1)] if gen else P_[0]; k=e3(q); o.hide_render=q<0
-            x,y=lerp(par_[0],P_[i][0],k),lerp(par_[1],P_[i][1],k); o.location=(x,y,.452+.0008*i+.16*math.sin(math.pi*min(1,max(0,q)))); o.rotation_euler=(0,6.283*k if gen else 0,math.pi/2+.3*math.sin(i*5)*(gen>0))
+            gen=0 if i==0 else int(math.floor(math.log2(i)))+1; q=(t-T0-.20*(gen-1))/.22 if gen else 1; par_=P_[i-2**(gen-1)] if gen else P_[0]; k=e3(q); x,y=lerp(par_[0],P_[i][0],k),lerp(par_[1],P_[i][1],k); o.location=(x,y,(.452+.0008*i+.16*math.sin(math.pi*min(1,max(0,q)))) if q>=0 else -6); o.rotation_euler=(0,6.283*k if gen else 0,math.pi/2+.3*math.sin(i*5)*(gen>0))
         kam((.95+.10*u,-.02,1.10+.28*u),(.12,0,.44),44,None,5)
     return f
 def u_bierze():
@@ -129,7 +128,7 @@ def u_trzask():
 def u_rosol():
     b=Blok2(0); b.zlam(1); D_=b.D; b.stol.location.z=D_-.02; b.stol.rotation_euler=(.05,0,0); n=sasiad(); l=bohater(); b.miska.location=(.06,-.20,D_+.53); b.miska.scale=(1.35,)*3; zf=lambda X,Y:D_+.10+.50*np.exp(-((np.asarray(Y)-1.1)/.5)**2)+.5*np.exp(-((np.asarray(Y)+1.2)/.45)**2)+.04*np.sin(np.asarray(X)*6); kopiec(zf,(-1.6,.9),(-1.4,1.4),5500,.034,5,maska=lambda X,Y:zf(X,Y)>D_+.05); P_=mat('#f6dd8a',.4,coat=.5)
     for i in range(5): tube([(.13,-.10+.05*i,.355),(.175,-.11+.055*i,.30),(.19,-.10+.05*i,.24-.02*(i%3))],.008,P_,par=l.gl)
-    cyl((.05,.06,.375),.035,.012,mat('#e8702a',.4,coat=.5),rot=(.3,.2,0),par=l.gl); N=60; M=Monety(N,.034,seed=3); rg=np.random.default_rng(3); xy=rg.uniform((-.3,-.45),(.3,.45),(N,2)); T=rg.uniform(-.3,2.2,N); kr=kuleczki(50,(-.01,.01),(-.01,.01),(0,.01),(.006,.016),('#e7a52a','#f0bf4a'),mat('#e7a52a',.1,coat=1)); KV=np.random.default_rng(2).normal(0,1,(50,3)); light('AREA',(1.6,-.9,D_+1.5),(0,0,D_+.7),'#fff0d8',45,.6)
+    cyl((.05,.06,.375),.035,.012,mat('#e8702a',.4,coat=.5),rot=(.3,.2,0),par=l.gl); N=60; M=Monety(N,.034,seed=3); rg=np.random.default_rng(3); xy=rg.uniform((-.3,-.45),(.34,.49),(N*9,2)); xy=xy[(np.hypot(xy[:,0]-.06,xy[:,1]+.20)>.40)&(np.hypot(xy[:,0]+.42,xy[:,1]-.48)>.30)][:N]; T=rg.uniform(-.3,2.2,N); kr=kuleczki(50,(-.01,.01),(-.01,.01),(0,.01),(.006,.016),('#e7a52a','#f0bf4a'),mat('#e7a52a',.1,coat=1)); KV=np.random.default_rng(2).normal(0,1,(50,3)); light('AREA',(1.6,-.9,D_+1.5),(0,0,D_+.7),'#fff0d8',45,.6)
     import numpy as _n; vv=_n.zeros(len(kr.data.vertices)*3); kr.data.vertices.foreach_get('co',vv); vv=vv.reshape(50,-1,3)
     def f(t,u):
         deszcz(M,np.stack([xy[:,0],xy[:,1],np.full(N,D_+.545)],1),T,t,2.5); w=max(0,1-t/.5); l.r.location=(.06,-.20,D_+.42+.05*w*math.sin(t*25)); l.r.rotation_euler=(0,0,.10); l.poza(biodra=(0,0,.24),stopaL=(.36,.13,.22),stopaP=(.36,-.13,.20),kolL=(.3,.2,1),kolP=(.3,-.2,1),L=(.16,.24,.24),R=(.16,-.24,.24),powieki=(.35,.35),brwi=(.2,-.6),usmiech=-.35,glowa=(.10,0,0),patrz=(.5*e3((t-.5)/.2),0))
@@ -155,15 +154,15 @@ def bank(stary=0):
     zk=lambda X,Y:-.01+.5*np.exp(-((np.asarray(Y)-1.5)/.7)**2-((np.asarray(X)-1.2)/.8)**2); kopiec(zk,(.4,2.0),(.7,2.6),3500,.032,6,maska=lambda X,Y:zk(X,Y)>.03)
     swiatlo_pokoj(1.1); light('AREA',(1.6,-.6,2.0),(-.2,0,.8),'#fff3d6',55,.7); return h1,h2
 def u_bank():
-    h1,h2=bank(); n=pani(); l=bohater(); M=Monety(1,.03); M.o.hide_render=True
+    h1,h2=bank(); h2.rotation_euler=(-1.3,0,0); n=pani(); l=bohater(); M=Monety(1,.03); M.o.hide_render=True
     def f(t,u):
-        l.r.location=(.78+.25*(1-e3(t/.8)),-.42,0); l.r.rotation_euler=(0,0,math.pi-.25); l.poza(**DUMA,L=(.18,-.05,.52),R=(.10,-.2,.36)); n.r.location=(-.45,-.05,.26); n.poza(powieki=(0,0),brwi=(1.1,-.2),usmiech=-.1,buzia=.5,glowa=(0,.02,.35),patrz=(.3,-.1),L=(.2,.16,.36),R=(.2,-.16,.36)); kam((2.6-.2*u,-1.15,1.25),(.05,.10,.76),47,None,5)
+        l.r.location=(.78+.25*(1-e3(t/.8)),-.42,0); l.r.rotation_euler=(0,0,math.pi-.25); l.poza(**DUMA,L=(.18,-.05,.52),R=(.10,-.2,.36)); n.r.location=(-.45,-.05,.26); n.poza(powieki=(0,0),brwi=(1.1,-.2),usmiech=-.1,buzia=.5,glowa=(0,.02,.35),patrz=(.3,-.1),L=(.2,.16,.36),R=(.2,-.16,.36)); kam((2.75-.2*u,-.95,1.25),(.05,.02,.78),49,None,5)
     return f
 def liczenie(stary):
     h1,h2=bank(stary); n=pani(stary); l=bohater(siwy=bool(stary)); G=moneta_duza(None,.05); M=Monety(8 if not stary else 60,.030,g=.006); 
     if stary: lathe([(0,-.16),(.05,-.13),(.085,-.06),(.10,.02),(.085,.06),(.0,.05)],mat('#cfcac2',.6,bump=.6,bscale=25),(.10,0,.04),par=l.gl)
     def f(t,u):
-        v=3.0 if not stary else 3.0; k=.5-.5*math.cos(t*v); R=lv((.34,-.02,.50),(.30,-.20,.44),k) if not stary else lv((.34,.02,.47),(.30,-.16,.43),k); h1.rotation_euler=(-t*(1 if not stary else 9),0,0); h2.rotation_euler=(-t*(.1 if not stary else 1.4),0,0); nn=M.N; P_=np.array([(.02+.075*(i//12)*(1 if (i//12)%2 else -.6)+.0,-.30-.07*((i//12)%3),.652+.0118*(i%12)) for i in range(nn)]); 
+        v=3.0 if not stary else 3.0; k=.5-.5*math.cos(t*v); R=lv((.34,-.02,.50),(.30,-.20,.44),k) if not stary else lv((.34,.02,.47),(.30,-.16,.43),k); h1.rotation_euler=(-t*(1 if not stary else 9),0,0); h2.rotation_euler=(-1.3-t*(.1 if not stary else 1.4),0,0); nn=M.N; P_=np.array([(.02+.075*(i//12)*(1 if (i//12)%2 else -.6)+.0,-.30-.07*((i//12)%3),.652+.0118*(i%12)) for i in range(nn)]); 
         if not stary: P_[:,2]=np.where(np.arange(nn)<1+int(t*v/6.28),P_[:,2],-3)
         M.ustaw(P_); n.r.location=(-.45,-.05,.26); w=Vector(n.r.location)+Vector(R); G.location=w+Vector((.045,0,.045)); G.rotation_euler=(math.pi/2,0,math.pi/2-.2)
         n.poza(powieki=(.45 if not stary else .62,)*2,brwi=(.2,-.1),usmiech=-.1,buzia=.35*(math.sin(t*9)>0),glowa=(0,.18,-.12),patrz=(-.1,-.3),L=(.2,.16,.38),R=R)
@@ -204,7 +203,7 @@ def bloki_male(L):
     okna([p for p in P4 if p],mat('#31455c',.15,coat=1))
 def polska(poziom):
     """pole zalane groszami; cała obsada stoi w nich po kolana albo po pas"""
-    niebo('#2f86e6','#bfe0fb',.9,.45,3); slonce(-.75,.55,'#ffdca6',4.2); e0=nazwy(); zf=lambda X,Y:.02*np.sin(np.asarray(X)*3+np.asarray(Y)*2)+.014*np.sin(np.asarray(X)*7-np.asarray(Y)*5); m,M=kopiec(zf,(-3.6,2.6),(-2.6,2.6),16000,.036,5); m2,_=kopiec(lambda X,Y:zf(X,Y)+.04*np.sin(np.asarray(X)*.8),(-22,-3.4),(-14,14),15000,.085,6); m.location.z=m2.location.z=poziom
+    niebo('#2f86e6','#bfe0fb',.9,.45,3); slonce(-.75,.55,'#ffdca6',4.2); e0=nazwy(); zf=lambda X,Y:.02*np.sin(np.asarray(X)*3+np.asarray(Y)*2)+.014*np.sin(np.asarray(X)*7-np.asarray(Y)*5); m,M=kopiec(zf,(-3.6,2.6),(-2.6,2.6),16000,.036,5,n=20); m2,_=kopiec(lambda X,Y:zf(X,Y)+.04*np.sin(np.asarray(X)*.8),(-22,-3.4),(-14,14),15000,.085,6); m.location.z=m2.location.z=poziom
     chata(-5.2,1.9,1.5,math.pi/2,snieg=0,seed=1); [kamienica(-6.5+.6*i,-2.9-1.5*i,1.3,2.2+.3*i,k,math.pi/2,szczyt=i%2,seed=i) for i,k in enumerate(('#e8c27a','#d98a6a','#9cc0b0'))]; rg=np.random.default_rng(4); pts=[(rg.uniform(-16,-7),rg.uniform(-9,9),-.2) for _ in range(60)]; drzewa(pts[:30],rg.uniform(1.3,2.3,30)); drzewa(pts[30:],rg.uniform(1.3,2.2,30),kol=('#5c9a3c','#79ad48','#4a8a3a'),iglaste=False)
     cyl((-2.1,-.80,.6),.03,1.5,mat('#9aa3ad',.4,metal=.7)); box((-2.07,-.80,1.28),(.03,.86,.34),mat('#f6f6f2',.4),.02); box((-2.065,-.80,1.195),(.032,.84,.165),mat('#d4213d',.4),.01); napis('POLSKA',(-2.048,-.80,1.36),.15,mat('#14181f',.5),gl_=.004)
     a=kabriolet((-1.5,.95,-.05),-.35); k=kumpel(); a.kierowca(k); l=bohater(); n=sasiad(); p=pani(); l.r.location=(.15,-.05,0); n.r.location=(-.45,-.62,0); n.r.rotation_euler=(0,0,.25); p.r.location=(-.55,.42,0); p.r.rotation_euler=(0,0,-.2); return m,m2,a,k,l,n,p
@@ -219,6 +218,6 @@ def u_pas():
     m,m2,a,k,l,n,p=polska(.16); G=moneta_duza(None,.06); T=chw('pas',17,4)+.35
     def f(t,u):
         z=lerp(.155,.37,e3((t-.5)/1.5))+.004*math.sin(t*40)*(t>.5); m.location.z=m2.location.z=z; obsada(a,k,l,n,p,t); d=e3((t-.5)/.5); l.poza(powieki=(-.05,-.05),brwi=(1,-.8),usmiech=-.55,buzia=.25*d,glowa=(0,lerp(.25,-.02,e3((t-1.3)/.25)),0),patrz=(0,lerp(-.4,0,e3((t-1.2)/.2))),L=(.10,.27,.40+.22*d),R=(.10,-.27,.40+.22*d),lokL=(0,1,-.2),lokP=(0,-1,-.2))
-        q=t-T; G.location=(.15+.05+max(0,q)*.25,-.05,.985+(2.4*q*q*2 if q<0 else .5*q-2.2*q*q)) if q>-.9 else (0,0,9); G.location.z=max(G.location.z,z+.03); G.rotation_euler=(t*9,t*5,0); kam((1.95-.35*u,-.22,.98),(.05,-.03,.70),43,1.7,4,drg=.004*(t>.5),t=t)
+        q=t-T; G.location=(.15+.05+max(0,q)*1.0,-.05,.985+(2.4*q*q*2 if q<0 else .5*q-2.2*q*q)) if q>-.9 else (0,0,9); G.location.z=max(G.location.z,z+.03); G.rotation_euler=(t*9,t*5,0); kam((1.95-.35*u,-.22,.98),(.05,-.03,.70),43,1.7,4,drg=.004*(t>.5),t=t)
     return f
 if __name__=='__main__': uruchom()
