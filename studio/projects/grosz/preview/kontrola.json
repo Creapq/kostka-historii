@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "53136610658",
+  "project": "grosz",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "1080x1920",
+    "frames_want": 1517,
+    "speech_end": 45.815,
+    "size": "1080x1920",
+    "fps": 30.0,
+    "duration": 50.566667,
+    "frames": 1517,
+    "min_frame_std": 22.57,
+    "longest_still_s": 0.03,
+    "audio_s": 50.58,
+    "last_sound_s": 50.5,
+    "longest_silence_s": 0.0,
+    "peak_db": -1.73,
+    "clip_frac": 0.0,
+    "clip_runs": 0,
+    "sheet_tiles": 44
+  },
+  "video_sha256": "8d27412f218d20985c17f53718bf6e9b701290118177c3aea39b69d11d832b46"
+}
