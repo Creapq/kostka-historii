@@ -4,7 +4,7 @@ class Roj:
     """N małych brył ruszanych w każdej klatce: ustaw(P,skala)"""
     def __init__(z,N,kol,m=None,seed=1,VF=None):
         V,F=VF or krople_V(); z.V=np.array(V,float); z.N=N; z.o=rozsiej(V,F,np.zeros((N,3)),np.ones((N,3))*.01,np.zeros(N),kolory(kol,N,.08),m or matkol(.12,0,10,coat=1,var=.02)); z.rg=np.random.default_rng(seed)
-    def ustaw(z,P,sk): sk=np.broadcast_to(np.asarray(sk,float).reshape(z.N,-1),(z.N,3)); v=z.V[None]*sk[:,None]+np.asarray(P)[:,None]; z.o.data.vertices.foreach_set('co',v.astype(np.float32).ravel()); z.o.data.update()
+    def ustaw(z,P,sk): sk=np.asarray(sk,float); sk=np.broadcast_to(sk if sk.size==1 else sk.reshape(z.N,-1),(z.N,3)); v=z.V[None]*sk[:,None]+np.asarray(P)[:,None]; z.o.data.vertices.foreach_set('co',v.astype(np.float32).ravel()); z.o.data.update()
 class Tunel:
     """szyb wzdłuż Z; przesun(z) przewija go w pętli co OKR"""
     OKR=4.0

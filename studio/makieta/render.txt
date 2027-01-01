@@ -1,1 +1,1 @@
-dziura 75 16 swiat
+licz 75 16

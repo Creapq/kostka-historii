@@ -1,0 +1,101 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "oferta",
+    "frames": 103
+   },
+   {
+    "id": "regula",
+    "frames": 68
+   },
+   {
+    "id": "setka",
+    "frames": 72
+   },
+   {
+    "id": "kocha",
+    "frames": 65
+   },
+   {
+    "id": "siedem",
+    "frames": 74
+   },
+   {
+    "id": "trzask",
+    "frames": 64
+   },
+   {
+    "id": "szef",
+    "frames": 40
+   },
+   {
+    "id": "dwa",
+    "frames": 43
+   },
+   {
+    "id": "pudlo",
+    "frames": 41
+   },
+   {
+    "id": "dentysta",
+    "frames": 59
+   },
+   {
+    "id": "kapiel",
+    "frames": 34
+   },
+   {
+    "id": "noc",
+    "frames": 27
+   },
+   {
+    "id": "ameryka",
+    "frames": 49
+   },
+   {
+    "id": "kalendarz",
+    "frames": 61
+   },
+   {
+    "id": "zima",
+    "frames": 27
+   },
+   {
+    "id": "wiosna",
+    "frames": 34
+   },
+   {
+    "id": "broda_",
+    "frames": 96
+   },
+   {
+    "id": "milion",
+    "frames": 48
+   },
+   {
+    "id": "oddech",
+    "frames": 33
+   },
+   {
+    "id": "mama",
+    "frames": 43
+   },
+   {
+    "id": "halo",
+    "frames": 75
+   },
+   {
+    "id": "odnowa",
+    "frames": 55
+   },
+   {
+    "id": "jeden",
+    "frames": 99
+   }
+  ]
+ }
+}

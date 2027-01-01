@@ -21,7 +21,7 @@ def u_oferta():
     l,m,w=scena_stol(); a=agent(); 
     def f(t,u):
         k=e3(t/.16); m.location=(.16,-.02,.44+.10*(1-k)*0+.03*abs(math.sin(t*20))*max(0,1-t/.35)); w.otworz(tw(t,(.75,0),(1.05,1.06),(1.2,1))); a.r.location=(-.62,.78,.20); a.r.rotation_euler=(0,0,-.5); a.poza(usmiech=.8,R=(.27,-.20,.42),L=(.10,.2,.36),glowa=(0,.12,.1),pochyl=(0,.12,0))
-        q=e3((t-.8)/.25); l.poza(powieki=(-.05,-.05),brwi=(1.1,.1),usmiech=.5,buzia=lerp(.75,.95,q),glowa=(0,.08,lerp(0,.35,q)),patrz=(lerp(0,.3,q),lerp(-.3,-.2,q)),L=(.20,.15,.37),R=(.20,-.15,.37),pochyl=(0,lerp(-.10,.10,e3(t/.5)),0)); kam((1.95-.30*u,-.14,1.10),(-.15,.14,.82),50,1.9,4,drg=.012*max(0,1-t/.4),t=t)
+        q=e3((t-.8)/.25); l.poza(powieki=(-.05,-.05),brwi=(1.1,.1),usmiech=.5,buzia=lerp(.75,.95,q),glowa=(0,.08,lerp(0,.35,q)),patrz=(lerp(0,.3,q),lerp(-.3,-.2,q)),L=(.20,.15,.37),R=(.20,-.15,.37),pochyl=(0,lerp(-.10,.10,e3(t/.5)),0)); kam((2.05-.30*u,-.10,1.12),(-.15,.24,.80),54,2.0,4,drg=.012*max(0,1-t/.4),t=t)
     return f
 def u_regula():
     l,m,w=scena_stol(); a=agent(); l.r.location.y=-.55
@@ -39,7 +39,7 @@ def u_setka():
 def u_kocha():
     pokoj(0,'#8a3d4a'); swiatlo_pokoj(1.15); l=bohater(); g=ona(); S=serce(.20,mat('#e8203a',.12,coat=1)); NI=tube([(0,0,0),(0,0,.5)],.004,mat('#f6f6f6',.6)); light('AREA',(1.4,0,1.6),(0,0,.8),'#ffdfe8',30,.6)
     def f(t,u):
-        l.r.location=(-.05,-.24,0); l.r.rotation_euler=(0,0,.75); g.r.location=(.02,.30,0); g.r.rotation_euler=(0,0,-.85); spij(l,t,powieki=(.2,.2),brwi=(.3,0),glowa=(0,0,.15),L=(.13,.15,.40),R=(.05,-.2,.33)); H=(.14,.16,.60); g.poza(powieki=(.15,.15),brwi=(.8,-.3),usmiech=1,buzia=.35*max(0,math.sin(t*11)),glowa=(.16*math.sin(t*2.2),0,-.1),L=H,R=(.19,-.04,.50),lokL=(-.3,1,-.3)); M=Matrix.Translation(g.r.location)@Matrix.Rotation(-.85,4,'Z'); h=M@Vector(H); q=h+Vector((-.06,.10+.02*math.sin(t*3),.62)); ustaw(NI,[h,q-Vector((0,0,.18))]); S.location=q; S.rotation_euler=(0,0,.3*math.sin(t*1.8)); kam((1.95-.2*u,.02,.98),(0,.06,.82),48,None,4.5)
+        l.r.location=(-.05,-.24,0); l.r.rotation_euler=(0,0,.75); g.r.location=(.02,.30,0); g.r.rotation_euler=(0,0,-.85); spij(l,t,powieki=(.2,.2),brwi=(.3,0),glowa=(0,0,.15),L=(.13,.15,.40),R=(.05,-.2,.33)); H=(.13,.29,.58); g.poza(powieki=(.15,.15),brwi=(.8,-.3),usmiech=1,buzia=.35*max(0,math.sin(t*11)),glowa=(.16*math.sin(t*2.2),0,-.1),L=H,R=(.19,-.04,.50),lokL=(-.3,1,-.3)); M=Matrix.Translation(g.r.location)@Matrix.Rotation(-.85,4,'Z'); h=M@Vector(H); q=h+Vector((-.03,.06+.02*math.sin(t*3),.62)); ustaw(NI,[h,q-Vector((0,0,.18))]); S.location=q; S.rotation_euler=(0,0,.3*math.sin(t*1.8)); kam((2.0-.2*u,.06,.98),(0,.14,.86),53,None,4.5)
     return f
 def u_siedem():
     pokoj(0,'#8a3d4a'); swiatlo_pokoj(1.15); l=bohater(); g=ona(); light('AREA',(1.3,-.6,1.4),(0,0,.8),'#fff3d6',24,.5)
@@ -69,7 +69,7 @@ def ulica():
 def u_pudlo():
     ulica(); l=bohater(); e=pusty(); C=mat('#b98a55',.85,bump=.3,bscale=40,var=.12); [box(c,s_,C,.006,par=e) for c,s_ in(((0,0,.01),(.30,.40,.02)),((.15,0,.12),(.015,.40,.24)),((-.15,0,.12),(.015,.40,.24)),((0,.2,.12),(.30,.015,.24)),((0,-.2,.12),(.30,.015,.24)))]; lathe([(0,.1),(.07,.1),(.09,.27),(.08,.27),(0,.25)],mat('#c9673f',.6),(0,.07,0),par=e); [tube([(0,.07,.25),(.06*math.cos(a),.07+.06*math.sin(a),.40),(.16*math.cos(a),.07+.16*math.sin(a),.43)],.015,mat('#3f7d3f',.5),radii=[.5,1.6,.2],par=e) for a in np.linspace(0,6.28,8)[:-1]]; box((0,-.10,.26),(.03,.16,.20),mat('#5b3a22',.4),.01,par=e,rot=(0,-.2,0)); box((.018,-.10,.262),(.006,.13,.17),mat('#f4ecd8',.7),0,par=e,rot=(0,-.2,0)); serce(.045,mat('#e8203a',.3),e,(.024,-.10,.265)); g=Roj(60,('#ffffff',),matkol(.6,0,10)); rg=np.random.default_rng(2); p0=rg.uniform((-1.5,-1.3,0),(1.6,1.3,2),(60,3))
     def f(t,u):
-        spacer(l,t,.55,x0=-.55); l.r.location.y=0; z=l.bio.location.z-.30; spacer(l,t,.55,x0=-.55,L=(.24,.19,.34+z),R=(.24,-.19,.34+z),lokL=(-.5,1,-.3),lokP=(-.5,-1,-.3),powieki=(.45,.45),brwi=(.5,-.8),usmiech=-.5,buzia=max(0,.4*math.sin(t*14)),glowa=(.05*math.sin(t*3),.06,0)); e.location=(l.r.location.x+.27,0,.28+z); P_=p0.copy(); P_[:,2]=(P_[:,2]-.5*t)%2; g.ustaw(P_,.012); kam((2.0,-.42,.92),(l.r.location.x+.05,0,.66),45,None,4)
+        spacer(l,t,.55,x0=-.55); l.r.location.y=0; z=l.bio.location.z-.30; spacer(l,t,.55,x0=-.55,L=(.24,.20,.27+z),R=(.24,-.20,.27+z),lokL=(-.5,1,-.3),lokP=(-.5,-1,-.3),powieki=(.45,.45),brwi=(.5,-.8),usmiech=-.5,buzia=max(0,.4*math.sin(t*14)),glowa=(.05*math.sin(t*3),.06,0)); e.location=(l.r.location.x+.27,0,.19+z); P_=p0.copy(); P_[:,2]=(P_[:,2]-.5*t)%2; g.ustaw(P_,.012); kam((2.0,-.42,.92),(l.r.location.x+.05,0,.66),45,None,4)
     return f
 # ---------- dni ----------
 def u_dentysta():
@@ -86,12 +86,12 @@ def u_kapiel():
 def u_noc():
     pokoj(1,'#5a2c44'); light('AREA',(-1.5,1.4,2.4),(.1,0,.3),'#8fb4ff',120,.8); light('AREA',(1.6,-1.0,1.9),(0,0,.4),'#ffb56b',45,.9); l=bohater(); box((.1,0,.16),(1.7,1.2,.30),mat('#f4f4f2',.8,bump=.2,sheen=.3),.07); box((-.55,0,.36),(.34,.66,.15),mat('#dfe8f4',.8,bump=.2,sheen=.3),.07,rot=(0,-.25,0)); box((.62,0,.40),(1.0,1.15,.20),mat('#3f6fb0',.9,bump=.5,bscale=40,sheen=.5),.09)
     def f(t,u):
-        l.r.rotation_euler=(0,-math.pi/2+.18,0); l.r.location=(.45,0,.36); spij(l,t,6.5,powieki=(.72,.60),brwi=(.1,-.5),usmiech=-.3,L=(.16,.08,.38),R=(.16,-.08,.38),glowa=(.10*math.sin(t*2),.15,0)); kam((1.20-.12*u,-.30,1.62-.08*u),(.02,.0,.40),42,None,4)
+        l.r.rotation_euler=(0,-math.pi/2+.18,0); l.r.location=(.45,0,.36); spij(l,t,6.5,powieki=(.60,.60),brwi=(.1,-.5),usmiech=-.3,L=(.16,.08,.38),R=(.16,-.08,.38),glowa=(.10*math.sin(t*2),.15,0)); kam((1.20-.12*u,-.30,1.62-.08*u),(.02,.0,.40),42,None,4)
     return f
 def flaga_usa(loc):
-    e=pusty(None,loc); [box((0,0,.065*i),(.02,1.1,.064),mat('#c8232c' if i%2==0 else '#f6f6f2',.7),0,par=e) for i in range(13)]; box((.004,.30,.065*9),(.022,.50,.065*7),mat('#24408e',.7),0,par=e); [ball((.016,.12+.09*(i%5),.065*6.4+.085*(i//5)),.016,mat('#ffffff',.6),sc=(.3,1,1),par=e) for i in range(25)]; return e
+    e=pusty(None,loc); [box((0,0,.065*i),(.02,1.1,.064),mat('#c8232c' if i%2==0 else '#f6f6f2',.7),0,par=e) for i in range(13)]; box((.004,-.30,.065*9),(.022,.50,.065*7),mat('#24408e',.7),0,par=e); [ball((.016,-.48+.09*(i%5),.065*6.4+.085*(i//5)),.016,mat('#ffffff',.6),sc=(.3,1,1),par=e) for i in range(25)]; return e
 def u_ameryka():
-    niebo('#3f8fe0','#ffe2bd',.9,.6,5); slonce(-.7,.6,'#ffe2b0',4.2); box((0,0,-.05),(30,30,.1),mat('#6f9a4a',.9,bump=.6,bscale=10,var=.2),0); W=mat('#f4f1e8',.7,bump=.1); [box((-2.4,0,.15+.18*i),(.3,4.6,.165),W,.015) for i in range(12)]; box((-2.2,1.35,.65),(.1,.66,1.3),mat('#b8342a',.5),.01); box((-2.2,-.9,1.1),(.1,.8,.8),mat('#31455c',.1,coat=1),.01); box((-2.0,0,2.35),(1.6,5.0,.12),mat('#5a6470',.8,bump=.4),.02); box((-1.5,0,.04),(1.5,4.6,.10),mat('#b98a5a',.6,bump=.3,bscale=9),.01); [box((-.85,y,1.2),(.10,.10,2.3),W,.01) for y in(-1.9,1.9)]; flaga_usa((-1.95,-.55,1.32)).scale=(1,.9,.9)
+    niebo('#3f8fe0','#ffe2bd',.9,.6,5); slonce(-.7,.6,'#ffe2b0',4.2); box((0,0,-.05),(30,30,.1),mat('#6f9a4a',.9,bump=.6,bscale=10,var=.2),0); W=mat('#f4f1e8',.7,bump=.1); [box((-2.4,0,.15+.18*i),(.3,4.6,.165),W,.015) for i in range(12)]; box((-2.2,1.35,.65),(.1,.66,1.3),mat('#b8342a',.5),.01); box((-2.2,-.9,1.1),(.1,.8,.8),mat('#31455c',.1,coat=1),.01); box((-2.0,0,2.35),(1.6,5.0,.12),mat('#5a6470',.8,bump=.4),.02); box((-1.5,0,.04),(1.5,4.6,.10),mat('#b98a5a',.6,bump=.3,bscale=9),.01); [box((-.85,y,1.2),(.10,.10,2.3),W,.01) for y in(-1.9,1.9)]; flaga_usa((-1.95,-.02,1.28)).scale=(1,.85,.85)
     drzewa([(-4.5+.3*i,-4.5+1.8*i,0) for i in range(6)],np.full(6,2.2),kol=('#5c9a3c','#79ad48'),iglaste=False); l=Ludzik(bluza='#c8452f',spodnie='#3f5f95',wlosy='#c99a4a',kaptur=False); m=mikrofon((.02,0,.0),.66); C=mat('#7a4a28',.5,bump=.3,bscale=9); box((-.62,0,.24),(.44,.56,.05),C,.01); box((-.84,0,.55),(.05,.56,.60),C,.01,rot=(0,-.12,0)); [box((-.62+a*.19,b*.24,.13),(.04,.04,.24),C,.005) for a in(1,-1) for b in(1,-1)]
     def f(t,u): l.r.location=(-.66,0,.06); spij(l,t,8,biodra=(0,0,.24),stopaL=(.26,.10,-.03),stopaP=(.26,-.10,-.03),powieki=(.3,.3),brwi=(.3,.1),usmiech=.4,R=lv((.22,-.16,.52),(.26,-.12,.60),.5+.5*math.sin(t*8)),L=(.20,.14,.30),glowa=(0,0,.05*math.sin(t*3))); kam((2.2-.3*u,-.75+.15*u,1.05),(-.6,.0,.86),47,None,5)
     return f
@@ -132,7 +132,7 @@ def u_broda_():
 def u_milion():
     l,m,w=scena_stol(1.0); a=agent(); K=Konfetti(200,(-1.4,1),(-1.3,1.3)); m.location=(.18,-.50,.44)
     def f(t,u):
-        K.ust(t); w.r.location=(.12,.10,.44); w.r.rotation_euler=(0,0,-.05); w.otworz(tw(t,(.05,0),(.32,1.08),(.5,1))); a.r.location=(-.60,.68,.24); a.r.rotation_euler=(0,0,-.35); a.poza(usmiech=1,L=(.10,.30,.62),R=(.30,-.12,.42),glowa=(0,.1,0)); l.r.location=(-.60,-.38,.24); l.r.rotation_euler=(0,0,.25); l.poza(powieki=(-.05,-.05),brwi=(1.1,0),usmiech=1.1,buzia=.4,L=(.24,.16,.46+.03*math.sin(t*12)),R=(.14,-.24,.50+.03*math.sin(t*12)),glowa=(0,.12,.15),patrz=(.2,-.3)); kam((1.9-.25*u,-.02,1.28),(-.15,.08,.78),48,None,4.5)
+        K.ust(t); w.r.location=(.12,.10,.44); w.r.rotation_euler=(0,0,-.05); w.otworz(tw(t,(.05,0),(.32,1.08),(.5,1))); a.r.location=(-.60,.68,.24); a.r.rotation_euler=(0,0,-.35); a.poza(usmiech=1,L=(.10,.30,.62),R=(.30,-.12,.42),glowa=(0,.1,0)); l.r.location=(-.62,-.36,.24); l.r.rotation_euler=(0,0,.25); l.poza(powieki=(-.05,-.05),brwi=(1.1,0),usmiech=1.1,buzia=.4,L=(.24,.16,.46+.03*math.sin(t*12)),R=(.14,-.24,.50+.03*math.sin(t*12)),glowa=(0,.12,.15),patrz=(.2,-.3)); kam((2.15-.25*u,.02,1.32),(-.15,.12,.78),52,None,4.5)
     return f
 def u_oddech():
     l,m,w=scena_stol(1.0); m.location=(.05,0,.44); w.otworz(1)
@@ -141,17 +141,17 @@ def u_oddech():
 def u_mama():
     l,m,w=scena_stol(1.0); w.otworz(1); m.location=(-.12,-.34,.44); T=telefon('MAMA',sk=.95); light('AREA',(.9,-.2,1.2),(.2,0,.5),'#d8ffe6',10,.3); l.r.location.x=-.72
     def f(t,u):
-        d=math.sin(t*75)*.006*(math.sin(t*9)>-.2); T.location=(.30+d,.02+d,.60); T.rotation_euler=(.03*math.sin(t*75),-.42,0); l.poza(powieki=(-.05,-.05),brwi=(1,-.3),usmiech=0,buzia=.6,glowa=(0,.22,0),patrz=(0,-.35),L=(.20,.15,.37),R=(.20,-.15,.37)); kam((1.08-.12*u,-.04,.92),(.12,.01,.68),44,.86,5)
+        d=math.sin(t*75)*.006*(math.sin(t*9)>-.2); T.location=(.30+d,.02+d,.60); T.rotation_euler=(.03*math.sin(t*75),-.42,0); l.poza(powieki=(-.05,-.05),brwi=(1,-.3),usmiech=0,buzia=.6,glowa=(0,.22,0),patrz=(0,-.35),L=(.20,.15,.37),R=(.20,-.15,.37)); kam((1.22-.12*u,-.04,1.0),(.08,.01,.76),45,1.0,6)
     return f
 def u_halo():
-    l,m,w=scena_stol(1.0); T=telefon('MAMA',sk=.62); m.location=(.12,.30,.44); w.r.location=(-.05,.75,.44); TT=chw('halo',15,1)+.55
+    l,m,w=scena_stol(1.0); T=telefon('MAMA',sk=.62); m.location=(.05,-.52,.44); w.r.location=(-.12,.50,.44); w.r.rotation_euler=(0,0,-.2); TT=chw('halo',15,1)+.55
     def f(t,u):
-        k=e3((t+.05)/.28); z=e3((t-TT)/.18); R=lv((.24,-.16,.42),(.07,-.225,.72),k); l.poza(powieki=(lerp(.25,-.05,z),)*2,brwi=(lerp(.7,1.1,z),lerp(.1,-1,z)),usmiech=lerp(.8,-.7,z),buzia=(.75 if chw('halo',15,1)<=t<TT-.1 else .12)*(1-z)+.25*z,R=R,lokP=(-.2,-1,-.4),L=(.20,.15,.37),glowa=(-.10*(1-z),0,-.06),patrz=(.0,.1*z)); T.location=Vector(l.r.location)+Vector(R)+Vector((.03,-.0,.06)); T.rotation_euler=(0,.2,-1.4); w.otworz(1-e3((t-TT-.35)/.12)); kam((lerp(1.15,.72,e3((t-TT)/.5)),-.08,.99),(-.48,.02,.97),42,None,4)
+        k=e3((t+.05)/.28); z=e3((t-TT)/.18); R=lv((.24,-.16,.42),(.07,-.225,.72),k); l.poza(powieki=(lerp(.25,-.05,z),)*2,brwi=(lerp(.7,1.1,z),lerp(.1,-1,z)),usmiech=lerp(.8,-.7,z),buzia=(.75 if chw('halo',15,1)<=t<TT-.1 else .12)*(1-z)+.25*z,R=R,lokP=(-.2,-1,-.4),L=(.20,.15,.37),glowa=(-.10*(1-z),0,-.06),patrz=(.55*z,-.05*z)); T.location=Vector(l.r.location)+Vector(R)+Vector((.03,-.0,.06)); T.rotation_euler=(0,.2,-1.4); w.otworz(1-e3((t-TT-.35)/.12)); kam((lerp(1.25,1.0,e3((t-TT)/.5)),.02,1.06),(-.45,lerp(.06,.14,e3((t-TT)/.4)),.90),48,None,4,drg=.012*max(0,1-abs(t-TT-.5)/.12),t=t)
     return f
 def u_odnowa():
     l,m,w=scena_stol(1.0); a=agent(); m.location=(.0,-.40,.44); w.r.parent=a.r; w.r.location=(.02,-.28,.42); w.r.rotation_euler=(0,-math.pi/2,-math.pi/2); w.r.scale=(.42,)*3; w.otworz(0)
     def f(t,u):
-        spacer(a,t,.45,x0=-.9,R=(.02,-.19,.28),L=(.1*math.sin(t*4),.2,.34),usmiech=.9); a.r.rotation_euler=(0,0,1.15); q=.45*t; a.r.location=(-.95+q*.41,.75+q*.9,.0); k=e3(t/.35); l.poza(powieki=(.55,.55),brwi=(.2,-.9),usmiech=-.9,pochyl=(0,.55*k,0),glowa=(.10,.15*k,0),biodra=(-.05*k,0,.30),L=(.27,.20,.24),R=(.27,-.20,.24)); kam((1.75-.1*u,-.10,1.18),(-.28,.12,.74),47,None,4.5)
+        spacer(a,t,.45,x0=-.9,R=(.02,-.19,.28),L=(.1*math.sin(t*4),.2,.34),usmiech=.9); a.r.rotation_euler=(0,0,1.15); q=.45*t; a.r.location=(-.80+q*.2,.36+q*.9,.24); k=e3(t/.35); l.poza(powieki=(.55,.55),brwi=(.2,-.9),usmiech=-.9,pochyl=(0,.55*k,0),glowa=(.10,.15*k,0),biodra=(-.05*k,0,.30),L=(.27,.20,.24),R=(.27,-.20,.24)); kam((1.75-.1*u,-.10,1.18),(-.28,.20,.78),49,None,4.5)
     return f
 def u_jeden():
     l,m,w=scena_stol(1.0); w.otworz(0); w.r.location=(-9,0,0); m.location=(.16,-.02,.44); TT=[chw('jeden',17,i) for i in range(3)]
