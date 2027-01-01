@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "53178736571",
+  "project": "licz",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "1080x1920",
+    "frames_want": 1310,
+    "speech_end": 38.11,
+    "size": "1080x1920",
+    "fps": 30.0,
+    "duration": 43.666667,
+    "frames": 1310,
+    "min_frame_std": 24.44,
+    "longest_still_s": 0.83,
+    "audio_s": 43.67,
+    "last_sound_s": 43.6,
+    "longest_silence_s": 0.0,
+    "peak_db": -2.22,
+    "clip_frac": 0.0,
+    "clip_runs": 0,
+    "sheet_tiles": 46
+  },
+  "video_sha256": "0ed6362f9c8a3fd410a3108359bc9bd84e4ce27e1d74f87373ae4c899df3f41e"
+}
