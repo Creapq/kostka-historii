@@ -86,7 +86,7 @@ def u_kapiel():
 def u_noc():
     pokoj(1,'#5a2c44'); light('AREA',(-1.5,1.4,2.4),(.1,0,.3),'#8fb4ff',120,.8); light('AREA',(1.6,-1.0,1.9),(0,0,.4),'#ffb56b',45,.9); l=bohater(); box((.1,0,.16),(1.7,1.2,.30),mat('#f4f4f2',.8,bump=.2,sheen=.3),.07); box((-.55,0,.36),(.34,.66,.15),mat('#dfe8f4',.8,bump=.2,sheen=.3),.07,rot=(0,-.25,0)); box((.62,0,.40),(1.0,1.15,.20),mat('#3f6fb0',.9,bump=.5,bscale=40,sheen=.5),.09)
     def f(t,u):
-        l.r.rotation_euler=(0,-math.pi/2+.18,0); l.r.location=(.45,0,.36); spij(l,t,6.5,powieki=(.60,.60),brwi=(.1,-.5),usmiech=-.3,L=(.16,.08,.38),R=(.16,-.08,.38),glowa=(.10*math.sin(t*2),.15,0)); kam((1.20-.12*u,-.30,1.62-.08*u),(.02,.0,.40),42,None,4)
+        l.r.rotation_euler=(0,-math.pi/2+.18,0); l.r.location=(.45,0,.36); spij(l,t,6.5,powieki=(.60,.60),brwi=(.1,-.5),usmiech=-.3,L=(.16,.08,.38),R=(.16,-.08,.38),glowa=(.10*math.sin(t*2),.15,0)); kam((1.05-.12*u,-.30,1.66-.08*u),(-.20,.0,.42),44,None,4)
     return f
 def flaga_usa(loc):
     e=pusty(None,loc); [box((0,0,.065*i),(.02,1.1,.064),mat('#c8232c' if i%2==0 else '#f6f6f2',.7),0,par=e) for i in range(13)]; box((.004,-.30,.065*9),(.022,.50,.065*7),mat('#24408e',.7),0,par=e); [ball((.016,-.48+.09*(i%5),.065*6.4+.085*(i//5)),.016,mat('#ffffff',.6),sc=(.3,1,1),par=e) for i in range(25)]; return e

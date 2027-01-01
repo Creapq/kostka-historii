@@ -1,1 +1,1 @@
-przyciski 75 16 
+licz 75 16 noc

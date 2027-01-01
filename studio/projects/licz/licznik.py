@@ -1,7 +1,7 @@
 """Plakietki: liczba, do której doszedłeś, i dzień."""
 import math
 ZOL,CZE,NIE='#ffd92e','#ff5a4d','#7fe3ff'
-KCIUK=lambda at:(at(13,2)+.15,300,620)
+KCIUK=lambda at:(at(13)-.30,540,500)
 BLYSKI=lambda at:[(at(5)+.02,.7),(at(13,1)-.05,.3)]
 def f_(n): return f'{n:,}'.replace(',',' ')
 def drg(s,a=6,d=.4): return int(a*math.sin(s*50)*max(0,1-s/d))
