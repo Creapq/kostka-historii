@@ -10,8 +10,8 @@ def tlo(n,uj,g):s(n,U[uj],g,K[uj]-U[uj])
 def co(n,uj,kr,g,a=0):
     t=U[uj]+a
     while t<K[uj]-.05:s(n,t,g);t+=kr
-s('bum',0,2);s('trzask',0,0);s('lup',.02,1);s('gruz',.05,-5);s('brzdek',.42,-4);s('stuk',.33,-3);co('clock_tick','spada',.5,-7,.5);s('puls',at(0,4),-3);s('puls',at(0,6),-3)
-s('whoosh_air',U['wies']-.1,0);s('trzask',U['wies']+.16,2);s('lup',U['wies']+.16,2);s('klakson',U['wies']+.35,-5);s('lup',U['wies']+.40,-4);s('lup',U['wies']+.62,-5)
+s('bum',0,-3);s('trzask',0,-4);s('lup',.02,-4);s('gruz',.05,-5);s('brzdek',.42,-4);s('stuk',.33,-3);co('clock_tick','spada',.5,-7,.5);s('puls',at(0,4),-3);s('puls',at(0,6),-3)
+s('whoosh_air',U['wies']-.1,0);s('trzask',U['wies']+.16,-2);s('lup',U['wies']+.16,-2);s('klakson',U['wies']+.35,-5);s('lup',U['wies']+.40,-4);s('lup',U['wies']+.62,-5)
 s('whoosh_air',U['blok'],-1);[s('whoosh_short',U['blok']+.2+.25*q,-5) for q in range(5)];[s('lup',U['blok']+.35+.3*q,-7) for q in range(4)]
 s('puls',U['czerwony'],-2);s('dzyn',at(2,4),-4);s('swisz',U['czerwony'],-6);s('blask',U['niebieski'],-3);s('okrzyk_hej',U['niebieski']+.2,-9);s('swisz',U['waga_'],-6);s('zgrzyt',U['waga_']+.75,-8);s('bim',at(3,8),-3);s('lup',U['waga_']+1.3,-3)
 s('puls',U['znikaja'],-2);T=at(4,5)-.10;[s('psss',T+d,-4) for d in(.02,.18,.34,.50)];[s('pop_b',T+d,-1) for d in(.02,.10,.18,.34,.50)];s('bum',T+.02,-4)
@@ -25,7 +25,7 @@ co('clock_tick','sekund',.25,-2);s('puls',U['sekund'],0);s('puls',U['sekund']+.8
 s('bim',U['polowa'],-3);s('zgrzyt',U['polowa']+.3,-8);co('clock_tick','polowa',.25,-6);s('bum',at(12,5),-3)
 co('puls','brak',.5,-1);co('clock_tick','brak',.25,-5);s('bum',U['twoj'],-2);co('puls','twoj',.4,0);co('clock_tick','twoj',.25,-3);s('riser',at(14,2)-1.84,-4)
 s('bum',at(14,2)+.05,2);s('click',at(14,2)+.05,2);s('blask',at(14,2)+.1,-2)
-s('oklaski',U['uratowani'],-3,K['uratowani']-U['uratowani']);s('okrzyk_hej',U['uratowani']+.1,-3);s('money',U['uratowani'],-6);s('pop_b',at(15,1)+.35,-4);s('smiech_tlum',U['uratowani']+.6,-9,1.6)
+s('oklaski',U['uratowani'],-3,K['uratowani']-U['uratowani']);s('okrzyk_hej',U['uratowani']+.1,-3);s('money',U['uratowani'],-6);s('pop_b',at(15)+.30,-4);s('smiech_tlum',U['uratowani']+.6,-9,1.6)
 s('puls',U['babcia2'],-4);tlo('dom','babcia2',-9);co('clock_tick','babcia2',.5,-6);s('click',at(17,1)+.05,3);s('bum',at(17,1)+.05,0);s('blask',at(17,2),-7)
 s('zgrzyt',U['znowu']+.1,-5);s('lup',U['znowu']+.6,0);s('bum',U['znowu']+.6,0);s('puls',U['puf']+.3,-1);s('puls',U['puf']+.7,-1);s('pop_b',U['puf']+.95,2);s('psss',U['puf']+.97,0);s('bum',U['puf']+.97,-2);co('clock_tick','puf',.5,-6,1.5)
 M=[['a_wybor',0,0],['b_odliczanie',U['sekund'],0],['c_final',U['uratowani'],0]]
