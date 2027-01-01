@@ -1,0 +1,97 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "milion",
+    "frames": 65
+   },
+   {
+    "id": "grosz",
+    "frames": 34
+   },
+   {
+    "id": "dwoi",
+    "frames": 53
+   },
+   {
+    "id": "bierze",
+    "frames": 57
+   },
+   {
+    "id": "tydzien",
+    "frames": 75
+   },
+   {
+    "id": "kabrio",
+    "frames": 76
+   },
+   {
+    "id": "deszcz_",
+    "frames": 64
+   },
+   {
+    "id": "wgroszach",
+    "frames": 57
+   },
+   {
+    "id": "tona",
+    "frames": 75
+   },
+   {
+    "id": "czternascie",
+    "frames": 80
+   },
+   {
+    "id": "strop",
+    "frames": 77
+   },
+   {
+    "id": "trzask",
+    "frames": 29
+   },
+   {
+    "id": "rosol",
+    "frames": 49
+   },
+   {
+    "id": "wygrana",
+    "frames": 79
+   },
+   {
+    "id": "bank",
+    "frames": 27
+   },
+   {
+    "id": "liczy",
+    "frames": 69
+   },
+   {
+    "id": "lata",
+    "frames": 73
+   },
+   {
+    "id": "problem",
+    "frames": 54
+   },
+   {
+    "id": "konczy",
+    "frames": 91
+   },
+   {
+    "id": "palac",
+    "frames": 111
+   },
+   {
+    "id": "polska",
+    "frames": 120
+   },
+   {
+    "id": "pas",
+    "frames": 102
+   }
+  ]
+ }
+}
