@@ -1,1 +1,1 @@
-grosz 75 16
+dziura 75 16

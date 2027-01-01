@@ -1,0 +1,105 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "oferta",
+    "frames": 46
+   },
+   {
+    "id": "krawedz",
+    "frames": 82
+   },
+   {
+    "id": "zulawy",
+    "frames": 42
+   },
+   {
+    "id": "swiat",
+    "frames": 66
+   },
+   {
+    "id": "podpis",
+    "frames": 22
+   },
+   {
+    "id": "skok",
+    "frames": 33
+   },
+   {
+    "id": "predkosc",
+    "frames": 71
+   },
+   {
+    "id": "zar",
+    "frames": 51
+   },
+   {
+    "id": "skafander_",
+    "frames": 40
+   },
+   {
+    "id": "przekroj",
+    "frames": 30
+   },
+   {
+    "id": "srodek",
+    "frames": 41
+   },
+   {
+    "id": "wgore",
+    "frames": 66
+   },
+   {
+    "id": "wolniej",
+    "frames": 33
+   },
+   {
+    "id": "koniec8",
+    "frames": 83
+   },
+   {
+    "id": "wahadlo",
+    "frames": 66
+   },
+   {
+    "id": "reka",
+    "frames": 73
+   },
+   {
+    "id": "brak",
+    "frames": 49
+   },
+   {
+    "id": "pacyfik",
+    "frames": 36
+   },
+   {
+    "id": "znalazl",
+    "frames": 77
+   },
+   {
+    "id": "ucieczka",
+    "frames": 79
+   },
+   {
+    "id": "wypada",
+    "frames": 31
+   },
+   {
+    "id": "zywy",
+    "frames": 50
+   },
+   {
+    "id": "ponizej",
+    "frames": 83
+   },
+   {
+    "id": "fontanna",
+    "frames": 114
+   }
+  ]
+ }
+}
