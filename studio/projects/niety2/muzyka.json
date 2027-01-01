@@ -1,0 +1,72 @@
+{
+ "plik": "audio/muzyka",
+ "efekty": [
+  {
+   "nazwa": "zamek",
+   "sekundy": 2,
+   "prompt": "old apartment door lock turning twice, metallic bolt click, close"
+  },
+  {
+   "nazwa": "otwarcie",
+   "sekundy": 3,
+   "prompt": "heavy old apartment door slowly creaking open into an echoing stairwell"
+  },
+  {
+   "nazwa": "trzask",
+   "sekundy": 2.5,
+   "prompt": "heavy apartment door slammed shut violently, loud bang echoing in a concrete stairwell"
+  },
+  {
+   "nazwa": "walenie",
+   "sekundy": 5,
+   "prompt": "someone violently pounding and throwing their body against a locked wooden door from the other side, echoing stairwell, door handle rattling"
+  },
+  {
+   "nazwa": "bieg",
+   "sekundy": 2,
+   "prompt": "fast panicked footsteps running in slippers on a stone stairwell floor, echo, short"
+  },
+  {
+   "nazwa": "wideo",
+   "sekundy": 3.5,
+   "prompt": "incoming video call ringtone on a smartphone, modern, slightly unsettling, echo of stairwell"
+  },
+  {
+   "nazwa": "polnoc",
+   "sekundy": 12,
+   "prompt": "huge New Year's Eve midnight fireworks barrage and distant cheering crowd, heard muffled inside a concrete stairwell"
+  },
+  {
+   "nazwa": "swiatlo",
+   "sekundy": 1.2,
+   "prompt": "stairwell light timer clicks off with an electric buzz dying, loud clack"
+  },
+  {
+   "nazwa": "kroki",
+   "sekundy": 4,
+   "prompt": "slow heavy winter boots footsteps approaching in the dark in an echoing stairwell, four steps, then stop"
+  },
+  {
+   "nazwa": "winda",
+   "sekundy": 3,
+   "prompt": "old elevator arrives with a single clear bell ding, mechanical clunk"
+  },
+  {
+   "nazwa": "drzwi_windy",
+   "sekundy": 3,
+   "prompt": "old elevator metal doors slowly sliding open with a squeal"
+  },
+  {
+   "nazwa": "zgrzyt",
+   "sekundy": 3,
+   "prompt": "reversed eerie horror riser, short, metallic scraping, sudden stop"
+  }
+ ],
+ "utwory": [
+  {
+   "nazwa": "horror2",
+   "sekundy": 82,
+   "prompt": "Very scary cinematic horror score, sequel to a home-alone story on New Year's Eve. Starts immediately with a low growling sub drone and one trembling high violin. At 10 seconds frantic chase strings with pounding low percussion for a few seconds, then it sinks into cold dread with detuned music box waltz notes, as if from a distant ballroom. At 30 seconds a sudden violent orchestral hit, then a sick slowly sliding string cluster. At 42 seconds almost total silence with a single faint heartbeat-like pulse and breathy wordless whispers choir. From 55 seconds dissonant strings and choir rise relentlessly, faster and louder, to a terrifying climax and an abrupt cut at the end. Instrumental, no words, no groove, terrifying."
+  }
+ ]
+}

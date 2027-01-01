@@ -1,0 +1,17 @@
+[quietly, tense] Jeden tata stoi za DRZWIAMI.
+[whispers, scared] Drugi stoi za MNĄ.
+[tense, slowly] OTWIERAM.
+[uneasy] I tata PRZESTAJE się uśmiechać.
+[scared, breathless] Ta sama KURTKA. Ta sama TWARZ.
+[urgent, panicked] WYBIEGAM na klatkę.
+[breathless] Ten od drzwi ZATRZASKUJE je i trzyma KLAMKĘ.
+[startled] Dzwoni MAMA. Na WIDEO.
+[realizing, slowly] Skoro mój tata WYSZEDŁ z balu…
+[horrified, trembling] to KTO tańczy z MAMĄ?
+[whispers, terrified] Czwarty SMS: „PRAWDZIWY tata MRUGA”.
+[suspenseful] Wybija PÓŁNOC. I gaśnie ŚWIATŁO.
+[shaken, slowly] Teraz stoją OBOK siebie.
+[intense, quietly] Patrz im w OCZY. Mrugnie tylko JEDEN.
+[urgent] A: idę z LEWYM.
+[urgent, trembling] Be: idę z PRAWYM.
+[desperate] JEDEN z nich to mój tata. KTÓRY?
