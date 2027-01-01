@@ -1,0 +1,19 @@
+[serious, intriguing] Masz minutę, żeby wcisnąć CZERWONY albo NIEBIESKI.
+[excited] Takie same przyciski spadły właśnie do KAŻDEGO domu w Polsce.
+[confident] Czerwony? Ty na pewno PRZEŻYJESZ.
+[calm] Niebieski? Przeżyją WSZYSCY, ale tylko gdy wciśnie go ponad połowa.
+[dark] A jak zabraknie głosów, niebiescy ZNIKAJĄ.
+[smug] Proste. Klikasz CZERWONY.
+[dry] I wtedy dzwoni babcia. Wcisnęła NIEBIESKI.
+[amused] Bo ŁADNIEJSZY.
+[calm] W internecie spytano o to prawie sto tysięcy LUDZI.
+[curious] Niebieski wybrało pięćdziesiąt osiem PROCENT.
+[suspenseful] Wystarczy, że co siódmy się PRZESTRASZY.
+[energetic] Zostało dziesięć sekund i wciąż można ZMIENIĆ.
+[serious] W całej Polsce jest równo po POŁOWIE.
+[suspenseful, slowly] Brakuje jednego głosu. TWOJEGO.
+[energetic] Dla babci zmieniasz na NIEBIESKI.
+[excited] Uratowani! Cała Polska się ŚCISKA.
+[calm] Tylko że babcia też ZMIENIŁA.
+[slowly] Na CZERWONY. [whispers] Dla CIEBIE.
+[dark, slowly] I znowu jest równo po POŁOWIE.
