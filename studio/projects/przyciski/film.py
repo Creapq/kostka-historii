@@ -16,9 +16,6 @@ def tlumek(n,bab=(1,4)):
 def pok(): pokoj(0,SC); swiatlo_pokoj(1.1)
 def scena_stol(yl=0,gx=.14):
     pok(); stol(); g=Guziki((gx,0,.44),.95); l=bohater(); l.r.location=(-.60,yl,.24); light('AREA',(1.3,-.5,1.6),(-.2,0,.7),'#fff3d6',30,.5); return l,g
-def dlon(rek=OR,sk=1):
-    """wielka ręka do zbliżeń: palec wskazujący w dół (-Z), rękaw do tyłu (-X)"""
-    d=pusty(); d.scale=(sk,)*3; S=mat('#f0b88f',.42,coat=.25,sss=.25); ball((0,0,.16),.085,S,sc=(1.1,1,.9),par=d); tube([(.045,0,.14),(.062,0,.07),(.055,0,.0)],.028,S,radii=[1.1,1,.85],par=d); [tube([(.05,y,.15),(.075,y,.095),(.03,y,.085)],.026,S,par=d) for y in(-.045,.045)]; tube([(-.01,.07,.16),(.045,.095,.12),(.07,.07,.085)],.025,S,par=d); tube([(-.05,0,.19),(-.25,0,.27),(-.62,0,.40)],.085,mat(rek,.62,bump=.25,bscale=160,sheen=.3),radii=[.95,1.05,1.2],par=d); return d
 # ---------- wybór ----------
 def u_spada():
     """skrzynka właśnie spadła na stół: kurz, talerz w powietrzu, on odskakuje"""
@@ -147,10 +144,10 @@ def u_brak():
     def f(t,u): d=math.sin(t*9)*.16; l.poza(**STR,L=(.20,.18,.36),R=(.34,-.02+d,.56+.01*math.sin(t*40)),lokP=(-.3,-1,.2),glowa=(0,.16,.7*d),patrz=(1.8*d,-.38),pochyl=(0,.14,0)); g.wcisk(.9,0,.5+.5*(d>0),.3+1.0*(d<0)); kam((1.45-.3*u,-.05,1.16),(-.20,0,.80),46,1.5,4)
     return f
 def u_twoj():
-    """jego oczami: dłoń wisi nad guzikami, wszyscy z okna patrzą"""
-    l,g=scena_stol(); l.r.location.x=-9; d=dlon(); L=tlumek(3); [setattr(q.r,'location',(.98+.12*(i%2),(i-1)*.52,.16)) for i,q in enumerate(L)]; [setattr(q.r,'rotation_euler',(0,0,math.pi+(1-i)*-.25)) for i,q in enumerate(L)]; box((2.6,0,1.5),(.1,7,3.2),mat(SC,.85),0); light('AREA',(-.3,0,2.0),(1,0,.6),'#fff0d8',60,.8)
+    """jego oczami: wszyscy wpatrują się w niego, guziki migają na zmianę"""
+    l,g=scena_stol(); l.r.location.x=-9; L=tlumek(3); [setattr(q.r,'location',(.98+.12*(i%2),(i-1)*.52,.16)) for i,q in enumerate(L)]; [setattr(q.r,'rotation_euler',(0,0,math.pi+(1-i)*-.25)) for i,q in enumerate(L)]; box((2.6,0,1.5),(.1,7,3.2),mat(SC,.85),0); light('AREA',(-.3,0,2.0),(1,0,.6),'#fff0d8',60,.8)
     def f(t,u):
-        y=.24*math.sin(t*3.6+1.2); d.location=(.06,y,.72+.012*math.sin(t*30)); d.rotation_euler=(0,.10,0); g.wcisk(.5,0,.3+.9*(y>0),.3+.9*(y<0)); [q.poza(powieki=(-.05,-.05),brwi=(1,-.5),usmiech=-.3,buzia=.35,glowa=(0,.22,0),patrz=(0,-.3),L=(.14,.08,.58),R=(.14,-.08,.58),lokL=(0,1,-.5),lokP=(0,-1,-.5)) for q in L]; kam((-.95+.1*u,.0,1.38),(.55,0,.66),56,1.35,5)
+        y=.24*math.sin(t*3.6+1.2); g.wcisk(.5,0,.3+.9*(y>0),.3+.9*(y<0)); [q.poza(powieki=(-.05,-.05),brwi=(1,-.5),usmiech=-.3,buzia=.35,glowa=(0,.22,0),patrz=(0,-.3),L=(.14,.08,.56+.012*math.sin(t*34)),R=(.14,-.08,.56+.012*math.sin(t*37)),lokL=(0,1,-.5),lokP=(0,-1,-.5)) for q in L]; kam((-.85+.35*u,.0,1.34-.06*u),(.60,0,.72),56,1.35,5)
     return f
 def u_zmienia():
     l,g=scena_stol(gx=-.14); T=chw('zmienia',14,2)+.05; light('POINT',(.5,-.26,.9),None,'#3070ff',8,.15)
