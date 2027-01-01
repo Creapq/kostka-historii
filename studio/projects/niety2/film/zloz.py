@@ -96,7 +96,7 @@ def ujecia():
 UJ = ujecia(); rng = np.random.default_rng(1); ZIARNO = [rng.normal(0, 1, (Hh//2, W//2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1) for _ in range(6)]
 def obrob(fr, i):
     t = i/FPS; u, t0, t1 = UJ(t); x = fr.astype(np.float32)
-    ciem = u in ("drzwi", "zamna", "zamek", "ciemno", "drugi", "winda")
+    ciem = u in ("zamna", "zamek", "ciemno", "drugi", "winda")
     if ciem: x = 255*(x/255)**.86
     # aberracja barwna przy brzegach
     s = 7 if u in ("bal", "kto", "cios") else 3; x[:, :, 0] = np.roll(x[:, :, 0], s, 1)*.5+x[:, :, 0]*.5; x[:, :, 2] = np.roll(x[:, :, 2], -s, 1)*.5+x[:, :, 2]*.5
@@ -105,6 +105,7 @@ def obrob(fr, i):
         if i % 11 in (0, 1) or t < t0+.2:
             g = np.random.default_rng(i)
             for _ in range(5): y = int(g.integers(0, Hh-160)); hh = int(g.integers(20, 150)); x[y:y+hh] = np.roll(x[y:y+hh], int(g.integers(-90, 90)), 1)
+    if u == "drzwi": x *= maska(1, 1.0)
     x *= VIN; x += ZIARNO[i % 6]*(3.2 if ciem else 2.2)
     for h in Z["hit"]+[A("cios")]:
         a = t-h
@@ -164,7 +165,7 @@ def dzwiek(plik):
     pn = E["polnoc"]; dod(tlo, pn, A("polnoc"), -5); dod(tlo, pn, A("polnoc")+11, -11)
     dod(tlo, filtr(E["bal"][:int((A("sms")-A("odbior")-.35)*SR)], 300, 3500), A("odbior"), -14)
     sfx = np.zeros((L, 2), np.float32); S = lambda n, t, db=0, pan=0: dod(sfx, E[n], t, db, pan)
-    S("pukanie", 0, -4); S("zamek", A("zamek"), -4); S("otwarcie", A("otw")-.1, -3); S("obrot", Z["obrot"][0], -8); S("uderzenie", Z["hit"][0], -4); S("fajerwerk_b", Z["hit"][0]+.1, -6)
+    S("pukanie_echo", 0, -4); S("zamek", A("zamek"), -4); S("otwarcie", A("otw")-.1, -3); S("obrot", Z["obrot"][0], -8); S("uderzenie", Z["hit"][0], -4); S("fajerwerk_b", Z["hit"][0]+.1, -6)
     S("obrot", A("N6")-.05, -8); S("bieg", A("N6")+.1, -6); S("trzask", A("N7")+.28, -1); S("walenie", A("walenie"), -6); dod(sfx, E["walenie"][:int(4*SR)], A("dzwonek")+.2, -17); S("klamka", A("N7")+1.2, -8)
     q = E["wideo"][:int((A("odbior")-A("dzwonek"))*SR)]; dod(sfx, q, A("dzwonek"), -10); S("wibracja", A("dzwonek"), -12); S("wlacznik", A("odbior"), -14)
     S("zgrzyt", Z["hit"][1]-.6, -14); S("uderzenie", Z["hit"][1], -1); S("wlacznik", A("sms")-.35, -12)

@@ -84,7 +84,7 @@ class Film(Swiat2):
             j = szarp*(.5+.5*math.sin(t*3.1))*math.sin(t*47); T.ramiona[0].rotation_euler = (-.98+.03*j, 0, .0); T.tors.rotation_euler = (.03*j, 0, .02*j); s.klamka2.rotation_euler[1] = -.35*abs(j); s.drzwi.location.y = .1-.008*abs(j)
         KL = (-.05, -2.5, 1.45)
         if u == "drzwi":
-            k = max([math.exp(-((t-.05-b)/.06)**2) for b in (.05, .5, .95, 1.4)]); s.kam((0, mix(1.25, 1.0, p), 1.46), (.02, 0, 1.28), 15.5, t, .007); s.stopy_ust(1); s.drzwi.location.y = .1+.012*k; s.klamka.rotation_euler[1] = -.45*abs(math.sin(t*9))*(d > .7)
+            k = max([math.exp(-((t-b)/.075)**2) for b in (.05, .5, .86, 1.26)]); s.kam((0, -.02, 1.55), (0, -2, 1.44), 9.2+1.6*ss(p), t, .002); T.root.location = (0, -.96+.02*k, 0); T.ramiona[1].rotation_euler = (1.95+.32*k, 0, -.35); T.tors.rotation_euler = (-.03*k, 0, 0); T.usmiech(.55+.45*ss(p)); T.glowa.rotation_euler = (0, .16*ss(p), 0); T.patrz(0, -.1)
         elif u == "zamna":
             q = 1-ss(d/.28); a = math.pi*q*.6; s.kam((0, .85, 1.45), (math.sin(a)*3, .85+math.cos(a)*3, 1.40), 15.5+2*p, t, .01); D.root.location = (0, 2.55, 0); s.druga(t, 1); s.fil.data.energy = 6; s.d_blask.data.energy = 1.2; s.d_ek(2.2); s.blyski([(d-.12, 1900, "#ff6a5a", 0)])
         elif u == "zamek":
