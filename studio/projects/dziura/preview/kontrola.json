@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "53147686498",
+  "project": "dziura",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "1080x1920",
+    "frames_want": 1364,
+    "speech_end": 41.2,
+    "size": "1080x1920",
+    "fps": 30.0,
+    "duration": 45.466667,
+    "frames": 1364,
+    "min_frame_std": 26.91,
+    "longest_still_s": 0.3,
+    "audio_s": 45.48,
+    "last_sound_s": 45.4,
+    "longest_silence_s": 0.0,
+    "peak_db": -2.33,
+    "clip_frac": 0.0,
+    "clip_runs": 0,
+    "sheet_tiles": 48
+  },
+  "video_sha256": "2d6dc7a098b2eaa99806fa5764a1da3820b57410e92a68730b0240394043b083"
+}
