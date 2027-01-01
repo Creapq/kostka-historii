@@ -110,7 +110,7 @@ def u_reka():
     """z góry: skoczek leci do nas z wyciągniętą ręką"""
     s.view_settings.exposure=EKSP; swiatlo_wody(); T=Tunel(1.3,-20,0,SKAL); l=bohater()
     def f(t,u):
-        T.przesun(-(2.6*t-.6*t*t)); q=e3(t/1.4); w=.03*math.sin(t*9); spadaj(l,t*.5,-.05,0,lerp(-.9,-.02,q),am=.5,yaw=.0,pit=-.55,powieki=(0,0),brwi=(.8,0),usmiech=.8,buzia=.45,patrz=(0,.35),glowa=(0,-.42,0),R=lv((.05,-.25,.55),(.27,-.13,.86+w),e3((t-chw('reka',10,3)+.15)/.35)),lokP=(-.2,-1,-.2),L=(.02,.32,.50)); kam((.62,-.10,1.28),(.02,-.02,-.10),58,1.4,4.5)
+        T.przesun(-(2.6*t-.6*t*t)); q=e3(t/1.4); w=.03*math.sin(t*9); spadaj(l,t*.5,-.05,0,lerp(-.9,-.02,q),am=.5,yaw=.0,pit=-.55,powieki=(0,0),brwi=(.8,0),usmiech=.8,buzia=.45,patrz=(0,.35),glowa=(0,-.42,0),R=lv((.05,-.25,.55),(.24,-.36,.88+w),e3((t-chw('reka',10,3)+.15)/.35)),lokP=(-.2,-1,-.2),L=(.02,.32,.50)); kam((.62,-.10,1.28),(.02,-.02,-.10),58,1.4,4.5)
     return f
 def bez(l): [setattr(o,'hide_render',True) for o in l.butle]
 def u_brak():
