@@ -1,0 +1,101 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "spada",
+    "frames": 83
+   },
+   {
+    "id": "wies",
+    "frames": 46
+   },
+   {
+    "id": "blok",
+    "frames": 47
+   },
+   {
+    "id": "czerwony",
+    "frames": 61
+   },
+   {
+    "id": "niebieski",
+    "frames": 52
+   },
+   {
+    "id": "waga_",
+    "frames": 69
+   },
+   {
+    "id": "znikaja",
+    "frames": 85
+   },
+   {
+    "id": "klik",
+    "frames": 56
+   },
+   {
+    "id": "babcia_",
+    "frames": 70
+   },
+   {
+    "id": "ladny",
+    "frames": 40
+   },
+   {
+    "id": "telefony",
+    "frames": 79
+   },
+   {
+    "id": "slupki",
+    "frames": 67
+   },
+   {
+    "id": "siodmy",
+    "frames": 65
+   },
+   {
+    "id": "sekund",
+    "frames": 72
+   },
+   {
+    "id": "polowa",
+    "frames": 63
+   },
+   {
+    "id": "brak",
+    "frames": 53
+   },
+   {
+    "id": "twoj",
+    "frames": 30
+   },
+   {
+    "id": "zmienia",
+    "frames": 55
+   },
+   {
+    "id": "uratowani",
+    "frames": 74
+   },
+   {
+    "id": "babcia2",
+    "frames": 60
+   },
+   {
+    "id": "dlaciebie",
+    "frames": 77
+   },
+   {
+    "id": "znowu",
+    "frames": 49
+   },
+   {
+    "id": "puf",
+    "frames": 73
+   }
+  ]
+ }
+}
