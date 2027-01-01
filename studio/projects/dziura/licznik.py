@@ -1,7 +1,7 @@
 """Plakietki: kwota, minuta lotu, prędkość, temperatura, wysokość n.p.m."""
 import math
 ZOL,CZE,NIE='#ffd92e','#ff5a4d','#7fe3ff'
-KCIUK=lambda at:(at(14,3)+.10,300,620)
+KCIUK=lambda at:(at(14,3)+.10,800,1130)
 BLYSKI=lambda at:[(at(5,3)+.02,.5),(at(2,2)+.0,.2)]
 def drg(s,a=6,d=.4): return int(a*math.sin(s*50)*max(0,1-s/d))
 def tys(x): return f'{int(x):,}'.replace(',',' ')

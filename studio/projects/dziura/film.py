@@ -40,7 +40,7 @@ def u_zulawy():
     return f
 def glob_scena(): niebo('#04060f','#0a1230',.35); gwiazdy(); slonce(.3,.5,'#fff0d8',3.0); light('AREA',(3,-2,2),(0,0,0),'#9fc4ff',90,2); return globus()
 def u_swiat():
-    e,k=glob_scena(); ZN=mat('#ffe14a',.4,emit=.8); a=napis('START',(.15,.40,1.10),.17,ZN); b=napis('META',(.15,.38,-1.12),.17,ZN)
+    e,k=glob_scena(); ZN=mat('#ffe14a',.4,emit=.8); a=napis('START',(.15,.40,1.10),.17,ZN); b=napis('META',(.15,.0,-1.38),.17,ZN)
     def f(t,u): k.location=(.13,0,1.05); e.rotation_euler=(0,0,.35*(1-e3(u*1.3))); b.hide_render=t<chw('swiat',1,6)-.1; kam((4.9-.3*u,.35,lerp(.75,-.25,e3((t-.1)/1.0))),(0,0,lerp(.45,-.25,e3((t-.1)/1.0))),40,None,20)
     return f
 def u_podpis():
