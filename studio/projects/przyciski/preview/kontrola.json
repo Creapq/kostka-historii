@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "run_id": "53180201434",
+  "project": "przyciski",
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "fps_want": 30.0,
+    "size_want": "1080x1920",
+    "frames_want": 1426,
+    "speech_end": 41.4,
+    "size": "1080x1920",
+    "fps": 30.0,
+    "duration": 47.533333,
+    "frames": 1426,
+    "min_frame_std": 30.79,
+    "longest_still_s": 0.4,
+    "audio_s": 47.55,
+    "last_sound_s": 47.5,
+    "longest_silence_s": 0.0,
+    "peak_db": -2.27,
+    "clip_frac": 0.0,
+    "clip_runs": 0,
+    "sheet_tiles": 46
+  },
+  "video_sha256": "70b810fa99b6f16f8798672ba022e85b7f02d8d4cc4db9036dd9f01c8af0ca46"
+}
