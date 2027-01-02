@@ -63,7 +63,7 @@ class Film(Swiat3):
     def stan(s, t):
         u, t0, t1 = ujecie(t); p = (t-t0)/max(.01, t1-t0); d = t-t0; T = s.tata; D = s.drugi; T3 = s.trzeci; C = s.syn; s.kl = u == "lewy" or (u == "wciaga" and p < .45)
         s.noc.data.energy = 11; s.pstryk.rotation_euler[0] = -.12; s.reka.blask.data.energy = .3; s.mrok1.data.energy = s.mrok2.data.energy = 5; s.drz.data.energy = 9; s.fil.data.energy = 0; s.ch_l.data.energy = 3; s.awar.data.energy = s.w_lampa.data.energy = s.w_przod.data.energy = 0
-        s.b1.data.energy = s.b2.data.energy = s.b3.data.energy = 0; s.sala.hide_render = True
+        s.b1.data.energy = s.b2.data.energy = s.b3.data.energy = 0; s.sala.hide_render = True; s.lus.data.energy = s.syn_l.data.energy = 0
         s.reka.root.location = s.palec.location = (0, 0, 5); s.klamka.rotation_euler = s.klamka2.rotation_euler = (0, 0, 0); s.drzwi.location.y = .1; s.otworz(0); s.klatka_sw(1)
         for k, e in zip((-1, 1), s.skrz): e.location.x = -.62+k*.232
         for i, l in enumerate(s.lampki): l.hide_render = (int(t*2)+i) % 4 == 0
@@ -75,7 +75,7 @@ class Film(Swiat3):
         s.hol(m); jas = m > 0
         if jas: s.mrok1.data.energy = s.mrok2.data.energy = 2; s.drz.data.energy = 3
         def naprzeciw(y=1.95, k=.3, otw=0): D.root.location = (0, y, 0); D.root.rotation_euler = (0, 0, math.pi); D.usmiech(k, otw)
-        def syn_st(g, otw=0): C.root.location = (0, -.80, 0); C.usmiech(g, otw); C.glowa.rotation_euler = (.34, 0, 0); C.patrz(0, .35)
+        def syn_st(g, otw=0): C.root.location = (0, -.66, 0); C.usmiech(g, otw); C.glowa.rotation_euler = (.34, 0, 0); C.patrz(0, .35)
         if u == "lewy":
             s.otworz(1); s.klatka_sw(1); r = ss(d/.5); D.root.location = (-.20, -1.22-.06*r, 0); D.root.rotation_euler = (0, 0, math.pi+.10); D.usmiech(.45); D.ramiona[1].rotation_euler = (.9+.5*r, 0, .25); D.ramiona[0].rotation_euler = (0, .05, 0); D.glowa.rotation_euler = (0, .08*r, 0); D.patrz(0, -.05); D.mrug(MR(t, A("mrug")))
             T.root.location = (.42, -.72, 0); T.root.rotation_euler = (0, 0, math.pi-.15); T.usmiech(1); T.glowa.rotation_euler = (0, -.2-.12*p, 0); T.patrz(.1, -.05); s.kam((0, mix(-2.34, -2.2, ss(p)), 1.50), (-.04, 0, 1.55), mix(14.2, 16, ss(p)), t, .007)
@@ -100,7 +100,7 @@ class Film(Swiat3):
         elif u == "sms5":
             naprzeciw(1.9, .6); s.kam((0, .72, 1.47), (0, 3, 1.35), 15.5, t); s.tel(.55+.45*ss(d/.28), "sms4b.png" if t < Z["sms"][0] else "sms5.png", t); s.d_tel.scale = (1, 1, 1)
         elif u in ("lustro", "ja"):
-            D.root.location = (.30, .58, 0); D.root.rotation_euler = (0, 0, math.pi/2); D.ramiona[1].rotation_euler = (1.02, 0, .5); s.d_tel.scale = (1, 1, 1); s.d_tel.rotation_euler = (-.77, 0, 0); s.d_ek(2.2); s.d_blask.data.energy = .6
+            D.root.location = (.34, .74, 0); D.root.rotation_euler = (0, 0, math.pi/2); s.lus.data.energy = 7; D.ramiona[1].rotation_euler = (1.02, 0, .5); s.d_tel.scale = (1, 1, 1); s.d_tel.rotation_euler = (-.77, 0, 0); s.d_ek(2.2); s.d_blask.data.energy = .6
             D.usmiech(1 if u == "ja" else mix(.3, 1, ss((p-.35)/.4))); D.patrz(.25 if u == "lustro" else .7, 0); D.glowa.rotation_euler = (0, .12*p, 0); s.fil.data.energy = 0
             if u == "lustro": w = ss(d/.4); v = ss((t-A("N10")-1.3)/1.1); s.kam((mix(.10, .40, w), 1.36, 1.50), (mix(.6, -.8, w), mix(3.4, mix(.98, 1.22, v), w), 1.50), mix(15, 17, w), t, .006)
             else: s.kam((mix(.40, .22, ss(p)), 1.36, 1.50), (-.8, mix(1.22, 1.30, ss(p)), 1.50), mix(17, 20, ss(p)), t, .005)
@@ -110,10 +110,10 @@ class Film(Swiat3):
             s.fil.data.color = lin("#9db8ff")[:3]; w = ss(d/.3); v = ss((t-A("N12"))/1.2); j = max([math.exp(-((d-b)/.05)**2) for b in (.25, .62, 1.0)]); s.drzwi.location.y = .1-.006*j; s.stopy_ust(1); s.szpara.data.energy = 4; s.kam((.0, mix(1.25, .95, ss(p)), 1.42), (.03, .1, mix(1.35, .62, v)), 14.5, t, .007)
             s.noc.data.energy = 30; s.drz.data.energy = 16
         elif u in ("wizjer2", "syn", "final"):
-            s.para(t, -2.15, 1, .62); T.root.rotation_euler = (0, 0, -.2); T3.root.rotation_euler = (0, 0, .2); s.klatka_sw(.55, 2)
-            if u == "wizjer2": v = ss((t-A("N13")-.15)/.9); syn_st(0); C.glowa.rotation_euler = (mix(-.35, .34, ss((t-Z["hit"][3]+.25)/.3)), 0, 0); s.kam((0, -.02, 1.55), (0, -2, mix(1.55, .88, v)), mix(9.2, 10.4, v), t, .002)
-            if u == "syn": syn_st(-.05, ust(t, "S", 1)*.8); C.mrug(MR(t, A("S1")+.35)); s.kam((0, -.02, 1.55), (0, -2, .86), mix(10.4, 11.4, ss(p)), t, .002)
-            if u == "final": k = ss((p-.15)/.6); syn_st(k); C.mrug(MR(t, B("N16")-.45)); C.glowa.rotation_euler = (.34, .28*k, 0); s.kam((0, -.02, 1.55), (0, -2, .86), mix(10.2, 12.6, ss(p)), t, .002)
+            s.para(t, -2.15, 1, .62); T.root.rotation_euler = (0, 0, -.2); T3.root.rotation_euler = (0, 0, .2); s.klatka_sw(.6, 2); s.syn_l.data.energy = 5
+            if u == "wizjer2": v = ss((t-A("N13")-.15)/.9); syn_st(0); C.glowa.rotation_euler = (mix(-.35, .34, ss((t-Z["hit"][3]+.25)/.3)), 0, 0); s.kam((0, -.02, 1.55), (0, -2, mix(1.55, .40, v)), mix(9.2, 12.5, v), t, .002)
+            if u == "syn": syn_st(-.05, ust(t, "S", 1)*.8); C.mrug(MR(t, A("S1")+.35)); s.kam((0, -.02, 1.55), (0, -2, .40), mix(12.5, 13.6, ss(p)), t, .002)
+            if u == "final": k = ss((p-.15)/.6); syn_st(k); C.mrug(MR(t, B("N16")-.45)); C.glowa.rotation_euler = (.34, .28*k, 0); s.kam((0, -.02, 1.55), (0, -2, .42), mix(12.3, 15, ss(p)), t, .002)
         elif u == "A":
             s.noc.data.energy = 40; s.drz.data.energy = 22; s.kam((.16, .62, 1.30), (.33, .1, 1.14), 15, t, .006); s.stopy_ust(1); s.palec.location = mix((.2, -.3, -.3), (.015, -.07, -.36), ss(d/.35)); s.klamka.rotation_euler[1] = -.25*ss((t-A("N14")-.45)/.4)
         elif u == "B":
@@ -131,7 +131,8 @@ class Film(Swiat3):
         box((.1, .075, .13), (-.028, -.022, .12), S, .03, e, seg=5)
         for i in range(4): box((.026, .034, .08), (.012-i*.026, -.012, .045), S, .012, e, seg=5)
         box((.035, .03, .1), (.032, -.03, .1), S, .013, e, rot=(0, .3, 0), seg=5); box((.1, .08, .42), (-.03, -.03, .37), Bl, .036, e, seg=5)
-        s.mrok1 = light("AREA", (0, 1.7, 2.35), 5, "#5f86d8", 1.0); s.mrok2 = light("AREA", (0, 4.2, 2.35), 5, "#5f86d8", 1.0); s.drz = light("AREA", (0, 1.9, 2.1), 9, "#6f93e0", .7, (math.radians(-60), 0, 0)); s.fil = light("AREA", (0, .5, 1.0), 0, "#9db8ff", .5, (math.radians(105), 0, 0))
+        s.syn_l = light("AREA", (.12, -.14, 1.75), 0, "#e9f0c8", .25, (math.radians(-50), 0, 0)); s.lus = light("AREA", (-.55, .95, 2.05), 0, "#ffd9a8", .4, (0, math.radians(-50), 0)); s.mrok1 = light("AREA", (0, 1.7, 2.35), 5, "#5f86d8", 1.0); s.mrok2 = light("AREA", (0, 4.2, 2.35), 5, "#5f86d8", 1.0); s.drz = light("AREA", (0, 1.9, 2.1), 9, "#6f93e0", .7, (math.radians(-60), 0, 0)); s.fil = light("AREA", (0, .5, 1.0), 0, "#9db8ff", .5, (math.radians(105), 0, 0))
+        for l in (s.lus, s.mrok1, s.mrok2, s.drz, s.fil): l.visible_glossy = False
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--klatki"); a.add_argument("--czesc"); a.add_argument("--zakres"); a.add_argument("--proba", action="store_true"); a.add_argument("--uj"); a.add_argument("--co", type=int); a.add_argument("--skala", type=int, default=100); a.add_argument("--probki", type=int); a.add_argument("--out", default="/tmp/kl"); a = a.parse_args()

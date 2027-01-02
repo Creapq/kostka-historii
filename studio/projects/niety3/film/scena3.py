@@ -30,4 +30,4 @@ class Swiat3(Swiat2):
         box((.50, .46, .14), (0, -.01, .455), H, .065, p.glowa, seg=6); box((.5, .2, .34), (0, -.15, .30), H, .07, p.glowa, seg=5)
         for i, (x, k) in enumerate(((-.17, .25), (-.06, .1), (.05, -.12), (.16, -.28))): box((.125, .06, .13), (x, .212, .40), H, .025, p.glowa, rot=(0, k, 0))
         for o, _ in p.oczy: o.scale = (1.13,)*3
-        powieki(p, "#e3ad86"); p.root.scale = (.70,)*3; p.root.location = (0, 95, 0)
+        powieki(p, "#e3ad86"); p.root.scale = (.74,)*3; p.root.location = (0, 95, 0)
