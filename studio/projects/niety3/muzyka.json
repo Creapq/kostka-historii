@@ -1,0 +1,37 @@
+{
+ "plik": "audio/muzyka",
+ "efekty": [
+  {
+   "nazwa": "pukanie_niskie",
+   "sekundy": 2.5,
+   "prompt": "three soft slow knocks of a small child's hand on a heavy wooden apartment door, heard from inside, quiet, eerie"
+  },
+  {
+   "nazwa": "lustro",
+   "sekundy": 4,
+   "prompt": "eerie glassy resonance, finger rubbing wet glass turning into a low ominous hum, horror"
+  },
+  {
+   "nazwa": "zarowka",
+   "sekundy": 2.5,
+   "prompt": "old light bulb flickering and buzzing electrically, intermittent"
+  },
+  {
+   "nazwa": "plask",
+   "sekundy": 4,
+   "prompt": "heartbeat slows down and stops, then deep hollow silence with a faint high ringing, horror"
+  },
+  {
+   "nazwa": "drapanie",
+   "sekundy": 3,
+   "prompt": "fingernails slowly scratching down the other side of a wooden door, close, horror"
+  }
+ ],
+ "utwory": [
+  {
+   "nazwa": "horror3",
+   "sekundy": 82,
+   "prompt": "Very scary cinematic horror score, third chapter of a home-alone story in a dark apartment block. Starts immediately with frantic chase strings and pounding low percussion for 7 seconds, then drops to a cold low drone with one trembling violin harmonic. At 17 seconds a sudden violent orchestral stab, then sliding sick string clusters. At 23 seconds a fragile, warm but detuned music box lullaby over soft cello, almost comforting, slowly going out of tune. At 36 seconds a glassy high dissonant swell, eerie bowed glass, breathy wordless children's choir whispering. At 45 seconds almost total silence with a deep sub pulse. From 52 seconds dissonant strings, lullaby fragments and choir rise relentlessly, louder and faster, to a terrifying climax and an abrupt cut at the end. Instrumental, no words, no groove, terrifying."
+  }
+ ]
+}
