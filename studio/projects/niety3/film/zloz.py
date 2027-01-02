@@ -104,7 +104,7 @@ def obrob(fr, i):
     if u == "ja" and (i % 13 in (0, 1) or t < t0+.12):  # zacięcie obrazu przy pustym miejscu w lustrze
         g = np.random.default_rng(i)
         for _ in range(4): y = int(g.integers(0, Hh-160)); hh = int(g.integers(20, 120)); x[y:y+hh] = np.roll(x[y:y+hh], int(g.integers(-60, 60)), 1)
-    if u in ("wizjer1", "mrugaja", "nauczyli", "wizjer2", "syn", "final"): x *= maska(1, 1.0)
+    if u in ("wizjer1", "mrugaja", "nauczyli", "wizjer2", "syn", "final"): x *= maska(1, 1.2 if u in ("wizjer2", "syn", "final") else 1.1)
     x *= VIN; x += ZIARNO[i % 6]*(3.2 if ciem else 2.2)
     for h in Z["hit"]+[A("cios")]:
         a = t-h
