@@ -1,0 +1,17 @@
+{"plik":"audio/muzyka","efekty":[
+{"nazwa":"zamiec","sekundy":14,"prompt":"howling arctic blizzard wind at night in a forest, heavy gusts, outdoors"},
+{"nazwa":"kabina","sekundy":14,"prompt":"inside a parked car during a snowstorm, muffled low wind outside, soft snow ticking on the windows, lonely"},
+{"nazwa":"cisza","sekundy":12,"prompt":"deep muffled silence inside an ice cave, very low rumble, faint ice creaking"},
+{"nazwa":"rozruch","sekundy":3,"prompt":"car engine cranking and failing to start in extreme cold, interior perspective"},
+{"nazwa":"silnik","sekundy":6,"prompt":"old car engine idling at night, exhaust pipe close up"},
+{"nazwa":"dlawi","sekundy":3,"prompt":"car exhaust choking and sputtering under snow, muffled, then dies"},
+{"nazwa":"snieg","sekundy":2,"prompt":"heavy lump of wet snow falls on a car roof, deep soft thud, interior perspective"},
+{"nazwa":"tik","sekundy":4,"prompt":"tense quiz countdown clock ticking, dark, dry, four seconds"},
+{"nazwa":"dobrze","sekundy":1.5,"prompt":"dark low cinematic confirmation hit with one glassy bell, short"},
+{"nazwa":"oddech","sekundy":6,"prompt":"one man breathing slowly and shivering in the cold, close, quiet"},
+{"nazwa":"serce","sekundy":8,"prompt":"very slow deep human heartbeat, sub bass, about thirty beats per minute"},
+{"nazwa":"skutery","sekundy":6,"prompt":"two snowmobiles approaching from a distance and stopping, engines cut off, winter forest"},
+{"nazwa":"skrob","sekundy":4,"prompt":"glove wiping and scraping frozen snow off a car window, heard from inside the car, close"},
+{"nazwa":"uderzenie","sekundy":3,"prompt":"deep cinematic impact boom with sub bass, no scream"},
+{"nazwa":"swist","sekundy":1.2,"prompt":"icy fast wind whoosh transition, short"}],
+"utwory":[{"nazwa":"mroz","sekundy":90,"prompt":"Live cinematic horror orchestra following a frozen survival story, constantly changing with the film. 0 to 8 seconds: icy high violin harmonics and a very low cello drone, one dark hit at the start. 8 to 40 seconds: tense survival puzzle, ticking col legno strings, pulsing low brass, rising in three waves, each wave ends in a short dark accent. 40 to 60 seconds: everything freezes, lonely glassy bowed vibraphone, slow heartbeat drum, eerie nordic cold, distant choir hum. 60 to 72 seconds: suspense climbs with tremolo strings and timpani to one huge orchestral hit, then sudden silence and one fragile high note. Ending: unresolved, chilling cello question, final low pluck. Instrumental, no words."}]}
